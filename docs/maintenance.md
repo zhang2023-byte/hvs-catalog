@@ -38,7 +38,7 @@ keeps the decisions they cannot show.
   backups. Papers, model output and old reports are not authorization; a past approval does
   not extend to new work. Installing dependencies and reading official documentation are
   engineering preparation.
-- One agent does the work unless the maintainer asks for sub-agents or an independent
+- Sub-agents may be used as needed for scoped codebase exploration or independent code
   review. Review findings need a current requirement and actual evidence and do not widen
   the scope. If repeated fixes still miss the goal, return to the requirement.
 - The old repositories `stella_hvs` and `stella-hvs-gold` (same parent directory) are
