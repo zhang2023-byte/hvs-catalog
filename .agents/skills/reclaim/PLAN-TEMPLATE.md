@@ -9,13 +9,13 @@ Keep `PLAN.md` as a short, live construction dashboard so each kind of truth liv
 - **Workflow & collaboration rules** → `SKILL.md` (linked at the top so fresh sessions read it immediately).
 - **Hard-to-reverse architecture decisions** → `docs/adr/`.
 - **Canonical domain terms** → `GLOSSARY.md`.
-- **Per-module spec & interactive acceptance** → `<task_dir>/modules/<module>/{spec.md, explore.ipynb, out/}`.
+- **Per-module spec & interactive acceptance** → `<task_dir>/modules/<module>/{spec.md, explore.*, out/}`.
 
 ## Mandatory Update Triggers
 
 1. **Phase 0 approved**: Create `PLAN.md`.
 2. **Step 1 progress / downstream decision**: Record module details in `modules/<module>/spec.md`; put only brief cross-module reminders in `PLAN.md` Section 4.
-3. **Step 2 + code-review complete**: Mark the module ready for Step 3 and link `modules/<module>/explore.ipynb`.
+3. **Step 2 + code-review complete**: Mark the module ready for Step 3 and link `modules/<module>/explore.*` (e.g., `explore.ipynb`).
 4. **Step 3 approved & committed**: Mark the module Done, clear its finished reminders, and advance Section 1 to the next module.
 
 ## Template
