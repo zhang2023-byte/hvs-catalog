@@ -1,0 +1,256 @@
+[channels.deepseek]
+base_url = "https://api.deepseek.com"
+credential_env = "DEEPSEEK_API_KEY"
+routing_style = "direct"
+default_concurrency = 200
+
+[channels.tokendance]
+base_url = "https://tokendance.space/gateway/v1"
+credential_env = "TOKENDANCE_API_KEY"
+routing_style = "tokendance"
+default_concurrency = 100
+default_rpm = 50000
+
+# ---------------------------------------------------------------------------
+# DeepSeek official direct routes
+# ---------------------------------------------------------------------------
+
+[models."deepseek:deepseek-flash"]
+channel = "deepseek"
+model = "deepseek-flash"
+provider = "deepseek"
+output_parameter = "max_tokens"
+maximum_output = 393216
+maximum_images = 600
+account_concurrency = 2500
+response_policy = "deepseek_single_trailing_brace_v1"
+sources = [
+  "https://api-docs.deepseek.com/api/create-chat-completion/",
+  "https://api-docs.deepseek.com/zh-cn/quick_start/rate_limit/",
+]
+output_accounting = "Combined completion limit (384K); retain provider reasoning usage separately."
+
+[models."deepseek:deepseek-flash".defaults]
+max_tokens = 393216
+thinking_type = "enabled"
+reasoning_effort = "max"
+
+[models."deepseek:deepseek-flash".parameters]
+max_tokens = { types = ["int"], minimum = 1, maximum = 393216 }
+temperature = { types = ["int", "float"], minimum = 0, maximum = 2 }
+top_p = { types = ["int", "float"], minimum = 0, maximum = 1 }
+thinking_type = { types = ["str"], choices = ["enabled", "disabled"] }
+reasoning_effort = { types = ["str"], choices = ["none", "low", "high", "max"] }
+frequency_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+presence_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+
+[models."deepseek:deepseek-v4-pro"]
+channel = "deepseek"
+model = "deepseek-v4-pro"
+provider = "deepseek"
+output_parameter = "max_tokens"
+maximum_output = 393216
+maximum_images = 0
+account_concurrency = 500
+response_policy = "deepseek_single_trailing_brace_v1"
+sources = [
+  "https://api-docs.deepseek.com/api/create-chat-completion/",
+  "https://api-docs.deepseek.com/zh-cn/quick_start/rate_limit/",
+]
+output_accounting = "Combined completion limit (384K); text-only model without image input."
+
+[models."deepseek:deepseek-v4-pro".defaults]
+max_tokens = 393216
+thinking_type = "enabled"
+reasoning_effort = "max"
+
+[models."deepseek:deepseek-v4-pro".parameters]
+max_tokens = { types = ["int"], minimum = 1, maximum = 393216 }
+temperature = { types = ["int", "float"], minimum = 0, maximum = 2 }
+top_p = { types = ["int", "float"], minimum = 0, maximum = 1 }
+thinking_type = { types = ["str"], choices = ["enabled", "disabled"] }
+reasoning_effort = { types = ["str"], choices = ["none", "low", "high", "max"] }
+frequency_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+presence_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+
+# ---------------------------------------------------------------------------
+# Token Dance gateway routes (all 7 legacy routes retained)
+# ---------------------------------------------------------------------------
+
+[models."tokendance:deepseek-v4.1-flash"]
+channel = "tokendance"
+model = "deepseek-v4.1-flash"
+provider = "deepseek"
+output_parameter = "max_tokens"
+maximum_output = 393216
+maximum_images = 600
+account_concurrency = 100
+response_policy = "deepseek_single_trailing_brace_v1"
+sources = ["https://api-docs.deepseek.com/api/create-chat-completion/"]
+output_accounting = "Combined completion limit; retain provider reasoning usage separately."
+
+[models."tokendance:deepseek-v4.1-flash".defaults]
+max_tokens = 393216
+thinking_type = "enabled"
+reasoning_effort = "max"
+
+[models."tokendance:deepseek-v4.1-flash".parameters]
+max_tokens = { types = ["int"], minimum = 1, maximum = 393216 }
+temperature = { types = ["int", "float"], minimum = 0, maximum = 2 }
+top_p = { types = ["int", "float"], minimum = 0, maximum = 1 }
+thinking_type = { types = ["str"], choices = ["enabled", "disabled"] }
+reasoning_effort = { types = ["str"], choices = ["none", "low", "high", "max"] }
+frequency_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+presence_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+
+[models."tokendance:deepseek-v4.1-flash-1017"]
+channel = "tokendance"
+model = "deepseek-v4.1-flash-1017"
+provider = "deepseek"
+output_parameter = "max_tokens"
+maximum_output = 393216
+maximum_images = 600
+account_concurrency = 100
+response_policy = "deepseek_single_trailing_brace_v1"
+sources = ["https://api-docs.deepseek.com/api/create-chat-completion/"]
+output_accounting = "Combined completion limit; retain provider reasoning usage separately."
+
+[models."tokendance:deepseek-v4.1-flash-1017".defaults]
+max_tokens = 393216
+thinking_type = "enabled"
+reasoning_effort = "max"
+
+[models."tokendance:deepseek-v4.1-flash-1017".parameters]
+max_tokens = { types = ["int"], minimum = 1, maximum = 393216 }
+temperature = { types = ["int", "float"], minimum = 0, maximum = 2 }
+top_p = { types = ["int", "float"], minimum = 0, maximum = 1 }
+thinking_type = { types = ["str"], choices = ["enabled", "disabled"] }
+reasoning_effort = { types = ["str"], choices = ["none", "low", "high", "max"] }
+frequency_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+presence_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+
+[models."tokendance:glm-5.3-flash"]
+channel = "tokendance"
+model = "glm-5.3-flash"
+provider = "bigmodel"
+output_parameter = "max_tokens"
+maximum_output = 131072
+maximum_images = 50
+account_concurrency = 100
+sources = ["https://docs.z.ai/api-reference/llm/chat-completion"]
+output_accounting = "Published API output limit; do not substitute self-hosted benchmark limits."
+
+[models."tokendance:glm-5.3-flash".defaults]
+max_tokens = 131072
+thinking_type = "enabled"
+reasoning_effort = "max"
+
+[models."tokendance:glm-5.3-flash".parameters]
+max_tokens = { types = ["int"], minimum = 1, maximum = 131072 }
+temperature = { types = ["int", "float"], minimum = 0, maximum = 1 }
+top_p = { types = ["int", "float"], minimum = 0.01, maximum = 1 }
+thinking_type = { types = ["str"], choices = ["enabled"] }
+reasoning_effort = { types = ["str"], choices = ["low", "high", "max"] }
+clear_thinking = { types = ["bool"] }
+tool_stream = { types = ["bool"] }
+
+[models."tokendance:mimo-v2.6-flash"]
+channel = "tokendance"
+model = "mimo-v2.6-flash"
+provider = "xiaomi"
+output_parameter = "max_completion_tokens"
+maximum_output = 131072
+maximum_images = 600
+account_concurrency = 100
+sources = ["https://mimo.mi.com/docs/en-US/api/chat/openai-api"]
+output_accounting = "max_completion_tokens includes visible output and reasoning tokens."
+extra_notes = ["MiMo documentation fixes temperature=1 and top_p=0.95 in thinking mode."]
+
+[models."tokendance:mimo-v2.6-flash".defaults]
+max_completion_tokens = 131072
+thinking_type = "enabled"
+
+[models."tokendance:mimo-v2.6-flash".parameters]
+max_completion_tokens = { types = ["int"], minimum = 1, maximum = 131072 }
+temperature = { types = ["int", "float"], minimum = 0, maximum = 1.5 }
+top_p = { types = ["int", "float"], minimum = 0.01, maximum = 1 }
+thinking_type = { types = ["str"], choices = ["enabled", "disabled"] }
+frequency_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+presence_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+
+[models."tokendance:qwen3.8-flash"]
+channel = "tokendance"
+model = "qwen3.8-flash"
+provider = "alibaba"
+output_parameter = "max_tokens"
+maximum_output = 131072
+maximum_images = 600
+account_concurrency = 100
+sources = ["https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions"]
+output_accounting = "Visible output limit and thinking_budget are separate controls."
+
+[models."tokendance:qwen3.8-flash".defaults]
+max_tokens = 131072
+enable_thinking = true
+thinking_budget = 131072
+
+[models."tokendance:qwen3.8-flash".parameters]
+max_tokens = { types = ["int"], minimum = 1, maximum = 131072 }
+temperature = { types = ["int", "float"], minimum = 0, maximum = 2, exclusive_maximum = true }
+top_p = { types = ["int", "float"], minimum = 0, maximum = 1, exclusive_minimum = true }
+enable_thinking = { types = ["bool"] }
+thinking_budget = { types = ["int"], minimum = 0, maximum = 262144 }
+reasoning_effort = { types = ["str"], choices = ["none", "minimal", "low", "medium", "high", "xhigh", "max"] }
+preserve_thinking = { types = ["bool"] }
+presence_penalty = { types = ["int", "float"], minimum = -2, maximum = 2 }
+top_k = { types = ["int"], minimum = 0 }
+seed = { types = ["int"], minimum = 0, maximum = 2147483647 }
+tool_stream = { types = ["bool"] }
+
+[models."tokendance:deepseek-v4-flash-0731"]
+channel = "tokendance"
+model = "deepseek-v4-flash-0731"
+provider = "alibaba"
+output_parameter = "max_tokens"
+maximum_output = 393216
+maximum_images = 0
+account_concurrency = 100
+sources = [
+  "https://tokendance.space/portal/api/models/deepseek-v4-flash-0731/endpoints/stats",
+  "https://help.aliyun.com/zh/model-studio/deepseek-api",
+]
+output_accounting = "Alibaba documents a shared 393216-token output/reasoning ceiling. The gateway route and effective backend version require live verification."
+
+[models."tokendance:deepseek-v4-flash-0731".defaults]
+max_tokens = 393216
+enable_thinking = true
+reasoning_effort = "max"
+
+[models."tokendance:deepseek-v4-flash-0731".parameters]
+max_tokens = { types = ["int"], minimum = 1, maximum = 393216 }
+enable_thinking = { types = ["bool"] }
+reasoning_effort = { types = ["str"], choices = ["low", "high", "max"] }
+
+[models."tokendance:deepseek-v4-flash"]
+channel = "tokendance"
+model = "deepseek-v4-flash"
+provider = "bocha"
+output_parameter = "max_tokens"
+maximum_output = 393216
+maximum_images = 0
+account_concurrency = 100
+sources = [
+  "https://tokendance.space/portal/api/models/deepseek-v4-flash/endpoints/stats",
+  "https://www.deepseek.com/news/v4-preview/",
+]
+output_accounting = "Preview declares high/max, not low. The 393216-token local ceiling and reasoning controls are not a verified Bocha service guarantee. The catalog label does not attest the backend checkpoint."
+
+[models."tokendance:deepseek-v4-flash".defaults]
+max_tokens = 393216
+thinking_type = "enabled"
+reasoning_effort = "max"
+
+[models."tokendance:deepseek-v4-flash".parameters]
+max_tokens = { types = ["int"], minimum = 1, maximum = 393216 }
+thinking_type = { types = ["str"], choices = ["enabled", "disabled"] }
+reasoning_effort = { types = ["str"], choices = ["high", "max"] }
