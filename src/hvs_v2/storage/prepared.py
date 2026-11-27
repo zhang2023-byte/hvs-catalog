@@ -76,6 +76,8 @@ class PreparedDocument(ScientificModel):
     arxiv_id: str = Field(pattern=ARXIV_ID_PATTERN)
     arxiv_version: str = Field(pattern=ARXIV_VERSION_PATTERN)
     pdf_sha256: str = Field(pattern=SHA256_PATTERN)
+    parser: dict[str, Any] = Field(default_factory=dict)
+    preparation_issues: list[NonEmptyText] = Field(default_factory=list)
     blocks: list[PreparedBlock]
 
 

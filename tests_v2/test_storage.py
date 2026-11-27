@@ -126,6 +126,12 @@ def test_prepared_paper_round_trip_with_images_and_mineru_zip(tmp_path: Path):
 
 def test_prepared_paper_round_trip_text_only_without_mineru_zip(tmp_path: Path):
     meta, doc, images = _sample_prepared("2401.12345", with_image=False)
+    doc = doc.model_copy(
+        update={
+            "parser": {"name": "mineru-v4", "model_version": "vlm"},
+            "preparation_issues": ["No readable content was returned for PDF page 2."],
+        }
+    )
     folder = prepared_paper_dir(tmp_path / "prepared", meta.arxiv_id)
     write_prepared_paper(
         folder,
@@ -136,6 +142,10 @@ def test_prepared_paper_round_trip_text_only_without_mineru_zip(tmp_path: Path):
     )
     loaded = read_prepared_paper(folder)
     assert loaded.has_mineru_zip is False
+    assert loaded.document.parser == {"name": "mineru-v4", "model_version": "vlm"}
+    assert loaded.document.preparation_issues == [
+        "No readable content was returned for PDF page 2."
+    ]
     assert not (folder / "mineru.zip").exists()
     assert not (folder / "images").exists()
 

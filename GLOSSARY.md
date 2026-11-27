@@ -33,5 +33,5 @@ The published `catalog/` directory (`manifest.json`, paper/star indices, per-sta
 _Avoid_: Star database
 
 **Workspace**:
-The Git-ignored local directory (`workspace/`) holding long-lived operational literature and catalog-build data (`prepared/`, `extraction/`, `results/`, `catalog-builds/`), distinct from ephemeral scratch notes in `.work/`.
+The Git-ignored local directory (`workspace/`) holding long-lived operational literature and catalog-build data (`literature/{staging,prepared,extraction,results}/`, `catalog-builds/`), distinct from ephemeral scratch notes in `.work/`.
 _Avoid_: Business space, `.work` data
