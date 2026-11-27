@@ -1,12 +1,12 @@
 ---
-name: learn-by-building
-description: Build or rebuild a Python codebase one deep module at a time with per-module code reviews and interactive Jupyter notebook acceptances.
+name: reclaim
+description: Reclaim comprehension and ownership of a Python codebase one deep module at a time through plain-language specs, differential tests, independent code reviews, and interactive notebook acceptances.
 disable-model-invocation: true
 ---
 
-# Learn by Building
+# Reclaim
 
-Build or rebuild a Python codebase one deep module at a time so a domain-owner maintainer governs every seam through concrete files, scenarios, independent code reviews, and interactive acceptances.
+Reclaim comprehension and architectural ownership of a tangled or vibe-coded Python codebase — or govern a fresh build with the same discipline — one deep module at a time, so a domain-owner maintainer governs every seam through plain-language specs, differential tests, independent code reviews, and interactive acceptances.
 
 ## Collaboration Contract
 
@@ -18,7 +18,7 @@ Build or rebuild a Python codebase one deep module at a time so a domain-owner m
 
 ## Task Directory (`<task_dir>`) & Session Resume
 
-`<task_dir>` is the gitignored directory dedicated solely to this build's progress tracker and per-module working folders (e.g., `.work/<task>/`) — strictly distinct from source code, current working directory, and long-lived operational data (`workspace/`):
+`<task_dir>` is the gitignored directory dedicated solely to this task's progress tracker and per-module working folders (e.g., `.work/<task>/`) — strictly distinct from source code, current working directory, and long-lived operational data (`workspace/`):
 
 ```text
 <task_dir>/
@@ -48,8 +48,8 @@ Halt at every **Gate** and wait for the maintainer's reply before starting the n
 2. **Choose workspace layout**:
    - **Rebuilding an existing codebase**: Build side-by-side in a fresh package and test directory (e.g., `src/<new_pkg>/`, `tests_v2/`) and keep legacy source and tests read-only until Phase 2 cutover.
    - **Building from scratch**: Build directly in the target package and test directories; skip legacy scans, differential tests, and Phase 2 cutover.
-3. **Map modules visually**: Combine the maintainer's domain understanding with the codebase. When rebuilding, invoke `improve-codebase-architecture` (which produces an ephemeral HTML architecture report in `$TMPDIR`); invoke `codebase-design` to design deep modules, dependency directions, and seams. Use ephemeral visual diagrams during discussion only — record settled architecture solely in `docs/adr/`.
-4. **Resolve design trade-offs**: Invoke `grilling` to align module boundaries, external adapters, persistent file seams, and versioning rules.
+3. **Map the system into deep modules**: Invoke `codebase-design` first. When rebuilding, dispatch a fresh-context sub-agent to trace the legacy codebase's dataflow, external dependencies, shallow pass-throughs, and coupling leaks. Propose an acyclic graph of deep modules (ordered from leaf to root) with clear visual diagrams (e.g., Mermaid or ASCII in chat, or an ephemeral HTML view in `$TMPDIR` when helpful) — never commit visual diagrams; record settled architecture solely in `docs/adr/`.
+4. **Resolve design trade-offs**: Invoke `grilling` to align module responsibilities, dependency direction, seams, external adapters, persistent file formats, and versioning rules.
 5. **Record durable vs. live state**:
    - Invoke `domain-modeling` to record hard-to-reverse trade-offs in `docs/adr/` and canonical terms in `GLOSSARY.md`.
    - Initialize `<task_dir>/PLAN.md` using [`PLAN-TEMPLATE.md`](PLAN-TEMPLATE.md).

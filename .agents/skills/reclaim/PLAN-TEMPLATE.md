@@ -21,11 +21,11 @@ Keep `PLAN.md` as a short, live construction dashboard so each kind of truth liv
 ## Template
 
 ```markdown
-# <Project> — Build Progress Tracker
+# <Project> — Reclaim Progress Tracker
 
 > **Single sources of truth (read on session start)**:
 > - Repo rules: `AGENTS.md`, `docs/maintenance.md` (if present)
-> - Workflow (read and follow): `.agents/skills/learn-by-building/SKILL.md`
+> - Workflow (read and follow): `.agents/skills/reclaim/SKILL.md`
 > - Architecture decisions: `docs/adr/`
 > - Domain terms: `GLOSSARY.md`
 
