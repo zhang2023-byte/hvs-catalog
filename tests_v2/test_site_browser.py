@@ -1,0 +1,206 @@
+"""Offline browser contract on both supported viewport sizes."""
+
+import functools
+import json
+import threading
+from contextlib import contextmanager
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+from _site_catalog import FAST, REPOSITORY, sample_release
+from playwright.sync_api import expect, sync_playwright
+
+from hvs_v2.site import build_site
+
+
+@contextmanager
+def serve(directory):
+    handler = functools.partial(SimpleHTTPRequestHandler, directory=str(directory))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "viewport", [{"width": 1440, "height": 900}, {"width": 390, "height": 844}]
+)
+def test_browser(tmp_path, viewport):
+    catalog = sample_release(tmp_path)
+    site = tmp_path / "subpath"
+    build_site(catalog, site, REPOSITORY)
+    with serve(tmp_path) as base, sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chromium")
+        page = browser.new_page(viewport=viewport)
+        errors, external = [], []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+
+        def offline(route):
+            if route.request.url.startswith(base + "/"):
+                route.continue_()
+            else:
+                external.append(route.request.url)
+                route.abort()
+
+        page.context.route("**/*", offline)
+        url = base + "/subpath/"
+        pending_index = []
+        page.route(
+            url + "index.json", lambda route: pending_index.append(route), times=1
+        )
+        with page.expect_request(url + "index.json"):
+            page.goto(url)
+        expect(page.get_by_role("button", name="Download", exact=True)).to_be_disabled()
+        pending_index.pop().continue_()
+        rows = page.locator(".catalog tbody tr")
+        expect(rows).to_have_count(5, timeout=2000)
+        expect(rows.first).to_contain_text(FAST)
+        assert not page.locator("img, .preview, .catalog-number").count()
+        assert page.get_by_role("button", name="ID", exact=True).count() == 0
+        names = rows.locator(".catalog-name")
+        expect(names).to_have_text([FAST, "Example", "Only bound", "Empty", "Missing"])
+        pending_star = []
+        page.route(
+            url + "views/example.json",
+            lambda route: pending_star.append(route),
+            times=1,
+        )
+        with page.expect_request(url + "views/example.json"):
+            names.get_by_role("link", name="Example", exact=True).click()
+        page.get_by_role("link", name="HVS Catalog", exact=True).click()
+        expect(rows).to_have_count(5)
+        pending_star.pop().fulfill(status=503, body="")
+        page.wait_for_load_state("networkidle")
+        expect(rows).to_have_count(5)
+        for column in [
+            "Name",
+            "d",
+            "RV",
+            "P_unbound",
+            "P_bound",
+            "Papers",
+            "First",
+            "v_GRF",
+        ]:
+            header = page.get_by_role("columnheader").filter(
+                has=page.get_by_role("button", name=column, exact=True)
+            )
+            button = header.get_by_role("button")
+            button.click()
+            sorted_header = page.locator('th[aria-sort]:not([aria-sort="none"])')
+            expected = "ascending" if column == "Name" else "descending"
+            expect(sorted_header).to_have_attribute("aria-sort", expected)
+            if column in {"d", "RV", "P_unbound", "P_bound", "Papers"}:
+                expect(names.first).to_have_text("Example")
+            sorted_header.get_by_role("button").click()
+            expect(sorted_header).to_have_attribute(
+                "aria-sort", "descending" if expected == "ascending" else "ascending"
+            )
+        search = page.get_by_role("searchbox")
+        for term in ("a L i A s − a", "1234567890123456789", "ID1"):
+            search.fill(term)
+            expect(names).to_have_text(["Example"])
+        search.fill("")
+        page.get_by_label("Has v_GRF", exact=True).check()
+        expect(page.locator("#count")).to_have_text("3 stars")
+        page.get_by_label("Studied in ≥2 papers").check()
+        expect(names).to_have_text(["Example"])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        def sticky(table, selectors):
+            wrapper = table.locator("..")
+            cells = [table.locator(selector).first for selector in selectors]
+            before = [cell.bounding_box()["x"] for cell in cells]
+            wrapper.evaluate("e => e.scrollLeft = 200")
+            assert wrapper.evaluate("e => e.scrollLeft > 0")
+            for cell, x in zip(cells, before, strict=True):
+                assert abs(cell.bounding_box()["x"] - x) < 1
+
+        if viewport["width"] == 390:
+            sticky(page.locator(".catalog"), ["th.catalog-name", "td.catalog-name"])
+        names.get_by_role("link").click()
+        heading = page.get_by_role("heading", name="Example", exact=True)
+        expect(heading).to_be_visible()
+        assert not page.locator(".catalog-label").count()
+        more = page.locator(".aliases button")
+        more.press("Enter")
+        expect(more).to_have_attribute("aria-expanded", "true")
+        expect(page.locator("#additional-aliases")).to_contain_text("Reviewed Alias")
+        more.press("Enter")
+        expect(page.locator("#additional-aliases")).to_be_hidden()
+        measurement = page.locator(".latest").get_by_role(
+            "button", name="30 ± 2 km/s", exact=False
+        )
+        measurement.press("Enter")
+        modal = page.get_by_role("dialog")
+        expect(modal).to_contain_text("Measurement evidence")
+        expect(modal.get_by_role("link", name="Fixed PDF · page 12")).to_have_attribute(
+            "href", "https://arxiv.org/pdf/2001.00001v1#page=12"
+        )
+        expect(modal.locator("blockquote")).to_have_text(["star | 10"])
+        page.keyboard.press("Escape")
+        expect(measurement).to_be_focused()
+        papers = page.locator(".literature tbody tr")
+        expect(papers).to_have_count(2)
+        page.get_by_label("Show papers without visible values").check()
+        expect(papers).to_have_count(3)
+        page.get_by_label("Show quoted and non-comparable values").check()
+        expect(papers).to_contain_text(["not comparable", "", ""])
+        if viewport["width"] == 390:
+            sticky(
+                page.locator(".literature"),
+                [
+                    "th.literature-year",
+                    "td.literature-year",
+                    "th.literature-paper",
+                    "td.literature-paper",
+                ],
+            )
+        page.get_by_role("button", name="+1", exact=True).click()
+        expect(modal).to_contain_text("Synthetic model A")
+        page.keyboard.press("Escape")
+        page.reload()
+        expect(heading).to_be_visible()
+
+        def download(label, expected):
+            with page.expect_download() as item:
+                page.get_by_role("link", name=label, exact=True).click()
+            assert item.value.path().read_bytes() == expected.read_bytes()
+
+        download("Download JSON", catalog / "stars/example.json")
+        page.get_by_role("button", name="Download", exact=True).click()
+        download("stars.csv", site / "downloads/stars.csv")
+        download("Complete catalog ZIP", site / "downloads/catalog.zip")
+        page.keyboard.press("Escape")
+        page.get_by_role("link", name="About", exact=True).click()
+        expect(page.locator(".about")).to_contain_text("3 papers read")
+        expect(page.locator(".about pre")).to_contain_text("pd.read_csv")
+        expect(page.get_by_role("link", name="Known issues")).to_have_attribute(
+            "href", REPOSITORY + "/issues?q=is%3Aissue+label%3Adata-defect"
+        )
+        page.reload()
+        expect(page.locator(".about")).to_be_visible()
+        page.go_back()
+        expect(heading).to_be_visible()
+        page.go_forward()
+        expect(page.locator(".about")).to_be_visible()
+        for entry in json.loads((catalog / "stars/index.json").read_text())["stars"]:
+            page.goto(url + "#/star/" + entry["slug"])
+            expect(
+                page.get_by_role("heading", name=entry["display_name"], exact=True)
+            ).to_be_visible()
+            if entry["slug"] in {"empty", "missing"}:
+                expect(
+                    page.get_by_label("Show quoted and non-comparable values")
+                ).to_be_checked()
+                expect(
+                    page.get_by_label("Show papers without visible values")
+                ).to_be_checked(checked=entry["slug"] == "empty")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errors and not external
+        browser.close()

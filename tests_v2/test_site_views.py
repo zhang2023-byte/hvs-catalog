@@ -1,0 +1,224 @@
+import csv
+import json
+import re
+
+import pytest
+from _site_catalog import GAIA, REPOSITORY, coordinate_edge, release, sample_release
+from test_catalog_build_verify_compare import _cand, _FakeSimbadClient
+from test_catalog_inputs_units_identity import _qty, _star, _write_paper
+
+from hvs_v2.catalog import build_catalog, fetch_simbad, select_papers
+from hvs_v2.site import build_site
+
+
+def test_scientific_projections_share_one_default(tmp_path):
+    catalog = release(
+        tmp_path,
+        [
+            _star(
+                ["HD 99"],
+                [
+                    _qty(
+                        "radial_velocity",
+                        value="-3.00",
+                        lower_error="0.20",
+                        upper_error="0.2",
+                        unit="km/s",
+                    ),
+                    _qty(
+                        "distance",
+                        value="12",
+                        lower_error="unknown",
+                        upper_error="unclear",
+                        unit="mag",
+                    ),
+                ],
+            )
+        ],
+    )
+    output = tmp_path / "public"
+    build_site(catalog, output, "https://github.com/a/b")
+    (row,) = json.loads((output / "index.json").read_text())["rows"]
+    view = json.loads((output / "views" / (row["slug"] + ".json")).read_text())
+    assert (
+        row["values"]["radial_velocity"]["display"]
+        == view["latest"]["radial_velocity"]["display"]
+        == "−3.00 ± 0.20"
+    )
+    assert (
+        view["literature"][0]["cells"]["distance"]["main"]["table_display"]
+        == "12 +unclear −unknown mag"
+    )
+    with (output / "downloads/stars.csv").open() as stream:
+        (record,) = csv.DictReader(stream)
+    assert record["rv_km_s"] == "-3.00"
+
+
+def test_reviewed_identity_evidence_and_coordinates(tmp_path):
+    catalog = sample_release(tmp_path)
+    coordinate_edge(catalog, accepted=True)
+    output = tmp_path / "site"
+    build_site(catalog, output, REPOSITORY)
+    raw = (output / "views/example.json").read_text()
+    assert not re.search(
+        r"[TI]:p\d+-b\d+|[a-f0-9]{64}|warnings|private-|raw_response", raw
+    )
+    view = json.loads(raw)
+    assert view["position_note"]
+    assert (
+        view["coordinates"]["text"]
+        == "RA 00:00:00.00  Dec −10:00:00.0 (de Vries et al. 2020)"
+    )
+    assert view["aliases"] == ["Alias–A", "Alias C", "SDSS J1234+1234"]
+    assert view["more_aliases"] == ["SDSS J4321+4321", "Reviewed Alias"]
+    corrected = view["latest"]["bound_probability"]
+    assert corrected["reported"] == "PDF-corrected value: 40 %"
+    assert corrected["correction_notice"] == "Corrected against the fixed PDF."
+    assert [p["quotes"] for p in corrected["evidence"]] == [
+        [{"text": "40%", "label": "PDF correction"}],
+        [{"text": "row", "label": "Original extraction evidence"}],
+    ]
+    assert view["latest"]["distance"]["display"] == "2–5"
+    assert view["latest"]["galactocentric_radius"]["display"] == "< 6"
+    assert view["latest"]["radial_velocity"]["display"] == "−20 +1 −2"
+
+
+def test_default_tiers_submission_order_and_first_tie(tmp_path):
+    results = tmp_path / "results"
+    for key, version, value in [
+        ("2001.00001", "v9", "1"),
+        ("2001.00002", "v1", "2"),
+        ("2002.00001", "v1", "3"),
+    ]:
+        rv = _qty("radial_velocity", value=value, error="1", unit="km/s")
+        rv.values.extend(
+            _qty("radial_velocity", value="99", error="2", unit="km/s").values
+        )
+        _write_paper(
+            results, key, version, [_star([GAIA], [rv])], authors=["van Dijk, E."]
+        )
+    probability = _qty("bound_probability", value="~0.130", unit="1")
+    _write_paper(
+        results,
+        "2101.00001",
+        "v1",
+        [
+            _star(
+                [GAIA],
+                [_qty("radial_velocity", lower_bound="444", unit="km/s"), probability],
+            )
+        ],
+    )
+    catalog = tmp_path / "catalog"
+    build_catalog(
+        select_papers(results, tmp_path / "selection.json"),
+        catalog,
+        data_version="test",
+    )
+    output = tmp_path / "site"
+    build_site(catalog, output, REPOSITORY)
+    view = json.loads(next((output / "views").glob("*.json")).read_bytes())
+    rv = view["latest"]["radial_velocity"]
+    assert rv["display"] == "3 ± 1" and rv["source"]["label"] == "van Dijk 2020"
+    assert view["latest"]["bound_probability"]["display"] == "~0.130"
+    assert "unbound_probability" not in view["latest"]
+
+
+def test_conflicting_gaia_ids_refuse_whole_build(tmp_path):
+    catalog = release(tmp_path, [_star(["Gaia DR3 12345", "Gaia EDR3 67890"])])
+    with pytest.raises(ValueError, match="Conflicting Gaia"):
+        build_site(catalog, tmp_path / "site", REPOSITORY)
+    assert not (tmp_path / "site").exists()
+
+
+def test_coordinate_matched_simbad_takes_precedence(tmp_path):
+    results = tmp_path / "results"
+    _write_paper(
+        results,
+        "2001.00001",
+        "v1",
+        [
+            _star(
+                ["LocalStar"],
+                [
+                    _qty("ra", value="200.0", unit="deg", condition="ICRS"),
+                    _qty("dec", value="10", unit="deg", condition="ICRS"),
+                ],
+            )
+        ],
+    )
+    sel = select_papers(results, tmp_path / "selection.json")
+    cache = tmp_path / "cache"
+    fetch_simbad(
+        sel,
+        cache,
+        client=_FakeSimbadClient(
+            {
+                "pos:200.0000,10.0000": (
+                    [_cand("HD 7", 200.0001, 10, ["Gaia DR3 9876"])],
+                    None,
+                )
+            }
+        ),
+    )
+    catalog = tmp_path / "catalog"
+    build_catalog(sel, catalog, data_version="test", simbad_cache=cache)
+    output = tmp_path / "site"
+    build_site(catalog, output, REPOSITORY)
+    view = json.loads(next((output / "views").glob("*.json")).read_bytes())
+    assert (
+        view["coordinates"]["ra"] == "200.0001"
+        and "(SIMBAD)" in view["coordinates"]["text"]
+    )
+    assert view["simbad_position"] and not view["position_note"]
+    assert view["gaia"] == "9876" and view["simbad_url"].endswith("Ident=HD+7")
+
+
+def test_compact_latex_and_absolute_values_survive_html_cleanup(tmp_path):
+    text = r"<table><tr><td>$0<v<v_{esc}$</td><td>|v| and mean <v></td></tr></table>"
+    catalog = release(
+        tmp_path,
+        [
+            _star(
+                ["Gaia DR3 Source ID 577294697514301440"],
+                [_qty("distance", value="2", unit="kpc", quote=text)],
+            )
+        ],
+    )
+    output = tmp_path / "site"
+    build_site(catalog, output, REPOSITORY)
+    view = json.loads(next((output / "views").glob("*.json")).read_bytes())
+    assert (
+        view["latest"]["distance"]["evidence"][0]["quotes"][0]["text"]
+        == r"$0<v<v_{esc}$ | |v| and mean <v>"
+    )
+    assert view["gaia"] == "577294697514301440"
+
+
+def test_index_sort_keys_preserve_decimal_order_and_finite_json(tmp_path):
+    stars = [
+        _star([name], [_qty("galactic_rest_frame_velocity", value=n, unit="km/s")])
+        for name, n in [
+            ("A", "501.00000000000001"),
+            ("Z", "501.00000000000002"),
+            ("Big", "1e400"),
+        ]
+    ]
+    catalog = release(tmp_path, stars)
+    output = tmp_path / "site"
+    build_site(catalog, output, REPOSITORY)
+
+    def invalid(token):
+        raise ValueError(token)
+
+    rows = json.loads((output / "index.json").read_bytes(), parse_constant=invalid)[
+        "rows"
+    ]
+    assert [
+        row["name"]
+        for row in sorted(
+            rows,
+            key=lambda row: row["values"]["galactic_rest_frame_velocity"]["sort_value"],
+            reverse=True,
+        )
+    ] == ["Big", "Z", "A"]
