@@ -33,4 +33,5 @@ The split, in one line: a rule that decides **what the data are and how a versio
 belongs in Maintenance; a rule about **how the code is divided, where an interface sits or
 which dependency direction is allowed** belongs in an ADR. If a change alters both, it needs
 both. Write an ADR only when the decision is hard to reverse, surprising later, and the
-result of a real trade-off; otherwise record it in the code or in Git history.
+result of a real trade-off; record one independent decision per ADR file so each can be
+superseded on its own, and otherwise record it in the code or in Git history.
