@@ -1,516 +1,523 @@
-"""Bound human decisions and release gates use fictional, independently fixed inputs."""
+"""Tests for 4-file catalog-review inputs, corrections, bind-review, staleness, and queue."""
+
+from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
-import test_catalog
-from test_catalog import GAIA_A, GAIA_B, candidate, freeze, paper, source_star
+from test_catalog_inputs_units_identity import _qty, _star, _write_paper
 
-from hvs_catalog.catalogue.publication import check_release, verify_catalog
-from hvs_catalog.catalogue.simbad import query_key
-from hvs_catalog.catalogue.units import standard_value
-from hvs_catalog.records.catalog import SimbadQuery
-from hvs_catalog.records.catalog_review import CatalogReview
-
-build = test_catalog.build
-no_external_network = test_catalog.no_external_network
-
-
-def decision(kind, papers, *, groups=None, **fields):
-    return {
-        "id": kind + "-example",
-        "type": kind,
-        "groups": groups or [[p.key + "#/stars/0"] for p in papers],
-        "papers": {p.key: p.source.result_sha256 for p in papers},
-        "reason": "Explicit fictional correspondence.",
-        "evidence": [
-            {
-                "paper": papers[0].key,
-                "location": "T:p1-b0",
-                "quote": "Fictional objects A and B refer to the same star.",
-            }
-        ],
-        "approved_by": "Synthetic reviewer",
-        "approved_on": "2026-10-25",
-        **fields,
-    }
-
-
-def paper_review(p, exceptions=()):
-    return {
-        "paper": p.key,
-        "science_sha256": p.source.result_sha256,
-        "reviewed": True,
-        "reason": "Fictional source checked.",
-        "approved_by": "Synthetic reviewer",
-        "approved_on": "2026-10-25",
-        "exceptions": list(exceptions),
-    }
-
-
-def review(decisions=(), papers=()):
-    return CatalogReview.model_validate(
-        {"decisions": list(decisions), "papers": list(papers)}
-    )
-
-
-def report(root):
-    """The review queue written beside a test catalog, outside the published files."""
-    return json.loads(root.with_name(root.name + ".queue.json").read_bytes())
-
-
-def test_empty_review_preserves_conservative_groups_and_exact_science(build):
-    a, b = paper(1, [source_star(["HVS1"])]), paper(2, [source_star(["hvs-1"])])
-    root, manifest, stars = build([a, b], review=review())
-    assert len(stars) == 2
-    assert [
-        s["sources"][p.key]["objects"][0]["result_index"]
-        for s, p in zip(stars, (a, b), strict=True)
-    ] == [0, 0]
-    for s, p in zip(stars, (a, b), strict=True):
-        value = s["quantities"][0]["values"][0]
-        assert {
-            k: v
-            for k, v in value.items()
-            if k not in {"source", "attribution", "standard"}
-        } == p.science.stars[0].quantities[0].values[0].model_dump(mode="json")
-        assert value["attribution"] == "own"
-        assert (
-            root / manifest.papers[p.key].science.path
-        ).read_bytes() == p.science_bytes
-    assert report(root)["counts"]["pending"] == 3
-    assert not (root / "review-report.json").exists()
-    with pytest.raises(ValueError, match="pending"):
-        check_release(report(root))
-
-
-def test_release_build_refuses_pending_items_and_keeps_queue_outside(
-    monkeypatch, tmp_path
-):
-    from hvs_catalog.catalogue.inputs import json_bytes
-    from hvs_catalog.cli import main
-    from hvs_catalog.records.catalog import CatalogSelection
-
-    a, b = paper(1, [source_star(["HVS1"])]), paper(2, [source_star(["hvs-1"])])
-    monkeypatch.setattr("hvs_catalog.catalogue.build.load_papers", lambda s: [a, b])
-    spec = tmp_path / "selection.json"
-    spec.write_bytes(json_bytes(CatalogSelection(data_version="synthetic", papers=[])))
-    output = tmp_path / "catalog"
-    command = ["catalog", "build", "--selection", str(spec), "--output", str(output)]
-    assert main([*command, "--release"]) == 2
-    assert not output.exists()
-    queue = tmp_path / "catalog.queue.json"
-    assert json.loads(queue.read_bytes())["counts"]["pending"] == 3
-    assert main(command) == 0
-    assert verify_catalog(output) and not (output / "review-report.json").exists()
-    nested = tmp_path / "new" / "date" / "catalog"
-    assert main([*command[:-1], str(nested)]) == 0
-    assert (tmp_path / "new" / "date" / "catalog.queue.json").exists()
-    other = tmp_path / "other"
-    inside = ["--queue", str(other / "queue.json")]
-    assert main([*command[:-1], str(other), *inside]) == 2
-    assert not other.exists()
-
-
-@pytest.mark.parametrize("attribution", ["cited", "mismatch"])
-def test_merge_name_value_reviews_and_reproducible_release(build, attribution):
-    a, b = paper(1, [source_star(["HVS1"])]), paper(2, [source_star(["hvs-1"])])
-    nodes = [a.key + "#/stars/0", b.key + "#/stars/0"]
-    approved = review(
-        [
-            decision("merge", [a, b]),
-            decision("name", [a, b], groups=[nodes], display_name="Chosen name"),
-        ],
-        [
-            paper_review(a),
-            paper_review(
-                b,
-                [
-                    {
-                        "path": "/stars/0/quantities/0/values/0",
-                        "attribution": attribution,
-                        "reason": "Explicit quotation.",
-                    }
-                ],
-            ),
-        ],
-    )
-    root, _, stars = build([a, b], review=approved)
-    assert len(stars) == 1 and stars[0]["display_name"] == "Chosen name"
-    assert [v["attribution"] for v in stars[0]["quantities"][0]["values"]] == [
-        "own",
-        attribution,
-    ]
-    marked = stars[0]["quantities"][0]["values"][1]
-    assert {
-        k: v
-        for k, v in marked.items()
-        if k not in {"source", "attribution", "attribution_reason", "standard"}
-    } == b.science.stars[0].quantities[0].values[0].model_dump(mode="json")
-    assert {d["id"] for d in stars[0]["review_decisions"]} == {
-        "merge-example",
-        "name-example",
-    }
-    check_release(report(root))
-    second, _, _ = build([b, a], "repeat", review=approved)
-    assert {
-        str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file()
-    } == {
-        str(p.relative_to(second)): p.read_bytes()
-        for p in second.rglob("*")
-        if p.is_file()
-    }
-
-
-def test_separate_blocks_automatic_and_transitive_merges_and_unresolved_can_release(
-    build,
-):
-    a, b, c = [paper(i, [source_star([GAIA_A])]) for i in (1, 2, 3)]
-    approved = review(
-        [decision("separate", [a, b], unresolved=True)],
-        [paper_review(p) for p in (a, b, c)],
-    )
-    root, _, stars = build([a, b, c], review=approved)
-    assert len(stars) == 2
-    assert not any(a.key in s["sources"] and b.key in s["sources"] for s in stars)
-    assert report(root)["counts"]["unresolved"] == 1
-    check_release(report(root))
-
-
-@pytest.mark.parametrize("change", ["hash", "version"])
-def test_changed_paper_invalidates_only_affected_decisions(build, change):
-    a, b = paper(1, [source_star(["HVS1"])]), paper(2, [source_star(["HVS1"])])
-    approved = review([decision("merge", [a, b])], [paper_review(a), paper_review(b)])
-    changed = paper(
-        1,
-        [source_star(["HVS1"], velocity="521")],
-        version="v2" if change == "version" else "v1",
-    )
-    root, _, stars = build([changed, b], review=approved)
-    assert len(stars) == 2
-    unreviewed = {
-        i["id"] for i in report(root)["items"] if i["kind"] == "unreviewed_paper"
-    }
-    assert unreviewed == {changed.key}
-    assert any(
-        i["id"] == "merge-example" and i["status"] == "pending"
-        for i in report(root)["items"]
-    )
-
-
-def test_conflicting_merge_and_name_decisions_are_rejected(build):
-    a, b = paper(1, [source_star([GAIA_A])]), paper(2, [source_star([GAIA_B])])
-    with pytest.raises(ValueError, match="merge conflicts"):
-        build([a, b], review=review([decision("merge", [a, b])]))
-    name = decision("name", [a], display_name="First")
-    with pytest.raises(ValueError, match="Conflicting review"):
-        build(
-            [a],
-            "names",
-            review=review([name, {**name, "id": "another", "display_name": "Second"}]),
-        )
-
-
-def test_simbad_selection_revocation_and_response_invalidation(build, tmp_path):
-    a = paper(1, [source_star(["HD 1"])])
-    query = SimbadQuery(method="identifier", identifier="HD 1")
-    folder = tmp_path / "frozen"
-    folder, _ = freeze(
-        folder,
-        [(a.key, a.science.stars[0])],
-        lambda q: [candidate("HD 100"), candidate("HD 200")],
-    )
-    payload = json.loads((folder / (query_key(query) + ".json")).read_bytes())
-    d = decision(
-        "simbad", [a], main_id="HD 100", responses={query_key(query): payload["sha256"]}
-    )
-    root, _, stars = build([a], simbad=folder, review=review([d], [paper_review(a)]))
-    assert stars[0]["simbad"]["selected"]["main_id"] == "HD 100"
-    assert stars[0]["simbad"]["method"] == "review"
-    check_release(report(root))
-    _, _, revoked = build(
-        [a], "revoked", simbad=folder, review=review([{**d, "main_id": None}])
-    )
-    assert revoked[0]["simbad"]["selected"] is None
-    unresolved, _, unresolved_stars = build(
-        [a],
-        "unresolved",
-        simbad=folder,
-        review=review([{**d, "main_id": None, "unresolved": True}], [paper_review(a)]),
-    )
-    assert unresolved_stars[0]["simbad"]["status"] == "ambiguous"
-    assert report(unresolved)["counts"]["unresolved"] == 1
-    check_release(report(unresolved))
-    fresh = tmp_path / "fresh"
-    fresh, _ = freeze(
-        fresh, [(a.key, a.science.stars[0])], lambda q: [candidate("HD 200")]
-    )
-    changed, _, stars = build([a], "changed", simbad=fresh, review=review([d]))
-    assert stars[0]["simbad"]["selected"]["main_id"] == "HD 200"
-    assert any(i["id"] == "simbad-example" for i in report(changed)["items"])
-
-
-@pytest.mark.parametrize(
-    "quantity,source,expected",
-    [
-        (
-            "ra",
-            {"value": "12h30m00s", "unit": "hourangle"},
-            {"value": "187.5", "unit": "deg"},
-        ),
-        (
-            "dec",
-            {"value": "-00d30m00s", "unit": "deg"},
-            {"value": "-0.5", "unit": "deg"},
-        ),
-        (
-            "ra",
-            {"value": "120.5000", "error": "3600", "unit": "deg ± mas"},
-            {"value": "120.5000", "error": "0.001", "unit": "deg"},
-        ),
-        (
-            "radial_velocity",
-            {"value": "500", "unit": "km s<sup>−1</sup>"},
-            {"value": "500", "unit": "km/s"},
-        ),
-        (
-            "radial_velocity",
-            {"value": "~1200.0", "error": "20", "unit": "m s^{-1}"},
-            {"value": "1.2000", "error": "0.020", "unit": "km/s", "approximate": True},
-        ),
-        (
-            "distance",
-            {"lower_bound": "1200", "lower_inclusive": False, "unit": "pc"},
-            {"lower_bound": "1.200", "lower_inclusive": False, "unit": "kpc"},
-        ),
-        (
-            "parallax",
-            {"value": "0.0010", "unit": "arcsec"},
-            {"value": "1.0000", "unit": "mas"},
-        ),
-        (
-            "proper_motion_ra",
-            {
-                "value": "2",
-                "lower_error": "-1",
-                "upper_error": "+3",
-                "unit": "mas yr^-1",
-            },
-            {"value": "2", "lower_error": "-1", "upper_error": "3", "unit": "mas/yr"},
-        ),
-        (
-            "unbound_probability",
-            {"value": "90", "unit": "%"},
-            {"value": "0.90", "unit": "1"},
-        ),
-        ("ra", {"value": "12:00:00", "unit": "hms"}, {"value": "180", "unit": "deg"}),
-        (
-            "dec",
-            {"value": "-00:30:00", "unit": "dms"},
-            {"value": "-0.5", "unit": "deg"},
-        ),
-    ],
+from hvs_catalog.catalog import (
+    CatalogError,
+    bind_review,
+    load_papers,
+    select_papers,
 )
-def test_standard_units_preserve_all_original_fields(quantity, source, expected):
-    original = source.copy()
-    result = standard_value(quantity, source).model_dump()
-    assert all(result[k] == v for k, v in expected.items())
-    assert source == original
+from hvs_catalog.catalog.review import ReviewEngine, load_review_dir
+from hvs_catalog.catalog.units import standardize_paper
 
 
-@pytest.mark.parametrize(
-    "quantity,source",
-    [
-        ("distance", {"value": "10", "unit": "mag"}),
-        ("radial_velocity", {"value": "100 to 200", "unit": "km/s"}),
-        ("distance", {"value": "10", "error": "unknown", "unit": "kpc"}),
-        ("distance", {"value": "10"}),
-        ("ra", {"value": "12:61:00", "unit": "hms"}),
-    ],
-)
-def test_ambiguous_values_have_no_partial_derivation(quantity, source):
-    assert standard_value(quantity, source) is None
+def _write_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def test_standard_value_tampering_is_detected(build):
-    root, _, _ = build([paper(1, [source_star(["HVS1"])])])
-    raw = json.loads((root / "stars/hvs-catalog-000001.json").read_bytes())
-    raw["quantities"][0]["values"][0]["standard"]["value"] = "999"
-    test_catalog.replace_star(root, raw)
-    with pytest.raises(ValueError, match="Standard-unit"):
-        verify_catalog(root)
+def test_review_dir_rejects_unexpected_json_and_handles_missing_dir(
+    tmp_path: Path,
+) -> None:
+    # Missing review_dir -> empty review
+    parts = load_review_dir(None)
+    assert parts.bindings is None
+    assert parts.attributions is None
+    assert parts.identity is None
+    assert parts.corrections is None
+
+    bad_dir = tmp_path / "review"
+    _write_json(bad_dir / "papers.json", {"format_version": 1})
+    with pytest.raises(CatalogError, match="Unexpected review file"):
+        load_review_dir(bad_dir)
 
 
-def test_query_plan_uses_reviewed_groups_and_binds_review_input(build, tmp_path):
-    from test_catalog_review_input import authoring, entry
-
-    from hvs_catalog.catalogue.inputs import json_bytes
-    from hvs_catalog.catalogue.review_input import fingerprint, load_review
-    from hvs_catalog.cli import main
-    from hvs_catalog.records.catalog import CatalogSelection
-
-    a, b = paper(1, [source_star(["HD 1"])]), paper(2, [source_star(["HIP 2"])])
-    build([a, b])
-    spec, source, output = (
-        tmp_path / n for n in ("selection.json", "review", "plan.json")
+def test_bind_review_fills_missing_without_overwriting_and_supports_explicit_refresh(
+    tmp_path: Path,
+) -> None:
+    results = tmp_path / "results"
+    _write_paper(
+        results,
+        "2601.00001",
+        "v1",
+        [_star(["HVS1"], [_qty("radial_velocity", value="500", unit="km/s")])],
     )
-    spec.write_bytes(json_bytes(CatalogSelection(data_version="synthetic", papers=[])))
-    authoring(source, [a, b], identity=[entry("merge", [a, b])])
-    assert (
-        main(
-            [
-                "catalog",
-                "query-plan",
-                "--selection",
-                str(spec),
-                "--review",
-                str(source),
-                "--output",
-                str(output),
-            ]
-        )
-        == 0
+    _write_paper(
+        results,
+        "2601.00002",
+        "v1",
+        [_star(["HVS1"], [_qty("radial_velocity", value="510", unit="km/s")])],
     )
-    plan = json.loads(output.read_bytes())
-    assert plan["schema_version"] == 2
-    assert [o["records"] for o in plan["objects"]] == [
-        [a.key + "#/stars/0", b.key + "#/stars/0"]
-    ]
-    assert {q["identifier"] for q in plan["queries"]} == {"HD 1", "HIP 2"}
-    assert plan["review_fingerprint"] == fingerprint(load_review(source))
-    single = tmp_path / "review.json"
-    single.write_bytes(json_bytes(review([decision("merge", [a, b])])))
-    assert (
-        main(
-            ["catalog", "query-plan", "--selection", str(spec), "--review", str(single)]
-            + ["--output", str(tmp_path / "other.json")]
-        )
-        == 2
+    sel_path = tmp_path / "selection.json"
+    sel = select_papers(results, sel_path)
+
+    review_dir = tmp_path / "review"
+    _write_json(
+        review_dir / "attributions.json",
+        {
+            "format_version": 1,
+            "method": "Unlisted values are own.",
+            "approved": "2026-11-28 Maintainer",
+            "papers": [{"paper": "2601.00001v1"}],
+        },
     )
-
-
-def correction(p, path, original, replacement, *, number=1):
-    return {
-        "id": f"correct-{number}",
-        "type": "correct",
-        "paper": p.key,
-        "science_sha256": p.source.result_sha256,
-        "pdf_sha256": p.source.pdf_sha256,
-        "path": path,
-        "original": original,
-        "replacement": replacement,
-        "evidence": [
-            {
-                "page": 2,
-                "location": "Table 1, row A",
-                "quote": "Fictional row: HD 2; 620 +/- 12 km/s.",
-            }
-        ],
-        "reason": "Fictional transcription error confirmed in fixed PDF.",
-        "approved_by": "Synthetic reviewer",
-        "approved_on": "2026-10-25",
-    }
-
-
-def test_correction_precedes_association_and_preserves_original_paper(build):
-    a, b = paper(1, [source_star(["HD 1"])]), paper(2, [source_star(["HD 2"])])
-    original = a.science.stars[0].identifiers[0].model_dump(mode="json")
-    d = correction(a, "/stars/0/identifiers/0", original, {**original, "value": "HD 2"})
-    root, manifest, stars = build([a, b], review=review([d]))
-    assert len(stars) == 1
-    assert [v["value"] for v in stars[0]["identifiers"]] == ["HD 2", "HD 2"]
-    assert stars[0]["review_decisions"][0]["original"] == original
-    assert (root / manifest.papers[a.key].science.path).read_bytes() == a.science_bytes
-    changed = paper(1, [source_star(["HD 1"], velocity="521")])
-    root, _, stars = build([changed, b], "changed", review=review([d]))
-    assert len(stars) == 2
-    assert any(
-        i["id"] == d["id"] and i["status"] == "pending" for i in report(root)["items"]
+    _write_json(
+        review_dir / "identity.json",
+        {
+            "format_version": 1,
+            "decisions": [
+                {
+                    "id": "merge-001",
+                    "type": "merge",
+                    "label": "HVS1",
+                    "groups": [["2601.00001v1#/stars/0"], ["2601.00002v1#/stars/0"]],
+                    "reason": "Same star.",
+                    "evidence": [
+                        {
+                            "paper": "2601.00001v1",
+                            "location": "T:p1-b0",
+                            "quote": "HVS1",
+                        }
+                    ],
+                    "approved": "2026-11-28 Maintainer",
+                }
+            ],
+        },
     )
 
+    filled = bind_review(review_dir, sel)
+    assert filled["papers"] == 2
+    assert filled["science"] == 2
+    assert filled["pdf"] == 2
 
-def test_coordinate_correction_changes_matching_and_replaces_value_with_error(build):
-    a, b = (
-        paper(1, [source_star(["Object A"], 30)]),
-        paper(2, [source_star(["Object B"], 60)]),
+    bindings = json.loads((review_dir / "bindings.json").read_text(encoding="utf-8"))
+    assert len(bindings["papers"]) == 2
+    assert all("science_sha256" in p and "pdf_sha256" in p for p in bindings["papers"])
+
+    # Corrupt existing hash -> default bind_review MUST NOT overwrite it
+    old_sha = bindings["papers"][0]["science_sha256"]
+    bindings["papers"][0]["science_sha256"] = "0" * 64
+    _write_json(review_dir / "bindings.json", bindings)
+
+    filled2 = bind_review(review_dir, sel)
+    assert filled2["science"] == 0
+    bindings_after = json.loads(
+        (review_dir / "bindings.json").read_text(encoding="utf-8")
     )
-    coordinate = b.science.stars[0].quantities[1].values[0].model_dump(mode="json")
-    velocity = b.science.stars[0].quantities[0].values[0].model_dump(mode="json")
-    ds = [
-        correction(
-            b,
-            "/stars/0/quantities/1/values/0",
-            coordinate,
-            {**coordinate, "value": "30"},
-        ),
-        correction(
-            b,
-            "/stars/0/quantities/0/values/0",
-            velocity,
-            {**velocity, "value": "620", "error": "12"},
-            number=2,
-        ),
-    ]
-    root, _, stars = build([a, b], review=review(ds))
-    assert len(stars) == 1
-    assert [(v["value"], v["error"]) for v in stars[0]["quantities"][0]["values"]] == [
-        ("520", "10"),
-        ("620", "12"),
-    ]
-    assert len(stars[0]["review_decisions"]) == 2
-    verify_catalog(root)
-    with pytest.raises(ValueError, match="Conflicting corrections"):
-        build([a, b], "duplicate", review=review([ds[0], {**ds[0], "id": "other"}]))
-    with pytest.raises(ValueError, match="original differs"):
-        build(
-            [b],
-            "wrong-original",
-            review=review([{**ds[1], "original": {**velocity, "value": "999"}}]),
-        )
+    assert bindings_after["papers"][0]["science_sha256"] == "0" * 64
 
-
-def test_withdrawal_keeps_exception_paths_and_original_in_provenance(build):
-    raw = source_star(["HD 1"])
-    raw["quantities"][0]["values"].append(
-        {**raw["quantities"][0]["values"][0], "value": "620"}
+    # Explicit refresh_papers updates ONLY the named paper
+    filled3 = bind_review(review_dir, sel, refresh_papers=["2601.00001v1"])
+    assert filled3["refreshed_papers"] == 1
+    bindings_refreshed = json.loads(
+        (review_dir / "bindings.json").read_text(encoding="utf-8")
     )
-    p = paper(1, [raw])
-    original = p.science.stars[0].quantities[0].values[0].model_dump(mode="json")
-    d = correction(p, "/stars/0/quantities/0/values/0", original, None)
-    approved = review(
-        [d],
+    assert bindings_refreshed["papers"][0]["science_sha256"] == old_sha
+
+
+def test_corrections_edit_and_withdraw_preserve_original_attribution_indices(
+    tmp_path: Path,
+) -> None:
+    results = tmp_path / "results"
+    _write_paper(
+        results,
+        "2601.00001",
+        "v1",
         [
-            paper_review(
-                p,
+            _star(
+                ["SG-HVS3"],
                 [
-                    {
-                        "path": "/stars/0/quantities/0/values/1",
-                        "attribution": "cited",
-                        "reason": "Other paper result.",
-                    }
+                    _qty("distance", value="999", unit="kpc"),  # will be withdrawn
+                    _qty("radial_velocity", value="123", unit="km/s"),  # will be edited
+                    _qty(
+                        "galactocentric_radius", value="50", unit="kpc"
+                    ),  # exception index 2
                 ],
             )
         ],
     )
-    root, _, stars = build([p], review=approved)
-    assert [
-        (v["value"], v["attribution"]) for v in stars[0]["quantities"][0]["values"]
-    ] == [("620", "cited")]
-    assert stars[0]["review_decisions"][0]["original"] == original
-    assert stars[0]["review_decisions"][0]["replacement"] is None
-    check_release(report(root))
-    repeat, _, _ = build([p], "repeat", review=approved)
-    assert {
-        f.relative_to(root): f.read_bytes() for f in root.rglob("*") if f.is_file()
-    } == {
-        f.relative_to(repeat): f.read_bytes() for f in repeat.rglob("*") if f.is_file()
-    }
+    sel = select_papers(results, tmp_path / "selection.json")
+    review_dir = tmp_path / "review"
+    _write_json(
+        review_dir / "attributions.json",
+        {
+            "format_version": 1,
+            "method": "Unlisted values are own.",
+            "approved": "2026-11-28 Maintainer",
+            "papers": [
+                {
+                    "paper": "2601.00001v1",
+                    "exceptions": [
+                        {
+                            "path": "/stars/0/quantities/2/values/0",
+                            "attribution": "cited",
+                            "reason": "Adopted from earlier work.",
+                        }
+                    ],
+                }
+            ],
+        },
+    )
+    _write_json(
+        review_dir / "corrections.json",
+        {
+            "format_version": 1,
+            "corrections": [
+                {
+                    "id": "corr-withdraw",
+                    "path": "2601.00001v1#/stars/0/quantities/0/values/0",
+                    "action": "withdraw",
+                    "evidence": [
+                        {"page": 2, "location": "Table 1", "quote": "no distance"}
+                    ],
+                    "reason": "Hallucinated value absent from fixed PDF.",
+                    "approved": "2026-11-28 Maintainer",
+                },
+                {
+                    "id": "corr-edit",
+                    "path": "2601.00001v1#/stars/0/quantities/1/values/0",
+                    "action": "edit",
+                    "change": {"value": ["123", "456"]},
+                    "evidence": [
+                        {"page": 2, "location": "Table 1", "quote": "456 km/s"}
+                    ],
+                    "reason": "Digit transcription fix.",
+                    "approved": "2026-11-28 Maintainer",
+                },
+            ],
+        },
+    )
+    bind_review(review_dir, sel)
+    papers = {p.key: p for p in load_papers(sel)}
+    engine = ReviewEngine(review_dir, papers)
+    assert not engine.invalid
+
+    # Effective view dropped quantity 0 (distance) and updated radial_velocity to 456
+    eff_star = engine.effective["2601.00001v1"].stars[0]
+    assert [q.quantity for q in eff_star.quantities] == [
+        "radial_velocity",
+        "galactocentric_radius",
+    ]
+    assert eff_star.quantities[0].values[0].value == "456"
+
+    # Original index attribution exception at /quantities/2/values/0 still maps to galactocentric_radius
+    standardized = {k: standardize_paper(k, c) for k, c in engine.effective.items()}
+    items = list(engine.star_items("2601.00001v1", 0, standardized["2601.00001v1"]))
+    by_qty = {qty: item for kind, qty, item in items if kind == "value"}
+    assert "distance" not in by_qty
+    assert by_qty["radial_velocity"]["value"] == "456"
+    assert by_qty["radial_velocity"]["correction"]["decision"] == "corr-edit"
+    assert by_qty["radial_velocity"]["attribution"] == "own"
+    assert by_qty["galactocentric_radius"]["attribution"] == "cited"
+    assert (
+        by_qty["galactocentric_radius"]["attribution_reason"]
+        == "Adopted from earlier work."
+    )
 
 
-def test_display_aliases_are_not_original_identifiers(build):
-    p = paper(1, [source_star(["HD 1", "HVS1"])])
-    d = decision("name", [p], display_name="HD 1", aliases=["HVS1 (2601.00001)"])
-    root, _, stars = build([p], review=review([d]))
-    assert stars[0]["aliases"] == ["HVS1 (2601.00001)"]
-    assert len(stars[0]["identifiers"]) == 2
-    verify_catalog(root)
+def test_review_validation_errors_and_staleness(tmp_path: Path) -> None:
+    results = tmp_path / "results"
+    _write_paper(
+        results,
+        "2601.00001",
+        "v1",
+        [_star(["HVS1"], [_qty("radial_velocity", value="500", unit="km/s")])],
+    )
+    sel = select_papers(results, tmp_path / "selection.json")
+    papers = {p.key: p for p in load_papers(sel)}
+
+    # Mismatched extracted value in correction raises CatalogError
+    bad_rev = tmp_path / "bad_rev"
+    _write_json(
+        bad_rev / "corrections.json",
+        {
+            "format_version": 1,
+            "corrections": [
+                {
+                    "id": "bad-edit",
+                    "path": "2601.00001v1#/stars/0/quantities/0/values/0",
+                    "action": "edit",
+                    "change": {"value": ["999", "500"]},
+                    "evidence": [{"page": 1, "location": "T1", "quote": "500"}],
+                    "reason": "Wrong extracted value.",
+                    "approved": "2026-11-28 Maintainer",
+                }
+            ],
+        },
+    )
+    bind_review(bad_rev, sel)
+    with pytest.raises(CatalogError, match="differs from the fixed extraction"):
+        ReviewEngine(bad_rev, papers)
+
+    # Stale PDF hash invalidates correction instead of applying it
+    stale_rev = tmp_path / "stale_rev"
+    _write_json(
+        stale_rev / "corrections.json",
+        {
+            "format_version": 1,
+            "corrections": [
+                {
+                    "id": "stale-edit",
+                    "path": "2601.00001v1#/stars/0/quantities/0/values/0",
+                    "action": "edit",
+                    "change": {"value": ["500", "505"]},
+                    "evidence": [{"page": 1, "location": "T1", "quote": "505"}],
+                    "reason": "Digit fix.",
+                    "approved": "2026-11-28 Maintainer",
+                }
+            ],
+        },
+    )
+    bind_review(stale_rev, sel)
+    b = json.loads((stale_rev / "bindings.json").read_text(encoding="utf-8"))
+    b["papers"][0]["pdf_sha256"] = "f" * 64
+    _write_json(stale_rev / "bindings.json", b)
+    engine = ReviewEngine(stale_rev, papers)
+    assert len(engine.invalid) == 1
+    assert engine.invalid[0]["kind"] == "stale_decision"
+    assert (
+        engine.effective["2601.00001v1"].stars[0].quantities[0].values[0].value == "500"
+    )
+
+
+def test_review_cross_file_ids_conflicts_refresh_decision_and_stale_cases(
+    tmp_path: Path,
+) -> None:
+    from hvs_catalog.catalog import (
+        SimbadCandidate,
+        SimbadQuery,
+        SimbadResponse,
+        SkyPosition,
+        associate_papers,
+    )
+    from hvs_catalog.catalog.simbad import SimbadCache, resolve_simbad
+
+    results = tmp_path / "results"
+    _write_paper(
+        results,
+        "2601.00001",
+        "v1",
+        [_star(["HD 10001"], [_qty("radial_velocity", value="500", unit="km/s")])],
+    )
+    _write_paper(
+        results,
+        "2601.00002",
+        "v1",
+        [_star(["HD 10002"], [_qty("radial_velocity", value="510", unit="km/s")])],
+    )
+    sel = select_papers(results, tmp_path / "selection.json")
+    papers = {p.key: p for p in load_papers(sel)}
+
+    # 1. Cross-file duplicate decision id across identity.json and corrections.json fails
+    dup_rev = tmp_path / "dup_rev"
+    _write_json(
+        dup_rev / "identity.json",
+        {
+            "format_version": 1,
+            "decisions": [
+                {
+                    "id": "shared-id",
+                    "type": "name",
+                    "groups": [["2601.00001v1#/stars/0"]],
+                    "display_name": "Star One",
+                    "reason": "Label.",
+                    "evidence": [
+                        {"paper": "2601.00001v1", "location": "T1", "quote": "HD 10001"}
+                    ],
+                    "approved": "2026-11-28 Maintainer",
+                }
+            ],
+        },
+    )
+    _write_json(
+        dup_rev / "corrections.json",
+        {
+            "format_version": 1,
+            "corrections": [
+                {
+                    "id": "shared-id",
+                    "path": "2601.00001v1#/stars/0/quantities/0/values/0",
+                    "action": "edit",
+                    "change": {"value": ["500", "501"]},
+                    "evidence": [{"page": 1, "location": "T1", "quote": "501"}],
+                    "reason": "Digit fix.",
+                    "approved": "2026-11-28 Maintainer",
+                }
+            ],
+        },
+    )
+    with pytest.raises(CatalogError, match="Duplicate review decision id across"):
+        load_review_dir(dup_rev)
+
+    # 2. Withdraw targeting /identifiers/ is rejected
+    bad_withdraw = tmp_path / "bad_withdraw"
+    _write_json(
+        bad_withdraw / "corrections.json",
+        {
+            "format_version": 1,
+            "corrections": [
+                {
+                    "id": "w-id",
+                    "path": "2601.00001v1#/stars/0/identifiers/0",
+                    "action": "withdraw",
+                    "evidence": [{"page": 1, "location": "T1", "quote": "HD 10001"}],
+                    "reason": "Cannot withdraw identifiers.",
+                    "approved": "2026-11-28 Maintainer",
+                }
+            ],
+        },
+    )
+    with pytest.raises(CatalogError, match="Only a quantity value can be withdrawn"):
+        load_review_dir(bad_withdraw)
+
+    # 3. Merge conflicting with separate fails cleanly
+    conflict_rev = tmp_path / "conflict_rev"
+    _write_json(
+        conflict_rev / "identity.json",
+        {
+            "format_version": 1,
+            "decisions": [
+                {
+                    "id": "sep-12",
+                    "type": "separate",
+                    "groups": [["2601.00001v1#/stars/0"], ["2601.00002v1#/stars/0"]],
+                    "reason": "Distinct.",
+                    "evidence": [
+                        {"paper": "2601.00001v1", "location": "T1", "quote": "HD 10001"}
+                    ],
+                    "approved": "2026-11-28 Maintainer",
+                },
+                {
+                    "id": "merge-12",
+                    "type": "merge",
+                    "groups": [["2601.00001v1#/stars/0"], ["2601.00002v1#/stars/0"]],
+                    "reason": "Same.",
+                    "evidence": [
+                        {"paper": "2601.00001v1", "location": "T1", "quote": "HD 10001"}
+                    ],
+                    "approved": "2026-11-28 Maintainer",
+                },
+            ],
+        },
+    )
+    bind_review(conflict_rev, sel)
+    eng = ReviewEngine(conflict_rev, papers)
+    standardized = {k: standardize_paper(k, c) for k, c in eng.effective.items()}
+    groups = associate_papers(
+        papers,
+        standardized,
+        effective_contributions=eng.effective,
+        separations=eng.separation_pairs(),
+    )
+    with pytest.raises(CatalogError, match="conflicts with separation"):
+        eng.apply_merges(groups)
+
+    # 4. --refresh-decision refreshes only the named SIMBAD decision; stale hash & invalid approve main_id caught
+    cache_dir = tmp_path / "simbad-cache"
+    cache = SimbadCache(cache_dir)
+    q1 = SimbadQuery(method="identifier", identifier="HD 10001")
+    cand1 = SimbadCandidate(
+        main_id="HD 10001",
+        aliases=["HD 10001"],
+        position=SkyPosition(ra_deg=10.0, dec_deg=10.0, frame="icrs"),
+        fields={"main_id": {"value": "HD 10001"}},
+    )
+    cache.write(
+        SimbadResponse(
+            query=q1,
+            queried_at="2026-11-28T10:00:00+00:00",
+            client_version="0.4.11",
+            candidates=[cand1],
+            raw_response=[],
+        )
+    )
+    sim_rev = tmp_path / "sim_rev"
+    _write_json(
+        sim_rev / "identity.json",
+        {
+            "format_version": 1,
+            "decisions": [
+                {
+                    "id": "sim-approve-1",
+                    "type": "simbad",
+                    "action": "approve",
+                    "main_id": "WRONG-OBJECT",
+                    "groups": [["2601.00001v1#/stars/0"]],
+                    "reason": "Test invalid main_id.",
+                    "evidence": [
+                        {"paper": "2601.00001v1", "location": "T1", "quote": "HD 10001"}
+                    ],
+                    "approved": "2026-11-28 Maintainer",
+                }
+            ],
+        },
+    )
+    bind_review(sim_rev, sel, simbad_cache=cache_dir)
+    sim_eng = ReviewEngine(sim_rev, papers, cache)
+    res1 = resolve_simbad(
+        [("2601.00001v1#/stars/0", papers["2601.00001v1"].contribution.stars[0])],
+        {},
+        cache,
+    )
+    with pytest.raises(CatalogError, match="one unique cached candidate"):
+        sim_eng.apply_simbad_decision(
+            ["2601.00001v1#/stars/0"],
+            [("2601.00001v1#/stars/0", papers["2601.00001v1"].contribution.stars[0])],
+            res1,
+        )
+
+    # Update cached response -> existing decision becomes stale until explicitly refreshed
+    cache.write(
+        SimbadResponse(
+            query=q1,
+            queried_at="2026-11-28T11:00:00+00:00",
+            client_version="0.4.11",
+            candidates=[cand1],
+            raw_response=[],
+        )
+    )
+    stale_eng = ReviewEngine(sim_rev, papers, cache)
+    assert any(
+        item["kind"] == "stale_decision" and item["id"] == "sim-approve-1"
+        for item in stale_eng.invalid
+    )
+
+    refreshed = bind_review(
+        sim_rev, sel, simbad_cache=cache_dir, refresh_decisions=["sim-approve-1"]
+    )
+    assert refreshed["refreshed_decisions"] == 1
+    fresh_eng = ReviewEngine(sim_rev, papers, cache)
+    assert fresh_eng.invalid == []
+
+    # 5. Stale attribution path produces stale_attribution in engine.invalid
+    attr_rev = tmp_path / "attr_rev"
+    _write_json(
+        attr_rev / "attributions.json",
+        {
+            "format_version": 1,
+            "method": "Unlisted values are own.",
+            "approved": "2026-11-28 Maintainer",
+            "papers": [
+                {
+                    "paper": "2601.00001v1",
+                    "exceptions": [
+                        {
+                            "path": "/stars/0/quantities/99/values/0",
+                            "attribution": "cited",
+                            "reason": "Nonexistent path.",
+                        }
+                    ],
+                }
+            ],
+        },
+    )
+    bind_review(attr_rev, sel)
+    attr_eng = ReviewEngine(attr_rev, papers)
+    assert any(item["kind"] == "stale_attribution" for item in attr_eng.invalid)

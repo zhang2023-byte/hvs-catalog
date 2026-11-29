@@ -20,11 +20,10 @@ issues labelled
 | Path | Contents |
 |---|---|
 | [catalog/](catalog/manifest.json) | The released catalog: one JSON file per star, paper index and provenance. |
-| [catalog-review/](catalog-review) | Approved review inputs (identity, attribution, corrections). |
-| [src/hvs_catalog/](src/hvs_catalog) | Literature acquisition, PDF parsing, extraction, scoring and catalog build. |
-| [tools/](tools) | Website generator, contract renderers and distribution checks. |
-| [contracts/generated/](contracts/generated/README.md) | Generated formats, schemas, prompts and examples. |
-| [docs/](docs) | Maintenance rules, pipeline usage and the science rules. |
+| [catalog-review/](catalog-review) | Approved review inputs (bindings, attributions, identity and corrections). |
+| [src/hvs_catalog/](src/hvs_catalog) | Literature preparation, extraction, catalog build, static site generator, Gold/scoring and CLI. |
+| [tools/](tools) | Science-rules renderer and out-of-repository wheel distribution checks. |
+| [docs/](docs) | Maintenance rules, pipeline usage, architecture decisions and the science rules. |
 
 ## Using the catalog
 
@@ -60,7 +59,9 @@ for quantity in star["quantities"]:
 | `standard` | Optional standard-unit derivation; decimal strings keep the reported precision. |
 | `evidence`, `correction` | Original extraction evidence and, when present, the reviewed fixed-PDF correction. |
 
-All fields are defined in the [catalog format](contracts/generated/catalog-format.md).
+All record schemas are defined directly in `src/hvs_catalog/` (`science`, `storage`,
+`catalog`, `evaluate`); architectural contracts are recorded in [docs/adr/](docs/adr) and
+[GLOSSARY.md](GLOSSARY.md).
 
 ## Installation
 
@@ -88,9 +89,9 @@ The wheel contains only the program; the catalog is distributed separately.
 ## Documentation
 
 - [Maintenance](docs/maintenance.md): roles, data versions, website release, verification and Git.
-- [Pipeline](docs/pipeline.md): literature acquisition, parsing, extraction, benchmarks and scoring.
+- [Pipeline](docs/pipeline.md): literature preparation, extraction, catalog builds, Gold and scoring.
 - [Science rules](docs/science-rules.md): the approved extraction rules, generated from source.
-- [Generated contracts](contracts/generated/README.md): record formats, schemas and prompts.
+- [Architecture decisions](docs/adr) and [Glossary](GLOSSARY.md): storage formats, module boundaries and terms.
 - [AGENTS](AGENTS.md): entry point for coding agents.
 
 Catalog citation and license are pending.

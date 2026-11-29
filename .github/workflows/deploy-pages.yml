@@ -39,7 +39,7 @@ jobs:
         env:
           PAGES_REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
         run: >-
-          uv run --no-sync python tools/build_site.py
+          uv run --no-sync hvs-catalog site build
           --catalog catalog --output .work/pages
           --repository "$PAGES_REPOSITORY"
 

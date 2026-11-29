@@ -1,6 +1,6 @@
-"""Run the CLI through python -m hvs_catalog."""
+"""Run the hvs-catalog command-line interface as a Python module."""
 
-from hvs_catalog.cli import main
+from .cli import main
 
 if __name__ == "__main__":
     raise SystemExit(main())

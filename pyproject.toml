@@ -1,19 +1,15 @@
 [project]
 name = "hvs-catalog"
-version = "0.1.0"
-description = "从高速星研究文献整理对象、判断与测量值，形成可回查依据的星表系统"
+version = "1.0.0"
+description = "Extract hypervelocity star measurements from literature into a verifiable, evidence-backed catalog."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "astropy>=6.1",
     "astroquery>=0.4.10,<0.5",
-    "beautifulsoup4>=4.12",
     "jsonschema>=4.25,<5",
-    "langgraph>=1.2.11",
-    "langgraph-checkpoint-sqlite>=3.1.1",
     "pydantic>=2.13.5",
     "pypdf>=5.1",
-    "pyyaml>=6.0",
     "requests>=2.32",
     "urllib3>=2.0",
 ]
@@ -29,7 +25,6 @@ build-backend = "hatchling.build"
 dev = [
     "playwright>=1.64.1",
     "pytest>=8.3",
-    "reportlab>=4.0",
     "ruff>=0.12",
 ]
 
@@ -46,7 +41,7 @@ include = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "integration: 离线原生转换、真实进程退出或竞争、本机 HTTP 和实时时钟边界",
+    "integration: offline real-process, loopback HTTP, and browser boundary checks",
 ]
 
 [tool.ruff]

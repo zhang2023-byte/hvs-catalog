@@ -1,9 +1,9 @@
 # Maintenance
 
 Rules for maintaining the catalog, the website and this repository. Literature processing
-is in [Pipeline](pipeline.md). Exact fields, commands and checks are defined by the code,
-the [generated contracts](../contracts/generated/README.md) and the tests; this document
-keeps the decisions they cannot show.
+is in [Pipeline](pipeline.md). Exact fields, commands and checks are defined by the code
+under `src/hvs_catalog/`, [GLOSSARY.md](../GLOSSARY.md), [docs/adr/](adr) and the tests;
+this document keeps the decisions they cannot show.
 
 ## Scope
 
@@ -58,19 +58,21 @@ through one cycle and produces a new data version. The catalog is never edited b
 5. Build with `--release`, compare with the previous catalog (`catalog compare`), verify,
    and replace `catalog/` in a data commit.
 
-Commands, review file layout and identity mechanics are in the
-[catalog format](../contracts/generated/catalog-format.md). Decisions behind them:
+Commands are documented by `hvs-catalog catalog --help`; review inputs live in the four
+files under `catalog-review/` (`bindings.json`, `attributions.json`, `identity.json`,
+`corrections.json`) and are bound with `hvs-catalog catalog bind-review`. Decisions behind them:
 
-- Inputs are the complete approved paper selection, one version per paper. Empty rosters,
-  partial results and SIMBAD misses do not drop sources. Nothing is re-parsed or re-extracted
-  for a build. SIMBAD is the only external source: no Gaia Archive, VizieR or dynamics.
-- Each build starts from zero. The previous catalog is not an input for grouping, naming or
-  numbering, so catalog IDs are not stable across versions. Manual identity decisions enter
-  only through the review inputs.
+- Inputs are the complete approved paper selection (`catalog select`), one version per paper.
+  Empty rosters, partial results and SIMBAD misses do not drop sources. Nothing is re-parsed
+  or re-extracted for a build. SIMBAD is the only external source: no Gaia Archive, VizieR or
+  dynamics.
+- Each build starts from zero. The previous catalog is not an input for grouping or naming,
+  and stars are addressed by deterministic `slug` values (`slug` is not guaranteed stable
+  across versions). Manual identity decisions enter only through the review inputs.
 - Automatic association stays conservative. Merges and splits beyond the automatic rules go
   through review decisions; possible duplicates and unresolved conflicts are kept.
 - Review texts (reasons, notes, evidence locations, approver) are in English. Each decision
-  has a reason, evidence and an approval (date and approver). There is no approval web page.
+  has a reason, evidence and an approval. There is no approval web page.
 - Attribution: `own` is this paper's measurement or calculation, or a direct public survey
   value (for example Gaia proper motion, SDSS radial velocity), including new quantities it
   computes from catalogs or adopted inputs. `cited` is a result from another paper, including
@@ -90,12 +92,12 @@ Commands, review file layout and identity mechanics are in the
 - Display names use the label used by the most papers; a local HVS or HiVel number with a
   unique identifier (SDSS/J coordinate name, Gaia ID) is overridden by a `name` decision and
   kept as an alias. Duplicate display names need a `separate` decision.
-- SIMBAD: once identities are stable, generate `catalog query-plan` from the final groups, get
-  the scope approved, and query everything into a new directory, never mixed with older
-  responses (existing responses, including failures, are reused). Move failed responses to a
-  sibling directory and retry once. Decisions that depend on SIMBAD bind response hashes and
-  are reviewed again after a refresh. During iteration, only new objects are queried into the
-  same directory; every new data version gets a full refresh before release.
+- SIMBAD: once identities are stable, preview queries with `catalog fetch-simbad --dry-run`,
+  get the scope approved, and run `catalog fetch-simbad` into a new version-specific cache
+  directory, never mixed with older snapshots (existing responses are reused; pass
+  `--retry-failed` to retry failed entries once). Decisions that depend on SIMBAD bind
+  response hashes via `catalog bind-review` and are reviewed again after a refresh. Every new
+  data version gets a full refresh before release.
 - Release checks on real data: HVS1, US 708 (HVS2) and S5-HVS1 are each one object; namesakes
   from other surveys stay separate; display names are unique or separated; the queue holds only
   recorded unresolved items; source and evidence counts reconcile with the selection;
@@ -110,8 +112,8 @@ The website answers three questions: which star this is; how fast, how far and w
 the literature finds it; and which paper and page each number comes from. Everything else
 stays in the downloads. The model is the Open Exoplanet Catalogue: one table, one page per
 object, compact parameter tables. There are three page types: the catalog table, star pages
-and About. Exact behavior is fixed by [tools/sitegen](../tools/sitegen) and the
-`tests/test_site_*.py` tests.
+and About. Exact behavior is fixed by [src/hvs_catalog/site](../src/hvs_catalog/site) and
+the `tests/test_site_*.py` tests.
 
 - The generator reads an approved catalog and never changes it. Python computes every
   scientific and display decision into view JSON; the plain HTML/CSS/JavaScript only renders
@@ -121,22 +123,23 @@ and About. Exact behavior is fixed by [tools/sitegen](../tools/sitegen) and the
   tier the most recent paper by arXiv identifier wins, and the first value in that paper's
   JSON. No fallback to `cited` or `mismatch`; P_unbound is never derived from P_bound. The
   table, star pages and CSV share one computation.
-- Pages show catalog_id only in the table's ID column and above the star name. No position
-  codes, hashes, warnings lists, full SIMBAD tables or other internal fields.
+- Pages identify stars by `display_name` and deterministic `slug` (no sequential catalog
+  numbers, position codes, hashes, warnings lists, full SIMBAD tables or internal fields).
 - Not included unless approved: paper pages, column pickers, role filters, pagination,
   statistics cards, a hero image, logos, extra download formats, identity registries and
   "first candidate" labels.
 - Visual style: system fonts, light background, one accent color, tabular right-aligned
   numbers, no shadows, gradients, cards or decorative icons.
 - Downloads are a deterministic `catalog.zip`, `stars.csv` and each star's original JSON.
-- [about.py](../tools/sitegen/about.py) holds the literature search scope and SIMBAD date as
-  constants. Update them with each data version.
+- [_about.py](../src/hvs_catalog/site/_about.py) derives the SIMBAD date from the catalog's
+  `queried_at` timestamps (overridable via `--simbad-date`) and holds the literature search
+  scope text; update the scope text if the search scope changes.
 
 ### Build and deploy
 
 ```bash
 uv run hvs-catalog catalog verify catalog
-uv run python tools/build_site.py --catalog catalog --output NEW_DIRECTORY \
+uv run hvs-catalog site build --catalog catalog --output NEW_DIRECTORY \
   --repository https://github.com/zhang2023-byte/hvs-catalog
 uv run python -m http.server 8765 --bind 127.0.0.1 --directory NEW_DIRECTORY
 ```
@@ -201,10 +204,11 @@ files do not prove scientific quality.
 | Document | Role |
 |---|---|
 | [README](../README.md) | What the project is, repository layout, reading the catalog, installation, links. |
-| Website About ([about.py](../tools/sitegen/about.py)) | What the data are, how to read and download them, citing and corrections. |
+| Website About ([_about.py](../src/hvs_catalog/site/_about.py)) | What the data are, how to read and download them, citing and corrections. |
 | Maintenance (this file) | Rules for data versions, the website, verification, Git and documentation. |
 | [Pipeline](pipeline.md) | Literature processing commands and their constraints. |
-| [Science rules](science-rules.md), [contracts](../contracts/generated/README.md) | Generated from source definitions. |
+| [Science rules](science-rules.md) | Generated from `src/hvs_catalog/science/rules.toml`. |
+| [GLOSSARY](../GLOSSARY.md), [ADRs](adr) | Canonical domain terms and architecture decisions. |
 | [AGENTS](../AGENTS.md) | Entry point for coding agents. |
 | [Agent skills](../docs/agents/README.md) | Issue tracker, domain docs and ADR conventions the coding skills read. |
 
@@ -221,8 +225,7 @@ Where a problem goes. These are different roles, not competing versions of one l
 - All documentation, code comments, docstrings, science rules, prompts and review texts are
   in English. Evidence quotes keep the language of the source.
 - Generated files are never edited by hand. After changing rules run
-  `uv run python tools/render_science_rules.py` and `--check`; after changing records or
-  contracts run `uv run python tools/render_record_contracts.py` and `--check`.
+  `uv run python tools/render_science_rules.py` and `--check`.
 - There is no progress log. Current state is in Git and the open GitHub issues. A task that must be
   handed over between sessions keeps its notes, reports and logs in `.work/<task>/`, which is
   not committed. At the end of a task, remove its temporary logs, duplicate copies and
