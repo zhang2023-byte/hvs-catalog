@@ -14,7 +14,7 @@ The original `hvs_catalog` codebase accumulated LangGraph `StateGraph` wrappers 
 - `site` (reads `Released Catalog`, writes deterministic static site and downloads).
 - `evaluate` (reads `FinalLiteratureResult` and private Gold → Gold checks and L0/L1/L2 scoring).
 
-Long-lived operational data (`literature/{prepared,extraction,results}/`, `catalog-builds/`) lives in a single Git-ignored and wheel-excluded `workspace/` directory inside the repository for single-folder convenience, while CLI commands always accept explicit directory paths and `.work/` stays reserved for ephemeral scratch notes.
+Local operational data (`literature/`, `catalog-build/`, `benchmark/`, `archive/`) and ephemeral task notes live in `.work/`, which stays Git-ignored and excluded from built wheels, while CLI commands always accept explicit directory paths rather than hardcoding `.work/`.
 
 ## Considered Options
 

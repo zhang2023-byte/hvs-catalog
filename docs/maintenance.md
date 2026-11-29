@@ -215,7 +215,7 @@ Where a problem goes. These are different roles, not competing versions of one l
 | A public report of a wrong value | A GitHub issue labelled `data-defect`. The maintainer confirms it against the fixed PDF on the same issue and it stays open until the next data version closes it. | The maintainer, against the fixed PDF. |
 | A data defect found after a release | The same `data-defect` issue. It is not recorded anywhere else. | Fixed in the next data version. |
 | A development task, or a question about the code | GitHub issue with no `data-defect` label. | Whoever does the work. |
-| A decision other people will ask "why this way?" about | An ADR in `docs/adr/`, appended and never rewritten; then this file is edited to state the current rule. | The maintainer. |
+| A decision other people will ask "why this way?" about | An ADR in `docs/adr/`. Minor revisions and pre-release adjustments may edit the existing ADR in place (Git keeps the history); create a new superseding ADR only when reversing an established architectural direction whose prior rationale should remain separate. Edit this file too if a rule here changes. | The maintainer. |
 | A rule about data, science, verification or Git | This file. Do not restate it in an ADR. | The maintainer. |
 
 - All documentation, code comments, docstrings, science rules, prompts and review texts are

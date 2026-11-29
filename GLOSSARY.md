@@ -32,6 +32,6 @@ _Avoid_: Run archive, delivery bundle
 The published `catalog/` directory (`manifest.json`, paper/star indices, per-star JSON, and provenance) consumed by `site` and external astronomers.
 _Avoid_: Star database
 
-**Workspace**:
-The Git-ignored local directory (`workspace/`) holding long-lived operational literature and catalog-build data (`literature/{staging,prepared,extraction,results}/`, `catalog-builds/`), distinct from ephemeral scratch notes in `.work/`.
-_Avoid_: Business space, `.work` data
+**Work Directory**:
+The Git-ignored local directory (`.work/`) holding local literature runs, catalog builds, benchmark evaluations, archived artifacts (`.work/archive/`), and task notes; never committed to Git or packaged into distributions.
+_Avoid_: `workspace/`, Business space

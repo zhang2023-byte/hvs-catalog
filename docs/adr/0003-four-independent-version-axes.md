@@ -6,7 +6,7 @@ Legacy `hvs_catalog` accumulated overlapping version numbers (`rules.toml` `form
 
 1. **Software package version** (`pyproject.toml`): semver (`1.0.0` at rebuild cutover).
 2. **Science rules version** (`rules.toml`): positive integer (`version = 1`), paired with a SHA-256 digest computed over **canonicalized scientific content** (`{version, rules, quantities}` only) rather than raw TOML bytes, so comments or whitespace formatting do not invalidate the scientific fingerprint.
-3. **Persistent file format version** (`format_version: 1`): positive integer placed on the four long-lived on-disk manifest seams (`prepared.json`, `run.json`, catalog `manifest.json`, and Gold `annotation.json`), incremented only on breaking structure changes (amended for standalone catalog-domain files by ADR 0007).
+3. **Persistent file format version** (`format_version: 1`): positive integer placed on each standalone persisted JSON contract (`prepared.json`, `run.json`, Gold `annotation.json`, catalog-domain JSON files such as `manifest.json` / `selection.json` / `catalog-review/*.json` / `simbad-cache/*.json` / `stars/<slug>.json` / `.queue.json`, and evaluation manifests/inputs/reports/comparisons), incremented only on breaking structure changes so every file validates its own schema explicitly even when read outside a manifest.
 4. **Catalog data release version** (`data_version`, e.g. `2026-11-30`): passed at catalog build time for each published edition.
 
 ## Consequences
