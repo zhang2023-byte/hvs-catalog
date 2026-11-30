@@ -82,6 +82,9 @@ from .validation import (
 ExtractionScope = Literal["full", "roster"]
 
 _REQUEST_FILE_RE = re.compile(r"^r(\d+)-a(\d{2})\.request\.json$")
+_STAGE_RECORD_RE = re.compile(
+    r"r\d+(?:-a\d+\.(?:request\.json|response\.json|raw)|\.validation\.json)"
+)
 _USAGE_FIELDS = (
     "input_tokens",
     "output_tokens",
@@ -192,6 +195,32 @@ def _read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _retry_history(stage_dir: Path) -> list[Path]:
+    history = stage_dir / "history"
+    if not history.is_dir():
+        return []
+    return sorted(
+        (p for p in history.iterdir() if p.is_dir() and p.name.isdecimal()),
+        key=lambda p: int(p.name),
+    )
+
+
+def _archive_failed_stage(stage_dir: Path, archive: Path) -> None:
+    archive.mkdir(parents=True, exist_ok=True)
+    for entry in stage_dir.iterdir():
+        if _STAGE_RECORD_RE.fullmatch(entry.name):
+            entry.rename(archive / entry.name)
+    # Move the snapshot last so hydration can finish an interrupted archive.
+    (stage_dir / "snapshot.json").rename(archive / "snapshot.json")
+
+
+def _recover_retry_history(stage_dir: Path) -> list[Path]:
+    history = _retry_history(stage_dir)
+    if history and not (history[-1] / "snapshot.json").is_file():
+        _archive_failed_stage(stage_dir, history[-1])
+    return history
+
+
 def _stage_has_pending_without_response(stage_dir: Path) -> bool:
     return any(not resp.exists() for _, _, _, resp in _all_attempts(stage_dir))
 
@@ -237,18 +266,21 @@ def _is_archived_completion_unknown(
     return not network_retry_allowed(outcome, runtime_cfg.runtime)
 
 
-def _compute_usage(paper_dir: Path) -> dict[str, Any]:
-    stage_dirs: list[Path] = []
-    roster_dir = paper_dir / "roster"
-    if roster_dir.is_dir():
-        stage_dirs.append(roster_dir)
+def _stage_dirs(paper_dir: Path) -> Iterator[Path]:
+    yield paper_dir / "roster"
     stars_root = paper_dir / "stars"
     if stars_root.is_dir():
-        stage_dirs.extend(sorted(p for p in stars_root.iterdir() if p.is_dir()))
+        yield from sorted(p for p in stars_root.iterdir() if p.is_dir())
 
+
+def _compute_usage(paper_dir: Path) -> dict[str, Any]:
     req_count = 0
     resp_records: list[dict[str, Any]] = []
-    for sdir in stage_dirs:
+    for sdir in (
+        path
+        for stage in _stage_dirs(paper_dir)
+        for path in (stage, *_retry_history(stage))
+    ):
         for _, _, _, resp_path in _all_attempts(sdir):
             req_count += 1
             if resp_path.is_file():
@@ -279,6 +311,8 @@ class _StageRunner:
     material: PaperMaterial
     max_rounds: int
     retry_budget_start_attempt: int | None = None
+    retry_failed_only: bool = False
+    retry_archive: Path | None = None
     # Accumulated correction messages across rounds 0..current_round
     correction_messages: list[dict[str, Any]] = field(default_factory=list)
     rounds: list[tuple[int, str, SubmissionCheck]] = field(default_factory=list)
@@ -323,6 +357,35 @@ class _StageRunner:
     def hydrate_from_disk(self) -> None:
         """Reconstruct prior validated rounds and detect unconfirmed pending calls."""
         snapshot_path = self.stage_dir / "snapshot.json"
+        history = _recover_retry_history(self.stage_dir)
+
+        if self.retry_failed_only:
+            self.done = True
+            if snapshot_path.is_file():
+                if _read_json(snapshot_path)["status"] != "failed":
+                    return
+                attempts = _all_attempts(self.stage_dir)
+                if any(not response.is_file() for _, _, _, response in attempts):
+                    self.completion_unknown = True
+                    return
+                last_response = _read_json(attempts[-1][3]) if attempts else {}
+                if is_proven_unsent(last_response):
+                    return
+                self.completion_unknown = bool(last_response.get("uncertain"))
+                if self.completion_unknown:
+                    return
+                generation = int(history[-1].name) + 1 if history else 1
+                self.retry_archive = self.stage_dir / "history" / str(generation)
+                self.done = False
+            elif history and not _all_attempts(self.stage_dir):
+                # Retry was interrupted after archiving and before recording a request.
+                self.done = False
+            else:
+                self.completion_unknown = _is_archived_completion_unknown(
+                    self.stage_dir, self.config
+                )
+            return
+
         if snapshot_path.is_file():
             self.done = True
             return
@@ -406,6 +469,10 @@ class _StageRunner:
         )
         if credential and credential.encode("utf-8") in req.wire_bytes:
             raise ExtractError("Credential value must not appear in model request.")
+
+        if self.retry_archive is not None:
+            _archive_failed_stage(self.stage_dir, self.retry_archive)
+            self.retry_archive = None
 
         existing = _attempt_files(self.stage_dir, self.current_round)
         next_attempt = (existing[-1][0] + 1) if existing else 1
@@ -648,6 +715,7 @@ class _PaperJob:
     star_runners: dict[int, _StageRunner] = field(default_factory=dict)
     stars_spawned: bool = False
     retry_star_budgets: dict[int, int] = field(default_factory=dict)
+    retry_failed_stars_only: bool = False
     completed: bool = False
 
 
@@ -903,6 +971,28 @@ class ExtractionWorkspace:
             environ=environ,
         )
 
+    def retry_failed(
+        self,
+        *,
+        arxiv_ids: Sequence[str] | None = None,
+        credentials: Mapping[str, str] | None = None,
+        env_file: Path | None = None,
+        environ: Mapping[str, str] | None = None,
+    ) -> list[PaperExtractionReport]:
+        """Retry failed stages in open extractions with their frozen configuration."""
+        return self._run_batch(
+            config=ExtractionConfig(),
+            paper_dirs=None,
+            arxiv_ids=arxiv_ids,
+            scope=None,
+            resume_only=True,
+            retry_unsent=False,
+            retry_failed=True,
+            credentials=credentials,
+            env_file=env_file,
+            environ=environ,
+        )
+
     def _prepare_proven_unsent_retry(
         self, edir: Path
     ) -> tuple[int | None, dict[int, int]]:
@@ -911,6 +1001,7 @@ class ExtractionWorkspace:
         star_budgets: dict[int, int] = {}
 
         def _maybe_reopen(sdir: Path) -> int | None:
+            _recover_retry_history(sdir)
             snap_path = sdir / "snapshot.json"
             if not snap_path.is_file():
                 return None
@@ -955,6 +1046,7 @@ class ExtractionWorkspace:
         credentials: Mapping[str, str] | None,
         env_file: Path | None,
         environ: Mapping[str, str] | None,
+        retry_failed: bool = False,
     ) -> list[PaperExtractionReport]:
         targets = self._discover_paper_dirs(
             paper_dirs=paper_dirs, arxiv_ids=arxiv_ids, resume_only=resume_only
@@ -970,12 +1062,20 @@ class ExtractionWorkspace:
             for pdir in targets:
                 paper = read_prepared_paper(pdir)
                 aid = paper.metadata.arxiv_id
+                if retry_failed and pdir.name != safe_paper_dirname(aid):
+                    raise ExtractStateError(
+                        f"PreparedPaper {aid} disagrees with its selected directory {pdir}."
+                    )
                 if aid in ordered_ids:
                     raise ExtractError(f"Duplicate paper in extraction batch: {aid}")
                 ordered_ids.append(aid)
 
                 rdir = self.result_dir(aid)
-                if rdir.exists():
+                if rdir.exists() or (retry_failed and rdir.is_symlink()):
+                    if retry_failed:
+                        raise ExtractStateError(
+                            f"Extraction {aid} already has a result at {rdir}."
+                        )
                     existing = read_final_result(rdir, allow_failed=True)
                     if (
                         existing.run.arxiv_id != aid
@@ -1039,8 +1139,19 @@ class ExtractionWorkspace:
                     material=material,
                     max_rounds=effective_cfg.max_format_corrections + 1,
                     retry_budget_start_attempt=roster_retry_start,
+                    retry_failed_only=retry_failed,
                 )
                 roster_runner.hydrate_from_disk()
+                stars_dir = edir / "stars"
+                if (
+                    retry_failed
+                    and not roster_runner.done
+                    and stars_dir.is_dir()
+                    and any(stars_dir.iterdir())
+                ):
+                    raise ExtractStateError(
+                        f"Cannot retry the roster for {aid} with existing star records."
+                    )
                 job = _PaperJob(
                     arxiv_id=aid,
                     paper=paper,
@@ -1051,6 +1162,7 @@ class ExtractionWorkspace:
                     scope=effective_scope,
                     roster_runner=roster_runner,
                     retry_star_budgets=star_retry_budgets,
+                    retry_failed_stars_only=retry_failed and roster_runner.done,
                 )
                 self._maybe_spawn_stars(job)
                 jobs.append(job)
@@ -1220,6 +1332,7 @@ class ExtractionWorkspace:
                 material=job.material,
                 max_rounds=job.config.max_format_corrections + 1,
                 retry_budget_start_attempt=job.retry_star_budgets.get(idx),
+                retry_failed_only=job.retry_failed_stars_only,
             )
             runner.hydrate_from_disk()
             job.star_runners[idx] = runner
@@ -1335,7 +1448,9 @@ class ExtractionWorkspace:
                 usage=usage,
             )
 
-        if job.scope == "roster":
+        if job.scope == "roster" and not (
+            job.roster_runner.retry_failed_only and roster_status in {None, "failed"}
+        ):
             return PaperExtractionReport(
                 arxiv_id=job.arxiv_id,
                 arxiv_version=job.paper.metadata.arxiv_version,
@@ -1349,12 +1464,12 @@ class ExtractionWorkspace:
                 usage=usage,
             )
 
-        assert roster_snap is not None
         if roster_status == "failed":
+            assert roster_snap is not None
             return PaperExtractionReport(
                 arxiv_id=job.arxiv_id,
                 arxiv_version=job.paper.metadata.arxiv_version,
-                outcome="failed",
+                outcome="partial" if job.roster_runner.retry_failed_only else "failed",
                 closed=False,
                 extraction_dir=job.extraction_dir,
                 result_dir=None,
@@ -1366,11 +1481,14 @@ class ExtractionWorkspace:
             )
 
         star_snaps = {
-            idx: _read_json(r.stage_dir / "snapshot.json")
-            for idx, r in job.star_runners.items()
+            idx: _read_json(snapshot)
+            for idx, runner in job.star_runners.items()
+            if (snapshot := runner.stage_dir / "snapshot.json").is_file()
         }
-        all_complete = roster_status == "complete" and all(
-            s["status"] == "complete" for s in star_snaps.values()
+        all_complete = (
+            roster_status == "complete"
+            and len(star_snaps) == len(job.star_runners)
+            and all(s["status"] == "complete" for s in star_snaps.values())
         )
         if all_complete:
             self._publish_final_result(
@@ -1398,7 +1516,7 @@ class ExtractionWorkspace:
             extraction_dir=job.extraction_dir,
             result_dir=None,
             roster_status=roster_status,
-            stars_total=len(star_snaps),
+            stars_total=len(job.star_runners),
             stars_complete=sum(
                 1 for s in star_snaps.values() if s["status"] == "complete"
             ),
@@ -1578,6 +1696,8 @@ class ExtractionWorkspace:
             state, _ = self._init_or_verify_state(
                 paper, ExtractionConfig(), scope=None, resume_only=True
             )
+            for stage_dir in _stage_dirs(edir):
+                _recover_retry_history(stage_dir)
             roster_snap_path = edir / "roster" / "snapshot.json"
             if not roster_snap_path.is_file():
                 loaded = self._publish_final_result(

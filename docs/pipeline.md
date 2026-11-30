@@ -9,8 +9,8 @@ redacted diagnostics to `stderr`.
 ## Flow
 
 Prepare (`init` → `discover` → `download` → `parse`, or offline `import`) → extract (`run` /
-`resume` / `retry-network` / `finalize`) → catalog (`select` → `fetch-simbad` → `build` →
-`verify`) → site (`site build`). The maintainer chooses papers, versions and scope; the
+`resume` / `retry-network` / `retry-failed` / `finalize`) → catalog (`select` → `fetch-simbad`
+→ `build` → `verify`) → site (`site build`). The maintainer chooses papers, versions and scope; the
 agent runs the stages through the shared CLI and reports. No stage starts the next one.
 
 ### Prepare papers
@@ -57,13 +57,25 @@ hvs-catalog extract run --root /path/to/workspace --config /path/to/extraction.j
 hvs-catalog extract status --root /path/to/workspace
 ```
 
-`extract run` performs roster, quantities and final delivery (use `--scope roster` to stop
-after the roster stage). Final results land under `<root>/results/<safe-arxiv-id>/` with
-`run.json`, `literature_contribution.json` (when `complete` or `partial`) and
+`extract run` performs roster and quantities (use `--scope roster` to stop after the roster
+stage). Only complete full extractions are delivered automatically. Partial and failed papers
+stay open in `extraction/` for review and can be retried more than once. When review determines
+that another retry will not resolve the remaining failures, use `extract finalize --id` to
+close the paper and deliver its result. Final results land under `<root>/results/<safe-arxiv-id>/`
+with `run.json`, `literature_contribution.json` (when `complete` or `partial`) and
 `evidence_audit.json`. `complete`, `partial` and `failed` describe delivery, not scientific
-correctness. `extract resume` continues incomplete work using its frozen configuration;
-`extract retry-network` retries only proven-unsent network failures; `extract finalize --id`
-explicitly closes an incomplete or failed paper and publishes its final result.
+correctness. `extract resume` continues interrupted work using its frozen configuration.
+`extract retry-network` handles proven-unsent network failures.
+
+`extract retry-failed` uses the frozen configuration to rerun failed roster and quantities
+steps in open papers. Repeat `--id` to select papers, or omit it to select all open extractions.
+If a paper still has failed steps after a retry, it remains open and the command exits with
+code `3`. Each retry archives the step's previous
+records in its numbered `history/` directory and starts a new submission with the usual
+correction budget. Archived requests remain part of recorded usage. Complete and partial
+steps keep their existing records. A failed roster can be retried only when there are no
+existing star records, because a new roster can assign its indices to different stars.
+Unconfirmed requests remain subject to `extract resume` safeguards.
 
 ## Sources and materials
 

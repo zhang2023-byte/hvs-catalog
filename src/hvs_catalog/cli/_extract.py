@@ -62,6 +62,13 @@ def register(actions):
     _selection(retry)
     retry.set_defaults(handler=_retry_network)
 
+    retry_failed = actions.add_parser(
+        "retry-failed", help="Retry failed stages of open extractions."
+    )
+    _workspace_paths(retry_failed)
+    _selection(retry_failed)
+    retry_failed.set_defaults(handler=_retry_failed)
+
     finalize = actions.add_parser(
         "finalize", help="Close an extraction and publish its final result."
     )
@@ -150,17 +157,29 @@ def _retry_network(args):
     )
 
 
-def _reports(reports):
+def _retry_failed(args):
+    return _reports(
+        _workspace(args).retry_failed(
+            arxiv_ids=_selected(args.id), env_file=args.env_file
+        ),
+        incomplete_message="Extraction remains open for review.",
+    )
+
+
+def _reports(
+    reports, *, incomplete_message="Extraction is incomplete and can be resumed."
+):
     payload = [asdict(report) for report in reports]
     outcomes = {report.outcome for report in reports}
     if outcomes & {"failed", "stopped_auth"} or any(
-        report.roster_status == "failed" for report in reports
+        report.roster_status == "failed" and report.outcome != "partial"
+        for report in reports
     ):
         return Unsuccessful(
             payload, 1, "Extraction failed or stopped on authentication."
         )
     if outcomes & {"partial", "completion_unknown"}:
-        return Unsuccessful(payload, 3, "Extraction is incomplete and can be resumed.")
+        return Unsuccessful(payload, 3, incomplete_message)
     return payload
 
 

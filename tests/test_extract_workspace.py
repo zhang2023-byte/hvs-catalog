@@ -29,6 +29,7 @@ from hvs_catalog.storage import (
     PreparedDocument,
     PreparedImage,
     PreparedMetadata,
+    StorageError,
     read_final_result,
     write_prepared_paper,
 )
@@ -468,6 +469,11 @@ def test_correction_rounds_fallback_to_prior_readable_and_explicit_finalize_part
     assert snap["status"] == "partial"
     assert set(snap["rejected"]) == {"1"}
 
+    calls = len(transport.calls)
+    [retried] = ws.retry_failed(credentials={"deepseek": "sk-test"})
+    assert retried.outcome == "partial"
+    assert len(transport.calls) == calls
+
     # Explicit finalize publishes partial 3-file result and closes extraction.
     final = ws.finalize("2402.00001")
     assert final.run.completion == "partial"
@@ -530,10 +536,233 @@ def test_pending_without_response_becomes_completion_unknown_and_blocks_resend(
     assert retried[0].outcome == "completion_unknown"
     assert len(ws.transport.calls) == 0
 
+    [retried_failed] = ws.retry_failed(credentials={"deepseek": "sk-test"})
+    assert retried_failed.outcome == "completion_unknown"
+    assert len(ws.transport.calls) == 0
+
     # Explicit finalize closes it out cleanly as partial (star 0 failed with completion_unknown).
     final = ws.finalize("2403.00001")
     assert final.run.completion == "partial"
     assert final.run.stars[0].status == "failed"
+
+
+def test_retry_failed_preserves_attempts_and_retries_only_the_failed_star(
+    tmp_path: Path,
+) -> None:
+    aid = "2403.00002"
+    _write_paper(tmp_path, aid)
+    recover = False
+    credentials = {"deepseek": "sk-test"}
+
+    def roster_star(star: str) -> dict[str, Any]:
+        evidence = [{"location": "T:p1-b0", "quote": star}]
+        return {
+            "identifiers": [{"value": star, "evidence": evidence}],
+            "contribution_type": {"value": "candidates_found", "evidence": evidence},
+        }
+
+    def respond(payload: dict[str, Any], tool: str) -> TransportOutcome:
+        if tool == "submit_roster":
+            return _ok_outcome(
+                tool,
+                {
+                    "stars": [roster_star("HVS1"), roster_star("HVS2")],
+                    "notes": "",
+                },
+            )
+        if not recover and any(
+            '{"identifiers": ["HVS2"]}' in str(message["content"])
+            for message in payload["messages"]
+        ):
+            return _ok_outcome(tool, "{broken", error="invalid_tool_arguments")
+        return _ok_outcome(tool, {"quantities": [], "notes": ""})
+
+    transport = _FakeTransport(respond)
+    ws = _workspace(tmp_path, transport)
+    [initial] = ws.extract(credentials=credentials)
+    assert initial.outcome == "partial"
+    assert initial.stars_complete == 1
+    stars = ws.extraction_dir(aid) / "stars"
+    complete = stars / "000" / "snapshot.json"
+    complete_bytes = complete.read_bytes()
+    failed = stars / "001"
+    old = {p.name: p.read_bytes() for p in failed.iterdir()}
+    assert len(transport.calls) == 5
+
+    [again] = ws.retry_failed(arxiv_ids=[aid], credentials=credentials)
+    assert (again.outcome, again.closed, again.result_dir) == ("partial", False, None)
+    assert again.usage["attempts"] == 8
+    assert again.usage["input_tokens"] == 800
+    assert {p.name: p.read_bytes() for p in (failed / "history/1").iterdir()} == old
+    second = {p.name: p.read_bytes() for p in failed.iterdir() if p.is_file()}
+
+    recover = True
+    [done] = ws.retry_failed(arxiv_ids=[aid], credentials=credentials)
+    assert (done.outcome, done.closed, done.result_dir) == (
+        "complete",
+        True,
+        ws.result_dir(aid),
+    )
+    assert len(transport.calls) == done.usage["attempts"] == 9
+    assert done.usage["total_tokens"] == 1080
+    assert complete.read_bytes() == complete_bytes
+    assert {p.name: p.read_bytes() for p in (failed / "history/2").iterdir()} == second
+    assert len(list(failed.glob("*.request.json"))) == 1
+    assert read_final_result(ws.result_dir(aid)).run.completion == "complete"
+
+
+@pytest.mark.parametrize(
+    "interrupted", [None, "retry_failed", "retry_network_failures", "finalize"]
+)
+def test_retry_failed_roster_starts_a_new_round_and_recovers_archive(
+    tmp_path: Path, interrupted: str | None
+) -> None:
+    aid = "2403.00003"
+    _write_paper(tmp_path, aid)
+    credentials = {"deepseek": "sk-test"}
+
+    def respond(payload: dict[str, Any], tool: str) -> TransportOutcome:
+        if len(transport.calls) == 1:
+            return _err_outcome("rate_limited", status_code=429, retryable=True)
+        return _ok_outcome(tool, "{broken", error="invalid_tool_arguments")
+
+    transport = _FakeTransport(respond)
+    ws = _workspace(tmp_path, transport)
+    assert ws.extract(credentials=credentials)[0].outcome == "failed"
+    roster = ws.extraction_dir(aid) / "roster"
+    archive = roster / "history" / "1"
+    old = {p.name: p.read_bytes() for p in roster.iterdir()}
+
+    if interrupted:
+        archive.mkdir(parents=True)
+        if interrupted == "retry_network_failures":
+            # Leave an earlier proven-unsent attempt active until archive recovery.
+            for record in roster.glob("r*"):
+                if not record.name.startswith("r0-a01."):
+                    record.rename(archive / record.name)
+        else:
+            response = roster / "r0-a02.response.json"
+            response.rename(archive / response.name)
+    else:
+        stale = ws.extraction_dir(aid) / "stars" / "000"
+        stale.mkdir(parents=True)
+        with pytest.raises(ExtractStateError, match="existing star records"):
+            ws.retry_failed(arxiv_ids=[aid], credentials=credentials)
+        assert len(transport.calls) == 4
+        assert not archive.exists()
+        stale.rmdir()
+
+    transport = _FakeTransport(lambda p, t: _ok_outcome(t, {"stars": [], "notes": ""}))
+    ws.transport = transport
+    if interrupted == "finalize":
+        assert ws.finalize(aid).run.completion == "failed"
+        assert ws.status(aid)["usage"]["known_input_tokens"] == 300
+        assert not transport.calls
+        assert {p.name: p.read_bytes() for p in archive.iterdir()} == old
+        return
+
+    retry = (
+        ws.retry_network_failures
+        if interrupted == "retry_network_failures"
+        else ws.retry_failed
+    )
+    [done] = retry(arxiv_ids=[aid], credentials=credentials)
+    assert done.outcome == "complete"
+    assert done.usage["attempts"] == 5
+    assert len(transport.calls) == 1
+    assert (roster / "r0-a01.request.json").is_file()
+    assert {p.name: p.read_bytes() for p in archive.iterdir()} == old
+
+
+def test_retry_failed_does_not_resend_an_uncertain_failed_snapshot(
+    tmp_path: Path,
+) -> None:
+    aid = "2403.00006"
+    _write_paper(tmp_path, aid)
+    credentials = {"deepseek": "sk-test"}
+    transport = _FakeTransport(
+        lambda p, t: _err_outcome("http_error", status_code=500, uncertain=True)
+    )
+    ws = _workspace(tmp_path, transport)
+    first = ws.extract(
+        config=ExtractionConfig(runtime=RuntimeConfig(max_attempts=1)),
+        credentials=credentials,
+    )[0]
+    assert first.outcome == "failed"
+    [retry] = ws.retry_failed(arxiv_ids=[aid], credentials=credentials)
+    assert retry.outcome == "completion_unknown"
+    assert retry.completion_unknown_stages == ("roster",)
+    assert len(transport.calls) == 1
+    assert not (ws.extraction_dir(aid) / "roster" / "history").exists()
+
+
+@pytest.mark.parametrize("with_result", [False, True])
+def test_retry_failed_rejects_delivered_and_closed_papers(
+    tmp_path: Path, with_result: bool
+) -> None:
+    aid = "2403.00004"
+    _write_paper(tmp_path, aid)
+    credentials = {"deepseek": "sk-test"}
+    transport = _FakeTransport(lambda p, t: _ok_outcome(t, {"stars": [], "notes": ""}))
+    ws = _workspace(tmp_path, transport)
+    assert ws.extract(credentials=credentials)[0].outcome == "complete"
+    if not with_result:
+        ws.result_dir(aid).rename(tmp_path / "backup")
+    match = "already has a result" if with_result else "already closed"
+    with pytest.raises(ExtractStateError, match=match):
+        ws.retry_failed(arxiv_ids=[aid], credentials=credentials)
+    assert len(transport.calls) == 1
+
+
+def test_retry_failed_rejects_a_prepared_paper_at_the_wrong_id(tmp_path: Path) -> None:
+    aid = "2403.00007"
+    selected = "2403.00008"
+    paper = _write_paper(tmp_path, aid)
+    credentials = {"deepseek": "sk-test"}
+    transport = _FakeTransport(lambda p, t: _ok_outcome(t, "{broken"))
+    ws = _workspace(tmp_path, transport)
+    assert ws.extract(credentials=credentials)[0].outcome == "failed"
+    paper.rename(paper.parent / selected)
+
+    with pytest.raises(
+        ExtractStateError, match="disagrees with its selected directory"
+    ):
+        ws.retry_failed(arxiv_ids=[selected], credentials=credentials)
+    assert len(transport.calls) == 3
+
+
+@pytest.mark.parametrize(
+    ("changed", "error", "match"),
+    [
+        ("prompts_sha256", ExtractStateError, "Prompts changed"),
+        ("rules", ExtractStateError, "Science rules changed"),
+        ("paper.pdf", StorageError, "paper.pdf"),
+    ],
+)
+def test_retry_failed_checks_frozen_inputs_before_archiving(
+    tmp_path: Path, changed: str, error: type[Exception], match: str
+) -> None:
+    aid = "2403.00005"
+    paper = _write_paper(tmp_path, aid)
+    credentials = {"deepseek": "sk-test"}
+    transport = _FakeTransport(lambda p, t: _ok_outcome(t, "{broken"))
+    ws = _workspace(tmp_path, transport)
+    assert ws.extract(credentials=credentials)[0].outcome == "failed"
+    extraction = ws.extraction_dir(aid)
+    roster = extraction / "roster"
+    snapshot = (roster / "snapshot.json").read_bytes()
+    if changed == "paper.pdf":
+        (paper / "paper.pdf").write_bytes(b"different PDF")
+    else:
+        state_path = extraction / "state.json"
+        state = json.loads(state_path.read_bytes())
+        state[changed] = "old fingerprint"
+        state_path.write_text(json.dumps(state), encoding="utf-8")
+    with pytest.raises(error, match=match):
+        ws.retry_failed(arxiv_ids=[aid], credentials=credentials)
+    assert len(transport.calls) == 3
+    assert (roster / "snapshot.json").read_bytes() == snapshot
+    assert not (roster / "history").exists()
 
 
 def test_proven_unsent_429_exhaustion_and_explicit_retry_appends_attempt_numbers(
@@ -560,6 +789,10 @@ def test_proven_unsent_429_exhaustion_and_explicit_retry_appends_attempt_numbers
     phase["fail"] = False
     normal_resume = ws.resume(credentials={"deepseek": "sk-test"})
     assert normal_resume[0].outcome == "failed"
+    assert len(transport.calls) == 2
+
+    [failed_retry] = ws.retry_failed(credentials={"deepseek": "sk-test"})
+    assert failed_retry.outcome == "partial"
     assert len(transport.calls) == 2
 
     # Explicit retry_network_failures succeeds and appends r0-a03 without overwriting a01/a02!

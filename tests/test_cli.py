@@ -15,7 +15,7 @@ from hvs_catalog.cli import main
         ("prepare", "init discover download parse import status"),
         (
             "extract",
-            "models config check preview run resume retry-network finalize status",
+            "models config check preview run resume retry-network retry-failed finalize status",
         ),
         (
             "catalog",

@@ -40,6 +40,8 @@ def workspace(monkeypatch):
         ("run", "extract", ["roster_only"], 0),
         ("resume", "resume", ["completion_unknown"], 3),
         ("retry-network", "retry_network_failures", ["partial"], 3),
+        ("retry-failed", "retry_failed", ["complete"], 0),
+        ("retry-failed", "retry_failed", ["partial"], 3),
         ("run", "extract", ["partial", "failed"], 1),
         ("resume", "resume", ["stopped_auth", "completion_unknown"], 1),
         ("retry-network", "retry_network_failures", ["skipped_existing"], 0),
@@ -232,4 +234,19 @@ def test_failed_roster_cannot_report_success(tmp_path, monkeypatch, capsys, outc
     assert main(["extract", "run", "--root", str(tmp_path), "--scope", "roster"]) == 1
     out, err = capsys.readouterr()
     assert json.loads(out)[0]["roster_status"] == "failed"
+    assert err.startswith("Error: ")
+
+
+def test_retry_failed_roster_remains_open_with_exit_three(
+    tmp_path, monkeypatch, capsys
+):
+    from dataclasses import replace
+
+    _, ws = workspace(monkeypatch)
+    ws.retry_failed.return_value = [replace(report("partial"), roster_status="failed")]
+    assert (
+        main(["extract", "retry-failed", "--root", str(tmp_path), "--id", PAPER]) == 3
+    )
+    out, err = capsys.readouterr()
+    assert json.loads(out)[0]["closed"] is False
     assert err.startswith("Error: ")
