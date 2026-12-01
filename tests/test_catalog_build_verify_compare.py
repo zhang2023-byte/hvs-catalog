@@ -668,3 +668,116 @@ def test_verify_catalog_tamper_paths_and_compare_rich_diffs(tmp_path: Path) -> N
         for a in prov_w["associations"]
     )
     assert compare_catalogs(cat_w, cat_w)["corrections"] == 1
+
+
+def test_disputed_position_skips_association_and_simbad_binding(tmp_path: Path) -> None:
+    results = tmp_path / "results"
+    for paper, name in [("2602.00001", "HD 10001"), ("2602.00002", "HD 10002")]:
+        _write_paper(
+            results,
+            paper,
+            "v1",
+            [
+                _star(
+                    [name],
+                    [
+                        _qty("ra", value="150", unit="deg", condition="ICRS"),
+                        _qty("dec", value="0", unit="deg", condition="ICRS"),
+                    ],
+                )
+            ],
+        )
+    sel = select_papers(results, tmp_path / "selection.json")
+    cache = tmp_path / "cache"
+    fetch_simbad(sel, cache, client=_FakeSimbadClient({}))
+    review = tmp_path / "review"
+    paper = "2602.00001v1"
+    node = f"{paper}#/stars/0"
+    approval = "2026-12-01 Maintainer"
+    _write_json(
+        review / "corrections.json",
+        {
+            "corrections": [
+                {
+                    "id": "disputed-ra",
+                    "path": f"{node}/quantities/0/values/0",
+                    "action": "edit",
+                    "allow_coordinate_matching": False,
+                    "change": {"condition": ["ICRS", "ICRS. 论文坐标有争议。"]},
+                    "evidence": [{"page": 1, "location": "Table 1", "quote": "150"}],
+                    "reason": "Published position is disputed.",
+                    "approved": approval,
+                }
+            ]
+        },
+    )
+    _write_json(
+        review / "identity.json",
+        {
+            "decisions": [
+                {
+                    "id": "reject",
+                    "type": "simbad",
+                    "action": "reject",
+                    "groups": [[node]],
+                    "evidence": [
+                        {"paper": paper, "location": "T:p1-b0", "quote": "HD 10001"}
+                    ],
+                    "reason": "No secure counterpart.",
+                    "approved": approval,
+                }
+            ]
+        },
+    )
+    bind_review(review, sel, simbad_cache=cache)
+    decision = json.loads((review / "identity.json").read_bytes())["decisions"][0]
+    responses = [
+        json.loads((cache / f"{key}.json").read_bytes())
+        for key in decision["responses"]
+    ]
+    assert [r["response"]["query"]["identifier"] for r in responses] == ["HD 10001"]
+    manifest, _ = build_catalog(
+        sel,
+        tmp_path / "catalog",
+        data_version="test",
+        review_dir=review,
+        simbad_cache=cache,
+    )
+    assert manifest.counts.stars == 2
+    assert manifest.counts.values == 4
+
+    # Removing the review annotation leaves the original condition and the veto.
+    corrections = json.loads((review / "corrections.json").read_bytes())
+    del corrections["corrections"][0]["change"]
+    _write_json(review / "corrections.json", corrections)
+
+    # An older approval may still bind the now-disabled position.
+    snapshot = json.loads((review / "identity.json").read_bytes())
+    for path in cache.glob("*.json"):
+        cached = json.loads(path.read_bytes())
+        if cached["response"]["query"]["method"] == "coordinates":
+            snapshot["decisions"][0]["responses"][path.stem] = cached["sha256"]
+    _write_json(review / "identity.json", snapshot)
+    _, queue = build_catalog(
+        sel,
+        tmp_path / "stale",
+        data_version="test",
+        review_dir=review,
+        simbad_cache=cache,
+    )
+    assert any(
+        item["kind"] == "stale_decision" and item["id"] == "reject"
+        for item in queue.items
+    )
+
+    invalid = json.loads((review / "corrections.json").read_bytes())
+    invalid["corrections"][0]["path"] = f"{node}/identifiers/0"
+    _write_json(review / "corrections.json", invalid)
+    with pytest.raises(CatalogError, match="RA or Dec"):
+        build_catalog(
+            sel,
+            tmp_path / "invalid",
+            data_version="test",
+            review_dir=review,
+            simbad_cache=cache,
+        )

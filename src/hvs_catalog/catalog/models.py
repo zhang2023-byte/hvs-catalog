@@ -98,6 +98,12 @@ def paper_of_node(node: str) -> str:
     return node.split("#", 1)[0]
 
 
+def source_node_of_item(paper_key: str, path: str) -> str:
+    """Get the object containing a paper-relative identifier or value path."""
+    _, index, _ = path.removeprefix("/").split("/", 2)
+    return f"{paper_key}#/stars/{int(index)}"
+
+
 def parse_source_node(node: str) -> tuple[str, int]:
     """Split `<paper_key>#/stars/<index>` into `(paper_key, star_index)`."""
     paper_key, idx_str = node.split("#/stars/", 1)
@@ -218,18 +224,24 @@ class ValueException(CatalogModel):
 
 
 class AttributionPaper(CatalogModel):
-    """One paper whose value attributions have been reviewed (unlisted values are `own`)."""
+    """Approved value decisions with explicit whole-paper or partial coverage."""
 
     paper: PaperKey
     approved: Approval | None = None
     note: NonEmptyText | None = None
     exceptions: list[ValueException] = Field(default_factory=list)
+    complete: bool = Field(default=True, strict=True, exclude_if=lambda value: value)
+    reviewed_own: dict[ValuePath, NonEmptyText] = Field(
+        default_factory=dict, exclude_if=lambda paths: not paths
+    )
 
     @model_validator(mode="after")
     def _unique_paths(self) -> Self:
         paths = [e.path for e in self.exceptions]
         if len(paths) != len(set(paths)):
             raise ValueError("Duplicate value exception path in attributions.json.")
+        if self.reviewed_own.keys() & set(paths):
+            raise ValueError("A reviewed own value cannot also have an exception.")
         return self
 
 
@@ -350,6 +362,9 @@ class CorrectionDecision(CatalogModel):
     label: NonEmptyText | None = None
     path: CorrectionPath
     action: Literal["edit", "withdraw"]
+    allow_coordinate_matching: bool = Field(
+        default=True, strict=True, exclude_if=lambda enabled: enabled
+    )
     change: dict[str, list[Any]] | None = None
     evidence: list[CorrectionEvidence] = Field(min_length=1)
     reason: NonEmptyText
@@ -358,9 +373,9 @@ class CorrectionDecision(CatalogModel):
     @model_validator(mode="after")
     def _check_action(self) -> Self:
         if self.action == "edit":
-            if not self.change:
+            if not self.change and self.allow_coordinate_matching:
                 raise ValueError("Correction edit requires a non-empty change map.")
-            for field, pair in self.change.items():
+            for field, pair in (self.change or {}).items():
                 if (
                     field in {"evidence", "source"}
                     or len(pair) != 2
@@ -380,18 +395,44 @@ class CorrectionDecision(CatalogModel):
         return self
 
 
+class ObjectExclusion(CatalogModel):
+    """A fixed-PDF decision to omit one extracted object from the catalog."""
+
+    id: NonEmptyText
+    node: SourceNode
+    reason: NonEmptyText
+    evidence: list[CorrectionEvidence] = Field(min_length=1)
+    approved: Approval
+
+
+class BoundObjectExclusion(ObjectExclusion):
+    """Exclusion provenance retained in the published paper index."""
+
+    science_sha256: Digest
+    pdf_sha256: Digest
+
+
 class ReviewCorrections(CatalogModel):
     """`corrections.json`: fixed-PDF transcription corrections."""
 
     format_version: Literal[1] = REVIEW_FORMAT_VERSION
     corrections: list[CorrectionDecision] = Field(default_factory=list)
+    excluded_objects: list[ObjectExclusion] = Field(
+        default_factory=list, exclude_if=lambda exclusions: not exclusions
+    )
 
     @model_validator(mode="after")
     def _unique_ids_and_paths(self) -> Self:
-        ids = [c.id for c in self.corrections]
+        ids = [c.id for c in self.corrections] + [e.id for e in self.excluded_objects]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate correction id in corrections.json.")
+        nodes = {e.node for e in self.excluded_objects}
+        if len(nodes) != len(self.excluded_objects):
+            raise ValueError("Multiple exclusions target the same source object.")
         paths = [c.path for c in self.corrections]
+        correction_nodes = {source_node_of_item(*path.split("#", 1)) for path in paths}
+        if nodes & correction_nodes:
+            raise ValueError("A correction targets an excluded source object.")
         if len(paths) != len(set(paths)):
             raise ValueError("Conflicting corrections targeting the same source path.")
         return self
@@ -615,6 +656,9 @@ class PaperEntry(CatalogModel):
     pdf_sha256: Digest
     pdf_origin: dict[str, Any]
     incomplete: dict[str, Any] | None = None
+    excluded_objects: list[BoundObjectExclusion] = Field(
+        default_factory=list, exclude_if=lambda exclusions: not exclusions
+    )
 
 
 class PaperIndex(CatalogModel):
@@ -742,6 +786,9 @@ class AppliedCorrectionDecision(CatalogModel):
     id: NonEmptyText
     type: Literal["correct"] = "correct"
     action: Literal["edit", "withdraw"]
+    allow_coordinate_matching: bool = Field(
+        default=True, strict=True, exclude_if=lambda enabled: enabled
+    )
     paper: PaperKey
     science_sha256: Digest
     pdf_sha256: Digest

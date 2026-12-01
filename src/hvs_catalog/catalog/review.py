@@ -15,15 +15,18 @@ from pydantic import ValidationError
 
 from ..science import LiteratureContribution, LiteratureIdentifier, LiteratureValue
 from .association import Groups
-from .identity import gaia_conflicts, normalized_name, star_names
+from .identity import extract_coordinate, gaia_conflicts, normalized_name, star_names
 from .inputs import LoadedPaper, load_papers
 from .models import (
     AppliedCorrectionDecision,
     AppliedIdentityDecision,
+    AttributionPaper,
+    BoundObjectExclusion,
     CatalogError,
     CatalogSelection,
     CorrectionDecision,
     IdentityDecision,
+    ObjectExclusion,
     PaperBinding,
     QueueCounts,
     QueueDiagnostics,
@@ -33,6 +36,7 @@ from .models import (
     ReviewIdentity,
     ReviewQueue,
     SimbadCandidate,
+    SimbadQuery,
     SimbadResponse,
     StarRecord,
     UnstandardizedValue,
@@ -41,6 +45,7 @@ from .models import (
     format_compact_json,
     paper_of_node,
     parse_source_node,
+    source_node_of_item,
 )
 from .simbad import (
     SIMBAD_AUTO_COORDINATE_ARCSEC,
@@ -114,6 +119,7 @@ def load_review_dir(review_dir: Path | None) -> ReviewParts:
     if parts.identity is not None and parts.corrections is not None:
         id_ids = {d.id for d in parts.identity.decisions}
         corr_ids = {c.id for c in parts.corrections.corrections}
+        corr_ids.update(e.id for e in parts.corrections.excluded_objects)
         overlap = sorted(id_ids & corr_ids)
         if overlap:
             raise CatalogError(
@@ -176,12 +182,6 @@ def _at_path(document: Any, path: str) -> Any:
     for part in path.strip("/").split("/"):
         current = current[int(part)] if isinstance(current, list) else current[part]
     return current
-
-
-def _correction_node(paper_key: str, inner_path: str) -> str:
-    # inner_path: /stars/I/...
-    parts = inner_path.strip("/").split("/")
-    return f"{paper_key}#/stars/{parts[1]}"
 
 
 def _value_paths(contribution: LiteratureContribution) -> set[str]:
@@ -279,6 +279,31 @@ def apply_corrections_in_memory(
     return effective, index_map
 
 
+def _review_queries(
+    nodes: Sequence[str],
+    effective: Mapping[str, LiteratureContribution],
+    disabled: set[str],
+    standardized: dict[str, StandardizedPaper],
+) -> list[SimbadQuery]:
+    star_nodes = []
+    coords = {}
+    for node in nodes:
+        paper, index = parse_source_node(node)
+        star = effective[paper].stars[index]
+        star_nodes.append((node, star))
+        if paper not in standardized:
+            standardized[paper] = standardize_paper(paper, effective[paper])
+        parsed = extract_coordinate(
+            star,
+            standardized[paper].values,
+            star_index=index,
+            allow_coordinate_matching=node not in disabled,
+        )
+        if parsed is not None:
+            coords[node] = parsed
+    return queries_for_group(star_nodes, coords)
+
+
 class ReviewEngine:
     """Validates bindings/staleness, applies Step-0 corrections, and derives ReviewQueue."""
 
@@ -297,7 +322,9 @@ class ReviewEngine:
             if self.parts.bindings is not None
             else {}
         )
+        self.excluded_objects: dict[str, BoundObjectExclusion] = {}
         self.valid_identity: list[AppliedIdentityDecision] = []
+        self.coordinate_matching_disabled: set[str] = set()
         self.valid_corrections: list[AppliedCorrectionDecision] = []
         self.corrections_by_path: dict[tuple[str, str], AppliedCorrectionDecision] = {}
         self.attributions: dict[str, dict[str, Any]] = {}
@@ -315,6 +342,8 @@ class ReviewEngine:
 
         # 1. Validate & expand corrections (Step 0).
         if self.parts.corrections is not None:
+            for exclusion in self.parts.corrections.excluded_objects:
+                self._load_exclusion(exclusion, all_nodes)
             for corr in self.parts.corrections.corrections:
                 self._load_correction(corr)
 
@@ -353,6 +382,31 @@ class ReviewEngine:
             return "Fixed PDF hash changed."
         return None
 
+    def _load_exclusion(self, exclusion: ObjectExclusion, all_nodes: set[str]) -> None:
+        paper = paper_of_node(exclusion.node)
+        binding = self._require_binding(
+            paper, context=f"Object exclusion {exclusion.id}"
+        )
+        reason = self._check_paper_binding(paper, binding)
+        if reason is None and exclusion.node not in all_nodes:
+            reason = "Source record no longer exists."
+        if reason:
+            self.invalid.append(
+                {
+                    "kind": "stale_decision",
+                    "id": exclusion.id,
+                    "groups": [[exclusion.node]],
+                    "reason": reason,
+                    "status": "pending",
+                }
+            )
+            return
+        self.excluded_objects[exclusion.node] = BoundObjectExclusion(
+            **exclusion.model_dump(),
+            science_sha256=binding.science_sha256,
+            pdf_sha256=binding.pdf_sha256,
+        )
+
     def _load_correction(self, corr: CorrectionDecision) -> None:
         paper_key, inner_path = corr.path.split("#", 1)
         binding = self._require_binding(paper_key, context=f"Correction {corr.id}")
@@ -362,7 +416,7 @@ class ReviewEngine:
                 {
                     "kind": "stale_decision",
                     "id": corr.id,
-                    "groups": [[_correction_node(paper_key, inner_path)]],
+                    "groups": [[source_node_of_item(paper_key, inner_path)]],
                     "reason": stale_reason,
                     "status": "pending",
                 }
@@ -377,11 +431,24 @@ class ReviewEngine:
         except (KeyError, IndexError, TypeError) as exc:
             raise CatalogError(f"Correction path does not exist: {corr.id}") from exc
 
+        if not corr.allow_coordinate_matching:
+            if (
+                corr.action != "edit"
+                or "/quantities/" not in inner_path
+                or _at_path(raw_doc, inner_path.split("/values/")[0])["quantity"]
+                not in {"ra", "dec"}
+            ):
+                raise CatalogError(
+                    f"Coordinate matching requires an RA or Dec edit: {corr.id}"
+                )
+            self.coordinate_matching_disabled.add(
+                source_node_of_item(paper_key, inner_path)
+            )
+
         replacement: dict[str, Any] | None = None
         if corr.action == "edit":
-            assert corr.change is not None
             replacement = dict(original)
-            for field_name, (extracted, corrected) in corr.change.items():
+            for field_name, (extracted, corrected) in (corr.change or {}).items():
                 if original.get(field_name) != extracted:
                     raise CatalogError(
                         f"Correction {corr.id} differs from the fixed extraction in {field_name}."
@@ -407,6 +474,7 @@ class ReviewEngine:
         applied = AppliedCorrectionDecision(
             id=corr.id,
             action=corr.action,
+            allow_coordinate_matching=corr.allow_coordinate_matching,
             paper=paper_key,
             science_sha256=binding.science_sha256,
             pdf_sha256=binding.pdf_sha256,
@@ -423,10 +491,6 @@ class ReviewEngine:
         self.applied[applied.id] = applied
 
     def _load_identity(self, dec: IdentityDecision, all_nodes: set[str]) -> None:
-        if dec.type == "simbad" and not dec.responses:
-            raise CatalogError(
-                f"SIMBAD decision {dec.id} lacks response bindings; run catalog bind-review."
-            )
         paper_keys = sorted({n.split("#", 1)[0] for g in dec.groups for n in g})
         bound_papers: dict[str, str] = {}
         stale_reason: str | None = None
@@ -437,14 +501,38 @@ class ReviewEngine:
             if stale_reason is None:
                 stale_reason = self._check_paper_binding(pkey, binding)
 
-        if stale_reason is None and not {n for g in dec.groups for n in g} <= all_nodes:
+        nodes = {n for g in dec.groups for n in g}
+        if stale_reason is None and nodes & self.excluded_objects.keys():
+            stale_reason = "An identity decision references an excluded source object."
+        if stale_reason is None and not nodes <= all_nodes:
             stale_reason = "Source record no longer exists."
 
+        if stale_reason is None and dec.type == "simbad" and not dec.responses:
+            raise CatalogError(
+                f"SIMBAD decision {dec.id} lacks response bindings; run catalog bind-review."
+            )
+
         if stale_reason is None and dec.responses:
+            eligible_queries = None
+            if nodes & self.coordinate_matching_disabled:
+                eligible_queries = {
+                    query_key(query)
+                    for query in _review_queries(
+                        dec.groups[0],
+                        self.effective,
+                        self.coordinate_matching_disabled,
+                        {},
+                    )
+                }
             for q_key, expected_sha in dec.responses.items():
                 found = self.simbad_cache.read_by_key(q_key)
                 if found is None or found[1] != expected_sha:
                     stale_reason = "Cached SIMBAD response changed or is missing."
+                    break
+                if eligible_queries is not None and q_key not in eligible_queries:
+                    stale_reason = (
+                        "The bound SIMBAD query is no longer eligible for this group."
+                    )
                     break
                 self._simbad_responses[q_key] = found
 
@@ -480,14 +568,17 @@ class ReviewEngine:
             )
         )
 
-    def _load_attribution(self, entry: Any) -> None:
+    def _load_attribution(self, entry: AttributionPaper) -> None:
         binding = self._require_binding(
             entry.paper, context=f"Attribution review for {entry.paper}"
         )
         stale_reason = self._check_paper_binding(entry.paper, binding)
         if stale_reason is None:
             valid_paths = _value_paths(self.papers[entry.paper].contribution)
-            if any(exc.path not in valid_paths for exc in entry.exceptions):
+            reviewed_paths = entry.reviewed_own.keys() | {
+                e.path for e in entry.exceptions
+            }
+            if not reviewed_paths <= valid_paths:
                 stale_reason = "Reviewed value path no longer exists."
         if stale_reason is not None:
             self.invalid.append(
@@ -585,7 +676,7 @@ class ReviewEngine:
         bindings: Mapping[str, PaperBinding],
         corrections: ReviewCorrections | None,
         simbad_cache: SimbadCache,
-    ) -> dict[str, LiteratureContribution]:
+    ) -> tuple[dict[str, LiteratureContribution], set[str]]:
         """Compute Step-0 effective paper views using in-memory bindings for bind_review."""
         engine = cls(None, papers, simbad_cache)
         engine.bindings = dict(bindings)
@@ -596,7 +687,7 @@ class ReviewEngine:
             {k: p.contribution for k, p in papers.items()},
             engine.valid_corrections,
         )
-        return effective
+        return effective, engine.coordinate_matching_disabled
 
     def apply_simbad_decision(
         self,
@@ -678,6 +769,7 @@ class ReviewEngine:
         raw_star = self.papers[paper_key].contribution.stars[star_idx]
         paper_attr = self.attributions.get(paper_key)
         exceptions = paper_attr["exceptions"] if paper_attr else {}
+        reviewed_own = paper_attr["entry"].reviewed_own if paper_attr else {}
 
         for ident_idx, ident in enumerate(raw_star.identifiers):
             path = f"/stars/{star_idx}/identifiers/{ident_idx}"
@@ -714,6 +806,8 @@ class ReviewEngine:
                 payload["attribution"] = exc.attribution if exc else "own"
                 if exc is not None:
                     payload["attribution_reason"] = exc.reason
+                elif path in reviewed_own:
+                    payload["attribution_reason"] = reviewed_own[path]
                 eff_pos = self._value_index_map[(paper_key, star_idx, orig_q, orig_v)]
                 if eff_pos is not None:
                     std = standardized_paper.values.get(
@@ -732,7 +826,7 @@ class ReviewEngine:
         out: list[AppliedIdentityDecision | AppliedCorrectionDecision] = []
         for _, dec in sorted(self.applied.items()):
             if isinstance(dec, AppliedCorrectionDecision):
-                if _correction_node(dec.paper, dec.path) in member_set:
+                if source_node_of_item(dec.paper, dec.path) in member_set:
                     out.append(dec)
             else:
                 if member_set & {n for g in dec.groups for n in g}:
@@ -909,17 +1003,41 @@ class ReviewEngine:
                     }
                 )
 
-        # 3. Unreviewed contributing papers (papers with >= 1 star absent from attributions.json).
+        # 3. Retained sources with outstanding paper-level attribution review.
+        retained_papers = {paper_of_node(node) for node in groups.nodes}
+        withdrawn_paths = {
+            (c.paper, c.path) for c in self.valid_corrections if c.action == "withdraw"
+        }
         for paper_key, paper in sorted(self.papers.items()):
-            if paper.contribution.stars and paper_key not in self.attributions:
-                items.append(
-                    {
-                        "id": paper_key,
-                        "kind": "unreviewed_paper",
-                        "science_sha256": paper.science_sha256,
-                        "status": "pending",
-                    }
+            review = self.attributions.get(paper_key)
+            if paper_key not in retained_papers or (
+                review and review["entry"].complete
+            ):
+                continue
+            item = {
+                "id": paper_key,
+                "kind": "unreviewed_paper",
+                "science_sha256": paper.science_sha256,
+                "status": "pending",
+            }
+            if review:
+                published_paths = {
+                    path
+                    for path in _value_paths(paper.contribution)
+                    if source_node_of_item(paper_key, path) in groups.nodes
+                    and (paper_key, path) not in withdrawn_paths
+                }
+                decided = (
+                    review["entry"].reviewed_own.keys() | review["exceptions"].keys()
                 )
+                remaining = sorted(published_paths - decided)
+                item.update(
+                    review_state="partial",
+                    reviewed_values=len(published_paths) - len(remaining),
+                    remaining_values=len(remaining),
+                    remaining_paths=remaining,
+                )
+            items.append(item)
 
         # 4. Stale review decisions & stale attributions.
         items.extend(self.invalid)
@@ -929,6 +1047,7 @@ class ReviewEngine:
             item
             for key in sorted(standardized)
             for item in standardized[key].unstandardized
+            if source_node_of_item(key, item.path) not in self.excluded_objects
         ]
 
         counts = QueueCounts(
@@ -974,6 +1093,9 @@ def bind_review(
         }
     if parts.corrections is not None:
         referenced |= {paper_of_node(c.path) for c in parts.corrections.corrections}
+        referenced |= {
+            paper_of_node(e.node) for e in parts.corrections.excluded_objects
+        }
 
     filled = {
         "papers": 0,
@@ -1025,10 +1147,17 @@ def bind_review(
     for unknown in sorted(refresh_decision_set - known_simbad_ids):
         raise CatalogError(f"Cannot refresh unknown SIMBAD decision: {unknown}")
 
+    excluded_nodes = (
+        {entry.node for entry in parts.corrections.excluded_objects}
+        if parts.corrections is not None
+        else set()
+    )
     targets = [
         d
         for d in identity_decisions
-        if d.type == "simbad" and (not d.responses or d.id in refresh_decision_set)
+        if d.type == "simbad"
+        and (not d.responses or d.id in refresh_decision_set)
+        and excluded_nodes.isdisjoint(d.groups[0])
     ]
     if targets:
         if simbad_cache is None:
@@ -1036,26 +1165,15 @@ def bind_review(
                 "SIMBAD decisions require simbad_cache to bind cached responses."
             )
         cache = SimbadCache(simbad_cache)
-        effective = ReviewEngine.effective_for_binding(
+        effective, disabled = ReviewEngine.effective_for_binding(
             papers, table, parts.corrections, cache
         )
-        standardized = {k: standardize_paper(k, c) for k, c in effective.items()}
-        from .identity import extract_coordinate
-
+        standardized: dict[str, StandardizedPaper] = {}
         for dec in targets:
-            star_nodes = []
-            coords = {}
-            for node in dec.groups[0]:
-                pkey, idx = parse_source_node(node)
-                star = effective[pkey].stars[idx]
-                star_nodes.append((node, star))
-                parsed = extract_coordinate(
-                    star, standardized[pkey].values, star_index=idx
-                )
-                if parsed is not None:
-                    coords[node] = parsed
             bound_responses: dict[str, str] = {}
-            for query in queries_for_group(star_nodes, coords):
+            for query in _review_queries(
+                dec.groups[0], effective, disabled, standardized
+            ):
                 found = cache.read(query)
                 if found is not None:
                     bound_responses[query_key(query)] = found[1]

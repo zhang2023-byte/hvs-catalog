@@ -140,6 +140,8 @@ def _prepare_groups(
         papers,
         standardized,
         effective_contributions=review.effective,
+        coordinate_matching_disabled=review.coordinate_matching_disabled,
+        excluded_nodes=review.excluded_objects,
         separations=review.separation_pairs(),
     )
     review.apply_merges(groups)
@@ -594,6 +596,11 @@ def build_catalog(
             pdf_sha256=paper.pdf_sha256,
             pdf_origin=paper.run.pdf.origin,
             incomplete=_paper_incomplete_summary(paper),
+            excluded_objects=[
+                review.excluded_objects[node]
+                for i in range(len(paper.contribution.stars))
+                if (node := f"{paper_key}#/stars/{i}") in review.excluded_objects
+            ],
         )
 
     papers_index = PaperIndex(papers=paper_entries)
@@ -627,7 +634,7 @@ def build_catalog(
         counts=CatalogCounts(
             papers=len(papers),
             stars=len(star_entries),
-            source_records=sum(len(p.contribution.stars) for p in papers.values()),
+            source_records=len(groups.nodes),
             values=total_values,
         ),
         input_fingerprint=input_fingerprint,
@@ -1114,6 +1121,30 @@ def verify_catalog(catalog_dir: Path) -> CatalogManifest:
         for pkey, contrib in papers.items()
         for i in range(len(contrib.stars))
     }
+    exclusion_ids: set[str] = set()
+    decision_ids = {
+        d.id for prov in provenances.values() for d in prov.review_decisions
+    }
+    for pkey, entry in paper_index.papers.items():
+        for exclusion in entry.excluded_objects:
+            paper, _ = parse_source_node(exclusion.node)
+            if paper != pkey or exclusion.node not in expected_nodes:
+                raise CatalogError(
+                    f"Invalid or repeated excluded source object {exclusion.node}."
+                )
+            if exclusion.id in exclusion_ids or exclusion.id in decision_ids:
+                raise CatalogError(
+                    f"Conflicting decision ID for object exclusion {exclusion.id}."
+                )
+            if (exclusion.science_sha256, exclusion.pdf_sha256) != (
+                entry.science.sha256,
+                entry.pdf_sha256,
+            ):
+                raise CatalogError(
+                    f"Stale paper/PDF binding on exclusion {exclusion.id}."
+                )
+            exclusion_ids.add(exclusion.id)
+            expected_nodes.remove(exclusion.node)
     if covered_nodes != expected_nodes:
         raise CatalogError("Catalog lost or duplicated source star records.")
 

@@ -259,8 +259,11 @@ def extract_coordinate(
     standardized: Mapping[tuple[int, int, int], StandardValue],
     *,
     star_index: int,
+    allow_coordinate_matching: bool = True,
 ) -> ParsedCoordinate | None:
     """Pair standardized RA/Dec values for one source record without epoch propagation."""
+    if not allow_coordinate_matching:
+        return None
     ra_items: list[tuple[dict[str, Any], float]] = []
     dec_items: list[tuple[dict[str, Any], float]] = []
 

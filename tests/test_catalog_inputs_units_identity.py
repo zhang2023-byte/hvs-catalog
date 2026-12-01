@@ -557,6 +557,19 @@ def test_coordinate_reference_frames_and_symlink_rejection(tmp_path: Path) -> No
     )
     assert extract_coordinate(galactic_star, std.values, star_index=2) is None
     assert extract_coordinate(conflict_star, std.values, star_index=3) is None
+    disputed = fk5_star.model_copy(deep=True)
+    disputed.quantities[0].values[0].condition = (
+        "FK5 J2000. This published right ascension is disputed and "
+        "must not be used for coordinate matching."
+    )
+    assert extract_coordinate(disputed, std.values, star_index=0) is not None
+    disputed.quantities[0].values[0].condition = "FK5 J2000. 论文坐标有争议。"
+    assert (
+        extract_coordinate(
+            disputed, std.values, star_index=0, allow_coordinate_matching=False
+        )
+        is None
+    )
 
     # 2. Symlink results_root is rejected BEFORE .resolve()
     real_results = tmp_path / "real_results"

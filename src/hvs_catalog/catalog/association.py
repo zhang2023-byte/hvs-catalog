@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 from typing import Any
@@ -170,6 +170,8 @@ def associate_papers(
     standardized: Mapping[str, StandardizedPaper],
     *,
     effective_contributions: Mapping[str, LiteratureContribution] | None = None,
+    coordinate_matching_disabled: Collection[str] = (),
+    excluded_nodes: Collection[str] = (),
     separations: Mapping[tuple[str, str], list[str]] | None = None,
 ) -> Groups:
     """Associate source records across papers using identifiers and <=1.0" coordinates."""
@@ -182,10 +184,18 @@ def associate_papers(
         )
         std_map = standardized[paper_key].values
         for star_idx, star in enumerate(contrib.stars):
-            coord = extract_coordinate(star, std_map, star_index=star_idx)
+            node = f"{paper_key}#/stars/{star_idx}"
+            if node in excluded_nodes:
+                continue
+            coord = extract_coordinate(
+                star,
+                std_map,
+                star_index=star_idx,
+                allow_coordinate_matching=node not in coordinate_matching_disabled,
+            )
             nodes.append(
                 SourceRecordNode(
-                    key=f"{paper_key}#/stars/{star_idx}",
+                    key=node,
                     paper_key=paper_key,
                     star_index=star_idx,
                     star=star,

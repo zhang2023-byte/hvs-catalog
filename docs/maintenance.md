@@ -84,11 +84,21 @@ files under `catalog-review/` (`bindings.json`, `attributions.json`, `identity.j
   then the fixed PDF; undecidable values stay `own` with a note. The maintainer reviews the
   rules and counts, all mismatches, all values of multi-paper objects (at least HVS1, US 708
   and S5-HVS1) and 50 values drawn with a fixed seed, not every value.
+- A paper can be reviewed in parts. Record the approved value paths and their reasons in
+  `attributions.json`. Keep the paper open for the remaining values until the maintainer
+  approves the whole paper.
+- When an extracted object falls outside the catalog scope, record its source path, PDF
+  evidence and approval in `corrections.json`. Exclude that source record before grouping.
+  Keep the paper, its original extraction and the exclusion evidence so the decision can
+  be verified after the build.
 - `correct` fixes only extraction that disagrees with the fixed PDF when the PDF shows the
   right content (wrong column, wrong digits, another star's coordinates, alias typos). A value
   the paper actually reports, a definition mismatch, an inconsistent paper or a conflict with
   another paper is recorded as reported. Without support in the PDF a value may be withdrawn,
   never invented.
+- For a disputed published position, set `allow_coordinate_matching` to `false` on the
+  RA or Dec edit. Keep the reported value. Both association and SIMBAD skip the position
+  of that source record. Identifiers remain eligible for matching.
 - Display names use the label used by the most papers; a local HVS or HiVel number with a
   unique identifier (SDSS/J coordinate name, Gaia ID) is overridden by a `name` decision and
   kept as an alias. Duplicate display names need a `separate` decision.
