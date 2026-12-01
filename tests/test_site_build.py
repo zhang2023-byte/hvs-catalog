@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 import zipfile
 
@@ -54,6 +55,8 @@ def test_portable_reproducible_downloads_and_about(tmp_path):
         )
     site = tmp_path / "one"
     files = snapshot(site)
+    script_version = hashlib.sha256(files["app.js"]).hexdigest()
+    assert f'src="app.js?v={script_version}"'.encode() in files["index.html"]
     assert files == snapshot(tmp_path / "two")
     assert snapshot(catalog) == original
     assert set(files) == {

@@ -1,12 +1,14 @@
 """Build a portable static site from a verified Released Catalog."""
 
 import csv
+import hashlib
 import json
 import shutil
 import zipfile
 from datetime import UTC, datetime
 from importlib.resources import files
 from pathlib import Path
+from string import Template
 from urllib.parse import urlsplit
 
 from hvs_catalog.catalog import verify_catalog
@@ -113,10 +115,15 @@ def build_site(
         (output / "views").mkdir()
         _write_json(output / "index.json", index)
         _write_json(output / "about.json", about)
-        for name in ("index.html", "style.css", "app.js"):
-            (output / name).write_bytes(
-                files(__package__).joinpath("assets", name).read_bytes()
-            )
+        assets = files(__package__).joinpath("assets")
+        script = assets.joinpath("app.js").read_bytes()
+        (output / "app.js").write_bytes(script)
+        (output / "style.css").write_bytes(assets.joinpath("style.css").read_bytes())
+        template = Template(assets.joinpath("index.html").read_text(encoding="utf-8"))
+        (output / "index.html").write_text(
+            template.substitute(app_version=hashlib.sha256(script).hexdigest()),
+            encoding="utf-8",
+        )
         with zipfile.ZipFile(downloads / "catalog.zip", "w") as archive:
             for path in sorted(
                 catalog.rglob("*"), key=lambda p: p.relative_to(catalog).as_posix()
