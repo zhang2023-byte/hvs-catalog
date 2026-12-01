@@ -18,7 +18,7 @@
           "evidence": [
             {
               "location": "T:p1-b7",
-              "quote": "The velocity of this star, SDSS J090745.0+024507 (hereafter called “the hyper-velocity star”, or HVS), is more than twice the escape speed from the Galaxy at the star’s present location."
+              "quote": "The velocity of this star, SDSS\nJ090745.0+024507 (hereafter called “the hyper-velocity\nstar”, or HVS), is more than twice the escape speed\nfrom the Galaxy at the star’s present location."
             }
           ]
         },
@@ -26,8 +26,12 @@
           "value": "HVS",
           "evidence": [
             {
+              "location": "T:p1-b4",
+              "quote": "the recently discovered hyper-velocity\nstar (HVS) SDSS J090745.0+024507"
+            },
+            {
               "location": "T:p1-b7",
-              "quote": "SDSS J090745.0+024507 (hereafter called “the hyper-velocity star”, or HVS)"
+              "quote": "star”, or HVS), is more than twice the escape speed"
             }
           ]
         }
@@ -36,44 +40,31 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b4",
-            "quote": "the recently discovered hyper-velocity star (HVS) SDSS J090745.0+024507"
+            "location": "T:p1-b7",
+            "quote": "Brown et al. (2005) have discov-\nered a star"
           },
           {
             "location": "T:p1-b7",
-            "quote": "The velocity of this star, SDSS J090745.0+024507 (hereafter called “the hyper-velocity star”, or HVS), is more than twice the escape speed from the Galaxy at the star’s present location."
+            "quote": "The velocity of this star, SDSS\nJ090745.0+024507 (hereafter called “the hyper-velocity\nstar”, or HVS), is more than twice the escape speed\nfrom the Galaxy at the star’s present location."
+          },
+          {
+            "location": "T:p7-b2",
+            "quote": "HVS stars like SDSS J090745.0+024507 that have al-\nready left the Galaxy."
           }
         ]
       },
       "quantities": [
-        {
-          "quantity": "radial_velocity",
-          "values": [
-            {
-              "value": "+853",
-              "error": "12",
-              "unit": "km/s",
-              "condition": "Heliocentric observed line-of-sight velocity at Galactic coordinates b = 31.3319°, l = 227.3353°.",
-              "evidence": [
-                {
-                  "location": "T:p1-b7",
-                  "quote": "heliocentric radial velocityv _ { \\mathrm { o b s } } =\n+ 8 5 3 \\pm 1 2km\\mathrm { s } ^ { - 1 }"
-                }
-              ]
-            }
-          ]
-        },
         {
           "quantity": "distance",
           "values": [
             {
               "value": "70",
               "unit": "kpc",
-              "condition": "Approximate heliocentric distance if the HVS is a main-sequence B9 star; also adopted as the fiducial model distance.",
+              "condition": "Approximate heliocentric distance if the HVS is a main-sequence B9 star; also adopted as the fiducial current distance in the model calculations.",
               "evidence": [
                 {
                   "location": "T:p1-b7",
-                  "quote": "its heliocentric distance is d ≈ 70 kpc;"
+                  "quote": "If it is a main sequence B9 star, its heliocentric distance is d ≈ 70 kpc; if it is a blue horizontal branch star, then d ≈ 40 kpc."
                 }
               ]
             },
@@ -84,7 +75,24 @@
               "evidence": [
                 {
                   "location": "T:p1-b7",
-                  "quote": "then d ≈ 40 kpc."
+                  "quote": "If it is a main sequence B9 star, its heliocentric distance is d ≈ 70 kpc; if it is a blue horizontal branch star, then d ≈ 40 kpc."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "radial_velocity",
+          "values": [
+            {
+              "value": "+853",
+              "error": "12",
+              "unit": "km/s",
+              "condition": "Observed heliocentric line-of-sight radial velocity.",
+              "evidence": [
+                {
+                  "location": "T:p1-b7",
+                  "quote": "the heliocentric radial velocityv _ { \\mathrm { o b s } } = + 8 5 3 \\pm 1 2km\\mathrm { s } ^ { - 1 }at the Galactic coordinatesb \\ = 31.3319<sup>◦</sup>, l = 227.3353<sup>◦</sup>"
                 }
               ]
             }
@@ -94,7 +102,7 @@
     }
   ],
   "notes": [
-    "SDSS J090745.0+024507: The paper-local shorthand “HVS” is recorded from T:p1-b7. The paper frames it as the recently discovered HVS from Brown et al. (T:p1-b4) whose velocity exceeds the Galactic escape speed (T:p1-b7), so it is treated as a follow-up. The “HVS2” in T:p5-b5 is explicitly hypothetical and is not included.",
-    "SDSS J090745.0+024507: T:p1-b7 also reports v_los = 848 km/s after correction for solar motion relative to the LSR; it is omitted because radial_velocity excludes LSR-relative velocities. T:p1-b7 gives Galactic coordinates and the SDSS designation but no explicit equatorial RA/Dec, so no ra/dec values are extracted."
+    "SDSS J090745.0+024507: categorized as follow_up because T:p1-b7 credits Brown et al. (2005) with its discovery and states that its velocity at the present location is more than twice the escape speed; T:p7-b2 also describes it as having already left the Galaxy. The hypothetical HVS2 described in T:p5-b5 and T:p5-b6 has no actual catalog identifier and is not included.",
+    "SDSS J090745.0+024507: The paper gives Galactic coordinates (l = 227.3353°, b = 31.3319°) at T:p1-b7 rather than equatorial RA/Dec, so no `ra` or `dec` values were extracted. The LSR-corrected line-of-sight velocity of 848 km/s at T:p1-b7 is omitted because the rules exclude LSR-relative radial velocities. The paper's proper-motion numbers are model predictions in Galactic coordinates, not measured equatorial proper motions, so they are not extracted. The distance is ambiguous between two approximate values depending on spectral classification."
   ]
 }

@@ -1,0 +1,178 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-3507697866498687232",
+  "display_name": "Gaia DR3 3507697866498687232",
+  "aliases": [],
+  "sources": {
+    "2402.10714v1": {
+      "title": "Hypervelocity star candidates from Gaia DR2 and DR3 proper motions and parallaxes",
+      "authors": [
+        "Ralf-Dieter Scholz"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2402.10714v1",
+      "records": [
+        "/stars/57"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR3 3507697866498687232",
+      "evidence": [
+        {
+          "location": "I:p19-b0"
+        }
+      ],
+      "source": "2402.10714v1"
+    },
+    {
+      "value": "object D",
+      "evidence": [
+        {
+          "location": "T:p6-b5",
+          "quote": "Object D"
+        }
+      ],
+      "source": "2402.10714v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "follow_up",
+      "evidence": [
+        {
+          "location": "T:p6-b5",
+          "quote": "included in the HVS search"
+        },
+        {
+          "location": "T:p19-b0",
+          "quote": "Basic DR3 data on 72 nearest extreme HVS candidates"
+        }
+      ],
+      "source": "2402.10714v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "parallax",
+      "values": [
+        {
+          "value": "0.603",
+          "unit": "mas",
+          "condition": "Gaia DR3 value from Table 2 (row 58); Table 2 lists RPlx = 3.16 but no separate parallax uncertainty.",
+          "evidence": [
+            {
+              "location": "I:p19-b0"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19, Gaia 3507697866498687232, parallax column. Table 2 is headed Basic DR3 data and specifies Gaia astrometric columns and RV.",
+          "standard": {
+            "unit": "mas",
+            "value": "0.603",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_ra",
+      "values": [
+        {
+          "value": "+64.57",
+          "error": "0.23",
+          "unit": "mas/yr",
+          "condition": "Gaia DR3 pmRA from Table 2 (row 58).",
+          "evidence": [
+            {
+              "location": "I:p19-b0"
+            }
+          ],
+          "source": "2402.10714v1",
+          "correction": {
+            "decision": "r004-2402.10714v1-stars-57-quantities-1-values-0",
+            "evidence": [
+              {
+                "page": 19,
+                "location": "Table 2, row 58, proper_motion_ra",
+                "quote": "58 3507697866498687232 18.264 16 0.603 3.16 +64.57±0.23 +52.35±0.14 1.64 0.500 1.91 0.329 0.0247 1.07 7.17 0.23 ... 653±207 865"
+              }
+            ]
+          },
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19. Table 2, p. 19, gives the directly used Gaia DR3 astrometry for the corresponding numbered row.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "64.57",
+            "error": "0.23",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_dec",
+      "values": [
+        {
+          "value": "+52.35",
+          "error": "0.14",
+          "unit": "mas/yr",
+          "condition": "Gaia DR3 pmDE from Table 2 (row 58).",
+          "evidence": [
+            {
+              "location": "I:p19-b0"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19, Gaia 3507697866498687232, proper_motion_dec column. Table 2 is headed Basic DR3 data and specifies Gaia astrometric columns and RV.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "52.35",
+            "error": "0.14",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "radial_velocity",
+      "values": [
+        {
+          "value": "+50",
+          "unit": "km/s",
+          "condition": "Spectroscopic RV from El-Badry et al. (2023), described in the paper as only about +50 km/s; the DR3 Table 2 entry has no RV.",
+          "evidence": [
+            {
+              "location": "T:p6-b5",
+              "quote": "Object D (= Gaia DR3 3507697866498687232) was included in the HVS search of El-Badry et al. (2023) targeting DR3 sources with low-accurate parallaxes and spectroscopically classified as another ”LP 40-365 star” with an RV of only about +50 km/s."
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "cited",
+          "attribution_reason": "Fixed PDF p. 6. PDF p. 7 discusses the spectroscopic velocities from El-Badry et al. (2023).",
+          "standard": {
+            "unit": "km/s",
+            "value": "50",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "last_queried_at": "2026-12-01T04:29:05.832542+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr3-3507697866498687232_provenance.json",
+    "sha256": "a9438a9b9283605de78134f0192d968b5c171bfc74107a1e1c2a41f85e6c3612"
+  },
+  "warnings": [
+    "2402.10714v1#/stars/57/identifiers/1/evidence/0: quote audit unknown at T:p6-b5; check the paper evidence.",
+    "2402.10714v1#/stars/57/quantities/3/values/0/evidence/0: quote audit unknown at T:p6-b5; check the paper evidence."
+  ]
+}

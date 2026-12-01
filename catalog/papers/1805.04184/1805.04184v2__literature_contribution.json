@@ -17,10 +17,8 @@
           "value": "HVS1",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS1"
             }
           ]
         }
@@ -29,16 +27,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -49,11 +43,11 @@
             {
               "value": "9:07:45.0",
               "unit": "hourangle",
-              "condition": "J2000 coordinates listed in Table 1",
+              "condition": "J2000, sexagesimal hours",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS1</td><td>9:07:45.0</td><td>2:45:07</td>"
+                  "quote": "<tr><td>HVS1</td><td>9:07:45.0</td><td>2:45:07</td><td>19.79</td><td>-1.012 ± 1.321, -0.269 ± 0.879</td><td>0.080 ± 0.261, -0.117 ± 0.221</td><td>···</td></tr>"
                 }
               ]
             }
@@ -65,11 +59,27 @@
             {
               "value": "2:45:07",
               "unit": "deg",
-              "condition": "J2000 coordinates listed in Table 1",
+              "condition": "J2000, sexagesimal degrees",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS1</td><td>9:07:45.0</td><td>2:45:07</td>"
+                  "quote": "<tr><td>HVS1</td><td>9:07:45.0</td><td>2:45:07</td><td>19.79</td><td>-1.012 ± 1.321, -0.269 ± 0.879</td><td>0.080 ± 0.261, -0.117 ± 0.221</td><td>···</td></tr>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "100",
+              "unit": "kpc",
+              "condition": "approximate current distance cited in the introduction for HVS1",
+              "evidence": [
+                {
+                  "location": "T:p1-b11",
+                  "quote": "moves with a Galactic rest frame velocity >670 km\\mathrm { s } ^ { - 1 }, about twice Galactic escape velocity at its current distance of 100 kpc"
                 }
               ]
             }
@@ -82,11 +92,15 @@
               "value": "-1.012",
               "error": "1.321",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 value from Table 1",
+              "condition": "Gaia Data Release 2, proper motion value appropriate for adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS1</td><td>9:07:45.0</td><td>2:45:07</td><td>19.79</td><td>-1.012 ± 1.321, -0.269 ± 0.879</td>"
+                  "quote": "<tr><td>HVS1</td><td>9:07:45.0</td><td>2:45:07</td><td>19.79</td><td>-1.012 ± 1.321, -0.269 ± 0.879</td><td>0.080 ± 0.261, -0.117 ± 0.221</td><td>···</td></tr>"
+                },
+                {
+                  "location": "T:p3-b2",
+                  "quote": "Tables 1 lists the Gaia proper motion values appropriate for our adopted distances."
                 }
               ]
             },
@@ -94,15 +108,15 @@
               "value": "0.080",
               "error": "0.261",
               "unit": "mas/yr",
-              "condition": "HST measurement (Table 1), adopted by the authors as the proper motion for HVS1 (g > 19, sigma_Gaia > 2 sigma_HST)",
+              "condition": "HST proper motion adopted for HVS1 (g > 19 and sigma_Gaia > 2 sigma_HST)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "0.080 ± 0.261, -0.117 ± 0.221"
+                  "quote": "<tr><td>HVS1</td><td>9:07:45.0</td><td>2:45:07</td><td>19.79</td><td>-1.012 ± 1.321, -0.269 ± 0.879</td><td>0.080 ± 0.261, -0.117 ± 0.221</td><td>···</td></tr>"
                 },
                 {
                   "location": "T:p4-b4",
-                  "quote": "We adopt the HST proper motions for the four g > 1 9 stars with σ_HST > 2 σ_Gaia (HVS1, HVS10, HVS12, HVS13)."
+                  "quote": "We adopt the HST proper motions for the fourg > 1 9stars with\\sigma _ { G a i a } > 2 \\sigma _ { H S T }(HVS1, HVS10, HVS12, HVS13)."
                 }
               ]
             }
@@ -115,11 +129,15 @@
               "value": "-0.269",
               "error": "0.879",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 value from Table 1",
+              "condition": "Gaia Data Release 2, proper motion value appropriate for adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS1</td><td>9:07:45.0</td><td>2:45:07</td><td>19.79</td><td>-1.012 ± 1.321, -0.269 ± 0.879</td>"
+                  "quote": "<tr><td>HVS1</td><td>9:07:45.0</td><td>2:45:07</td><td>19.79</td><td>-1.012 ± 1.321, -0.269 ± 0.879</td><td>0.080 ± 0.261, -0.117 ± 0.221</td><td>···</td></tr>"
+                },
+                {
+                  "location": "T:p3-b2",
+                  "quote": "Tables 1 lists the Gaia proper motion values appropriate for our adopted distances."
                 }
               ]
             },
@@ -127,31 +145,15 @@
               "value": "-0.117",
               "error": "0.221",
               "unit": "mas/yr",
-              "condition": "HST measurement (Table 1), adopted by the authors as the proper motion for HVS1 (g > 19, sigma_Gaia > 2 sigma_HST)",
+              "condition": "HST proper motion adopted for HVS1 (g > 19 and sigma_Gaia > 2 sigma_HST)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "0.080 ± 0.261, -0.117 ± 0.221"
+                  "quote": "<tr><td>HVS1</td><td>9:07:45.0</td><td>2:45:07</td><td>19.79</td><td>-1.012 ± 1.321, -0.269 ± 0.879</td><td>0.080 ± 0.261, -0.117 ± 0.221</td><td>···</td></tr>"
                 },
                 {
                   "location": "T:p4-b4",
-                  "quote": "We adopt the HST proper motions for the four g > 1 9 stars with σ_HST > 2 σ_Gaia (HVS1, HVS10, HVS12, HVS13)."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "distance",
-          "values": [
-            {
-              "value": "100",
-              "unit": "kpc",
-              "condition": "current heliocentric distance quoted for HVS1 from its discovery (Brown et al. 2005); no uncertainty given",
-              "evidence": [
-                {
-                  "location": "T:p1-b11",
-                  "quote": "This 3M _ { \\odot }main se- quence B star moves with a Galactic rest frame velocity >670 km\\mathrm { s } ^ { - 1 }, about twice Galactic escape velocity at its current distance of 100 kpc."
+                  "quote": "We adopt the HST proper motions for the fourg > 1 9stars with\\sigma _ { G a i a } > 2 \\sigma _ { H S T }(HVS1, HVS10, HVS12, HVS13)."
                 }
               ]
             }
@@ -168,7 +170,7 @@
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS1</td><td>669.8 ± 6.6</td><td>106.9 ± 15.3</td>"
+                  "quote": "<tr><td>HVS1</td><td>669.8 ± 6.6</td><td>106.9 ± 15.3</td><td>421</td><td>0.41959</td><td>0.13256</td></tr>"
                 }
               ]
             }
@@ -181,11 +183,11 @@
               "lower_bound": "670",
               "lower_inclusive": false,
               "unit": "km/s",
-              "condition": "total Galactic rest-frame velocity quoted from the HVS1 discovery (Brown et al. 2005); strict lower limit",
+              "condition": "reported Galactic rest frame velocity for HVS1, given as a lower limit",
               "evidence": [
                 {
                   "location": "T:p1-b11",
-                  "quote": "This 3M _ { \\odot }main se- quence B star moves with a Galactic rest frame velocity >670 km\\mathrm { s } ^ { - 1 }, about twice Galactic escape velocity at its current distance of 100 kpc."
+                  "quote": "moves with a Galactic rest frame velocity >670 km\\mathrm { s } ^ { - 1 }, about twice Galactic escape velocity at its current distance of 100 kpc"
                 }
               ]
             }
@@ -199,10 +201,8 @@
           "value": "HVS4",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS4"
             }
           ]
         }
@@ -211,16 +211,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -231,11 +227,14 @@
             {
               "value": "9:13:01.0",
               "unit": "hourangle",
-              "condition": "Equatorial right ascension (J2000) from Table 1.",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td>"
+                  "quote": "<tr><td>HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td></tr>"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -247,11 +246,14 @@
             {
               "value": "30:51:20",
               "unit": "deg",
-              "condition": "Equatorial declination (J2000) from Table 1.",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td>"
+                  "quote": "<tr><td>HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td></tr>"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -264,11 +266,14 @@
               "value": "-0.308",
               "error": "0.647",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 proper motion in right ascension (μα), Table 1.",
+              "condition": "Gaia Data Release 2; value listed as appropriate for the adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td>"
+                  "quote": "<tr><td>HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td></tr>"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             },
@@ -276,11 +281,14 @@
               "value": "-0.230",
               "error": "0.362",
               "unit": "mas/yr",
-              "condition": "HST proper motion in right ascension (μα), Table 1.",
+              "condition": "HST; measured relative to background galaxies",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td>"
+                  "quote": "<tr><td>HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td></tr>"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             },
@@ -288,11 +296,14 @@
               "value": "-1.378",
               "error": "2.128",
               "unit": "mas/yr",
-              "condition": "GPS1 proper motion in right ascension (μα), Table 1; the paper reports but does not use GPS1 values in its analysis.",
+              "condition": "GPS1 (Gaia-PanStarrs1-SDSS); not adopted because errors are much larger than Gaia",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td>"
+                  "quote": "<tr><td>HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td></tr>"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -305,11 +316,14 @@
               "value": "-1.055",
               "error": "0.481",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 proper motion in declination (μδ), Table 1.",
+              "condition": "Gaia Data Release 2; value listed as appropriate for the adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td>"
+                  "quote": "<tr><td>HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td></tr>"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             },
@@ -317,11 +331,14 @@
               "value": "-0.422",
               "error": "0.358",
               "unit": "mas/yr",
-              "condition": "HST proper motion in declination (μδ), Table 1.",
+              "condition": "HST; measured relative to background galaxies",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td>"
+                  "quote": "<tr><td>HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td></tr>"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             },
@@ -329,11 +346,14 @@
               "value": "2.240",
               "error": "1.651",
               "unit": "mas/yr",
-              "condition": "GPS1 proper motion in declination (μδ), Table 1; the paper reports but does not use GPS1 values in its analysis.",
+              "condition": "GPS1 (Gaia-PanStarrs1-SDSS); not adopted because errors are much larger than Gaia",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td>"
+                  "quote": "<tr><td>HVS4</td><td>9:13:01.0</td><td>30:51:20</td><td>18.40</td><td>-0.308 ± 0.647, -1.055 ± 0.481</td><td>-0.230 ± 0.362, -0.422 ± 0.358</td><td>-1.378 ± 2.128, 2.240 ± 1.651</td></tr>"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -346,11 +366,18 @@
               "value": "69.7",
               "error": "10.5",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2.",
+              "condition": "Galactocentric radial distance R from Table 2 and Figure 3",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS4</td><td>551.7 ± 7.3</td><td>69.7 ± 10.5</td><td>233</td><td>0.80644</td><td>0.02091</td>"
+                  "quote": "<tr><td>HVS4</td><td>551.7 ± 7.3</td><td>69.7 ± 10.5</td><td>233</td><td>0.80644</td><td>0.02091</td></tr>"
+                },
+                {
+                  "location": "I:p10-b0"
+                },
+                {
+                  "location": "T:p7-b2",
+                  "quote": "Figure 3 plotsv _ { r f }\nversus Galactic radial distance R."
                 }
               ]
             }
@@ -364,10 +391,8 @@
           "value": "HVS5",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS5"
             }
           ]
         }
@@ -376,16 +401,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -396,7 +417,7 @@
             {
               "value": "9:17:59.5",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000; HVS Survey target HVS5",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -412,7 +433,7 @@
             {
               "value": "67:22:38",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000; HVS Survey target HVS5",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -429,7 +450,7 @@
               "value": "0.017",
               "error": "0.176",
               "unit": "mas/yr",
-              "condition": "Gaia DR2; adopted for HVS5, one of the bright g<18 stars with σ_HST > 2σ_Gaia",
+              "condition": "Gaia Data Release 2; adopted for the trajectory calculation for this g=17.93<18 star because σ_HST > 2σ_Gaia",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -437,7 +458,7 @@
                 },
                 {
                   "location": "T:p4-b4",
-                  "quote": "We adopt Gaia proper motions for the seven bright"
+                  "quote": "We adopt Gaia proper motions for the seven bright g < 18 stars with σ_HST > 2σ_Gaia."
                 }
               ]
             },
@@ -445,7 +466,7 @@
               "value": "0.554",
               "error": "0.615",
               "unit": "mas/yr",
-              "condition": "HST (Brown et al. 2015), background-galaxy reference frame; comparison value, not adopted for HVS5",
+              "condition": "HST proper motion measured relative to background galaxies; listed for comparison, not adopted for HVS5",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -453,7 +474,7 @@
                 },
                 {
                   "location": "T:p3-b5",
-                  "quote": "HST proper motions were measured relative to back-"
+                  "quote": "The HST proper motions were measured relative to background galaxies."
                 }
               ]
             },
@@ -461,7 +482,7 @@
               "value": "-1.265",
               "error": "2.248",
               "unit": "mas/yr",
-              "condition": "GPS1 (Tian et al. 2017); comparison value, not adopted",
+              "condition": "GPS1 (Gaia-PanStarrs1-SDSS) proper motion; listed for comparison, not used",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -469,7 +490,7 @@
                 },
                 {
                   "location": "T:p4-b8",
-                  "quote": "Thus we do not use GPS1"
+                  "quote": "Despite the longer time baseline of ground-based observations, σ_GPS1 ≃ 5σ_Gaia. Thus we do not use GPS1 values here."
                 }
               ]
             }
@@ -482,7 +503,7 @@
               "value": "-1.164",
               "error": "0.268",
               "unit": "mas/yr",
-              "condition": "Gaia DR2; adopted for HVS5, one of the bright g<18 stars with σ_HST > 2σ_Gaia",
+              "condition": "Gaia Data Release 2; adopted for the trajectory calculation for this g=17.93<18 star because σ_HST > 2σ_Gaia",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -490,7 +511,7 @@
                 },
                 {
                   "location": "T:p4-b4",
-                  "quote": "We adopt Gaia proper motions for the seven bright"
+                  "quote": "We adopt Gaia proper motions for the seven bright g < 18 stars with σ_HST > 2σ_Gaia."
                 }
               ]
             },
@@ -498,7 +519,7 @@
               "value": "-0.438",
               "error": "0.589",
               "unit": "mas/yr",
-              "condition": "HST (Brown et al. 2015), background-galaxy reference frame; comparison value, not adopted for HVS5",
+              "condition": "HST proper motion measured relative to background galaxies; listed for comparison, not adopted for HVS5",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -506,7 +527,7 @@
                 },
                 {
                   "location": "T:p3-b5",
-                  "quote": "HST proper motions were measured relative to back-"
+                  "quote": "The HST proper motions were measured relative to background galaxies."
                 }
               ]
             },
@@ -514,7 +535,7 @@
               "value": "3.747",
               "error": "1.837",
               "unit": "mas/yr",
-              "condition": "GPS1 (Tian et al. 2017); comparison value, not adopted",
+              "condition": "GPS1 (Gaia-PanStarrs1-SDSS) proper motion; listed for comparison, not used",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -522,7 +543,7 @@
                 },
                 {
                   "location": "T:p4-b8",
-                  "quote": "Thus we do not use GPS1"
+                  "quote": "Despite the longer time baseline of ground-based observations, σ_GPS1 ≃ 5σ_Gaia. Thus we do not use GPS1 values here."
                 }
               ]
             }
@@ -535,11 +556,15 @@
               "value": "49.8",
               "error": "5.8",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2",
+              "condition": "Galactocentric radial distance R, interpreted as the three-dimensional distance to the Galactic center, from Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
                   "quote": "<tr><td>HVS5</td><td>644.0 ± 7.5</td><td>49.8 ± 5.8</td><td>277</td><td>0.02566</td><td>0.00234</td></tr>"
+                },
+                {
+                  "location": "T:p7-b6",
+                  "quote": "Distribution of v_rf versus Galactocentric radial distance R for the 39 velocity outliers with Gaia measurements."
                 }
               ]
             }
@@ -553,10 +578,8 @@
           "value": "HVS6",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS6"
             }
           ]
         }
@@ -565,16 +588,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -585,11 +604,11 @@
             {
               "value": "11:05:57.5",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS6 11:05:57.5 9:34:39 19.06 -0.367 ± 0.664, -0.694 ± 0.507 0.051 ± 0.568, 0.307 ± 0.967 2.791 ± 1.773, 2.488 ± 2.369"
+                  "quote": "<tr><td>HVS6</td><td>11:05:57.5</td><td>9:34:39</td><td>19.06</td><td>-0.367 ± 0.664, -0.694 ± 0.507</td><td>0.051 ± 0.568, 0.307 ± 0.967</td><td>2.791 ± 1.773, 2.488 ± 2.369</td></tr>"
                 }
               ]
             }
@@ -601,11 +620,11 @@
             {
               "value": "9:34:39",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS6 11:05:57.5 9:34:39 19.06 -0.367 ± 0.664, -0.694 ± 0.507 0.051 ± 0.568, 0.307 ± 0.967 2.791 ± 1.773, 2.488 ± 2.369"
+                  "quote": "<tr><td>HVS6</td><td>11:05:57.5</td><td>9:34:39</td><td>19.06</td><td>-0.367 ± 0.664, -0.694 ± 0.507</td><td>0.051 ± 0.568, 0.307 ± 0.967</td><td>2.791 ± 1.773, 2.488 ± 2.369</td></tr>"
                 }
               ]
             }
@@ -618,11 +637,11 @@
               "value": "-0.367",
               "error": "0.664",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2",
+              "condition": "Gaia DR2 value listed in Table 1; appropriate for adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS6 11:05:57.5 9:34:39 19.06 -0.367 ± 0.664, -0.694 ± 0.507 0.051 ± 0.568, 0.307 ± 0.967 2.791 ± 1.773, 2.488 ± 2.369"
+                  "quote": "<tr><td>HVS6</td><td>11:05:57.5</td><td>9:34:39</td><td>19.06</td><td>-0.367 ± 0.664, -0.694 ± 0.507</td><td>0.051 ± 0.568, 0.307 ± 0.967</td><td>2.791 ± 1.773, 2.488 ± 2.369</td></tr>"
                 }
               ]
             },
@@ -630,11 +649,11 @@
               "value": "0.051",
               "error": "0.568",
               "unit": "mas/yr",
-              "condition": "HST (Brown et al. 2015)",
+              "condition": "HST value from Brown et al. (2015), relative to background galaxies, listed in Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS6 11:05:57.5 9:34:39 19.06 -0.367 ± 0.664, -0.694 ± 0.507 0.051 ± 0.568, 0.307 ± 0.967 2.791 ± 1.773, 2.488 ± 2.369"
+                  "quote": "<tr><td>HVS6</td><td>11:05:57.5</td><td>9:34:39</td><td>19.06</td><td>-0.367 ± 0.664, -0.694 ± 0.507</td><td>0.051 ± 0.568, 0.307 ± 0.967</td><td>2.791 ± 1.773, 2.488 ± 2.369</td></tr>"
                 }
               ]
             },
@@ -642,11 +661,11 @@
               "value": "2.791",
               "error": "1.773",
               "unit": "mas/yr",
-              "condition": "GPS1 (Tian et al. 2017)",
+              "condition": "GPS1 catalog value listed in Table 1; not used in adopted analysis",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS6 11:05:57.5 9:34:39 19.06 -0.367 ± 0.664, -0.694 ± 0.507 0.051 ± 0.568, 0.307 ± 0.967 2.791 ± 1.773, 2.488 ± 2.369"
+                  "quote": "<tr><td>HVS6</td><td>11:05:57.5</td><td>9:34:39</td><td>19.06</td><td>-0.367 ± 0.664, -0.694 ± 0.507</td><td>0.051 ± 0.568, 0.307 ± 0.967</td><td>2.791 ± 1.773, 2.488 ± 2.369</td></tr>"
                 }
               ]
             }
@@ -659,11 +678,11 @@
               "value": "-0.694",
               "error": "0.507",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2",
+              "condition": "Gaia DR2 value listed in Table 1; appropriate for adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS6 11:05:57.5 9:34:39 19.06 -0.367 ± 0.664, -0.694 ± 0.507 0.051 ± 0.568, 0.307 ± 0.967 2.791 ± 1.773, 2.488 ± 2.369"
+                  "quote": "<tr><td>HVS6</td><td>11:05:57.5</td><td>9:34:39</td><td>19.06</td><td>-0.367 ± 0.664, -0.694 ± 0.507</td><td>0.051 ± 0.568, 0.307 ± 0.967</td><td>2.791 ± 1.773, 2.488 ± 2.369</td></tr>"
                 }
               ]
             },
@@ -671,11 +690,11 @@
               "value": "0.307",
               "error": "0.967",
               "unit": "mas/yr",
-              "condition": "HST (Brown et al. 2015)",
+              "condition": "HST value from Brown et al. (2015), relative to background galaxies, listed in Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS6 11:05:57.5 9:34:39 19.06 -0.367 ± 0.664, -0.694 ± 0.507 0.051 ± 0.568, 0.307 ± 0.967 2.791 ± 1.773, 2.488 ± 2.369"
+                  "quote": "<tr><td>HVS6</td><td>11:05:57.5</td><td>9:34:39</td><td>19.06</td><td>-0.367 ± 0.664, -0.694 ± 0.507</td><td>0.051 ± 0.568, 0.307 ± 0.967</td><td>2.791 ± 1.773, 2.488 ± 2.369</td></tr>"
                 }
               ]
             },
@@ -683,11 +702,11 @@
               "value": "2.488",
               "error": "2.369",
               "unit": "mas/yr",
-              "condition": "GPS1 (Tian et al. 2017)",
+              "condition": "GPS1 catalog value listed in Table 1; not used in adopted analysis",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS6 11:05:57.5 9:34:39 19.06 -0.367 ± 0.664, -0.694 ± 0.507 0.051 ± 0.568, 0.307 ± 0.967 2.791 ± 1.773, 2.488 ± 2.369"
+                  "quote": "<tr><td>HVS6</td><td>11:05:57.5</td><td>9:34:39</td><td>19.06</td><td>-0.367 ± 0.664, -0.694 ± 0.507</td><td>0.051 ± 0.568, 0.307 ± 0.967</td><td>2.791 ± 1.773, 2.488 ± 2.369</td></tr>"
                 }
               ]
             }
@@ -700,11 +719,11 @@
               "value": "57.7",
               "error": "7.2",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2, derived in the adopted Kenyon et al. (2014) potential",
+              "condition": "Galactocentric radial distance R in the adopted Kenyon et al. (2014) potential; Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS6 501.1 ± 6.3 57.7 ± 7.2 155 0.60588 0.08691"
+                  "quote": "<tr><td>HVS6</td><td>501.1 ± 6.3</td><td>57.7 ± 7.2</td><td>155</td><td>0.60588</td><td>0.08691</td></tr>"
                 }
               ]
             }
@@ -718,10 +737,8 @@
           "value": "HVS7",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS7"
             }
           ]
         }
@@ -730,20 +747,16 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           },
           {
             "location": "T:p8-b5",
-            "quote": "Interestingly, the two unbound disk runaways are\nspectroscopically unusual. HVS7 and HVS17 are both\nchemically peculiar B stars (Przybilla et al. 2008c;\nBrown et al. 2013)."
+            "quote": "the two unbound disk runaways are spectroscopically unusual. HVS7 and HVS17 are both chemically peculiar B stars"
           }
         ]
       },
@@ -754,14 +767,11 @@
             {
               "value": "11:33:12.1",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS7</td><td>11:33:12.1</td><td>1:08:25</td><td>17.75</td><td>-0.701 ± 0.373, 0.412 ± 0.253</td><td>0.996 ± 0.961, -0.549 ± 1.158</td><td>-4.776 ± 1.377, 0.717 ± 1.440</td></tr>"
-                },
-                {
-                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -773,14 +783,11 @@
             {
               "value": "1:08:25",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS7</td><td>11:33:12.1</td><td>1:08:25</td><td>17.75</td><td>-0.701 ± 0.373, 0.412 ± 0.253</td><td>0.996 ± 0.961, -0.549 ± 1.158</td><td>-4.776 ± 1.377, 0.717 ± 1.440</td></tr>"
-                },
-                {
-                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -793,18 +800,11 @@
               "value": "-0.701",
               "error": "0.373",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2; adopted by the paper for HVS7",
+              "condition": "Gaia DR2",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS7</td><td>11:33:12.1</td><td>1:08:25</td><td>17.75</td><td>-0.701 ± 0.373, 0.412 ± 0.253</td><td>0.996 ± 0.961, -0.549 ± 1.158</td><td>-4.776 ± 1.377, 0.717 ± 1.440</td></tr>"
-                },
-                {
-                  "location": "T:p4-b4",
-                  "quote": "We adopt Gaia proper motions for the seven bright"
-                },
-                {
-                  "location": "I:p3-b0"
                 }
               ]
             },
@@ -812,14 +812,15 @@
               "value": "0.996",
               "error": "0.961",
               "unit": "mas/yr",
-              "condition": "HST measurement (Brown et al. 2015); listed for comparison, not adopted for HVS7",
+              "condition": "HST published measurement; paper later adds ±0.5 mas/yr in quadrature to HVS7's HST errors",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS7</td><td>11:33:12.1</td><td>1:08:25</td><td>17.75</td><td>-0.701 ± 0.373, 0.412 ± 0.253</td><td>0.996 ± 0.961, -0.549 ± 1.158</td><td>-4.776 ± 1.377, 0.717 ± 1.440</td></tr>"
                 },
                 {
-                  "location": "I:p3-b0"
+                  "location": "T:p3-b7",
+                  "quote": "We add ±0.5 mas\\mathrm { y r } ^ { - 1 }in quadrature to the published HST error for those objects (B434, B485, B711, B711, HVS7, HVS8)."
                 }
               ]
             },
@@ -827,14 +828,11 @@
               "value": "-4.776",
               "error": "1.377",
               "unit": "mas/yr",
-              "condition": "GPS1 measurement (Tian et al. 2017); listed but not used",
+              "condition": "GPS1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS7</td><td>11:33:12.1</td><td>1:08:25</td><td>17.75</td><td>-0.701 ± 0.373, 0.412 ± 0.253</td><td>0.996 ± 0.961, -0.549 ± 1.158</td><td>-4.776 ± 1.377, 0.717 ± 1.440</td></tr>"
-                },
-                {
-                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -847,18 +845,11 @@
               "value": "0.412",
               "error": "0.253",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2; adopted by the paper for HVS7",
+              "condition": "Gaia DR2",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS7</td><td>11:33:12.1</td><td>1:08:25</td><td>17.75</td><td>-0.701 ± 0.373, 0.412 ± 0.253</td><td>0.996 ± 0.961, -0.549 ± 1.158</td><td>-4.776 ± 1.377, 0.717 ± 1.440</td></tr>"
-                },
-                {
-                  "location": "T:p4-b4",
-                  "quote": "We adopt Gaia proper motions for the seven bright"
-                },
-                {
-                  "location": "I:p3-b0"
                 }
               ]
             },
@@ -866,14 +857,15 @@
               "value": "-0.549",
               "error": "1.158",
               "unit": "mas/yr",
-              "condition": "HST measurement (Brown et al. 2015); listed for comparison, not adopted for HVS7",
+              "condition": "HST published measurement; paper later adds ±0.5 mas/yr in quadrature to HVS7's HST errors",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS7</td><td>11:33:12.1</td><td>1:08:25</td><td>17.75</td><td>-0.701 ± 0.373, 0.412 ± 0.253</td><td>0.996 ± 0.961, -0.549 ± 1.158</td><td>-4.776 ± 1.377, 0.717 ± 1.440</td></tr>"
                 },
                 {
-                  "location": "I:p3-b0"
+                  "location": "T:p3-b7",
+                  "quote": "We add ±0.5 mas\\mathrm { y r } ^ { - 1 }in quadrature to the published HST error for those objects (B434, B485, B711, B711, HVS7, HVS8)."
                 }
               ]
             },
@@ -881,14 +873,11 @@
               "value": "0.717",
               "error": "1.440",
               "unit": "mas/yr",
-              "condition": "GPS1 measurement (Tian et al. 2017); listed but not used",
+              "condition": "GPS1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS7</td><td>11:33:12.1</td><td>1:08:25</td><td>17.75</td><td>-0.701 ± 0.373, 0.412 ± 0.253</td><td>0.996 ± 0.961, -0.549 ± 1.158</td><td>-4.776 ± 1.377, 0.717 ± 1.440</td></tr>"
-                },
-                {
-                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -901,14 +890,11 @@
               "value": "53.2",
               "error": "6.5",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2",
+              "condition": "Galactic radial distance R",
               "evidence": [
                 {
                   "location": "T:p10-b0",
                   "quote": "<tr><td>HVS7</td><td>397.7 ± 6.8</td><td>53.2 ± 6.5</td><td>40</td><td>0.00100</td><td>0.11113</td></tr>"
-                },
-                {
-                  "location": "I:p10-b0"
                 }
               ]
             }
@@ -922,10 +908,8 @@
           "value": "HVS8",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS8"
             }
           ]
         }
@@ -934,16 +918,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -954,14 +934,11 @@
             {
               "value": "9:42:14.0",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000 celestial coordinates from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td></tr>"
                 }
               ]
             }
@@ -973,14 +950,11 @@
             {
               "value": "20:03:22",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000 celestial coordinates from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td></tr>"
                 }
               ]
             }
@@ -993,14 +967,15 @@
               "value": "-0.805",
               "error": "0.365",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2; east-west component mu_alpha; Table 1",
+              "condition": "Gaia DR2; adopted for HVS8 as one of the bright stars with sigma_HST > 2 sigma_Gaia",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td>"
+                  "quote": "<tr><td>HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td></tr>"
                 },
                 {
-                  "location": "I:p3-b0"
+                  "location": "T:p4-b4",
+                  "quote": "We adopt Gaia proper motions for the seven bright"
                 }
               ]
             },
@@ -1008,14 +983,11 @@
               "value": "-0.821",
               "error": "1.261",
               "unit": "mas/yr",
-              "condition": "HST; east-west component mu_alpha; Table 1",
+              "condition": "HST proper motion, measured relative to background galaxies; reported comparison, not adopted",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td></tr>"
                 }
               ]
             },
@@ -1023,14 +995,11 @@
               "value": "3.217",
               "error": "2.425",
               "unit": "mas/yr",
-              "condition": "GPS1 (Gaia-PanStarrs1-SDSS); east-west component mu_alpha; Table 1",
+              "condition": "GPS1 catalog proper motion; reported comparison, not adopted",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td></tr>"
                 }
               ]
             }
@@ -1043,14 +1012,15 @@
               "value": "-0.055",
               "error": "0.369",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2; north-south component mu_delta; Table 1",
+              "condition": "Gaia DR2; adopted for HVS8 as one of the bright stars with sigma_HST > 2 sigma_Gaia",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td>"
+                  "quote": "<tr><td>HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td></tr>"
                 },
                 {
-                  "location": "I:p3-b0"
+                  "location": "T:p4-b4",
+                  "quote": "We adopt Gaia proper motions for the seven bright"
                 }
               ]
             },
@@ -1058,14 +1028,11 @@
               "value": "-0.039",
               "error": "0.697",
               "unit": "mas/yr",
-              "condition": "HST; north-south component mu_delta; Table 1",
+              "condition": "HST proper motion, measured relative to background galaxies; reported comparison, not adopted",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td></tr>"
                 }
               ]
             },
@@ -1073,14 +1040,11 @@
               "value": "-0.251",
               "error": "2.582",
               "unit": "mas/yr",
-              "condition": "GPS1 (Gaia-PanStarrs1-SDSS); north-south component mu_delta; Table 1",
+              "condition": "GPS1 catalog proper motion; reported comparison, not adopted",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS8</td><td>9:42:14.0</td><td>20:03:22</td><td>18.05</td><td>-0.805 ± 0.365, -0.055 ± 0.369</td><td>-0.821 ± 1.261, -0.039 ± 0.697</td><td>3.217 ± 2.425, -0.251 ± 2.582</td></tr>"
                 }
               ]
             }
@@ -1093,14 +1057,11 @@
               "value": "58.3",
               "error": "10.8",
               "unit": "kpc",
-              "condition": "Present-day Galactocentric radial distance R from Table 2",
+              "condition": "Galactocentric radial distance R from Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS8</td><td>413.3 ± 2.6</td><td>58.3 ± 10.8</td><td>69</td><td>0.43309</td><td>0.52037</td>"
-                },
-                {
-                  "location": "I:p10-b0"
+                  "quote": "<tr><td>HVS8</td><td>413.3 ± 2.6</td><td>58.3 ± 10.8</td><td>69</td><td>0.43309</td><td>0.52037</td></tr>"
                 }
               ]
             }
@@ -1114,10 +1075,8 @@
           "value": "HVS9",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS9"
             }
           ]
         }
@@ -1126,16 +1085,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -1146,11 +1101,11 @@
             {
               "value": "10:21:37.1",
               "unit": "hourangle",
-              "condition": "J2000 position listed for HVS9 in Table 1",
+              "condition": "J2000 equatorial right ascension from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393"
+                  "quote": "<tr><td>HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393</td></tr>"
                 }
               ]
             }
@@ -1162,11 +1117,11 @@
             {
               "value": "-0:52:35",
               "unit": "deg",
-              "condition": "J2000 position listed for HVS9 in Table 1",
+              "condition": "J2000 equatorial declination from Table 1 (sexagesimal deg:arcmin:arcsec)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393"
+                  "quote": "<tr><td>HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393</td></tr>"
                 }
               ]
             }
@@ -1179,11 +1134,11 @@
               "value": "0.345",
               "error": "0.743",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in Table 1; east-west component μ_α",
+              "condition": "Gaia DR2 east-west proper motion from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393"
+                  "quote": "<tr><td>HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393</td></tr>"
                 }
               ]
             },
@@ -1191,11 +1146,11 @@
               "value": "-1.260",
               "error": "0.736",
               "unit": "mas/yr",
-              "condition": "HST proper motion in Table 1; east-west component μ_α; previous measurement",
+              "condition": "HST east-west proper motion from Table 1, measured relative to background galaxies",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393"
+                  "quote": "<tr><td>HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393</td></tr>"
                 }
               ]
             },
@@ -1203,11 +1158,11 @@
               "value": "0.212",
               "error": "1.427",
               "unit": "mas/yr",
-              "condition": "GPS1 proper motion in Table 1; east-west component μ_α; previous measurement",
+              "condition": "GPS1 east-west proper motion from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393"
+                  "quote": "<tr><td>HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393</td></tr>"
                 }
               ]
             }
@@ -1220,11 +1175,11 @@
               "value": "-0.117",
               "error": "0.747",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in Table 1; north-south component μ_δ",
+              "condition": "Gaia DR2 north-south proper motion from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393"
+                  "quote": "<tr><td>HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393</td></tr>"
                 }
               ]
             },
@@ -1232,11 +1187,11 @@
               "value": "-0.250",
               "error": "0.697",
               "unit": "mas/yr",
-              "condition": "HST proper motion in Table 1; north-south component μ_δ; previous measurement",
+              "condition": "HST north-south proper motion from Table 1, measured relative to background galaxies",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393"
+                  "quote": "<tr><td>HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393</td></tr>"
                 }
               ]
             },
@@ -1244,11 +1199,11 @@
               "value": "0.439",
               "error": "1.393",
               "unit": "mas/yr",
-              "condition": "GPS1 proper motion in Table 1; north-south component μ_δ; previous measurement",
+              "condition": "GPS1 north-south proper motion from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393"
+                  "quote": "<tr><td>HVS9</td><td>10:21:37.1</td><td>-0:52:35</td><td>18.84</td><td>0.345 ± 0.743, -0.117 ± 0.747</td><td>-1.260 ± 0.736, -0.250 ± 0.697</td><td>0.212 ± 1.427, 0.439 ± 1.393</td></tr>"
                 }
               ]
             }
@@ -1261,11 +1216,11 @@
               "value": "77.0",
               "error": "12.2",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R in Table 2 constraints on origin",
+              "condition": "R, Galactocentric radial distance in the adopted Kenyon et al. (2014) potential with the Sun at 8 kpc; Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS9</td><td>458.8 ± 6.1</td><td>77.0 ± 12.2</td><td>156</td><td>1.00000</td><td>0.59219"
+                  "quote": "<tr><td>HVS9</td><td>458.8 ± 6.1</td><td>77.0 ± 12.2</td><td>156</td><td>1.00000</td><td>0.59219</td></tr>"
                 }
               ]
             }
@@ -1279,10 +1234,8 @@
           "value": "HVS10",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS10"
             }
           ]
         }
@@ -1291,16 +1244,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -1311,7 +1260,7 @@
             {
               "value": "12:03:37.9",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension from Table 1",
+              "condition": "J2000; HVS10 in the HVS Survey sample",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -1327,7 +1276,7 @@
             {
               "value": "18:02:50",
               "unit": "deg",
-              "condition": "J2000 equatorial declination from Table 1",
+              "condition": "J2000; HVS10 in the HVS Survey sample",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -1344,7 +1293,7 @@
               "value": "-3.161",
               "error": "1.288",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 east-west proper-motion component (μα), as listed in Table 1 for the adopted distances; not adopted for HVS10",
+              "condition": "Gaia DR2; Table 1 value appropriate for the adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -1356,7 +1305,7 @@
               "value": "-1.075",
               "error": "0.362",
               "unit": "mas/yr",
-              "condition": "HST east-west proper-motion component (μα) relative to background galaxies; adopted for HVS10 because g > 19 and σ_Gaia > 2σ_HST",
+              "condition": "HST proper motion relative to background galaxies; adopted for HVS10 because g=19.30>19 and sigma_Gaia>2 sigma_HST",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -1372,7 +1321,7 @@
               "value": "3.292",
               "error": "2.459",
               "unit": "mas/yr",
-              "condition": "GPS1 east-west proper-motion component (μα); not used by the paper",
+              "condition": "GPS1; not adopted",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -1389,7 +1338,7 @@
               "value": "-1.149",
               "error": "0.494",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 north-south proper-motion component (μδ), as listed in Table 1 for the adopted distances; not adopted for HVS10",
+              "condition": "Gaia DR2; Table 1 value appropriate for the adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -1401,7 +1350,7 @@
               "value": "-0.583",
               "error": "0.419",
               "unit": "mas/yr",
-              "condition": "HST north-south proper-motion component (μδ) relative to background galaxies; adopted for HVS10 because g > 19 and σ_Gaia > 2σ_HST",
+              "condition": "HST proper motion relative to background galaxies; adopted for HVS10 because g=19.30>19 and sigma_Gaia>2 sigma_HST",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -1417,7 +1366,7 @@
               "value": "0.702",
               "error": "1.933",
               "unit": "mas/yr",
-              "condition": "GPS1 north-south proper-motion component (μδ); not used by the paper",
+              "condition": "GPS1; not adopted",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -1434,7 +1383,7 @@
               "value": "53.0",
               "error": "5.9",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2",
+              "condition": "Galactocentric radial distance R from the trajectory analysis in Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
@@ -1452,10 +1401,8 @@
           "value": "HVS12",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS12"
             }
           ]
         }
@@ -1464,16 +1411,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -1484,11 +1427,11 @@
             {
               "value": "10:50:09.6",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension (Table 1).",
+              "condition": "J2000 equatorial coordinates from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td><td>0.425 ± 1.377, 0.193 ± 0.993</td><td>-0.404 ± 0.364, 0.314 ± 0.337</td><td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                  "quote": "<tr><td>HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td>"
                 }
               ]
             }
@@ -1500,11 +1443,11 @@
             {
               "value": "3:15:51",
               "unit": "deg",
-              "condition": "J2000 equatorial declination (Table 1).",
+              "condition": "J2000 equatorial coordinates from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td><td>0.425 ± 1.377, 0.193 ± 0.993</td><td>-0.404 ± 0.364, 0.314 ± 0.337</td><td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                  "quote": "<tr><td>HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td>"
                 }
               ]
             }
@@ -1517,11 +1460,11 @@
               "value": "0.425",
               "error": "1.377",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 proper motion in right ascension (μα), Table 1.",
+              "condition": "Gaia DR2 measurement in Table 1; not the value adopted for HVS12",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td><td>0.425 ± 1.377, 0.193 ± 0.993</td><td>-0.404 ± 0.364, 0.314 ± 0.337</td><td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                  "quote": "<td>0.425 ± 1.377, 0.193 ± 0.993</td>"
                 }
               ]
             },
@@ -1529,15 +1472,15 @@
               "value": "-0.404",
               "error": "0.364",
               "unit": "mas/yr",
-              "condition": "HST proper motion in right ascension (μα), adopted for HVS12 because g=19.77 and σ_Gaia > 2σ_HST (Section 2.2.2).",
+              "condition": "HST measurement in Table 1; adopted by the paper for HVS12",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td><td>0.425 ± 1.377, 0.193 ± 0.993</td><td>-0.404 ± 0.364, 0.314 ± 0.337</td><td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                  "quote": "<td>-0.404 ± 0.364, 0.314 ± 0.337</td>"
                 },
                 {
                   "location": "T:p4-b4",
-                  "quote": "We adopt the HST proper motions for the fourg > 1 9stars with\\sigma _ { G a i a } > 2 \\sigma _ { H S T }(HVS1, HVS10, HVS12, HVS13)."
+                  "quote": "We adopt the HST proper motions for the four g > 19 stars with σ_HST > 2σ_Gaia (HVS1, HVS10, HVS12, HVS13)."
                 }
               ]
             },
@@ -1545,11 +1488,11 @@
               "value": "-3.040",
               "error": "2.368",
               "unit": "mas/yr",
-              "condition": "GPS1 proper motion in right ascension (μα), Table 1; not used in the analysis because σ_GPS1 ≃ 5σ_Gaia.",
+              "condition": "GPS1 measurement in Table 1; not used by the paper",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td><td>0.425 ± 1.377, 0.193 ± 0.993</td><td>-0.404 ± 0.364, 0.314 ± 0.337</td><td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                  "quote": "<td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
                 }
               ]
             }
@@ -1562,11 +1505,11 @@
               "value": "0.193",
               "error": "0.993",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 proper motion in declination (μδ), Table 1.",
+              "condition": "Gaia DR2 measurement in Table 1; not the value adopted for HVS12",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td><td>0.425 ± 1.377, 0.193 ± 0.993</td><td>-0.404 ± 0.364, 0.314 ± 0.337</td><td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                  "quote": "<td>0.425 ± 1.377, 0.193 ± 0.993</td>"
                 }
               ]
             },
@@ -1574,15 +1517,15 @@
               "value": "0.314",
               "error": "0.337",
               "unit": "mas/yr",
-              "condition": "HST proper motion in declination (μδ), adopted for HVS12 because g=19.77 and σ_Gaia > 2σ_HST (Section 2.2.2).",
+              "condition": "HST measurement in Table 1; adopted by the paper for HVS12",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td><td>0.425 ± 1.377, 0.193 ± 0.993</td><td>-0.404 ± 0.364, 0.314 ± 0.337</td><td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                  "quote": "<td>-0.404 ± 0.364, 0.314 ± 0.337</td>"
                 },
                 {
                   "location": "T:p4-b4",
-                  "quote": "We adopt the HST proper motions for the fourg > 1 9stars with\\sigma _ { G a i a } > 2 \\sigma _ { H S T }(HVS1, HVS10, HVS12, HVS13)."
+                  "quote": "We adopt the HST proper motions for the four g > 19 stars with σ_HST > 2σ_Gaia (HVS1, HVS10, HVS12, HVS13)."
                 }
               ]
             },
@@ -1590,11 +1533,28 @@
               "value": "-0.678",
               "error": "2.408",
               "unit": "mas/yr",
-              "condition": "GPS1 proper motion in declination (μδ), Table 1; not used in the analysis because σ_GPS1 ≃ 5σ_Gaia.",
+              "condition": "GPS1 measurement in Table 1; not used by the paper",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS12</td><td>10:50:09.6</td><td>3:15:51</td><td>19.77</td><td>0.425 ± 1.377, 0.193 ± 0.993</td><td>-0.404 ± 0.364, 0.314 ± 0.337</td><td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                  "quote": "<td>-3.040 ± 2.368, -0.678 ± 2.408</td>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "radial_velocity",
+          "values": [
+            {
+              "value": "417.4",
+              "error": "8.1",
+              "unit": "km/s",
+              "condition": "v_rf, heliocentric radial velocity transformed to the Galactic frame (Eq. 1), from Table 2",
+              "evidence": [
+                {
+                  "location": "T:p10-b0",
+                  "quote": "<tr><td>HVS12</td><td>417.4 ± 8.1</td><td>67.2 ± 8.7</td><td>94</td><td>0.06419</td><td>0.36458</td></tr>"
                 }
               ]
             }
@@ -1607,11 +1567,11 @@
               "value": "67.2",
               "error": "8.7",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R (Table 2).",
+              "condition": "Galactocentric radial distance R from Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS12</td><td>417.4 ± 8.1</td><td>67.2 ± 8.7</td><td>94</td><td>0.06419</td><td>0.36458</td>"
+                  "quote": "<tr><td>HVS12</td><td>417.4 ± 8.1</td><td>67.2 ± 8.7</td><td>94</td><td>0.06419</td><td>0.36458</td></tr>"
                 }
               ]
             }
@@ -1625,10 +1585,8 @@
           "value": "HVS13",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS13"
             }
           ]
         }
@@ -1637,16 +1595,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -1657,11 +1611,11 @@
             {
               "value": "10:52:48.3",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000 equatorial coordinates",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td>"
+                  "quote": "<tr><td>HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td><td>···</td></tr>"
                 }
               ]
             }
@@ -1673,11 +1627,11 @@
             {
               "value": "-0:01:34",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000 equatorial coordinates; sexagesimal degrees",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td>"
+                  "quote": "<tr><td>HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td><td>···</td></tr>"
                 }
               ]
             }
@@ -1690,11 +1644,11 @@
               "value": "-0.729",
               "error": "1.949",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in right ascension from Table 1",
+              "condition": "Gaia Data Release 2 proper motion",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td>"
+                  "quote": "<tr><td>HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td><td>···</td></tr>"
                 }
               ]
             },
@@ -1702,11 +1656,11 @@
               "value": "-0.898",
               "error": "0.385",
               "unit": "mas/yr",
-              "condition": "HST proper motion in right ascension; adopted for HVS13 trajectory analysis because g > 19 and sigma_Gaia > 2 sigma_HST",
+              "condition": "HST proper motion; adopted for HVS13 because g > 19 and σ_Gaia > 2σ_HST",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td>"
+                  "quote": "<tr><td>HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td><td>···</td></tr>"
                 },
                 {
                   "location": "T:p4-b4",
@@ -1723,11 +1677,11 @@
               "value": "0.047",
               "error": "1.345",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in declination from Table 1",
+              "condition": "Gaia Data Release 2 proper motion",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td>"
+                  "quote": "<tr><td>HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td><td>···</td></tr>"
                 }
               ]
             },
@@ -1735,11 +1689,11 @@
               "value": "0.456",
               "error": "0.439",
               "unit": "mas/yr",
-              "condition": "HST proper motion in declination; adopted for HVS13 trajectory analysis because g > 19 and sigma_Gaia > 2 sigma_HST",
+              "condition": "HST proper motion; adopted for HVS13 because g > 19 and σ_Gaia > 2σ_HST",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td>"
+                  "quote": "<tr><td>HVS13</td><td>10:52:48.3</td><td>-0:01:34</td><td>20.18</td><td>-0.729 ± 1.949, 0.047 ± 1.345</td><td>-0.898 ± 0.385, 0.456 ± 0.439</td><td>···</td></tr>"
                 },
                 {
                   "location": "T:p4-b4",
@@ -1756,11 +1710,15 @@
               "value": "107.3",
               "error": "19.6",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R reported in Table 2",
+              "condition": "Galactocentric radial distance R from Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS13</td><td>418.5 ± 10.8</td><td>107.3 ± 19.6</td><td>170</td><td>0.12816</td><td>0.84341</td>"
+                  "quote": "<tr><td>HVS13</td><td>418.5 ± 10.8</td><td>107.3 ± 19.6</td><td>170</td><td>0.12816</td><td>0.84341</td></tr>"
+                },
+                {
+                  "location": "T:p7-b2",
+                  "quote": "versus Galactic radial distance R"
                 }
               ]
             }
@@ -1775,7 +1733,7 @@
           "evidence": [
             {
               "location": "T:p2-b12",
-              "quote": "The three missing stars\n(HVS14, HVS23, and B149) have too few Gaia measure-\nments for a robust solution."
+              "quote": "The three missing stars (HVS14, HVS23, and B149) have too few Gaia measurements for a robust solution."
             }
           ]
         }
@@ -1784,20 +1742,16 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           },
           {
             "location": "T:p2-b12",
-            "quote": "The three missing stars\n(HVS14, HVS23, and B149) have too few Gaia measure-\nments for a robust solution."
+            "quote": "The three missing stars (HVS14, HVS23, and B149) have too few Gaia measurements for a robust solution."
           }
         ]
       },
@@ -1809,10 +1763,8 @@
           "value": "HVS15",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS15"
             }
           ]
         }
@@ -1821,16 +1773,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -1841,11 +1789,11 @@
             {
               "value": "11:33:41.1",
               "unit": "hourangle",
-              "condition": "J2000 position from Table 1",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td>"
+                  "quote": "<tr><td>HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td></tr>"
                 }
               ]
             }
@@ -1857,11 +1805,11 @@
             {
               "value": "-1:21:14",
               "unit": "deg",
-              "condition": "J2000 position from Table 1",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td>"
+                  "quote": "<tr><td>HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td></tr>"
                 }
               ]
             }
@@ -1874,11 +1822,11 @@
               "value": "-0.888",
               "error": "1.291",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion; HVS15 has no HST measurement, and Gaia is the adopted value",
+              "condition": "Gaia DR2; adopted for HVS15 (no HST measurement)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td>"
+                  "quote": "<tr><td>HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td></tr>"
                 }
               ]
             },
@@ -1886,11 +1834,11 @@
               "value": "-2.524",
               "error": "1.783",
               "unit": "mas/yr",
-              "condition": "GPS1 comparison proper motion; not adopted in the analysis",
+              "condition": "GPS1 catalog (Tian et al. 2017); reported but not adopted by the paper",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td>"
+                  "quote": "<tr><td>HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td></tr>"
                 }
               ]
             }
@@ -1903,11 +1851,11 @@
               "value": "-0.316",
               "error": "0.567",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion; HVS15 has no HST measurement, and Gaia is the adopted value",
+              "condition": "Gaia DR2; adopted for HVS15 (no HST measurement)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td>"
+                  "quote": "<tr><td>HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td></tr>"
                 }
               ]
             },
@@ -1915,11 +1863,11 @@
               "value": "-4.246",
               "error": "1.778",
               "unit": "mas/yr",
-              "condition": "GPS1 comparison proper motion; not adopted in the analysis",
+              "condition": "GPS1 catalog (Tian et al. 2017); reported but not adopted by the paper",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td>"
+                  "quote": "<tr><td>HVS15</td><td>11:33:41.1</td><td>-1:21:14</td><td>19.24</td><td>-0.888 ± 1.291, -0.316 ± 0.567</td><td>···</td><td>-2.524 ± 1.783, -4.246 ± 1.778</td></tr>"
                 }
               ]
             }
@@ -1932,11 +1880,11 @@
               "value": "66.8",
               "error": "9.7",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2, using the adopted Kenyon et al. (2014) potential",
+              "condition": "Galactocentric radial distance R from Table 2 (adopted potential model); not a heliocentric distance",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS15</td><td>328.5 ± 8.1</td><td>66.8 ± 9.7</td><td>4</td><td>1.00000</td><td>0.73678</td>"
+                  "quote": "<tr><td>HVS15</td><td>328.5 ± 8.1</td><td>66.8 ± 9.7</td><td>4</td><td>1.00000</td><td>0.73678</td></tr>"
                 }
               ]
             }
@@ -1950,10 +1898,8 @@
           "value": "HVS16",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS16"
             }
           ]
         }
@@ -1962,16 +1908,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -1982,11 +1924,11 @@
             {
               "value": "12:25:23.4",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension (Table 1)",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td>"
+                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td><td>···</td><td>1.742 ± 2.090, -2.240 ± 1.903"
                 },
                 {
                   "location": "I:p3-b0"
@@ -2001,11 +1943,11 @@
             {
               "value": "5:22:34",
               "unit": "deg",
-              "condition": "J2000 equatorial declination (Table 1)",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td>"
+                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td><td>···</td><td>1.742 ± 2.090, -2.240 ± 1.903"
                 },
                 {
                   "location": "I:p3-b0"
@@ -2021,11 +1963,11 @@
               "value": "-1.643",
               "error": "1.518",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 east-west proper-motion component μ_α (Table 1); used for HVS16 because no HST proper motion is listed",
+              "condition": "Gaia Data Release 2; east-west component; Table 1 value listed as appropriate for the adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td>"
+                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td><td>···</td><td>1.742 ± 2.090, -2.240 ± 1.903"
                 },
                 {
                   "location": "I:p3-b0"
@@ -2036,11 +1978,11 @@
               "value": "1.742",
               "error": "2.090",
               "unit": "mas/yr",
-              "condition": "GPS1 catalog east-west proper-motion component μ_α (Table 1); not used in the analysis",
+              "condition": "GPS1 catalog (Tian et al. 2017); east-west component; reported for comparison, not adopted",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td><td>···</td><td>1.742 ± 2.090, -2.240 ± 1.903</td>"
+                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td><td>···</td><td>1.742 ± 2.090, -2.240 ± 1.903"
                 },
                 {
                   "location": "I:p3-b0"
@@ -2056,11 +1998,11 @@
               "value": "-1.101",
               "error": "0.856",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 north-south proper-motion component μ_δ (Table 1); used for HVS16 because no HST proper motion is listed",
+              "condition": "Gaia Data Release 2; north-south component; Table 1 value listed as appropriate for the adopted distance",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td>"
+                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td><td>···</td><td>1.742 ± 2.090, -2.240 ± 1.903"
                 },
                 {
                   "location": "I:p3-b0"
@@ -2071,11 +2013,11 @@
               "value": "-2.240",
               "error": "1.903",
               "unit": "mas/yr",
-              "condition": "GPS1 catalog north-south proper-motion component μ_δ (Table 1); not used in the analysis",
+              "condition": "GPS1 catalog (Tian et al. 2017); north-south component; reported for comparison, not adopted",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td><td>···</td><td>1.742 ± 2.090, -2.240 ± 1.903</td>"
+                  "quote": "HVS16</td><td>12:25:23.4</td><td>5:22:34</td><td>19.40</td><td>-1.643 ± 1.518, -1.101 ± 0.856</td><td>···</td><td>1.742 ± 2.090, -2.240 ± 1.903"
                 },
                 {
                   "location": "I:p3-b0"
@@ -2091,11 +2033,11 @@
               "value": "70.7",
               "error": "11.6",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R in the adopted Kenyon et al. (2014) potential model (Table 2)",
+              "condition": "Galactocentric radial distance R in the adopted gravitational potential; Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "<tr><td>HVS16</td><td>344.6 ± 7.3</td><td>70.7 ± 11.6</td><td>28</td><td>0.98818</td><td>0.65225</td></tr>"
+                  "quote": "HVS16</td><td>344.6 ± 7.3</td><td>70.7 ± 11.6</td><td>28</td><td>0.98818</td><td>0.65225"
                 },
                 {
                   "location": "I:p10-b0"
@@ -2112,10 +2054,8 @@
           "value": "HVS17",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS17"
             }
           ]
         }
@@ -2124,20 +2064,16 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           },
           {
             "location": "T:p8-b5",
-            "quote": "Interestingly, the two unbound disk runaways are\nspectroscopically unusual. HVS7 and HVS17 are both\nchemically peculiar B stars (Przybilla et al. 2008c;\nBrown et al. 2013)."
+            "quote": "the two unbound disk runaways are spectroscopically unusual. HVS7 and HVS17 are both chemically peculiar B stars"
           }
         ]
       },
@@ -2148,14 +2084,11 @@
             {
               "value": "16:41:56.4",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates (Table 1)",
+              "condition": "J2000 equatorial right ascension from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td></tr>"
                 }
               ]
             }
@@ -2167,14 +2100,11 @@
             {
               "value": "47:23:46",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates (Table 1)",
+              "condition": "J2000 equatorial declination from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td></tr>"
                 }
               ]
             }
@@ -2187,14 +2117,11 @@
               "value": "-1.069",
               "error": "0.198",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in right ascension, adopted in Table 1",
+              "condition": "Gaia Data Release 2 equatorial east-west proper motion from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td></tr>"
                 }
               ]
             },
@@ -2202,14 +2129,11 @@
               "value": "0.615",
               "error": "1.763",
               "unit": "mas/yr",
-              "condition": "GPS1 catalog proper motion in right ascension; listed for comparison but not adopted",
+              "condition": "GPS1 (Gaia-PanStarrs1-SDSS) equatorial east-west proper motion from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td></tr>"
                 }
               ]
             }
@@ -2222,14 +2146,11 @@
               "value": "-1.104",
               "error": "0.323",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in declination, adopted in Table 1",
+              "condition": "Gaia Data Release 2 equatorial north-south proper motion from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td></tr>"
                 }
               ]
             },
@@ -2237,14 +2158,11 @@
               "value": "0.314",
               "error": "1.551",
               "unit": "mas/yr",
-              "condition": "GPS1 catalog proper motion in declination; listed for comparison but not adopted",
+              "condition": "GPS1 (Gaia-PanStarrs1-SDSS) equatorial north-south proper motion from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td>"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS17</td><td>16:41:56.4</td><td>47:23:46</td><td>17.50</td><td>-1.069 ± 0.198, -1.104 ± 0.323</td><td>···</td><td>0.615 ± 1.763, 0.314 ± 1.551</td></tr>"
                 }
               ]
             }
@@ -2261,10 +2179,11 @@
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS17</td><td>439.5 ± 4.6</td><td>48.7 ± 4.3</td><td>70</td><td>0.00036</td><td>0.07498</td>"
+                  "quote": "<td>HVS17</td><td>439.5 ± 4.6</td><td>48.7 ± 4.3</td><td>70</td><td>0.00036</td><td>0.07498</td>"
                 },
                 {
-                  "location": "I:p10-b0"
+                  "location": "T:p7-b2",
+                  "quote": "Figure 3 plotsv _ { r f }versus Galactic radial distance R."
                 }
               ]
             }
@@ -2278,10 +2197,8 @@
           "value": "HVS18",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS18"
             }
           ]
         }
@@ -2290,16 +2207,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -2310,7 +2223,7 @@
             {
               "value": "23:29:04.9",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000 equatorial coordinates from Table 1.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -2326,7 +2239,7 @@
             {
               "value": "33:00:11",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000 equatorial coordinates from Table 1.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -2343,11 +2256,15 @@
               "value": "-0.308",
               "error": "0.656",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in right ascension; adopted for the trajectory analysis",
+              "condition": "Gaia DR2 proper motion listed in Table 1 as appropriate for the adopted distance.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "HVS18</td><td>23:29:04.9</td><td>33:00:11</td><td>19.66</td><td>-0.308 ± 0.656, -0.157 ± 0.495</td><td>···</td><td>-4.434 ± 2.749, 5.957 ± 3.858</td>"
+                },
+                {
+                  "location": "T:p3-b2",
+                  "quote": "Gaia proper motion values"
                 }
               ]
             },
@@ -2355,11 +2272,19 @@
               "value": "-4.434",
               "error": "2.749",
               "unit": "mas/yr",
-              "condition": "GPS1 catalog proper motion in right ascension; reported for comparison and not adopted",
+              "condition": "GPS1 catalog proper motion (ground-based Pan-STARRS1/SDSS/2MASS plus Gaia DR1); reported for comparison and not adopted because σ_GPS1 ≃ 5σ_Gaia.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "HVS18</td><td>23:29:04.9</td><td>33:00:11</td><td>19.66</td><td>-0.308 ± 0.656, -0.157 ± 0.495</td><td>···</td><td>-4.434 ± 2.749, 5.957 ± 3.858</td>"
+                },
+                {
+                  "location": "T:p4-b6",
+                  "quote": "GPS1 proper motions are available for 33 stars."
+                },
+                {
+                  "location": "T:p4-b8",
+                  "quote": "we do not use GPS1"
                 }
               ]
             }
@@ -2372,11 +2297,15 @@
               "value": "-0.157",
               "error": "0.495",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in declination; adopted for the trajectory analysis",
+              "condition": "Gaia DR2 proper motion listed in Table 1 as appropriate for the adopted distance.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "HVS18</td><td>23:29:04.9</td><td>33:00:11</td><td>19.66</td><td>-0.308 ± 0.656, -0.157 ± 0.495</td><td>···</td><td>-4.434 ± 2.749, 5.957 ± 3.858</td>"
+                },
+                {
+                  "location": "T:p3-b2",
+                  "quote": "Gaia proper motion values"
                 }
               ]
             },
@@ -2384,11 +2313,19 @@
               "value": "5.957",
               "error": "3.858",
               "unit": "mas/yr",
-              "condition": "GPS1 catalog proper motion in declination; reported for comparison and not adopted",
+              "condition": "GPS1 catalog proper motion (ground-based Pan-STARRS1/SDSS/2MASS plus Gaia DR1); reported for comparison and not adopted because σ_GPS1 ≃ 5σ_Gaia.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "HVS18</td><td>23:29:04.9</td><td>33:00:11</td><td>19.66</td><td>-0.308 ± 0.656, -0.157 ± 0.495</td><td>···</td><td>-4.434 ± 2.749, 5.957 ± 3.858</td>"
+                },
+                {
+                  "location": "T:p4-b6",
+                  "quote": "GPS1 proper motions are available for 33 stars."
+                },
+                {
+                  "location": "T:p4-b8",
+                  "quote": "we do not use GPS1"
                 }
               ]
             }
@@ -2401,11 +2338,15 @@
               "value": "79.5",
               "error": "11.1",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2",
+              "condition": "Galactocentric radial distance R from Table 2, computed in the adopted three-component Kenyon et al. (2014) potential.",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "<tr><td>HVS18</td><td>449.0 ± 8.5</td><td>79.5 ± 11.1</td><td>151</td><td>0.79264</td><td>0.93030</td></tr>"
+                  "quote": "HVS18</td><td>449.0 ± 8.5</td><td>79.5 ± 11.1</td><td>151</td><td>0.79264</td><td>0.93030</td>"
+                },
+                {
+                  "location": "T:p7-b2",
+                  "quote": "versus Galactic radial distance R"
                 }
               ]
             }
@@ -2419,10 +2360,8 @@
           "value": "HVS19",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS19"
             }
           ]
         }
@@ -2431,16 +2370,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -2451,14 +2386,11 @@
             {
               "value": "11:35:17.8",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000; HVS19",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS19</td><td>11:35:17.8</td><td>8:02:01"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS19</td><td>11:35:17.8</td><td>8:02:01</td><td>20.18</td><td>-0.626 ± 1.790, 0.363 ± 1.224</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2470,14 +2402,11 @@
             {
               "value": "8:02:01",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000; HVS19",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS19</td><td>11:35:17.8</td><td>8:02:01"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS19</td><td>11:35:17.8</td><td>8:02:01</td><td>20.18</td><td>-0.626 ± 1.790, 0.363 ± 1.224</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2490,14 +2419,11 @@
               "value": "-0.626",
               "error": "1.790",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 proper motion in right ascension",
+              "condition": "Gaia DR2 east-west proper motion (μα); HVS19",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS19</td><td>11:35:17.8</td><td>8:02:01</td><td>20.18</td><td>-0.626 ± 1.790, 0.363 ± 1.224"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS19</td><td>11:35:17.8</td><td>8:02:01</td><td>20.18</td><td>-0.626 ± 1.790, 0.363 ± 1.224</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2510,14 +2436,11 @@
               "value": "0.363",
               "error": "1.224",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 proper motion in declination",
+              "condition": "Gaia DR2 north-south proper motion (μδ); HVS19",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS19</td><td>11:35:17.8</td><td>8:02:01</td><td>20.18</td><td>-0.626 ± 1.790, 0.363 ± 1.224"
-                },
-                {
-                  "location": "I:p3-b0"
+                  "quote": "<tr><td>HVS19</td><td>11:35:17.8</td><td>8:02:01</td><td>20.18</td><td>-0.626 ± 1.790, 0.363 ± 1.224</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2530,14 +2453,11 @@
               "value": "98.3",
               "error": "15.3",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2",
+              "condition": "Galactocentric radial distance R from Table 2; Kenyon et al. (2014) potential and adopted solar position",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS19</td><td>496.2 ± 13.1</td><td>98.3 ± 15.3</td><td>233</td><td>0.84863</td><td>0.72447"
-                },
-                {
-                  "location": "I:p10-b0"
+                  "quote": "<tr><td>HVS19</td><td>496.2 ± 13.1</td><td>98.3 ± 15.3</td><td>233</td><td>0.84863</td><td>0.72447</td></tr>"
                 }
               ]
             }
@@ -2551,10 +2471,8 @@
           "value": "HVS20",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS20"
             }
           ]
         }
@@ -2563,16 +2481,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -2583,11 +2497,14 @@
             {
               "value": "11:36:37.1",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension",
+              "condition": "J2000 equatorial right ascension listed in Table 1.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS20</td><td>11:36:37.1</td><td>3:31:07</td><td>19.89</td><td>0.458 ± 1.451, 0.574 ± 1.014</td>"
+                  "quote": "HVS20</td><td>11:36:37.1</td><td>3:31:07</td><td>19.89</td><td>0.458 ± 1.451, 0.574 ± 1.014"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -2599,11 +2516,14 @@
             {
               "value": "3:31:07",
               "unit": "deg",
-              "condition": "J2000 equatorial declination",
+              "condition": "J2000 equatorial declination listed in Table 1.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS20</td><td>11:36:37.1</td><td>3:31:07</td><td>19.89</td><td>0.458 ± 1.451, 0.574 ± 1.014</td>"
+                  "quote": "HVS20</td><td>11:36:37.1</td><td>3:31:07</td><td>19.89</td><td>0.458 ± 1.451, 0.574 ± 1.014"
+                },
+                {
+                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -2616,11 +2536,11 @@
               "value": "0.458",
               "error": "1.451",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 proper motion in right ascension; the only proper-motion value listed for HVS20",
+              "condition": "Gaia Data Release 2 proper motion in right ascension; Table 1 value appropriate for the adopted distance and adopted for HVS20 because no HST value is listed.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "Gaia (μα, μδ) ... HVS20 ... 0.458 ± 1.451, 0.574 ± 1.014"
+                  "quote": "HVS20</td><td>11:36:37.1</td><td>3:31:07</td><td>19.89</td><td>0.458 ± 1.451, 0.574 ± 1.014"
                 },
                 {
                   "location": "I:p3-b0"
@@ -2636,11 +2556,11 @@
               "value": "0.574",
               "error": "1.014",
               "unit": "mas/yr",
-              "condition": "Gaia Data Release 2 proper motion in declination; the only proper-motion value listed for HVS20",
+              "condition": "Gaia Data Release 2 proper motion in declination; Table 1 value appropriate for the adopted distance and adopted for HVS20 because no HST value is listed.",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "Gaia (μα, μδ) ... HVS20 ... 0.458 ± 1.451, 0.574 ± 1.014"
+                  "quote": "HVS20</td><td>11:36:37.1</td><td>3:31:07</td><td>19.89</td><td>0.458 ± 1.451, 0.574 ± 1.014"
                 },
                 {
                   "location": "I:p3-b0"
@@ -2656,11 +2576,11 @@
               "value": "76.4",
               "error": "10.9",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R in Table 2",
+              "condition": "Present-day Galactocentric radial distance R from Table 2 (Constraints on Origin).",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS20</td><td>392.1 ± 8.7</td><td>76.4 ± 10.9</td><td>88</td><td>0.22497</td><td>0.16428"
+                  "quote": "HVS20</td><td>392.1 ± 8.7</td><td>76.4 ± 10.9</td>"
                 },
                 {
                   "location": "I:p10-b0"
@@ -2677,10 +2597,8 @@
           "value": "HVS21",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS21"
             }
           ]
         }
@@ -2689,16 +2607,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -2709,14 +2623,15 @@
             {
               "value": "10:34:18.3",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension from Table 1.",
+              "condition": "HVS21; J2000 equatorial coordinates from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "<tr><td>HVS21</td><td>10:34:18.3</td><td>48:11:35</td><td>19.78</td><td>0.003 ± 0.693, -0.224 ± 0.881</td><td>···</td><td>···</td></tr>"
+                  "quote": "<td>ID</td><td>RA</td><td>Dec</td><td>g</td><td>Gaia (μα, μδ)</td>"
                 },
                 {
-                  "location": "I:p3-b0"
+                  "location": "T:p3-b0",
+                  "quote": "HVS21</td><td>10:34:18.3</td><td>48:11:35</td><td>19.78</td><td>0.003 ± 0.693, -0.224 ± 0.881</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2728,14 +2643,15 @@
             {
               "value": "48:11:35",
               "unit": "deg",
-              "condition": "J2000 equatorial declination from Table 1.",
+              "condition": "HVS21; J2000 equatorial coordinates from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "<tr><td>HVS21</td><td>10:34:18.3</td><td>48:11:35</td><td>19.78</td><td>0.003 ± 0.693, -0.224 ± 0.881</td><td>···</td><td>···</td></tr>"
+                  "quote": "<td>ID</td><td>RA</td><td>Dec</td><td>g</td><td>Gaia (μα, μδ)</td>"
                 },
                 {
-                  "location": "I:p3-b0"
+                  "location": "T:p3-b0",
+                  "quote": "HVS21</td><td>10:34:18.3</td><td>48:11:35</td><td>19.78</td><td>0.003 ± 0.693, -0.224 ± 0.881</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2748,14 +2664,15 @@
               "value": "0.003",
               "error": "0.693",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 east-west proper-motion component μ_α; the only proper-motion value listed for HVS21.",
+              "condition": "Gaia Data Release 2 east-west proper-motion component μα from Table 1, appropriate for the adopted distance; adopted for HVS21",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "<tr><td>HVS21</td><td>10:34:18.3</td><td>48:11:35</td><td>19.78</td><td>0.003 ± 0.693, -0.224 ± 0.881</td><td>···</td><td>···</td></tr>"
+                  "quote": "<td>ID</td><td>RA</td><td>Dec</td><td>g</td><td>Gaia (μα, μδ)</td>"
                 },
                 {
-                  "location": "I:p3-b0"
+                  "location": "T:p3-b0",
+                  "quote": "HVS21</td><td>10:34:18.3</td><td>48:11:35</td><td>19.78</td><td>0.003 ± 0.693, -0.224 ± 0.881</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2768,14 +2685,15 @@
               "value": "-0.224",
               "error": "0.881",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 north-south proper-motion component μ_δ; the only proper-motion value listed for HVS21.",
+              "condition": "Gaia Data Release 2 north-south proper-motion component μδ from Table 1, appropriate for the adopted distance; adopted for HVS21",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "<tr><td>HVS21</td><td>10:34:18.3</td><td>48:11:35</td><td>19.78</td><td>0.003 ± 0.693, -0.224 ± 0.881</td><td>···</td><td>···</td></tr>"
+                  "quote": "<td>ID</td><td>RA</td><td>Dec</td><td>g</td><td>Gaia (μα, μδ)</td>"
                 },
                 {
-                  "location": "I:p3-b0"
+                  "location": "T:p3-b0",
+                  "quote": "HVS21</td><td>10:34:18.3</td><td>48:11:35</td><td>19.78</td><td>0.003 ± 0.693, -0.224 ± 0.881</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2788,14 +2706,15 @@
               "value": "112.9",
               "error": "21.7",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R from Table 2 constraints on origin.",
+              "condition": "Galactocentric radial distance R from Table 2; computed in the adopted Kenyon et al. (2014) potential using heliocentric distances transformed to the Galactic frame with the Sun at 8 kpc",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "<tr><td>HVS21</td><td>391.9 ± 7.5</td><td>112.9 ± 21.7</td><td>153</td><td>0.87222</td><td>0.54908</td></tr>"
+                  "quote": "<td>ID</td><td><eq>v_{rf}</eq></td><td>R</td><td><eq>v_{rf}-v_{esc}</eq></td><td><eq>p_{GC\\ HVS}</eq></td><td><eq>p_{Disk\\ Runaway}</eq></td>"
                 },
                 {
-                  "location": "I:p10-b0"
+                  "location": "T:p10-b0",
+                  "quote": "HVS21</td><td>391.9 ± 7.5</td><td>112.9 ± 21.7</td><td>153</td><td>0.87222</td><td>0.54908</td></tr>"
                 }
               ]
             }
@@ -2809,10 +2728,8 @@
           "value": "HVS22",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS22"
             }
           ]
         }
@@ -2821,16 +2738,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -2841,11 +2754,11 @@
             {
               "value": "11:41:46.4",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS22</td><td>11:41:46.4</td><td>4:42:17</td><td>20.26</td><td>0.180 ± 2.024, 1.964 ± 1.443</td>"
+                  "quote": "<tr><td>HVS22</td><td>11:41:46.4</td><td>4:42:17</td><td>20.26</td><td>0.180 ± 2.024, 1.964 ± 1.443</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2857,11 +2770,11 @@
             {
               "value": "4:42:17",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000; Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS22</td><td>11:41:46.4</td><td>4:42:17</td><td>20.26</td><td>0.180 ± 2.024, 1.964 ± 1.443</td>"
+                  "quote": "<tr><td>HVS22</td><td>11:41:46.4</td><td>4:42:17</td><td>20.26</td><td>0.180 ± 2.024, 1.964 ± 1.443</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2874,11 +2787,11 @@
               "value": "0.180",
               "error": "2.024",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 east-west proper-motion component μα",
+              "condition": "Gaia Data Release 2, east-west proper-motion component; adopted for HVS22 (no HST or GPS1 value)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS22</td><td>11:41:46.4</td><td>4:42:17</td><td>20.26</td><td>0.180 ± 2.024, 1.964 ± 1.443</td>"
+                  "quote": "<tr><td>HVS22</td><td>11:41:46.4</td><td>4:42:17</td><td>20.26</td><td>0.180 ± 2.024, 1.964 ± 1.443</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2891,11 +2804,11 @@
               "value": "1.964",
               "error": "1.443",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 north-south proper-motion component μδ",
+              "condition": "Gaia Data Release 2, north-south proper-motion component; adopted for HVS22 (no HST or GPS1 value)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
-                  "quote": "HVS22</td><td>11:41:46.4</td><td>4:42:17</td><td>20.26</td><td>0.180 ± 2.024, 1.964 ± 1.443</td>"
+                  "quote": "<tr><td>HVS22</td><td>11:41:46.4</td><td>4:42:17</td><td>20.26</td><td>0.180 ± 2.024, 1.964 ± 1.443</td><td>···</td><td>···</td></tr>"
                 }
               ]
             }
@@ -2908,11 +2821,15 @@
               "value": "84.7",
               "error": "13.5",
               "unit": "kpc",
-              "condition": "Galactocentric radial distance R",
+              "condition": "Present-day Galactocentric radial distance R in the adopted Milky Way potential; Table 2",
               "evidence": [
                 {
                   "location": "T:p10-b0",
-                  "quote": "HVS22</td><td>487.4 ± 11.5</td><td>84.7 ± 13.5</td><td>199</td><td>0.06899</td><td>0.06631"
+                  "quote": "<tr><td>HVS22</td><td>487.4 ± 11.5</td><td>84.7 ± 13.5</td><td>199</td><td>0.06899</td><td>0.06631</td></tr>"
+                },
+                {
+                  "location": "T:p7-b2",
+                  "quote": "Figure 3 plotsv _ { r f }\nversus Galactic radial distance R."
                 }
               ]
             }
@@ -2927,7 +2844,7 @@
           "evidence": [
             {
               "location": "T:p2-b12",
-              "quote": "The three missing stars\n(HVS14, HVS23, and B149) have too few Gaia measure-\nments for a robust solution."
+              "quote": "The three missing stars (HVS14, HVS23, and B149) have too few Gaia measurements for a robust solution."
             }
           ]
         }
@@ -2936,20 +2853,16 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           },
           {
             "location": "T:p2-b12",
-            "quote": "The three missing stars\n(HVS14, HVS23, and B149) have too few Gaia measure-\nments for a robust solution."
+            "quote": "The three missing stars (HVS14, HVS23, and B149) have too few Gaia measurements for a robust solution."
           }
         ]
       },
@@ -2961,10 +2874,8 @@
           "value": "HVS24",
           "evidence": [
             {
-              "location": "I:p3-b0"
-            },
-            {
-              "location": "I:p10-b0"
+              "location": "T:p3-b0",
+              "quote": "HVS24"
             }
           ]
         }
@@ -2973,16 +2884,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b4",
-            "quote": "We study 42 radial velocity outliers from the Hyper-\nvelocity Star Survey (Brown et al. 2007b, 2014)."
-          },
-          {
             "location": "T:p1-b12",
-            "quote": "Twenty one stars are significantly un-\nbound in radial velocity alone (Brown et al. 2014)."
+            "quote": "Twenty one stars are significantly unbound in radial velocity alone (Brown et al. 2014)."
           },
           {
             "location": "T:p2-b10",
-            "quote": "We refer to bound objects\nwith the letter B followed by their target number in the\nHVS Survey, and unbound objects by their published\nHVS number."
+            "quote": "unbound objects by their published HVS number."
           }
         ]
       },
@@ -2993,7 +2900,7 @@
             {
               "value": "11:11:36.4",
               "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000 equatorial right ascension from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -3012,7 +2919,7 @@
             {
               "value": "0:58:56",
               "unit": "deg",
-              "condition": "J2000 equatorial coordinates from Table 1",
+              "condition": "J2000 equatorial declination from Table 1",
               "evidence": [
                 {
                   "location": "T:p3-b0",
@@ -3032,15 +2939,14 @@
               "value": "0.292",
               "error": "0.777",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion; adopted value for HVS24 (Table 1 Gaia values appropriate for adopted distances; no HST measurement)",
+              "condition": "Gaia Data Release 2 proper motion in right ascension, listed in Table 1; HVS24 has no HST proper motion",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS24</td><td>11:11:36.4</td><td>0:58:56</td><td>18.98</td><td>0.292 ± 0.777, -0.379 ± 0.578</td><td>···</td><td>-4.431 ± 2.916, -1.653 ± 3.129</td></tr>"
                 },
                 {
-                  "location": "T:p3-b2",
-                  "quote": "Tables 1 lists the Gaia proper motion values appro-\npriate for our adopted distances."
+                  "location": "I:p3-b0"
                 }
               ]
             },
@@ -3048,15 +2954,14 @@
               "value": "-4.431",
               "error": "2.916",
               "unit": "mas/yr",
-              "condition": "GPS1 catalog proper motion (Tian et al. 2017) reported for comparison; not used in the analysis",
+              "condition": "GPS1 catalog proper motion in right ascension, listed in Table 1; not adopted because the paper does not use GPS1 values (larger errors)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS24</td><td>11:11:36.4</td><td>0:58:56</td><td>18.98</td><td>0.292 ± 0.777, -0.379 ± 0.578</td><td>···</td><td>-4.431 ± 2.916, -1.653 ± 3.129</td></tr>"
                 },
                 {
-                  "location": "T:p4-b8",
-                  "quote": "Thus we do not use GPS1 values here."
+                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -3069,15 +2974,14 @@
               "value": "-0.379",
               "error": "0.578",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion; adopted value for HVS24 (Table 1 Gaia values appropriate for adopted distances; no HST measurement)",
+              "condition": "Gaia Data Release 2 proper motion in declination, listed in Table 1; HVS24 has no HST proper motion",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS24</td><td>11:11:36.4</td><td>0:58:56</td><td>18.98</td><td>0.292 ± 0.777, -0.379 ± 0.578</td><td>···</td><td>-4.431 ± 2.916, -1.653 ± 3.129</td></tr>"
                 },
                 {
-                  "location": "T:p3-b2",
-                  "quote": "Tables 1 lists the Gaia proper motion values appro-\npriate for our adopted distances."
+                  "location": "I:p3-b0"
                 }
               ]
             },
@@ -3085,15 +2989,14 @@
               "value": "-1.653",
               "error": "3.129",
               "unit": "mas/yr",
-              "condition": "GPS1 catalog proper motion (Tian et al. 2017) reported for comparison; not used in the analysis",
+              "condition": "GPS1 catalog proper motion in declination, listed in Table 1; not adopted because the paper does not use GPS1 values (larger errors)",
               "evidence": [
                 {
                   "location": "T:p3-b0",
                   "quote": "<tr><td>HVS24</td><td>11:11:36.4</td><td>0:58:56</td><td>18.98</td><td>0.292 ± 0.777, -0.379 ± 0.578</td><td>···</td><td>-4.431 ± 2.916, -1.653 ± 3.129</td></tr>"
                 },
                 {
-                  "location": "T:p4-b8",
-                  "quote": "Thus we do not use GPS1 values here."
+                  "location": "I:p3-b0"
                 }
               ]
             }
@@ -3123,27 +3026,27 @@
     }
   ],
   "notes": [
-    "All 21 HVS-numbered objects from the 42-star Hypervelocity Star Survey sample are included as follow_up: T:p2-b4 says the paper studies the 42 earlier-survey radial-velocity outliers, T:p1-b12 records that 21 stars were already significantly unbound in radial velocity alone, and T:p2-b10 defines HVS numbers as the unbound objects. The 19 HVS objects with Gaia data have positive v_rf-v_esc in Table 2 (I:p10-b0); HVS15 and HVS24 are marginal but remain HVS candidates. HVS14 and HVS23 are among the 42-star sample but lack Gaia data and were dropped from further consideration (T:p2-b12); they are retained here as identifiable prior unbound candidates. B-prefixed objects are the paper's bound sample; B537 and B598 have Galactic-center-like trajectories but are explicitly bound (T:p7-b5), so they are not counted. The text names only HVS1, HVS4, HVS5, and HVS6 individually among the seven probable Galactic-center HVS; that unenumerated subset is not used to limit the roster. No Gaia source IDs are supplied in the paper.",
-    "HVS1: Table 2 lists v_rf = 669.8 ± 6.6 km/s for HVS1, but v_rf is explicitly defined as the heliocentric radial velocity transformed to the Galactic frame (Eq. 1, Section 2.1), i.e. a rest-frame velocity, so it is not entered under radial_velocity per the rules. Table 2's p_GC HVS (0.41959) and p_Disk Runaway (0.13256) are probabilities of origin, not bound/unbound probabilities, so they are not entered. HVS1's adopted proper motion is the HST value (Section 2.2.2, T:p4-b4); the Gaia DR2 values are also reported in Table 1. GPS1 has no measurement for HVS1. The 100 kpc distance comes from the Introduction's description of the Brown et al. (2005) discovery, not from a per-star table.",
-    "HVS4: Table 1 (T:p3-b0) gives three proper-motion sets for HVS4; the text (T:p4-b4) states HVS4 is one of three stars for which a weighted mean of Gaia and HST is adopted, but no numeric weighted mean is reported, so only the published source values are recorded. Table 2 (T:p10-b0) gives v_rf = 551.7 ± 7.3 km/s; this is a heliocentric radial velocity transformed to the Galactic frame, not a heliocentric/barycentric radial velocity, so it is omitted under the radial_velocity definition. Table 2's p_GC HVS and p_Disk Runaway are origin probabilities, not bound/unbound probabilities. No individual heliocentric distance or parallax is reported for HVS4.",
-    "HVS5: HVS5 is listed in Tables 1 and 2. Table 2's v_rf is the Galactic-frame line-of-sight velocity, not heliocentric/barycentric, and it is not the total 3D Galactic rest-frame speed; it is therefore not entered as radial_velocity or galactic_rest_frame_velocity. The paper gives no individual HVS5 parallax or heliocentric distance; Table 2 R is recorded as galactocentric_radius. Table 2 p_GC HVS and p_Disk Runaway are origin likelihoods, not bound/unbound probabilities. The adopted HVS5 proper motion is Gaia; HST and GPS1 values are retained as reported comparison measurements.",
-    "HVS6: The reported v_rf = 501.1 ± 6.3 km/s is a heliocentric radial velocity transformed to the Galactic frame (Table 2), so it is not recorded as radial_velocity under the rules; no heliocentric/barycentric radial velocity, total Galactic rest-frame speed, heliocentric distance, individual parallax, or bound probability is reported for HVS6. The text states that HVS6 is one of the 18<g<19 stars for which a weighted mean Gaia/HST proper motion is adopted, although Table 1 lists g=19.06; the adopted weighted mean is not tabulated numerically. (T:p4-b4, T:p3-b0)",
-    "HVS7: T:p10-b0 reports v_rf = 397.7 ± 6.8 km/s for HVS7, but T:p2-b4 explicitly defines v_rf as the heliocentric radial velocity transformed to the Galactic frame; it is therefore not included as radial_velocity under the supplied definition. The Table 2 entries p_GC HVS and p_Disk Runaway are origin probabilities, not bound/unbound probabilities. T:p4-b4 indicates the paper adopts Gaia proper motions for bright g<18 stars with σ_HST > 2σ_Gaia, which applies to HVS7.",
-    "HVS8: For HVS8, Table 1 (T:p3-b0; I:p3-b0) reports three separate proper-motion measurements (Gaia DR2, HST, and GPS1), all retained; the text does not explicitly state a single adopted proper motion for HVS8. The paper also notes that for HVS8 it adds ±0.5 mas/yr in quadrature to the published HST proper-motion error (T:p3-b7), but Table 1 values are recorded as listed. Table 2 R = 58.3 ± 10.8 kpc is explicitly the Galactocentric radial distance, not a heliocentric distance, so it is recorded as galactocentric_radius; no individual heliocentric distance or parallax for HVS8 is supplied. Table 2 v_rf (T:p10-b0; I:p10-b0) is a heliocentric radial velocity transformed to the Galactic frame, not a heliocentric/barycentric line-of-sight velocity, so it is not recorded as radial_velocity. Table 2 p_GC HVS and p_Disk Runaway are probabilities of origin, not bound/unbound probabilities, so they are not recorded.",
-    "HVS9: For HVS9, Table 2 reports v_rf = 458.8 ± 6.1 km/s (T:p10-b0), but the paper defines v_rf as the heliocentric radial velocity transformed to the Galactic frame (T:p2-b4); because this is a Galactic-rest-frame line-of-sight velocity, it is not recorded as radial_velocity under the stated exclusion. No heliocentric/barycentric radial velocity, total Galactic rest-frame speed, or bound/unbound probability is reported for HVS9. The paper states that HVS9 is one of three stars for which a weighted mean of Gaia and HST proper motion is adopted, but does not report the numeric weighted mean (T:p4-b4).",
-    "HVS10: HVS10 is listed in Table 1 (T:p3-b0) and Table 2 (T:p10-b0). The paper adopts the HST proper motion for HVS10 (T:p4-b4). I did not extract the Table 2 v_rf value as radial_velocity: the paper defines v_rf as the heliocentric radial velocity transformed to the Galactic frame, not as a heliocentric/barycentric line-of-sight radial velocity. The Table 2 p_GC HVS and p_Disk Runaway values are probabilities of origin, not bound/unbound probabilities. No individual heliocentric distance, parallax, total Galactic rest-frame speed, or bound/unbound probability is reported for HVS10 in the supplied material. The Table 2 R value is a Galactocentric radial distance, not a heliocentric distance.",
-    "HVS12: Table 2 gives v_rf = 417.4 ± 8.1 km s^-1 for HVS12 (T:p10-b0). This is the heliocentric radial velocity transformed to the Galactic frame via Equation 1, so it is not recorded as radial_velocity under the rule excluding velocities relative to the local/Galactic standard of rest. No individual heliocentric radial velocity, distance, or parallax is tabulated for HVS12. For HVS12 the paper adopts the HST proper motion (Section 2.2.2, T:p4-b4) rather than the Gaia or GPS1 values. Table 2's p_GC HVS and p_Disk Runaway are origin probabilities, not bound/unbound probabilities, and are not recorded.",
-    "HVS13: HVS13 is listed in Table 1 (T:p3-b0) and Table 2 (T:p10-b0). Table 1's GPS1 proper motions are absent for HVS13 (shown as ···), so only Gaia and HST proper motions are extracted. The text at T:p4-b4 explicitly adopts HST proper motions for HVS13. Table 2 reports v_rf = 418.5 ± 10.8 km/s, v_rf − v_esc = 170 km/s, p_GC HVS = 0.12816, and p_Disk Runaway = 0.84341, but v_rf is a heliocentric radial velocity transformed to the Galactic frame rather than a heliocentric/barycentric line-of-sight radial velocity, and the probabilities are origin probabilities rather than bound/unbound probabilities; these are therefore not mapped to radial_velocity or bound_probability/unbound_probability. Table 2's R is Galactocentric radial distance, not heliocentric distance; no individual heliocentric distance or parallax for HVS13 is reported.",
-    "HVS14: HVS14 is not listed in Table 1 (which contains the 39 stars with usable Gaia proper motions), nor does it appear in Table 2 or Figure 2. Section 2.2 states: \"The three missing stars (HVS14, HVS23, and B149) have too few Gaia measurements for a robust solution. We drop them from further consideration.\" No coordinates, magnitudes, proper motions, distances, or other quantities are reported for HVS14 in the supplied material, so no quantities are extracted.",
-    "HVS15: HVS15 has no HST proper-motion measurement, so the Gaia DR2 proper motion is the adopted value; the GPS1 value is reported for comparison but the paper states GPS1 values are not used (T:p4-b8). The R value in Table 2 is identified as galactocentric radial distance (e.g., T:p7-b2, T:p10-b0), so it is recorded as galactocentric_radius, not heliocentric distance. The paper's v_rf is a heliocentric radial velocity transformed to the Galactic frame via Eq. (1) (T:p2-b4, T:p2-b5), so it is not recorded as radial_velocity under the rule excluding Galactic-rest-frame velocities. Table 2's p_GC HVS and p_Disk Runaway are origin probabilities, not bound/unbound probabilities (T:p10-b0).",
-    "HVS16: For HVS16, Table 1 (T:p3-b0, I:p3-b0) reports Gaia and GPS1 proper motions and lists no HST proper motion (ellipsis). Table 2 (T:p10-b0, I:p10-b0) gives v_rf = 344.6 ± 7.3 km/s, but v_rf is the radial velocity transformed to the Galactic frame via Eq. 1 (T:p2-b5, I:p2-b5), not a heliocentric/barycentric radial velocity, so it is not recorded as radial_velocity. The paper does not report HVS16's total Galactic rest-frame speed. Table 2's p_GC HVS and p_Disk Runaway are origin probabilities, not bound/unbound probabilities. No individual parallax or heliocentric distance for HVS16 is reported in the supplied material.",
-    "HVS17: Table 1 at T:p3-b0 and Table 2 at T:p10-b0 identify HVS17. The paper reports v_rf (defined at T:p2-b4 as the heliocentric radial velocity transformed to the Galactic frame), not a heliocentric radial velocity, so radial_velocity is not extracted. No individual heliocentric distance, parallax, total Galactic rest-frame speed, or bound/unbound probability is reported for HVS17.",
-    "HVS18: HVS18 has no HST proper-motion measurement in Table 1 (shown as ellipsis), so only Gaia and GPS1 proper motions are available. The paper's v_rf = 449.0 ± 8.5 km/s is a heliocentric radial velocity transformed to the Galactic frame, not a heliocentric/barycentric line-of-sight velocity, so it was not recorded as radial_velocity. The Table 2 R value is labeled Galactocentric radial distance and is recorded as galactocentric_radius. No individual heliocentric distance, parallax, or bound/unbound probability is reported for HVS18.",
-    "HVS19: HVS19 has no HST or GPS1 proper motion entry, so only the Gaia proper motion is reported. The paper does not report a heliocentric distance, parallax, or radial velocity for this individual star; its v_rf value in Table 2 is a heliocentric radial velocity transformed to the Galactic frame (Eq. 1), so it is not recorded as radial_velocity under the rule excluding velocities relative to the local/Galactic standard of rest. Table 2's p_GC HVS and p_Disk Runaway are origin probabilities, not bound/unbound probabilities.",
-    "HVS20: HVS20 has no HST or GPS1 proper-motion entry in Table 1, so its listed Gaia DR2 proper motions are the applicable values. Table 2 reports the Galactic-frame radial velocity v_rf = 392.1 ± 8.7 km/s, which is not a heliocentric/barycentric radial velocity under the quantity definition, and no total Galactic rest-frame speed is reported for HVS20; these are therefore omitted. The Table 2 p_GC HVS and p_Disk Runaway columns are origin probabilities, not bound/unbound probabilities. No individual heliocentric distance or parallax for HVS20 is reported.",
-    "HVS21: Table 2 reports for HVS21 v_rf = 391.9 ± 7.5 km/s, where v_rf is a heliocentric radial velocity transformed to the Galactic frame (eq. 1), not a heliocentric or barycentric line-of-sight velocity; therefore it is not entered as radial_velocity. No individual distance, parallax, total Galactic rest-frame speed, or bound/unbound probability is reported for HVS21. The Table 2 p_GC HVS and p_Disk Runaway values are origin probabilities, not bound probabilities.",
-    "HVS22: HVS22 has no individually reported heliocentric distance, parallax, HST/GPS1 proper motion, total Galactic rest-frame speed, or bound/unbound probability in the supplied material. The reported v_rf is a heliocentric radial velocity transformed to the Galactic frame, so it is not included as radial_velocity. The p_GC HVS and p_Disk Runaway values are origin likelihoods, not bound probabilities. (T:p3-b0, T:p10-b0)",
-    "HVS23: The target star HVS23 has no extracted quantities. In Section 2.2 (T:p2-b12), the paper states: \"The three missing stars (HVS14, HVS23, and B149) have too few Gaia measurements for a robust solution. We drop them from further consideration.\" HVS23 does not appear in Table 1 (T:p3-b0 / I:p3-b0) or Table 2 (T:p10-b0 / I:p10-b0), and no coordinates, parallax, distance, proper motions, radial velocity, or trajectory/origin results are reported for it in the supplied material.",
-    "HVS24: HVS24: Table 2's v_rf = 358.6 ± 7.6 km/s (T:p10-b0) is the heliocentric radial velocity transformed to the Galactic frame via Eq. 1, not a heliocentric/barycentric line-of-sight velocity, so it was not entered as radial_velocity. R = 55.7 ± 7.7 kpc is the Galactocentric radial distance and is entered as galactocentric_radius. The Table 2 p_GC HVS = 0.53504 and p_Disk Runaway = 0.16045 are probabilities of origin, not bound/unbound probabilities, so they were not entered as bound_probability or unbound_probability. No individual distance or parallax for HVS24 is reported in the supplied material. HVS24 has no HST proper motion; Gaia proper motions are the adopted values, while GPS1 values are reported but explicitly not used (T:p4-b8)."
+    "The supplied Table 1 and Table 2 images/transcriptions contain 39 entries, while the text says 42; the text identifies the three omitted objects as HVS14, HVS23, and B149, which lack robust Gaia solutions and were dropped from further consideration (T:p2-b12). HVS14 and HVS23 are retained here as known HVS follow-up candidates despite having no final Gaia trajectory constraint; B149 is B-prefixed and is not an unbound-candidate identifier. The paper states that B-prefixed objects are bound objects and that HVS-numbered objects are unbound (T:p2-b10); B537 and B598 are explicitly called bound (T:p7-b5), and B1080 likewise lacks an explicit current unbound statement, so B-type stars are excluded. External unbound stars cited only as context (HD 271791, HE 0437−5439, US 708, and LP 40−365) are not analyzed in this paper and are excluded. No Gaia source IDs are supplied.",
+    "HVS1: HVS1 is the first HVS discussed in the introduction, the 3 Msun main-sequence B star. The only tabulated velocity for HVS1 is v_rf = 669.8 ± 6.6 km/s in Table 2, which the paper defines as a heliocentric radial velocity transformed to the Galactic frame; since it is not a heliocentric/barycentric line-of-sight velocity, it is not extracted as radial_velocity. The 100 kpc distance is the approximate current distance quoted in the introduction; Table 2's R = 106.9 ± 15.3 kpc is recorded as the Galactocentric radius.",
+    "HVS4: For HVS4, the paper reports v_rf = 551.7 ± 7.3 km/s in Table 2 (T:p10-b0), defined as the heliocentric radial velocity transformed to the Galactic frame (Eq. 1; T:p2-b5). This is not a heliocentric/barycentric radial velocity under the requested definition, so it is not reported as radial_velocity. The paper also reports p_GC HVS = 0.80644 and p_Disk Runaway = 0.02091 for HVS4 (T:p10-b0); these are probabilities of origin, not bound/unbound probabilities. No individual heliocentric distance or parallax is tabulated for HVS4. Section 2.2.2 (T:p4-b4) states that HVS4 is one of three stars for which a weighted mean of Gaia and HST proper motions is adopted, but the numerical weighted mean is not given.",
+    "HVS5: For HVS5 the paper reports v_rf = 644.0 ± 7.5 km/s (T:p10-b0), defined as the heliocentric radial velocity transformed to the Galactic frame (Eq. 1, T:p2-b5). Because this is a Galactic-frame line-of-sight velocity rather than a heliocentric/barycentric radial velocity, it is not entered under radial_velocity. The Table 2 p_GC HVS and p_Disk Runaway values are probabilities of origin, not bound/unbound probabilities. No individual heliocentric distance or parallax is reported for HVS5.",
+    "HVS6: For HVS6, the paper reports v_rf = 501.1 ± 6.3 km/s in Table 2 (T:p10-b0), but v_rf is defined as the heliocentric radial velocity transformed to the Galactic frame via Eq. 1 (T:p2-b5), so it is not entered as radial_velocity under the stated exclusion of velocities relative to the local/Galactic standard of rest. No individual heliocentric/barycentric radial velocity, parallax, heliocentric distance, total Galactic rest-frame speed, or bound/unbound probability is tabulated for HVS6. The Table 2 quantities p_GC HVS and p_Disk Runaway are origin probabilities, not bound/unbound probabilities. The paper states that HVS6 is among the stars for which a weighted-mean proper motion is adopted (T:p4-b4), but no numerical weighted mean is provided; HVS6 is listed with g = 19.06 (T:p3-b0) while the text groups it with 18 < g < 19 stars.",
+    "HVS7: HVS7's Table 2 v_rf = 397.7 ± 6.8 km/s is defined in Section 2 as the heliocentric radial velocity transformed to the Galactic frame (Eq. 1), not a heliocentric/barycentric radial velocity, so it is not recorded under radial_velocity (T:p2-b4, T:p10-b0). Table 2 p_GC HVS = 0.00100 and p_Disk Runaway = 0.11113 are origin probabilities, not bound/unbound probabilities. No individual heliocentric distance or parallax is reported for HVS7; Table 2 gives only the Galactocentric radial distance R (T:p10-b0).",
+    "HVS8: HVS8 is among the bright stars for which Gaia proper motions are adopted; the HST and GPS1 proper motions are also reported but not adopted. The paper's v_rf = 413.3 ± 2.6 km/s is a heliocentric radial velocity transformed to the Galactic frame, so it is not recorded as heliocentric/barycentric radial_velocity. Table 2 R = 58.3 ± 10.8 kpc is the Galactocentric radial distance. No individual heliocentric distance, parallax, total Galactic rest-frame speed, or bound/unbound probability is reported for HVS8.",
+    "HVS9: For HVS9, Table 2 gives R = 77.0 ± 12.2 kpc, which is the Galactocentric radial distance, not a heliocentric distance. The paper does not report an individual heliocentric distance, parallax, total Galactic rest-frame speed, radial velocity in a heliocentric/barycentric frame, or bound/unbound probability for HVS9. Table 2's v_rf = 458.8 ± 6.1 km/s is a heliocentric radial velocity transformed to the Galactic frame (Eq. 1), so it was not recorded as the requested heliocentric/barycentric radial_velocity. Section 2.2.2 says HVS9's adopted proper motion is a weighted mean of Gaia and HST, but no numerical weighted-mean value is tabulated; Table 1 lists the separate Gaia, HST, and GPS1 measurements, which are reported here.",
+    "HVS10: For HVS10, the paper adopts the HST proper motion (T:p4-b4) instead of Gaia or GPS1. Table 2 lists v_rf, a Galactic-rest-frame radial velocity, so it is not recorded as radial_velocity under the requested definition; R there is Galactocentric distance, not heliocentric distance (T:p10-b0). The Table 2 probabilities are origin probabilities, not bound/unbound probabilities.",
+    "HVS12: HVS12 is identified in Table 1 (T:p3-b0) and Table 2 (T:p10-b0). The paper explicitly adopts the HST proper motion for HVS12 (T:p4-b4), while Table 1 also reports independent Gaia DR2 and GPS1 values. No individual heliocentric distance, parallax, total Galactic-rest-frame speed, or bound/unbound probability is reported for HVS12 in the supplied material. The Table 2 value R = 67.2 ± 8.7 kpc is a Galactocentric radial distance and is recorded as galactocentric_radius; the Table 2 p_GC HVS and p_Disk Runaway values are origin probabilities, not bound/unbound probabilities.",
+    "HVS13: For HVS13, the paper reports v_rf = 418.5 ± 10.8 km/s, but v_rf is explicitly the heliocentric radial velocity transformed to the Galactic frame, so it is not retained as radial_velocity under the rules. The paper does not tabulate a per-star heliocentric distance, parallax, total Galactic-rest-frame speed, or bound/unbound probability for HVS13. The Table 2 quantity R is the Galactocentric radial distance and is recorded as galactocentric_radius.",
+    "HVS14: HVS14 is one of the three stars (HVS14, HVS23, and B149) that are not reported in Table 1 because they \"have too few Gaia measurements for a robust solution\" and are \"drop[ped] ... from further consideration\" (T:p2-b12). It appears in no table or figure and no quantities are reported for it.",
+    "HVS15: HVS15 has no HST proper motion in Table 1 (shown as an ellipsis), so the Gaia proper motion is the adopted value. Table 2's v_rf is a heliocentric radial velocity transformed to the Galactic frame, not a heliocentric/barycentric line-of-sight velocity, so it was not recorded as radial_velocity under the quantity definition. The paper does not give an individual heliocentric distance or parallax for HVS15.",
+    "HVS16: HVS16 is listed in Table 1 (T:p3-b0/I:p3-b0) and Table 2 (T:p10-b0/I:p10-b0). Table 2's v_rf = 344.6 ± 7.3 km/s is the heliocentric radial velocity transformed to the Galactic frame (Eq. 1; T:p2-b4, T:p2-b5, T:p2-b6), so it is not entered as radial_velocity under the stated definition. Table 2's R = 70.7 ± 11.6 kpc is the Galactocentric radial distance, recorded as galactocentric_radius. No individual heliocentric distance, parallax, total Galactic-rest-frame speed, or bound/unbound probability is reported for HVS16.",
+    "HVS17: For HVS17, Table 1 gives no HST proper motion; Gaia and GPS1 values are listed. The paper reports v_rf = 439.5 ± 4.6 km/s, but v_rf is explicitly a heliocentric radial velocity transformed to the Galactic frame (Eq. 1), so it was not recorded as radial_velocity under the stated exclusion of Galactic-rest-frame velocities. No individual heliocentric distance, parallax, total Galactocentric rest-frame speed, or bound/unbound probability is reported for HVS17.",
+    "HVS18: HVS18 has no individual heliocentric distance or parallax reported. Table 2's R is the Galactocentric radial distance, not a heliocentric distance. Its v_rf = 449.0 ± 8.5 km/s (T:p10-b0) is a Galactic-frame radial velocity, not a heliocentric or barycentric velocity, so it is not recorded as radial_velocity. Table 2 also lists p_GC HVS = 0.79264 and p_Disk Runaway = 0.93030 (T:p10-b0), which are origin probabilities, not bound or unbound probabilities. HVS18 has no HST proper motion in Table 1; the GPS1 proper motion is reported but not adopted (T:p3-b0, T:p4-b8).",
+    "HVS19: For HVS19, Table 1 supplies J2000 coordinates and Gaia proper motions; Table 2 supplies Galactocentric radial distance R = 98.3 ± 15.3 kpc. Table 2's v_rf is a Galactic-frame radial velocity rather than a heliocentric/barycentric line-of-sight velocity, so it is not recorded as radial_velocity. Table 2's p_GC HVS and p_Disk Runaway are origin probabilities, not bound/unbound probabilities. No individual heliocentric distance or parallax for HVS19 is reported.",
+    "HVS20: Table 2's v_rf for HVS20 (392.1 ± 8.7 km/s; T:p10-b0) is a radial velocity transformed to the Galactic frame using Eq. 1 (T:p2-b4, T:p2-b5, T:p2-b6), not a heliocentric/barycentric line-of-sight velocity, so it was not entered as radial_velocity. Its p_GC HVS and p_Disk Runaway values (0.22497 and 0.16428) are origin likelihoods, not bound/unbound probabilities. No star-specific parallax, heliocentric distance, total Galactic rest-frame speed, or bound/unbound probability is reported for HVS20 in the supplied material.",
+    "HVS21: For HVS21, the paper reports only v_rf (Table 2), a heliocentric radial velocity transformed to the Galactic frame; because it is not heliocentric/barycentric, it is not recorded as radial_velocity under the rules. The Table 2 R value is Galactocentric radial distance, not heliocentric distance, so no distance is recorded. The Table 2 p_GC HVS and p_Disk Runaway values are origin probabilities, not bound/unbound probabilities, so no bound or unbound probability is recorded. HVS21 has no HST or GPS1 proper motion in Table 1.",
+    "HVS22: HVS22 is listed in Table 2 at T:p10-b0 with v_rf = 487.4 ± 11.5 km/s, but v_rf is the heliocentric radial velocity transformed to the Galactic frame, so it is not recorded as radial_velocity. The Table 2 probabilities p_GC HVS and p_Disk Runaway are origin likelihoods, not bound/unbound probabilities. R is recorded as galactocentric_radius; the paper does not report an individual heliocentric distance or parallax for HVS22.",
+    "HVS23: HVS23 is not present in the supplied Table 1 (T:p3-b0, I:p3-b0) or Table 2 (T:p10-b0, I:p10-b0). Section 2.2 states: \"The three missing stars (HVS14, HVS23, and B149) have too few Gaia measurements for a robust solution. We drop them from further consideration.\" (T:p2-b12). Therefore no eligible values (position, proper motion, distance, radial velocity, or derived quantities) are reported for this target in the supplied material.",
+    "HVS24: For HVS24, T:p10-b0 lists v_rf = 358.6 ± 7.6 km/s, but v_rf is explicitly the heliocentric radial velocity transformed to the Galactic frame (T:p2-b4, T:p2-b5), so it is not recorded as radial_velocity under the rule excluding Galactic-rest-frame velocities. Table 2 R in T:p10-b0 is Galactocentric radial distance and is recorded as galactocentric_radius. The Table 2 p_GC HVS and p_Disk Runaway values are origin probabilities, not bound/unbound probabilities. No per-star heliocentric distance, parallax, total Galactic-rest-frame speed, or bound/unbound probability is reported for HVS24. GPS1 proper motions are reported in T:p3-b0 but the paper states it does not use GPS1 values because sigma_GPS1 ~ 5 sigma_Gaia (T:p4-b8)."
   ]
 }

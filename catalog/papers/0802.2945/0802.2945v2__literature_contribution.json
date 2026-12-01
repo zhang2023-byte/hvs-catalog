@@ -35,19 +35,59 @@
         "evidence": [
           {
             "location": "T:p1-b6",
-            "quote": "The recent discovery of 10 hypervelocity stars (HVSs; Brown et al. 2005; Edelmann et al. 2005; Hirsch et al. 2005; Brown et al. 2006a,b, 2007) has raised many questions about their nature and origin."
+            "quote": "The recent discovery of 10 hypervelocity stars (HVSs; Brown et al. 2005; Edelmann et al."
+          },
+          {
+            "location": "T:p2-b3",
+            "quote": "we performed high resolution spectroscopy of two HVSs."
+          },
+          {
+            "location": "T:p2-b5",
+            "quote": "We collected spectra of HVS7 and HVS8 (SDSS J113312.12+010824.9 and J094214.04+200322.1)"
           },
           {
             "location": "T:p7-b1",
-            "quote": "for HVS7 and HVS8, two of the ten currenty known HVSs."
+            "quote": "for HVS7 and HVS8, two of the ten"
           },
           {
             "location": "T:p6-b2",
-            "quote": "Establishing the evolutionary stage of HVS7 is critical because its radial velocity is marginally consistent with it being a BHB runaway star bound to our Galaxy (Brown et al. 2006b)."
+            "quote": "being a BHB runaway star bound to our Galaxy (Brown et al. 2006b)."
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "ra",
+          "values": [
+            {
+              "value": "11:33:12.12",
+              "unit": "hourangle",
+              "condition": "Equatorial right ascension from the SDSS J2000 designation; sexagesimal hours, minutes, seconds.",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "HVS7 and HVS8 (SDSS J113312.12+010824.9 and J094214.04+200322.1)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "dec",
+          "values": [
+            {
+              "value": "+01:08:24.9",
+              "unit": "deg",
+              "condition": "Equatorial declination from the SDSS J2000 designation; sexagesimal degrees, arcminutes, arcseconds.",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "HVS7 and HVS8 (SDSS J113312.12+010824.9 and J094214.04+200322.1)"
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "radial_velocity",
           "values": [
@@ -55,14 +95,15 @@
               "value": "529",
               "error": "2",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity from this work.",
+              "condition": "Heliocentric radial velocity from this work; measured by cross-correlation with RVSAO against the model grid.",
               "evidence": [
+                {
+                  "location": "T:p3-b1",
+                  "quote": "We measured the heliocentric radial velocity of each star"
+                },
                 {
                   "location": "T:p11-b0",
                   "quote": "HVS7</td><td>529 ± 2</td><td>531 ± 12"
-                },
-                {
-                  "location": "I:p11-b0"
                 }
               ]
             },
@@ -70,18 +111,15 @@
               "value": "531",
               "error": "12",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity from previous work (Brown et al. 2007); the footnote states two observations were reported for each star and found identical values within their errorbars.",
+              "condition": "Heliocentric radial velocity from previous work (Brown et al. 2007); the paper notes two observations were identical within their error bars.",
               "evidence": [
-                {
-                  "location": "T:p11-b0",
-                  "quote": "HVS7</td><td>529 ± 2</td><td>531 ± 12"
-                },
                 {
                   "location": "T:p3-b1",
                   "quote": "Table 1 lists our results and the values previously reported by Brown et al. (2007)."
                 },
                 {
-                  "location": "I:p11-b0"
+                  "location": "T:p11-b0",
+                  "quote": "HVS7</td><td>529 ± 2</td><td>531 ± 12"
                 }
               ]
             }
@@ -115,15 +153,19 @@
         "evidence": [
           {
             "location": "T:p1-b6",
-            "quote": "The recent discovery of 10 hypervelocity stars (HVSs; Brown et al. 2005; Edelmann et al. 2005; Hirsch et al. 2005; Brown et al. 2006a,b, 2007) has raised many questions about their nature and origin."
-          },
-          {
-            "location": "T:p7-b1",
-            "quote": "for HVS7 and HVS8, two of the ten currenty known HVSs."
+            "quote": "The recent discovery of 10 hypervelocity stars (HVSs; Brown et al. 2005; Edelmann et al."
           },
           {
             "location": "T:p2-b3",
-            "quote": "Motivated by the lack of vsini and stellar parameter measurements for most of the known HVSs and the possibility of testing the nature of the SMBH in the center of our Galaxy, we performed high resolution spectroscopy of two HVSs."
+            "quote": "we performed high resolution spectroscopy of two HVSs."
+          },
+          {
+            "location": "T:p2-b5",
+            "quote": "We collected spectra of HVS7 and HVS8 (SDSS J113312.12+010824.9 and J094214.04+200322.1)"
+          },
+          {
+            "location": "T:p7-b1",
+            "quote": "for HVS7 and HVS8, two of the ten"
           }
         ]
       },
@@ -135,14 +177,15 @@
               "value": "489",
               "error": "2",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; this work",
+              "condition": "Heliocentric radial velocity from this work; MIKE spectrum measured with RVSAO cross-correlation.",
               "evidence": [
                 {
                   "location": "T:p11-b0",
                   "quote": "<tr><td>HVS8</td><td>489 ± 2</td><td>512 ± 10</td></tr>"
                 },
                 {
-                  "location": "I:p11-b0"
+                  "location": "T:p3-b1",
+                  "quote": "We measured the heliocentric radial velocity of each star using the IRAF cross-correlation package RVSAO"
                 }
               ]
             },
@@ -150,14 +193,15 @@
               "value": "512",
               "error": "10",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; previous work (Brown et al. 2007), who report two observations with identical values within their errorbars",
+              "condition": "Previous-work heliocentric radial velocity, from Brown et al. (2007).",
               "evidence": [
                 {
                   "location": "T:p11-b0",
                   "quote": "<tr><td>HVS8</td><td>489 ± 2</td><td>512 ± 10</td></tr>"
                 },
                 {
-                  "location": "I:p11-b0"
+                  "location": "T:p11-b0",
+                  "quote": "Brown et al. (2007) report two radial ve- locity observations for each star and find iden- tical values within their errorbars."
                 }
               ]
             }
@@ -167,7 +211,8 @@
     }
   ],
   "notes": [
-    "Both HVS7 and HVS8 are follow_up targets: the paper describes them as two of the ten already known HVSs (T:p1-b6, T:p7-b1) and studies them spectroscopically as known HVSs (T:p2-b3). HVS7 is not a newly established candidate because the authors note that its radial velocity is marginally consistent with a bound BHB runaway and that astrometry is needed (T:p6-b2); follow_up applies regardless of that current boundness ambiguity. For HVS8, the coordinate alias at T:p2-b5 is printed as J094214.04+200322.1 without a repeated SDSS prefix, so only that supplied form is recorded.",
-    "HVS8: HVS8 is identified as SDSS J094214.04+200322.1 in T:p2-b5, but the paper does not separately report right ascension or declination values."
+    "Both targets were already known HVSs before this work (T:p1-b6, T:p2-b3, T:p7-b1), so they are classified as follow_up rather than newly found candidates. HVS7 (T:p2-b5, T:p6-b2): the authors explicitly note that its radial velocity is only marginally consistent with a bound BHB runaway and that astrometry is needed to settle whether it is a bound BHB; this does not remove it from follow-up inclusion. HVS8 (T:p2-b5, T:p6-b3): the paper treats it as one of the known HVSs and does not newly establish its unbound status. The coordinate correspondence follows the order in the parenthetical at T:p2-b5: HVS7 = SDSS J113312.12+010824.9 and HVS8 = J094214.04+200322.1.",
+    "HVS7: The paper reports no distance, parallax, proper motion, galactocentric radius, Galactic rest-frame velocity, or bound/unbound probability for HVS7. RA and Dec are not tabulated separately; they are encoded in the SDSS J2000 designation at T:p2-b5 and preserved in sexagesimal form without conversion. The two radial velocities at T:p11-b0 are heliocentric; the previous-work value is from Brown et al. (2007).",
+    "HVS8: HVS8 is identified as SDSS J094214.04+200322.1 (T:p2-b5), but the paper does not report separate right ascension or declination values, so the identifier is not extracted as coordinates. The 23 km/s radial-velocity variation (T:p6-b3) is a variability amplitude/difference, not a present-day radial velocity, and is not retained. No distance, parallax, proper motion, galactocentric radius, Galactic rest-frame speed, or bound/unbound probability is reported for HVS8 in the supplied material."
   ]
 }

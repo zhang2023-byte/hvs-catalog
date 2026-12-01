@@ -21,7 +21,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-9"
+              "quote": "GLHV-9</td><td>4554190291969378048"
             }
           ]
         },
@@ -29,12 +29,12 @@
           "value": "Gaia DR2 4554190291969378048",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-9</td><td>4554190291969378048"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "4554190291969378048"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -44,7 +44,11 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-9</td><td>-315 ± 6</td><td>-319 ± 1</td><td>-319 ± 1</td><td><eq>10.3^{+2.0}_{-1.9}</eq></td><td><eq>7.9^{+1.3}_{-1.0}</eq></td><td><eq>554^{+134}_{-124}</eq></td><td>0.42</td><td>0.58</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -58,7 +62,7 @@
             {
               "value": "263.38934",
               "unit": "deg",
-              "condition": "Gaia DR2 source-id 4554190291969378048 (GLHV-9) in Table 2",
+              "condition": "Equatorial right ascension from Table 2 for GLHV-9 (Gaia DR2 source-id 4554190291969378048).",
               "evidence": [
                 {
                   "location": "T:p5-b51",
@@ -74,7 +78,7 @@
             {
               "value": "20.32675",
               "unit": "deg",
-              "condition": "Gaia DR2 source-id 4554190291969378048 (GLHV-9) in Table 2",
+              "condition": "Equatorial declination from Table 2 for GLHV-9 (Gaia DR2 source-id 4554190291969378048).",
               "evidence": [
                 {
                   "location": "T:p5-b51",
@@ -92,12 +96,8 @@
               "lower_error": "1.9",
               "upper_error": "2.0",
               "unit": "kpc",
-              "condition": "Bayesian distance d from Section 2.2 and Table 3",
+              "condition": "Bayesian distance d derived with the exponentially decreasing space-density prior (Section 2.2; Table 3).",
               "evidence": [
-                {
-                  "location": "T:p2-b11",
-                  "quote": "Adopting the method from Luri et al. (2018), we use Bayesian analysis to determine the distance and velocity of the stars."
-                },
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-9</td><td>-315 ± 6</td><td>-319 ± 1</td><td>-319 ± 1</td><td><eq>10.3^{+2.0}_{-1.9}</eq></td><td><eq>7.9^{+1.3}_{-1.0}</eq></td><td><eq>554^{+134}_{-124}</eq></td><td>0.42</td><td>0.58</td></tr>"
@@ -113,7 +113,7 @@
               "value": "-315",
               "error": "6",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L from Table 3",
+              "condition": "LAMOST DR5 radial velocity rv_L from Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
@@ -125,7 +125,7 @@
               "value": "-319",
               "error": "1",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G from Table 3",
+              "condition": "Gaia DR2 radial velocity rv_G from Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
@@ -137,11 +137,15 @@
               "value": "-319",
               "error": "1",
               "unit": "km/s",
-              "condition": "Adopted weighted mean radial velocity \\bar{rv} from Table 3",
+              "condition": "Weighted mean radial velocity adopted from Gaia and LAMOST measurements (Table 3; Section 2.2).",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-9</td><td>-315 ± 6</td><td>-319 ± 1</td><td>-319 ± 1</td><td><eq>10.3^{+2.0}_{-1.9}</eq></td><td><eq>7.9^{+1.3}_{-1.0}</eq></td><td><eq>554^{+134}_{-124}</eq></td><td>0.42</td><td>0.58</td></tr>"
+                },
+                {
+                  "location": "T:p2-b7",
+                  "quote": "We adopt\n the weighted means for radial velocity and its error:"
                 }
               ]
             }
@@ -155,7 +159,7 @@
               "lower_error": "1.0",
               "upper_error": "1.3",
               "unit": "kpc",
-              "condition": "Galactocentric distance r_gc from Table 3",
+              "condition": "Galactocentric distance r_gc from Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
@@ -173,11 +177,15 @@
               "lower_error": "124",
               "upper_error": "134",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc from Table 3",
+              "condition": "Total velocity in the Galactic rest frame v_gc from Table 3, computed after correcting for solar and LSR motion.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-9</td><td>-315 ± 6</td><td>-319 ± 1</td><td>-319 ± 1</td><td><eq>10.3^{+2.0}_{-1.9}</eq></td><td><eq>7.9^{+1.3}_{-1.0}</eq></td><td><eq>554^{+134}_{-124}</eq></td><td>0.42</td><td>0.58</td></tr>"
+                },
+                {
+                  "location": "T:p2-b16",
+                  "quote": "Total velocities in the Galactic rest frame are computed cor-\nrecting radial velocities and proper motions for the solar and\nthe local standard of rest motion."
                 }
               ]
             }
@@ -189,11 +197,15 @@
             {
               "value": "0.58",
               "unit": "dimensionless",
-              "condition": "Unbound probability P_ub from Table 3",
+              "condition": "P_ub, the probability that the star is unbound (reaches the maximum potential point within 2 Gyr), from Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-9</td><td>-315 ± 6</td><td>-319 ± 1</td><td>-319 ± 1</td><td><eq>10.3^{+2.0}_{-1.9}</eq></td><td><eq>7.9^{+1.3}_{-1.0}</eq></td><td><eq>554^{+134}_{-124}</eq></td><td>0.42</td><td>0.58</td></tr>"
+                },
+                {
+                  "location": "T:p3-b6",
+                  "quote": "If a star reaches\n the maximum potential point \\Phi _ { \\mathrm { m a x } }in 2 Gyr, we will call it\n unbound."
                 }
               ]
             }
@@ -208,7 +220,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-14"
+              "quote": "GLHV-14</td><td>1002667880552099328"
             }
           ]
         },
@@ -216,12 +228,12 @@
           "value": "Gaia DR2 1002667880552099328",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-14</td><td>1002667880552099328"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "1002667880552099328"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -231,7 +243,11 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td><td><eq>2.1^{+0.8}_{-0.6}</eq></td><td><eq>10.1^{+0.7}_{-0.5}</eq></td><td><eq>583^{+129}_{-93}</eq></td><td>0.21</td><td>0.79</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -245,11 +261,14 @@
             {
               "value": "106.79127",
               "unit": "deg",
-              "condition": "Present-day position from Gaia DR2 (Table 2)",
+              "condition": "Position listed in Table 2 (J2000/Gaia DR2 source 1002667880552099328)",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-14</td><td>1002667880552099328</td><td>106.79127</td><td>59.57526"
+                  "quote": "GLHV-14</td><td>1002667880552099328</td><td>106.79127</td><td>59.57526</td>"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -261,11 +280,14 @@
             {
               "value": "59.57526",
               "unit": "deg",
-              "condition": "Present-day position from Gaia DR2 (Table 2)",
+              "condition": "Position listed in Table 2 (J2000/Gaia DR2 source 1002667880552099328)",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-14</td><td>1002667880552099328</td><td>106.79127</td><td>59.57526"
+                  "quote": "GLHV-14</td><td>1002667880552099328</td><td>106.79127</td><td>59.57526</td>"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -279,11 +301,14 @@
               "lower_error": "0.6",
               "upper_error": "0.8",
               "unit": "kpc",
-              "condition": "Bayesian distance using the exponentially decreasing space density prior (Table 3)",
+              "condition": "Bayesian distance from Gaia DR2 parallax with exponentially decreasing space density prior (most probable value)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td><td><eq>2.1^{+0.8}_{-0.6}</eq>"
+                  "quote": "<td>GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td><td><eq>2.1^{+0.8}_{-0.6}</eq>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -296,11 +321,14 @@
               "value": "-65",
               "error": "4",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L listed in Table 3",
+              "condition": "rv_L: radial velocity measured by LAMOST DR5",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td>"
+                  "quote": "<td>GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -308,11 +336,14 @@
               "value": "-64",
               "error": "1",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G listed in Table 3",
+              "condition": "rv_G: radial velocity measured by Gaia DR2",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td>"
+                  "quote": "<td>GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -320,11 +351,14 @@
               "value": "-64",
               "error": "1",
               "unit": "km/s",
-              "condition": "Weighted mean radial velocity \\overline{rv} adopted in Table 3",
+              "condition": "Weighted mean of Gaia and LAMOST radial velocities (adopted)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td>"
+                  "quote": "<td>GLHV-14</td><td>-65 ± 4</td><td>-64 ± 1</td><td>-64 ± 1</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -338,11 +372,14 @@
               "lower_error": "0.5",
               "upper_error": "0.7",
               "unit": "kpc",
-              "condition": "Galactocentric distance r_gc listed in Table 3",
+              "condition": "r_gc from MCMC/Bayesian distance and position, R_sun = 8.2 kpc",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<td><eq>10.1^{+0.7}_{-0.5}</eq></td><td><eq>583^{+129}_{-93}</eq></td><td>0.21</td><td>0.79</td>"
+                  "quote": "<eq>10.1^{+0.7}_{-0.5}</eq></td><td><eq>583^{+129}_{-93}</eq></td><td>0.21</td><td>0.79</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -356,11 +393,14 @@
               "lower_error": "93",
               "upper_error": "129",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc listed in Table 3",
+              "condition": "Total velocity in the Galactic rest frame v_gc (corrected for solar motion, V_LSR = 232.8 km/s)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<td><eq>10.1^{+0.7}_{-0.5}</eq></td><td><eq>583^{+129}_{-93}</eq></td><td>0.21</td><td>0.79</td>"
+                  "quote": "<eq>583^{+129}_{-93}</eq></td><td>0.21</td><td>0.79</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -372,15 +412,14 @@
             {
               "value": "0.79",
               "unit": "dimensionless",
-              "condition": "P_ub, probability that the star is unbound from the Galaxy in the 2 Gyr backward orbit integration (Table 3)",
+              "condition": "P_ub: probability the star is unbound, from backward orbit integration (2 Gyr, McMillan 2017 potential) over MCMC realizations",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<td><eq>583^{+129}_{-93}</eq></td><td>0.21</td><td>0.79</td>"
+                  "quote": "<eq>583^{+129}_{-93}</eq></td><td>0.21</td><td>0.79</td>"
                 },
                 {
-                  "location": "T:p3-b6",
-                  "quote": "If a star reaches the maximum potential point\\Phi _ { \\mathrm { m a x } }in 2 Gyr, we will call it\nunbound."
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -395,7 +434,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-19"
+              "quote": "GLHV-19</td><td>3905884598043829504"
             }
           ]
         },
@@ -403,12 +442,12 @@
           "value": "Gaia DR2 3905884598043829504",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-19</td><td>3905884598043829504"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "3905884598043829504"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -418,7 +457,11 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -432,11 +475,14 @@
             {
               "value": "181.25391",
               "unit": "deg",
-              "condition": "Right ascension listed for GLHV-19 in Table 2 (OUT candidate group).",
+              "condition": "Gaia DR2 position listed for GLHV-19 in Table 2",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-19</td><td>3905884598043829504</td><td>181.25391</td><td>9.45570</td><td>5062</td><td>2.47</td><td>-1.59 ± 0.01</td><td>0.22 ± 0.03</td></tr>"
+                  "quote": "<tr><td>GLHV-19</td><td>3905884598043829504</td><td>181.25391</td><td>9.45570</td><td>5062</td><td>2.47</td><td>-1.59 ± 0.01</td><td>0.22 ± 0.03</td>"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -448,11 +494,14 @@
             {
               "value": "9.45570",
               "unit": "deg",
-              "condition": "Declination listed for GLHV-19 in Table 2 (OUT candidate group).",
+              "condition": "Gaia DR2 position listed for GLHV-19 in Table 2",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-19</td><td>3905884598043829504</td><td>181.25391</td><td>9.45570</td><td>5062</td><td>2.47</td><td>-1.59 ± 0.01</td><td>0.22 ± 0.03</td></tr>"
+                  "quote": "<tr><td>GLHV-19</td><td>3905884598043829504</td><td>181.25391</td><td>9.45570</td><td>5062</td><td>2.47</td><td>-1.59 ± 0.01</td><td>0.22 ± 0.03</td>"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -466,15 +515,14 @@
               "lower_error": "0.2",
               "upper_error": "0.2",
               "unit": "kpc",
-              "condition": "Bayesian distance estimate with an exponentially decreasing space-density prior, as listed for GLHV-19 in Table 3.",
+              "condition": "Bayesian distance estimate from Gaia DR2 parallax with an exponentially decreasing space-density prior; present-day heliocentric distance",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
                 },
                 {
-                  "location": "T:p2-b11",
-                  "quote": "Adopting the method from Luri et al. (2018), we use\nBayesian analysis to determine the distance and velocity of\nthe stars. We adopt the exponentially decreasing space den-\nsity prior in distance d (Bailer-Jones et al. 2018):"
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -487,39 +535,44 @@
               "value": "148",
               "error": "5",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L listed for GLHV-19 in Table 3.",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
-                }
-              ]
-            },
-            {
-              "value": "149",
-              "error": "1",
-              "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G listed for GLHV-19 in Table 3.",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
-                }
-              ]
-            },
-            {
-              "value": "149",
-              "error": "1",
-              "unit": "km/s",
-              "condition": "Adopted weighted mean radial velocity of the Gaia and LAMOST measurements, listed as overline{rv} for GLHV-19 in Table 3.",
+              "condition": "LAMOST DR5 radial velocity rv_L",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
                 },
                 {
-                  "location": "T:p2-b7",
-                  "quote": "We adopt the\nweighted means for radial velocity and its error:"
+                  "location": "I:p6-b0"
+                }
+              ]
+            },
+            {
+              "value": "149",
+              "error": "1",
+              "unit": "km/s",
+              "condition": "Gaia DR2 radial velocity rv_G",
+              "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
+                }
+              ]
+            },
+            {
+              "value": "149",
+              "error": "1",
+              "unit": "km/s",
+              "condition": "Weighted mean of Gaia and LAMOST radial velocities (adopted rv)",
+              "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -533,11 +586,14 @@
               "lower_error": "0.1",
               "upper_error": "0.1",
               "unit": "kpc",
-              "condition": "Galactocentric radius r_gc listed for GLHV-19 in Table 3.",
+              "condition": "Present-day Galactocentric radius r_gc",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -548,18 +604,17 @@
           "values": [
             {
               "value": "519",
-              "lower_error": "69",
-              "upper_error": "61",
+              "lower_error": "61",
+              "upper_error": "69",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc listed for GLHV-19 in Table 3.",
+              "condition": "Total velocity in the Galactic rest frame v_gc for the present-day state",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
                 },
                 {
-                  "location": "T:p2-b16",
-                  "quote": "Total velocities in the Galactic rest frame are computed cor-\nrecting radial velocities and proper motions for the solar and\nthe local standard of rest motion."
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -571,15 +626,14 @@
             {
               "value": "0.52",
               "unit": "dimensionless",
-              "condition": "P_ub, the probability of being unbound from the 2 Gyr backward-orbit integration when the star reaches the maximum potential point, as listed for GLHV-19 in Table 3.",
+              "condition": "P_ub, the probability of being unbound from the Milky Way from backward orbit integration with 4000 MCMC realizations",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-19</td><td>148 ± 5</td><td>149 ± 1</td><td>149 ± 1</td><td><eq>2.5^{+0.2}_{-0.2}</eq></td><td><eq>8.6^{+0.1}_{-0.1}</eq></td><td><eq>519^{+69}_{-61}</eq></td><td>0.48</td><td>0.52</td></tr>"
                 },
                 {
-                  "location": "T:p3-b6",
-                  "quote": "If a star reaches the maximum potential point\\Phi _ { \\mathrm { m a x } }in 2 Gyr, we will call it\nunbound."
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -594,7 +648,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-20"
+              "quote": "GLHV-20</td><td>4586965565362654464"
             }
           ]
         },
@@ -602,12 +656,12 @@
           "value": "Gaia DR2 4586965565362654464",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-20</td><td>4586965565362654464"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "4586965565362654464"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -617,7 +671,11 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -631,14 +689,11 @@
             {
               "value": "278.93102",
               "unit": "deg",
-              "condition": "Gaia DR2 source-id 4586965565362654464, Table 2 position.",
+              "condition": "Position listed for GLHV-20 (Gaia DR2 source-id 4586965565362654464).",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-20</td><td>4586965565362654464</td><td>278.93102</td><td>27.96378</td><td>4437</td><td>0.78</td><td>-2.07 ± 0.07</td><td>0.29 ± 0.04</td></tr>"
-                },
-                {
-                  "location": "I:p5-b51"
+                  "quote": "<tr><td>GLHV-20</td><td>4586965565362654464</td><td>278.93102</td><td>27.96378</td><td>4437</td><td>0.78</td><td>-2.07 ± 0.07</td><td>0.29 ± 0.04</td></tr>"
                 }
               ]
             }
@@ -650,14 +705,52 @@
             {
               "value": "27.96378",
               "unit": "deg",
-              "condition": "Gaia DR2 source-id 4586965565362654464, Table 2 position.",
+              "condition": "Position listed for GLHV-20 (Gaia DR2 source-id 4586965565362654464).",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-20</td><td>4586965565362654464</td><td>278.93102</td><td>27.96378</td><td>4437</td><td>0.78</td><td>-2.07 ± 0.07</td><td>0.29 ± 0.04</td></tr>"
-                },
+                  "quote": "<tr><td>GLHV-20</td><td>4586965565362654464</td><td>278.93102</td><td>27.96378</td><td>4437</td><td>0.78</td><td>-2.07 ± 0.07</td><td>0.29 ± 0.04</td></tr>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "radial_velocity",
+          "values": [
+            {
+              "value": "-238",
+              "error": "10",
+              "unit": "km/s",
+              "condition": "LAMOST DR5 radial velocity rv_L.",
+              "evidence": [
                 {
-                  "location": "I:p5-b51"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
+                }
+              ]
+            },
+            {
+              "value": "-234",
+              "error": "4",
+              "unit": "km/s",
+              "condition": "Gaia DR2 radial velocity rv_G.",
+              "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
+                }
+              ]
+            },
+            {
+              "value": "-235",
+              "error": "4",
+              "unit": "km/s",
+              "condition": "Weighted mean radial velocity adopted from Gaia and LAMOST (rv with overline).",
+              "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
                 }
               ]
             }
@@ -671,68 +764,11 @@
               "lower_error": "1.4",
               "upper_error": "1.6",
               "unit": "kpc",
-              "condition": "Heliocentric distance from Bayesian analysis with an exponentially decreasing space-density prior; most probable value from 4000 MCMC realizations; Table 3.",
+              "condition": "Bayesian distance d derived using an exponentially decreasing space density prior.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "radial_velocity",
-          "values": [
-            {
-              "value": "-238",
-              "error": "10",
-              "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L; Table 3.",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
-                }
-              ]
-            },
-            {
-              "value": "-234",
-              "error": "4",
-              "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G; Table 3.",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
-                }
-              ]
-            },
-            {
-              "value": "-235",
-              "error": "4",
-              "unit": "km/s",
-              "condition": "Adopted weighted-mean radial velocity from Gaia and LAMOST measurements (Eq. 1); Table 3.",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
-                },
-                {
-                  "location": "T:p2-b7",
-                  "quote": "We adopt the weighted means for radial velocity and its error:"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<tr><td>GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
                 }
               ]
             }
@@ -746,14 +782,11 @@
               "lower_error": "0.9",
               "upper_error": "1.1",
               "unit": "kpc",
-              "condition": "Galactocentric radius r_gc from the adopted distance and position; Table 3.",
+              "condition": "Galactocentric distance r_gc.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<tr><td>GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
                 }
               ]
             }
@@ -767,18 +800,11 @@
               "lower_error": "85",
               "upper_error": "93",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc, computed after correcting for solar and LSR motion; uncertainty from 4000 MCMC realizations; Table 3.",
+              "condition": "Total velocity in the Galactic rest frame v_gc.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
-                },
-                {
-                  "location": "T:p2-b16",
-                  "quote": "Total velocities in the Galactic rest frame are computed cor-recting radial velocities and proper motions for the solar and the local standard of rest motion."
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<tr><td>GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
                 }
               ]
             }
@@ -790,18 +816,11 @@
             {
               "value": "0.64",
               "unit": "dimensionless",
-              "condition": "P_ub, probability of being unbound from the 2 Gyr backward orbit integration with 4000 MCMC realizations; Table 3 lists GLHV-20 among OUT candidates.",
+              "condition": "Probability that the star is unbound, P_ub, from backward orbit integration.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
-                },
-                {
-                  "location": "T:p3-b6",
-                  "quote": "If a star reaches the maximum potential point\\Phi _ { \\mathrm { m a x } }in 2 Gyr, we will call it unbound."
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<tr><td>GLHV-20</td><td>-238 ± 10</td><td>-234 ± 4</td><td>-235 ± 4</td><td><eq>10.5^{+1.6}_{-1.4}</eq></td><td><eq>9.3^{+1.1}_{-0.9}</eq></td><td><eq>547^{+93}_{-85}</eq></td><td>0.36</td><td>0.64</td></tr>"
                 }
               ]
             }
@@ -816,7 +835,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-23"
+              "quote": "GLHV-23</td><td>4450458649852400640"
             }
           ]
         },
@@ -824,12 +843,12 @@
           "value": "Gaia DR2 4450458649852400640",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-23</td><td>4450458649852400640"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "4450458649852400640"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -839,7 +858,11 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-23</td><td>-120 ± 6</td><td>-120 ± 1</td><td>-120 ± 1</td><td><eq>7.5^{+1.8}_{-1.2}</eq></td><td><eq>5.8^{+0.7}_{-0.2}</eq></td><td><eq>711^{+194}_{-127}</eq></td><td>0.08</td><td>0.92</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -853,11 +876,14 @@
             {
               "value": "242.69749",
               "unit": "deg",
-              "condition": "Gaia DR2 equatorial right ascension for GLHV-23 (Table 2)",
+              "condition": "Equatorial right ascension from Table 2",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-23</td><td>4450458649852400640</td><td>242.69749</td><td>7.16000</td>"
+                  "quote": "GLHV-23 4450458649852400640 242.69749 7.16000 4752 1.70 -1.6 ± 0.02 0.26 ± 0.03"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -869,11 +895,14 @@
             {
               "value": "7.16000",
               "unit": "deg",
-              "condition": "Gaia DR2 equatorial declination for GLHV-23 (Table 2)",
+              "condition": "Equatorial declination from Table 2",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-23</td><td>4450458649852400640</td><td>242.69749</td><td>7.16000</td>"
+                  "quote": "GLHV-23 4450458649852400640 242.69749 7.16000 4752 1.70 -1.6 ± 0.02 0.26 ± 0.03"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -887,11 +916,14 @@
               "lower_error": "1.2",
               "upper_error": "1.8",
               "unit": "kpc",
-              "condition": "Bayesian distance estimate from Gaia DR2 astrometry using an exponentially decreasing space-density prior (Table 3)",
+              "condition": "Bayesian distance d from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-23</td><td>-120 ± 6</td><td>-120 ± 1</td><td>-120 ± 1</td><td><eq>7.5^{+1.8}_{-1.2}</eq></td><td><eq>5.8^{+0.7}_{-0.2}</eq></td><td><eq>711^{+194}_{-127}</eq></td><td>0.08</td><td>0.92</td>"
+                  "quote": "GLHV-23 -120 ± 6 -120 ± 1 -120 ± 1 7.5^{+1.8}_{-1.2} 5.8^{+0.7}_{-0.2} 711^{+194}_{-127} 0.08 0.92"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -904,11 +936,14 @@
               "value": "-120",
               "error": "6",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L for GLHV-23 (Table 3)",
+              "condition": "LAMOST DR5 radial velocity rv_L (Table 3)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-23</td><td>-120 ± 6</td><td>-120 ± 1</td><td>-120 ± 1</td><td><eq>7.5^{+1.8}_{-1.2}</eq></td><td><eq>5.8^{+0.7}_{-0.2}</eq></td><td><eq>711^{+194}_{-127}</eq></td><td>0.08</td><td>0.92</td>"
+                  "quote": "GLHV-23 -120 ± 6 -120 ± 1 -120 ± 1 7.5^{+1.8}_{-1.2} 5.8^{+0.7}_{-0.2} 711^{+194}_{-127} 0.08 0.92"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -916,11 +951,14 @@
               "value": "-120",
               "error": "1",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G for GLHV-23 (Table 3)",
+              "condition": "Gaia DR2 radial velocity rv_G (Table 3)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-23</td><td>-120 ± 6</td><td>-120 ± 1</td><td>-120 ± 1</td><td><eq>7.5^{+1.8}_{-1.2}</eq></td><td><eq>5.8^{+0.7}_{-0.2}</eq></td><td><eq>711^{+194}_{-127}</eq></td><td>0.08</td><td>0.92</td>"
+                  "quote": "GLHV-23 -120 ± 6 -120 ± 1 -120 ± 1 7.5^{+1.8}_{-1.2} 5.8^{+0.7}_{-0.2} 711^{+194}_{-127} 0.08 0.92"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -928,11 +966,14 @@
               "value": "-120",
               "error": "1",
               "unit": "km/s",
-              "condition": "Adopted weighted-mean radial velocity from Gaia and LAMOST (Equation 1; Table 3)",
+              "condition": "Weighted mean radial velocity \\overline{rv} of Gaia and LAMOST measurements (Table 3)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-23</td><td>-120 ± 6</td><td>-120 ± 1</td><td>-120 ± 1</td><td><eq>7.5^{+1.8}_{-1.2}</eq></td><td><eq>5.8^{+0.7}_{-0.2}</eq></td><td><eq>711^{+194}_{-127}</eq></td><td>0.08</td><td>0.92</td>"
+                  "quote": "GLHV-23 -120 ± 6 -120 ± 1 -120 ± 1 7.5^{+1.8}_{-1.2} 5.8^{+0.7}_{-0.2} 711^{+194}_{-127} 0.08 0.92"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -946,11 +987,14 @@
               "lower_error": "0.2",
               "upper_error": "0.7",
               "unit": "kpc",
-              "condition": "Galactocentric distance r_gc for GLHV-23 from its present-day position (Table 3)",
+              "condition": "Three-dimensional Galactocentric distance r_gc from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-23</td><td>-120 ± 6</td><td>-120 ± 1</td><td>-120 ± 1</td><td><eq>7.5^{+1.8}_{-1.2}</eq></td><td><eq>5.8^{+0.7}_{-0.2}</eq></td><td><eq>711^{+194}_{-127}</eq></td><td>0.08</td><td>0.92</td>"
+                  "quote": "GLHV-23 -120 ± 6 -120 ± 1 -120 ± 1 7.5^{+1.8}_{-1.2} 5.8^{+0.7}_{-0.2} 711^{+194}_{-127} 0.08 0.92"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -964,11 +1008,14 @@
               "lower_error": "127",
               "upper_error": "194",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc for GLHV-23 (Table 3), computed correcting for solar motion and LSR motion",
+              "condition": "Total velocity in the Galactic rest frame v_gc from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-23</td><td>-120 ± 6</td><td>-120 ± 1</td><td>-120 ± 1</td><td><eq>7.5^{+1.8}_{-1.2}</eq></td><td><eq>5.8^{+0.7}_{-0.2}</eq></td><td><eq>711^{+194}_{-127}</eq></td><td>0.08</td><td>0.92</td>"
+                  "quote": "GLHV-23 -120 ± 6 -120 ± 1 -120 ± 1 7.5^{+1.8}_{-1.2} 5.8^{+0.7}_{-0.2} 711^{+194}_{-127} 0.08 0.92"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -980,11 +1027,18 @@
             {
               "value": "0.92",
               "unit": "dimensionless",
-              "condition": "P_ub, probability that GLHV-23 is unbound from the Milky Way from 2 Gyr backward orbit integration (Table 3)",
+              "condition": "Probability that the star is unbound, P_ub, from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "GLHV-23</td><td>-120 ± 6</td><td>-120 ± 1</td><td>-120 ± 1</td><td><eq>7.5^{+1.8}_{-1.2}</eq></td><td><eq>5.8^{+0.7}_{-0.2}</eq></td><td><eq>711^{+194}_{-127}</eq></td><td>0.08</td><td>0.92</td>"
+                  "quote": "GLHV-23 -120 ± 6 -120 ± 1 -120 ± 1 7.5^{+1.8}_{-1.2} 5.8^{+0.7}_{-0.2} 711^{+194}_{-127} 0.08 0.92"
+                },
+                {
+                  "location": "T:p3-b6",
+                  "quote": "we can get the probability of a star being unbound P_ub"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -999,7 +1053,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-12"
+              "quote": "GLHV-12</td><td>4443717204762199552"
             }
           ]
         },
@@ -1007,12 +1061,12 @@
           "value": "Gaia DR2 4443717204762199552",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-12</td><td>4443717204762199552"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "4443717204762199552"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -1022,10 +1076,15 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
           },
           {
-            "location": "I:p3-b9"
+            "location": "T:p3-b9",
+            "quote": "HRS candidates</td><td><eq>&lt; 0.16</eq></td><td><eq>&lt; 0.5</eq></td><td><eq>&gt; 0.5</eq>"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -1039,11 +1098,11 @@
             {
               "value": "256.21663",
               "unit": "deg",
-              "condition": "Gaia DR2 position for GLHV-12 (Table 2)",
+              "condition": "Position from Table 2 for Gaia DR2 source-id 4443717204762199552",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-12</td><td>4443717204762199552</td><td>256.21663</td><td>9.35535</td><td>4389</td><td>1.26</td><td>-1.02 ± 0.04</td><td>0.17 ± 0.03</td></tr>"
+                  "quote": "GLHV-12</td><td>4443717204762199552</td><td>256.21663</td><td>9.35535</td><td>4389</td><td>1.26</td><td>-1.02 ± 0.04</td><td>0.17 ± 0.03</td>"
                 }
               ]
             }
@@ -1055,11 +1114,11 @@
             {
               "value": "9.35535",
               "unit": "deg",
-              "condition": "Gaia DR2 position for GLHV-12 (Table 2)",
+              "condition": "Position from Table 2 for Gaia DR2 source-id 4443717204762199552",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-12</td><td>4443717204762199552</td><td>256.21663</td><td>9.35535</td><td>4389</td><td>1.26</td><td>-1.02 ± 0.04</td><td>0.17 ± 0.03</td></tr>"
+                  "quote": "GLHV-12</td><td>4443717204762199552</td><td>256.21663</td><td>9.35535</td><td>4389</td><td>1.26</td><td>-1.02 ± 0.04</td><td>0.17 ± 0.03</td>"
                 }
               ]
             }
@@ -1073,11 +1132,11 @@
               "lower_error": "1.1",
               "upper_error": "1.6",
               "unit": "kpc",
-              "condition": "Adopted Bayesian distance for GLHV-12 (Table 3)",
+              "condition": "Bayesian distance estimate using the exponentially decreasing space density prior",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td></tr>"
+                  "quote": "GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td>"
                 }
               ]
             }
@@ -1090,11 +1149,11 @@
               "value": "-276",
               "error": "4",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L for GLHV-12 (Table 3)",
+              "condition": "LAMOST DR5 radial velocity rv_L",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td></tr>"
+                  "quote": "GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td>"
                 }
               ]
             },
@@ -1102,11 +1161,11 @@
               "value": "-277",
               "error": "0",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G for GLHV-12 (Table 3)",
+              "condition": "Gaia DR2 radial velocity rv_G",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td></tr>"
+                  "quote": "GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td>"
                 }
               ]
             },
@@ -1114,11 +1173,11 @@
               "value": "-277",
               "error": "0",
               "unit": "km/s",
-              "condition": "Weighted mean radial velocity adopted for GLHV-12 from Gaia DR2 and LAMOST DR5 (Table 3)",
+              "condition": "Weighted mean radial velocity \\overline{rv} from LAMOST and Gaia",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td></tr>"
+                  "quote": "GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td>"
                 }
               ]
             }
@@ -1132,11 +1191,11 @@
               "lower_error": "0.1",
               "upper_error": "0.5",
               "unit": "kpc",
-              "condition": "Galactocentric radius r_gc for GLHV-12 (Table 3)",
+              "condition": "Galactocentric distance r_gc from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td></tr>"
+                  "quote": "GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td>"
                 }
               ]
             }
@@ -1150,11 +1209,11 @@
               "lower_error": "102",
               "upper_error": "163",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc for GLHV-12 (Table 3)",
+              "condition": "Total velocity in the Galactic rest frame v_gc with MCMC uncertainty",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td></tr>"
+                  "quote": "GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td>"
                 }
               ]
             }
@@ -1166,11 +1225,15 @@
             {
               "value": "0.62",
               "unit": "dimensionless",
-              "condition": "Probability P_ub of being unbound from the 2 Gyr backward orbit calculation in the McMillan (2017) potential (Table 3)",
+              "condition": "P_ub, probability of being unbound from the Milky Way from backward orbit integration",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td></tr>"
+                  "quote": "GLHV-12</td><td>-276 ± 4</td><td>-277 ± 0</td><td>-277 ± 0</td><td><eq>7.2^{+1.6}_{-1.1}</eq></td><td><eq>5.3^{+0.5}_{-0.1}</eq></td><td><eq>593^{+163}_{-102}</eq></td><td>1.00</td><td>0.62</td>"
+                },
+                {
+                  "location": "T:p3-b6",
+                  "quote": "we can get the probability of a star being unbound P_ub"
                 }
               ]
             }
@@ -1185,7 +1248,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-13"
+              "quote": "GLHV-13</td><td>4015088951907615744"
             }
           ]
         },
@@ -1193,12 +1256,12 @@
           "value": "Gaia DR2 4015088951907615744",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-13</td><td>4015088951907615744"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "4015088951907615744"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -1208,17 +1271,15 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
           },
           {
-            "location": "I:p3-b9"
+            "location": "T:p3-b9",
+            "quote": "HRS candidates</td><td><eq>&lt; 0.16</eq></td><td><eq>&lt; 0.5</eq></td><td><eq>&gt; 0.5</eq>"
           },
           {
-            "location": "I:p5-b51"
-          },
-          {
-            "location": "T:p4-b5",
-            "quote": "6 of them are\nHRS candidates."
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq></td><td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -1232,14 +1293,11 @@
             {
               "value": "185.47443",
               "unit": "deg",
-              "condition": "Position listed for GLHV-13 (Gaia DR2 source-id 4015088951907615744) in Table 2",
+              "condition": "Position listed for GLHV-13 (Gaia DR2 source-id 4015088951907615744) among HRS candidates in Table 2.",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-13</td><td>4015088951907615744</td><td>185.47443</td><td>31.07946</td><td>5765</td><td>3.39</td><td>-1.02 ± 0.02</td><td>0.22 ± 0.03</td></tr>"
-                },
-                {
-                  "location": "I:p5-b51"
+                  "quote": "GLHV-13</td><td>4015088951907615744</td><td>185.47443</td><td>31.07946"
                 }
               ]
             }
@@ -1251,14 +1309,11 @@
             {
               "value": "31.07946",
               "unit": "deg",
-              "condition": "Position listed for GLHV-13 (Gaia DR2 source-id 4015088951907615744) in Table 2",
+              "condition": "Position listed for GLHV-13 (Gaia DR2 source-id 4015088951907615744) among HRS candidates in Table 2.",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-13</td><td>4015088951907615744</td><td>185.47443</td><td>31.07946</td><td>5765</td><td>3.39</td><td>-1.02 ± 0.02</td><td>0.22 ± 0.03</td></tr>"
-                },
-                {
-                  "location": "I:p5-b51"
+                  "quote": "GLHV-13</td><td>4015088951907615744</td><td>185.47443</td><td>31.07946"
                 }
               ]
             }
@@ -1272,14 +1327,15 @@
               "lower_error": "0.3",
               "upper_error": "0.4",
               "unit": "kpc",
-              "condition": "Bayesian distance estimate using Gaia astrometry and an exponentially decreasing space-density prior",
+              "condition": "Heliocentric distance d derived from Bayesian analysis with an exponentially decreasing space density prior (Luri et al. 2018; Bailer-Jones et al. 2018); Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq></td><td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td></tr>"
+                  "quote": "GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq>"
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p2-b11",
+                  "quote": "Adopting the method from Luri et al. (2018), we use\nBayesian analysis to determine the distance and velocity of\nthe stars."
                 }
               ]
             }
@@ -1292,11 +1348,11 @@
               "value": "-56",
               "error": "8",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L",
+              "condition": "LAMOST DR5 radial velocity rv_L listed in Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq></td><td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td></tr>"
+                  "quote": "GLHV-13</td><td>-56 ± 8</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -1307,11 +1363,11 @@
               "value": "-55",
               "error": "1",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G",
+              "condition": "Gaia DR2 radial velocity rv_G listed in Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq></td><td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td></tr>"
+                  "quote": "<td>-56 ± 8</td><td>-55 ± 1</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -1322,14 +1378,15 @@
               "value": "-55",
               "error": "1",
               "unit": "km/s",
-              "condition": "Weighted mean of the LAMOST and Gaia radial velocities (rv-bar)",
+              "condition": "Weighted mean radial velocity rv of Gaia and LAMOST measurements (Eq. 1), adopted for the analysis; Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq></td><td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td></tr>"
+                  "quote": "<td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq>"
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p2-b7",
+                  "quote": "We adopt the\nweighted means for radial velocity and its error:"
                 }
               ]
             }
@@ -1343,14 +1400,15 @@
               "lower_error": "0.1",
               "upper_error": "0.1",
               "unit": "kpc",
-              "condition": "Present-day Galactocentric distance r_gc",
+              "condition": "Galactocentric distance r_gc from the most probable Bayesian distance and position (Table 3).",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq></td><td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td></tr>"
+                  "quote": "<td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq>"
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p2-b18",
+                  "quote": "Total velocity in the Galactic rest-frame\\nu _ { \\mathrm { g c } }as a function of Galac-\ntocentric distancer _ { \\mathrm { g c } }"
                 }
               ]
             }
@@ -1364,14 +1422,15 @@
               "lower_error": "72",
               "upper_error": "99",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc, computed after correcting for solar and LSR motion",
+              "condition": "Total velocity in the Galactic rest frame v_gc, after correcting for solar and LSR motion (Table 3).",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq></td><td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td></tr>"
+                  "quote": "<td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td>"
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p2-b16",
+                  "quote": "Total velocities in the Galactic rest frame are computed cor-\nrecting radial velocities and proper motions for the solar and\nthe local standard of rest motion."
                 }
               ]
             }
@@ -1383,14 +1442,15 @@
             {
               "value": "0.50",
               "unit": "dimensionless",
-              "condition": "Probability P_ub that the star is unbound, from backward orbit integration, as tabulated for GLHV-13",
+              "condition": "Probability P_ub of the star being unbound, from backward orbit integration (Table 3); GLHV-13 is classified as an HRS (hyper-runaway star) candidate.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-13</td><td>-56 ± 8</td><td>-55 ± 1</td><td>-55 ± 1</td><td><eq>2.1^{+0.4}_{-0.3}</eq></td><td><eq>8.7^{+0.1}_{-0.1}</eq></td><td><eq>516^{+99}_{-72}</eq></td><td>0.60</td><td>0.50</td></tr>"
+                  "quote": "<td>0.60</td><td>0.50</td>"
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p3-b6",
+                  "quote": "If a star reaches\nthe maximum potential point\\Phi _ { \\mathrm { m a x } }in 2 Gyr, we will call it\nunbound"
                 }
               ]
             }
@@ -1405,7 +1465,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-16"
+              "quote": "GLHV-16</td><td>4491237203962217088"
             }
           ]
         },
@@ -1413,12 +1473,12 @@
           "value": "Gaia DR2 4491237203962217088",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-16</td><td>4491237203962217088"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "4491237203962217088"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -1428,10 +1488,15 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
           },
           {
-            "location": "I:p3-b9"
+            "location": "T:p3-b9",
+            "quote": "HRS candidates</td><td><eq>&lt; 0.16</eq></td><td><eq>&lt; 0.5</eq></td><td><eq>&gt; 0.5</eq>"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-16</td><td>-302 ± 6</td><td>-296 ± 2</td><td>-297 ± 1</td><td><eq>7.0^{+1.5}_{-1.2}</eq></td><td><eq>5.1^{+0.3}_{-0.1}</eq></td><td><eq>603^{+149}_{-115}</eq></td><td>1.00</td><td>0.63</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -1445,11 +1510,14 @@
             {
               "value": "259.88425",
               "unit": "deg",
-              "condition": "Gaia DR2 equatorial right ascension for GLHV-16",
+              "condition": "Gaia DR2 source 4491237203962217088 (GLHV-16); reported position.",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-16</td><td>4491237203962217088</td><td>259.88425</td><td>8.67324</td>"
+                  "quote": "<tr><td>GLHV-16</td><td>4491237203962217088</td><td>259.88425</td><td>8.67324</td><td>4710</td><td>1.53</td><td>-1.75 ± 0.03</td><td>-</td></tr>"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -1461,11 +1529,14 @@
             {
               "value": "8.67324",
               "unit": "deg",
-              "condition": "Gaia DR2 equatorial declination for GLHV-16",
+              "condition": "Gaia DR2 source 4491237203962217088 (GLHV-16); reported position.",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-16</td><td>4491237203962217088</td><td>259.88425</td><td>8.67324</td>"
+                  "quote": "<tr><td>GLHV-16</td><td>4491237203962217088</td><td>259.88425</td><td>8.67324</td><td>4710</td><td>1.53</td><td>-1.75 ± 0.03</td><td>-</td></tr>"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -1479,11 +1550,14 @@
               "lower_error": "1.2",
               "upper_error": "1.5",
               "unit": "kpc",
-              "condition": "Adopted Bayesian distance d from the exponentially decreasing space density prior",
+              "condition": "Bayesian heliocentric distance d from Gaia astrometry using an exponentially decreasing space-density prior.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-16</td><td>-302 ± 6</td><td>-296 ± 2</td><td>-297 ± 1</td><td><eq>7.0^{+1.5}_{-1.2}</eq></td><td><eq>5.1^{+0.3}_{-0.1}</eq></td><td><eq>603^{+149}_{-115}</eq></td><td>1.00</td><td>0.63</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1496,11 +1570,14 @@
               "value": "-302",
               "error": "6",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L",
+              "condition": "LAMOST DR5 radial velocity rv_L; reported line-of-sight velocity, not corrected to the LSR.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-16</td><td>-302 ± 6</td><td>-296 ± 2</td><td>-297 ± 1</td><td><eq>7.0^{+1.5}_{-1.2}</eq></td><td><eq>5.1^{+0.3}_{-0.1}</eq></td><td><eq>603^{+149}_{-115}</eq></td><td>1.00</td><td>0.63</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -1508,11 +1585,14 @@
               "value": "-296",
               "error": "2",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G",
+              "condition": "Gaia DR2 radial velocity rv_G; reported line-of-sight velocity, not corrected to the LSR.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-16</td><td>-302 ± 6</td><td>-296 ± 2</td><td>-297 ± 1</td><td><eq>7.0^{+1.5}_{-1.2}</eq></td><td><eq>5.1^{+0.3}_{-0.1}</eq></td><td><eq>603^{+149}_{-115}</eq></td><td>1.00</td><td>0.63</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -1520,11 +1600,14 @@
               "value": "-297",
               "error": "1",
               "unit": "km/s",
-              "condition": "Weighted mean radial velocity from Gaia and LAMOST",
+              "condition": "Weighted mean radial velocity rv combining LAMOST DR5 and Gaia DR2 measurements.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-16</td><td>-302 ± 6</td><td>-296 ± 2</td><td>-297 ± 1</td><td><eq>7.0^{+1.5}_{-1.2}</eq></td><td><eq>5.1^{+0.3}_{-0.1}</eq></td><td><eq>603^{+149}_{-115}</eq></td><td>1.00</td><td>0.63</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1538,11 +1621,14 @@
               "lower_error": "0.1",
               "upper_error": "0.3",
               "unit": "kpc",
-              "condition": "Galactocentric radius r_gc",
+              "condition": "Present-day Galactocentric distance r_gc from the adopted distance, velocity, and Galactic-potential analysis.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-16</td><td>-302 ± 6</td><td>-296 ± 2</td><td>-297 ± 1</td><td><eq>7.0^{+1.5}_{-1.2}</eq></td><td><eq>5.1^{+0.3}_{-0.1}</eq></td><td><eq>603^{+149}_{-115}</eq></td><td>1.00</td><td>0.63</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1556,11 +1642,14 @@
               "lower_error": "115",
               "upper_error": "149",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc",
+              "condition": "Total velocity in the Galactic rest frame v_gc after correcting for solar and LSR motion; uncertainty from the MCMC analysis.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-16</td><td>-302 ± 6</td><td>-296 ± 2</td><td>-297 ± 1</td><td><eq>7.0^{+1.5}_{-1.2}</eq></td><td><eq>5.1^{+0.3}_{-0.1}</eq></td><td><eq>603^{+149}_{-115}</eq></td><td>1.00</td><td>0.63</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1572,15 +1661,14 @@
             {
               "value": "0.63",
               "unit": "dimensionless",
-              "condition": "P_ub: probability the star reaches the maximum potential point within 2 Gyr and is unbound",
+              "condition": "Probability P_ub that the star is unbound, from 2 Gyr backward orbit integration in the McMillan (2017) Galactic potential.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>GLHV-16</td><td>-302 ± 6</td><td>-296 ± 2</td><td>-297 ± 1</td><td><eq>7.0^{+1.5}_{-1.2}</eq></td><td><eq>5.1^{+0.3}_{-0.1}</eq></td><td><eq>603^{+149}_{-115}</eq></td><td>1.00</td><td>0.63</td></tr>"
                 },
                 {
-                  "location": "T:p3-b6",
-                  "quote": "If a star reaches the maximum potential pointΦmax in 2 Gyr, we will call it unbound."
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1595,7 +1683,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-21"
+              "quote": "GLHV-21</td><td>4443836776652403072"
             }
           ]
         },
@@ -1603,12 +1691,12 @@
           "value": "Gaia DR2 4443836776652403072",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-21</td><td>4443836776652403072"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "4443836776652403072"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -1618,10 +1706,15 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
           },
           {
-            "location": "I:p3-b9"
+            "location": "T:p3-b9",
+            "quote": "HRS candidates</td><td><eq>&lt; 0.16</eq></td><td><eq>&lt; 0.5</eq></td><td><eq>&gt; 0.5</eq>"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -1635,11 +1728,14 @@
             {
               "value": "257.86499",
               "unit": "deg",
-              "condition": "Right ascension from Table 2 for GLHV-21",
+              "condition": "Position from Table 2 for Gaia DR2 source-id 4443836776652403072",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-21</td><td>4443836776652403072</td><td>257.86499</td><td>10.21303</td><td>4469</td><td>1.31</td><td>-1.19 ± 0.03</td><td>0.24 ± 0.03</td></tr>"
+                  "quote": "GLHV-21</td><td>4443836776652403072</td><td>257.86499</td><td>10.21303</td><td>4469</td><td>1.31</td><td>-1.19 ± 0.03</td><td>0.24 ± 0.03</td>"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -1651,11 +1747,14 @@
             {
               "value": "10.21303",
               "unit": "deg",
-              "condition": "Declination from Table 2 for GLHV-21",
+              "condition": "Position from Table 2 for Gaia DR2 source-id 4443836776652403072",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-21</td><td>4443836776652403072</td><td>257.86499</td><td>10.21303</td><td>4469</td><td>1.31</td><td>-1.19 ± 0.03</td><td>0.24 ± 0.03</td></tr>"
+                  "quote": "GLHV-21</td><td>4443836776652403072</td><td>257.86499</td><td>10.21303</td><td>4469</td><td>1.31</td><td>-1.19 ± 0.03</td><td>0.24 ± 0.03</td>"
+                },
+                {
+                  "location": "I:p5-b51"
                 }
               ]
             }
@@ -1669,11 +1768,14 @@
               "lower_error": "2.1",
               "upper_error": "2.8",
               "unit": "kpc",
-              "condition": "Adopted Bayesian distance d from Table 3 for GLHV-21",
+              "condition": "Bayesian distance estimate adopted in Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td></tr>"
+                  "quote": "GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1686,11 +1788,14 @@
               "value": "-184",
               "error": "4",
               "unit": "km/s",
-              "condition": "LAMOST radial velocity rv_L from Table 3",
+              "condition": "LAMOST DR5 radial velocity rv_L reported in Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td></tr>"
+                  "quote": "GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -1698,11 +1803,14 @@
               "value": "-182",
               "error": "1",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G from Table 3",
+              "condition": "Gaia DR2 radial velocity rv_G reported in Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td></tr>"
+                  "quote": "GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -1710,11 +1818,14 @@
               "value": "-183",
               "error": "1",
               "unit": "km/s",
-              "condition": "Weighted mean radial velocity from Gaia and LAMOST (Table 3)",
+              "condition": "Weighted mean of Gaia and LAMOST radial velocities, adopted in Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td></tr>"
+                  "quote": "GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1728,11 +1839,14 @@
               "lower_error": "1.5",
               "upper_error": "2.3",
               "unit": "kpc",
-              "condition": "Galactocentric distance r_gc from Table 3 for GLHV-21",
+              "condition": "Present-day Galactocentric radius r_gc from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td></tr>"
+                  "quote": "GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1746,11 +1860,14 @@
               "lower_error": "90",
               "upper_error": "120",
               "unit": "km/s",
-              "condition": "Total Galactic rest-frame velocity v_gc from Table 3, using Gaia/LAMOST data with solar and LSR corrections",
+              "condition": "Total velocity in the Galactic rest frame v_gc from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td></tr>"
+                  "quote": "GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1762,11 +1879,14 @@
             {
               "value": "0.84",
               "unit": "dimensionless",
-              "condition": "P_ub, the probability that the star is unbound from 2 Gyr backward-orbit integrations (Table 3)",
+              "condition": "P_ub, probability that the star is unbound from the 2 Gyr backward-orbit classification; HRS candidate row in Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td></tr>"
+                  "quote": "GLHV-21</td><td>-184 ± 4</td><td>-182 ± 1</td><td>-183 ± 1</td><td><eq>13.0^{+2.8}_{-2.1}</eq></td><td><eq>8.5^{+2.3}_{-1.5}</eq></td><td><eq>619^{+120}_{-90}</eq></td><td>1.00</td><td>0.84</td>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1781,7 +1901,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-22"
+              "quote": "GLHV-22</td><td>2629296824480015744"
             }
           ]
         },
@@ -1789,12 +1909,12 @@
           "value": "Gaia DR2 2629296824480015744",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-22</td><td>2629296824480015744"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "2629296824480015744"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -1804,10 +1924,15 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
           },
           {
-            "location": "I:p3-b9"
+            "location": "T:p3-b9",
+            "quote": "HRS candidates</td><td><eq>&lt; 0.16</eq></td><td><eq>&lt; 0.5</eq></td><td><eq>&gt; 0.5</eq>"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-22</td><td>-215 ± 5</td><td>-220 ± 4</td><td>-218 ± 3</td><td><eq>0.9^{+0.0}_{-0.0}</eq></td><td><eq>8.0^{+0.0}_{-0.0}</eq></td><td><eq>568^{+22}_{-22}</eq></td><td>1.00</td><td>0.98</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -1821,11 +1946,11 @@
             {
               "value": "335.83338",
               "unit": "deg",
-              "condition": "Equatorial right ascension listed in Table 2 for GLHV-22.",
+              "condition": "Position reported for GLHV-22 (Gaia DR2 source-id 2629296824480015744) in Table 2.",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-22</td><td>2629296824480015744</td><td>335.83338</td><td>-2.51967"
+                  "quote": "GLHV-22</td><td>2629296824480015744</td><td>335.83338</td><td>-2.51967</td><td>5212</td><td>3.18</td><td>-1.02 ± 0.01</td><td>0.19 ± 0.04</td>"
                 }
               ]
             }
@@ -1837,11 +1962,11 @@
             {
               "value": "-2.51967",
               "unit": "deg",
-              "condition": "Equatorial declination listed in Table 2 for GLHV-22.",
+              "condition": "Position reported for GLHV-22 (Gaia DR2 source-id 2629296824480015744) in Table 2.",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "GLHV-22</td><td>2629296824480015744</td><td>335.83338</td><td>-2.51967"
+                  "quote": "GLHV-22</td><td>2629296824480015744</td><td>335.83338</td><td>-2.51967</td><td>5212</td><td>3.18</td><td>-1.02 ± 0.01</td><td>0.19 ± 0.04</td>"
                 }
               ]
             }
@@ -1855,7 +1980,7 @@
               "lower_error": "0.0",
               "upper_error": "0.0",
               "unit": "kpc",
-              "condition": "Bayesian distance estimate d from Gaia DR2 astrometry using an exponentially decreasing space-density prior, as reported in Table 3.",
+              "condition": "Adopted Bayesian distance d for GLHV-22 from Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
@@ -1872,7 +1997,7 @@
               "value": "-215",
               "error": "5",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L reported in Table 3.",
+              "condition": "LAMOST DR5 radial velocity rv_L reported for GLHV-22 in Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
@@ -1884,7 +2009,7 @@
               "value": "-220",
               "error": "4",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G reported in Table 3.",
+              "condition": "Gaia DR2 radial velocity rv_G reported for GLHV-22 in Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
@@ -1896,11 +2021,15 @@
               "value": "-218",
               "error": "3",
               "unit": "km/s",
-              "condition": "Weighted mean radial velocity \\overline{rv} of the Gaia and LAMOST measurements, adopted in Table 3.",
+              "condition": "Adopted weighted-mean radial velocity \\overline{rv} for GLHV-22, computed from the Gaia and LAMOST values.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "GLHV-22</td><td>-215 ± 5</td><td>-220 ± 4</td><td>-218 ± 3</td><td><eq>0.9^{+0.0}_{-0.0}</eq></td><td><eq>8.0^{+0.0}_{-0.0}</eq></td><td><eq>568^{+22}_{-22}</eq></td><td>1.00</td><td>0.98</td>"
+                },
+                {
+                  "location": "T:p2-b7",
+                  "quote": "We adopt the weighted means for radial velocity and its error:"
                 }
               ]
             }
@@ -1914,7 +2043,7 @@
               "lower_error": "0.0",
               "upper_error": "0.0",
               "unit": "kpc",
-              "condition": "Galactocentric distance r_gc reported in Table 3.",
+              "condition": "Galactocentric distance r_gc reported for GLHV-22 in Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
@@ -1932,7 +2061,7 @@
               "lower_error": "22",
               "upper_error": "22",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc reported in Table 3.",
+              "condition": "Total velocity in the Galactic rest frame v_gc reported for GLHV-22 in Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
@@ -1948,11 +2077,15 @@
             {
               "value": "0.98",
               "unit": "dimensionless",
-              "condition": "Probability that the star is unbound, P_ub, from backward orbit integration in the adopted Galactic potential, reported in Table 3.",
+              "condition": "Probability P_ub that GLHV-22 is unbound, from backward-orbit integration; Table 3.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "GLHV-22</td><td>-215 ± 5</td><td>-220 ± 4</td><td>-218 ± 3</td><td><eq>0.9^{+0.0}_{-0.0}</eq></td><td><eq>8.0^{+0.0}_{-0.0}</eq></td><td><eq>568^{+22}_{-22}</eq></td><td>1.00</td><td>0.98</td>"
+                },
+                {
+                  "location": "T:p3-b6",
+                  "quote": "we can get the probability of a star being unbound P_ub"
                 }
               ]
             }
@@ -1967,7 +2100,7 @@
           "evidence": [
             {
               "location": "T:p5-b51",
-              "quote": "GLHV-24"
+              "quote": "GLHV-24</td><td>1383279090527227264"
             }
           ]
         },
@@ -1975,12 +2108,12 @@
           "value": "Gaia DR2 1383279090527227264",
           "evidence": [
             {
-              "location": "T:p2-b3",
-              "quote": "The second Gaia data (Gaia DR2)"
+              "location": "T:p5-b51",
+              "quote": "GLHV-24</td><td>1383279090527227264"
             },
             {
-              "location": "T:p5-b51",
-              "quote": "1383279090527227264"
+              "location": "T:p2-b3",
+              "quote": "The second Gaia data (Gaia DR2)"
             }
           ]
         }
@@ -1990,10 +2123,15 @@
         "evidence": [
           {
             "location": "T:p3-b6",
-            "quote": "we will call it\nunbound."
+            "quote": "in 2 Gyr, we will call it unbound."
           },
           {
-            "location": "I:p3-b9"
+            "location": "T:p3-b9",
+            "quote": "HRS candidates</td><td><eq>&lt; 0.16</eq></td><td><eq>&lt; 0.5</eq></td><td><eq>&gt; 0.5</eq>"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "<tr><td>GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq></td><td><eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td></tr>"
           },
           {
             "location": "I:p6-b0"
@@ -2007,11 +2145,11 @@
             {
               "value": "240.33735",
               "unit": "deg",
-              "condition": "Present-day right ascension from Gaia DR2 (Table 2) for GLHV-24, source-id 1383279090527227264.",
+              "condition": "Position listed in Table 2 (Appendix) for GLHV-24, HRS candidate",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-24</td><td>1383279090527227264</td><td>240.33735</td><td>41.16677</td><td>4803</td><td>1.89</td><td>-1.4 ± 0.02</td><td>0.28 ± 0.03</td></tr>"
+                  "quote": "GLHV-24</td><td>1383279090527227264</td><td>240.33735</td><td>41.16677"
                 },
                 {
                   "location": "I:p5-b51"
@@ -2026,11 +2164,11 @@
             {
               "value": "41.16677",
               "unit": "deg",
-              "condition": "Present-day declination from Gaia DR2 (Table 2) for GLHV-24, source-id 1383279090527227264.",
+              "condition": "Position listed in Table 2 (Appendix) for GLHV-24, HRS candidate",
               "evidence": [
                 {
                   "location": "T:p5-b51",
-                  "quote": "<tr><td>GLHV-24</td><td>1383279090527227264</td><td>240.33735</td><td>41.16677</td><td>4803</td><td>1.89</td><td>-1.4 ± 0.02</td><td>0.28 ± 0.03</td></tr>"
+                  "quote": "GLHV-24</td><td>1383279090527227264</td><td>240.33735</td><td>41.16677"
                 },
                 {
                   "location": "I:p5-b51"
@@ -2047,11 +2185,11 @@
               "lower_error": "0.5",
               "upper_error": "0.7",
               "unit": "kpc",
-              "condition": "Bayesian distance estimate d from Gaia DR2 astrometry using an exponentially decreasing space-density prior (Table 3).",
+              "condition": "Bayesian distance (exponentially decreasing space density prior) from Table 3 for GLHV-24",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq></td><td><eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td></tr>"
+                  "quote": "GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2067,11 +2205,11 @@
               "value": "-179",
               "error": "5",
               "unit": "km/s",
-              "condition": "LAMOST DR5 radial velocity rv_L (Table 3).",
+              "condition": "LAMOST radial velocity rv_L (Table 3)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq></td><td><eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td></tr>"
+                  "quote": "GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2082,11 +2220,11 @@
               "value": "-181",
               "error": "2",
               "unit": "km/s",
-              "condition": "Gaia DR2 radial velocity rv_G (Table 3).",
+              "condition": "Gaia DR2 radial velocity rv_G (Table 3)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq></td><td><eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td></tr>"
+                  "quote": "GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2097,11 +2235,11 @@
               "value": "-181",
               "error": "2",
               "unit": "km/s",
-              "condition": "Weighted mean radial velocity from Gaia and LAMOST, \\overline{rv} (Table 3).",
+              "condition": "Weighted mean of Gaia and LAMOST radial velocities, rv̄ (Table 3)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq></td><td><eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td></tr>"
+                  "quote": "GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2118,11 +2256,11 @@
               "lower_error": "0.2",
               "upper_error": "0.3",
               "unit": "kpc",
-              "condition": "Galactocentric radius r_gc (Table 3).",
+              "condition": "Galactocentric distance r_gc from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq></td><td><eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td></tr>"
+                  "quote": "<eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2139,11 +2277,11 @@
               "lower_error": "66",
               "upper_error": "88",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame v_gc (Table 3).",
+              "condition": "Total velocity in the Galactic rest frame v_gc from Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq></td><td><eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td></tr>"
+                  "quote": "<eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2158,11 +2296,11 @@
             {
               "value": "0.96",
               "unit": "dimensionless",
-              "condition": "P_ub, probability that the star is unbound from the Milky Way, from backward orbit integration in the adopted Galactic potential (Table 3).",
+              "condition": "P_ub, probability that the star is unbound (reaches maximum potential within the orbit integration), Table 3",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>GLHV-24</td><td>-179 ± 5</td><td>-181 ± 2</td><td>-181 ± 2</td><td><eq>6.2^{+0.7}_{-0.5}</eq></td><td><eq>8.8^{+0.3}_{-0.2}</eq></td><td><eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td></tr>"
+                  "quote": "<eq>629^{+88}_{-66}</eq></td><td>1.00</td><td>0.96</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2175,17 +2313,17 @@
     }
   ],
   "notes": [
-    "Basis: the paper defines P_ub as the probability that a star is unbound (T:p3-b6) and uses P_ub > 0.5 for HRS candidates (I:p3-b9). I therefore treat each included OUT or HRS star with tabulated P_ub > 0.5 as a retained Galactic-unbound candidate. GLHV-9, GLHV-14, GLHV-19, GLHV-20, and GLHV-23 are OUT entries with P_ub = 0.58, 0.79, 0.52, 0.64, and 0.92, respectively (I:p6-b0); the OUT row of Table 1 does not itself impose a P_ub cut, so this inclusion rests on their individual probabilities. GLHV-12, GLHV-16, GLHV-21, GLHV-22, and GLHV-24 are HRS entries with P_ub = 0.62, 0.63, 0.84, 0.98, and 0.96 (I:p3-b9, I:p6-b0). GLHV-13 is explicitly retained among the six HRS candidates (T:p4-b5, I:p5-b51), but its Table 3 P_ub is printed as 0.50 rather than >0.5 (I:p6-b0); I retain it because of the authors' final HRS classification and six-star count, and flag the threshold/rounding discrepancy. The 13 RS stars GLHV-1, GLHV-2, GLHV-3, GLHV-4, GLHV-5, GLHV-6, GLHV-7, GLHV-8, GLHV-10, GLHV-11, GLHV-15, GLHV-17, and GLHV-18 all have P_ub < 0.5 and are not treated as Galactic-unbound candidates (I:p6-b0). Table 1's P_MW inequalities appear inconsistent with the P_MW values in Table 3 (I:p3-b9 vs. I:p6-b0); I did not use P_MW for the unboundedness decision.",
-    "GLHV-9: Table 3 also lists P_MW = 0.42 for GLHV-9, but the paper defines P_MW as the probability that R_min,5Gyr < 25 kpc (T:p3-b10), not as the probability that the star is bound to the Milky Way; therefore it is not recorded as bound_probability. The unbound probability P_ub = 0.58 is recorded as reported.",
-    "GLHV-14: GLHV-14 (Gaia DR2 1002667880552099328) is listed under OUT candidates in Tables 2 and 3. The P_MW value 0.21 in Table 3 is defined in the text as the probability that R_min,5Gyr < 25 kpc, not as a bound probability, so it was not extracted as bound_probability. The table separately reports LAMOST rv_L, Gaia rv_G, and the adopted weighted mean \\overline{rv}; all are retained with their respective conditions.",
-    "GLHV-19: Table 2/3 place GLHV-19 in the OUT candidates group, but Table 1 (T:p3-b9) requires P_MW > 0.5 for OUT candidates; Table 3 gives P_MW = 0.48 and P_ub = 0.52, which would satisfy the HRS criteria. I retain the listed values and the reported P_ub without reclassifying. P_MW is not one of the requested quantities and is not mapped to bound probability.",
-    "GLHV-20: Table 3 lists GLHV-20 under OUT candidates with P_MW = 0.36, whereas Table 1 states OUT candidates require P_MW > 0.5; this inconsistency is retained as reported (T:p3-b9, T:p3-b10, T:p6-b0). P_MW is not recorded as bound_probability because the text defines it as the probability that R_min,5Gyr < 25 kpc, not the probability that the star is bound (T:p3-b10). No parallax or proper-motion values for this target are present in the supplied material.",
-    "GLHV-23: For GLHV-23, Table 3 (T:p6-b0/I:p6-b0) also reports P_MW = 0.08. However, T:p3-b10 defines P_MW as the probability that R_min,5Gyr < 25 kpc, not as a bound probability, so it is not recorded as bound_probability. No parallax or proper-motion values are reported for this star in the supplied tables.",
-    "GLHV-12: The paper defines P_ub as the probability that a star is unbound after backward orbit integration (T:p3-b6) and gives P_ub = 0.62 for GLHV-12. Table 3 also lists P_MW = 1.00, but the text defines P_MW as the probability that R_min,5Gyr < 25 kpc (T:p3-b10), not as a bound probability, so it was not extracted as bound_probability. Radial velocities are reported separately as LAMOST rv_L, Gaia DR2 rv_G, and their adopted weighted mean.",
-    "GLHV-13: GLHV-13 is listed under HRS candidates in Tables 2 and 3, but its tabulated P_MW = 0.60 and P_ub = 0.50 do not satisfy the HRS criteria in Table 1 (P_MW < 0.5 and P_ub > 0.5); this classification inconsistency does not change the values reported above. P_MW is not extracted as bound_probability because the paper defines it as the probability that R_min,5Gyr < 25 kpc, not as the probability that the star is bound.",
-    "GLHV-16: For GLHV-16, Table 3 lists P_MW = 1.00, but the paper defines P_MW as the probability that R_min,5Gyr < 25 kpc (T:p3-b10), not as a bound probability, so it is not recorded as bound_probability. The separately reported unbound probability is P_ub = 0.63. No parallax or proper-motion values are reported for this star in the supplied tables.",
-    "GLHV-21: At T:p6-b0, GLHV-21 has P_MW = 1.00 and P_ub = 0.84. P_MW is not mapped to bound_probability because the paper defines P_MW as the probability that R_min,5Gyr < 25 kpc (T:p3-b10), not as a bound probability. No individual parallax or proper-motion values for GLHV-21 are given in the supplied material.",
-    "GLHV-22: Target GLHV-22 is identified as Gaia DR2 2629296824480015744. Table 3 (T:p6-b0) gives P_MW = 1.00, but the text defines P_MW as the probability that R_min,5Gyr < 25 kpc rather than a bound probability, so it was not mapped to bound_probability. The zero asymmetric errors on d and r_gc are reproduced as printed.",
-    "GLHV-24: For GLHV-24 (Gaia DR2 1383279090527227264), Table 3 reports P_MW = 1.00, but it is not extracted as a bound probability: the paper defines P_MW as the probability R_min,5Gyr < 25 kpc for classification (T:p3-b10), not as a probability of being gravitationally bound. The directly reported binding-related result is P_ub = 0.96, extracted as unbound_probability; its definition is in T:p3-b6. Three radial velocities are reported (LAMOST, Gaia, and weighted mean), so all three are retained."
+    "Included GLHV-9, GLHV-14, GLHV-19, GLHV-20, GLHV-23 (OUT) and GLHV-12, GLHV-13, GLHV-16, GLHV-21, GLHV-22, GLHV-24 (HRS): Table 3 (T:p6-b0; I:p6-b0) reports P_ub >= 0.50 for each, and T:p3-b6 defines the orbit-based unbound criterion. The HRS class explicitly requires P_ub > 0.5 (T:p3-b9; I:p3-b9). GLHV-13 is explicitly retained as an HRS candidate (T:p5-b51) although its tabulated P_ub rounds to 0.50 at that threshold. The five OUT stars have no class P_ub cut in Table 1 (T:p3-b9), but their individually reported P_ub values are all >0.5, so they satisfy the same reported unbound-probability criterion. Table 1's P_MW inequalities (T:p3-b9) conflict with the P_MW values in Table 3 (T:p6-b0) and the class assignments; P_MW was not used to decide unbound candidacy. The remaining RS stars, e.g. GLHV-1 (P_ub = 0.00; T:p6-b0), have P_ub <0.5 and are excluded. Table 2's source-id column (T:p5-b51; I:p5-b51) supplies the Gaia DR2 source IDs.",
+    "GLHV-9: For GLHV-9, Table 3 also lists P_MW = 0.42, but the paper defines P_MW as the probability that R_min,5Gyr < 25 kpc, not as a bound probability; therefore it is not recorded as bound_probability. P_ub is explicitly the unbound probability.",
+    "GLHV-14: Target star identified as GLHV-14 (Gaia DR2 1002667880552099328) in Tables 2 and 3, classified as an OUT candidate (tidal debris of a disrupted dwarf galaxy). The P_MW column value 0.21 is the probability that R_min,5Gyr < 25 kpc (Galactic-center/disk-crossing criterion of Table 1), not a binding probability, so it is not recorded as bound_probability; only the explicitly defined unbound probability P_ub = 0.79 is recorded. No individual parallax or proper motions are tabulated for this star. Note that some Table 3 entries (e.g., GLHV-12) have P_MW + P_ub > 1, but GLHV-14's values are self-consistent.",
+    "GLHV-19: GLHV-19 is listed under OUT candidates in Tables 2 and 3 (T:p5-b51, T:p6-b0), but its P_MW = 0.48 and P_ub = 0.52 do not satisfy the OUT criterion P_MW > 0.5 in Table 1 (T:p3-b9); under the Table 1 criteria these values would satisfy HRS. The reported values are retained without inferring a corrected classification. P_MW is not recorded as a bound probability because the paper defines it as the probability that R_min,5Gyr < 25 kpc, not as the probability of being gravitationally bound (T:p3-b10).",
+    "GLHV-20: Table 3 also lists P_MW = 0.36 for GLHV-20, but the paper defines P_MW as the probability that R_min,5Gyr < 25 kpc, not as a bound probability, so it is not extracted as bound_probability.",
+    "GLHV-23: GLHV-23 is identified with Gaia DR2 4450458649852400640. The Table 3 radial-velocity columns are rv_L (LAMOST), rv_G (Gaia), and their weighted mean \\overline{rv}; all three reported values are retained. The table's P_MW = 0.08 is defined in the text as the probability that R_min,5Gyr < 25 kpc, not as a bound probability, so it is not mapped to bound_probability. No individual parallax or proper-motion values are reported for GLHV-23 in the supplied material.",
+    "GLHV-12: For GLHV-12, Table 3 lists P_MW = 1.00, but the paper defines P_MW as the probability that R_min,5Gyr < 25 kpc (T:p3-b10), not as a bound probability; therefore it is not mapped to bound_probability. The reported P_ub = 0.62 is extracted as unbound_probability.",
+    "GLHV-13: Target identified as GLHV-13 = Gaia DR2 4015088951907615744 (Table 2, HRS candidates). Table 2 values (Teff, log g, [Fe/H], [alpha/Fe]) are stellar parameters, not among the requested quantities. The P_MW = 0.60 column in Table 3 is not a bound probability; per Sect. 3 it is the probability that R_min,5Gyr < 25 kpc (a criterion for dwarf-galaxy/OUT origin), so it is not recorded as bound_probability. The recorded P_ub = 0.50 lies exactly at the tabulated classification boundary (HRS requires P_ub > 0.5), yet the star is listed among HRS candidates; the value is reported as printed. The paper also applies zero-point corrections to parallaxes (about 0.029 mas) and radial velocities (Gaia-LAMOST offset -4.70 km/s, Gaia-APOGEE offset 0.47 km/s) before use; values are recorded as tabulated.",
+    "GLHV-16: GLHV-16 is listed under HRS candidates. Table 3 gives P_MW=1.00 and P_ub=0.63 (T:p6-b0; I:p6-b0), while the HRS criterion in Table 1 requires P_MW<0.5 (T:p3-b9; I:p3-b9); the reported P_ub is retained and this internal inconsistency is flagged. P_MW is not mapped to bound_probability because the text defines it as the probability that R_min,5Gyr < 25 kpc (T:p3-b10), not as a Milky-Way bound probability. No parallax or proper-motion values for this star are tabulated in the supplied material.",
+    "GLHV-21: GLHV-21 is identified as Gaia DR2 source-id 4443836776652403072 (T:p5-b51) and is classified as an HRS candidate. The P_MW = 1.00 value in T:p6-b0 is defined as the probability that R_min,5Gyr < 25 kpc (T:p3-b10), not a bound probability; therefore it is not recorded as bound_probability. No parallax or proper-motion values for this star are reported in the supplied material.",
+    "GLHV-22: Table 3 also lists P_MW = 1.00 for GLHV-22, but the paper defines P_MW as the probability that R_min,5Gyr < 25 kpc (T:p3-b10), not as a bound probability; it is therefore not recorded as bound_probability. No individual parallax or proper-motion values are given in the supplied tables.",
+    "GLHV-24: GLHV-24 = Gaia DR2 1383279090527227264, classified as an HRS (hyper-runaway star) candidate in Tables 2 and 3. No parallax or proper-motion components are reported for individual stars in the paper. The Table 3 column P_MW (1.00 for GLHV-24) is not a bound probability: per the text (T:p3-b10), P_MW is defined as the probability that R_min,5Gyr < 25 kpc (probability of originating in the Milky Way), so it is not recorded as bound_probability; only P_ub (probability of being unbound) is recorded."
   ]
 }

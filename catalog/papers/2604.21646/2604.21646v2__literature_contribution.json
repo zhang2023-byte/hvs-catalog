@@ -20,18 +20,14 @@
           "value": "DESI-HVS1",
           "evidence": [
             {
-              "location": "T:p1-b4",
-              "quote": "We report the discovery of DESI-HVS1, a hypervelocity star (HVS) candidate"
+              "location": "T:p2-b5",
+              "quote": "Table 1. Detailed information of the HVS candidate DESI-HVS1."
             }
           ]
         },
         {
           "value": "Gaia DR3 1323614710521141120",
           "evidence": [
-            {
-              "location": "T:p2-b5",
-              "quote": "<tr><td>Gaia DR3 source_id</td><td>1323614710521141120</td></tr>"
-            },
             {
               "location": "I:p2-b5"
             }
@@ -40,10 +36,6 @@
         {
           "value": "DESI DR1 target_id 39632956725136475",
           "evidence": [
-            {
-              "location": "T:p2-b5",
-              "quote": "<tr><td>DESI DR1 target_id</td><td>39632956725136475</td></tr>"
-            },
             {
               "location": "I:p2-b5"
             }
@@ -59,11 +51,11 @@
           },
           {
             "location": "T:p3-b11",
-            "quote": "the probability that the star is unbound is above 50%"
+            "quote": "This suggests that DESI-HVS1 is an HVS candi-\ndate. For the adopted Galactic potential model, galpy\nMWPotential2014, the probability that the star is un-\nbound is above 50%."
           },
           {
-            "location": "T:p7-b9",
-            "quote": "metal-poor HVS candidate consistent with a"
+            "location": "T:p7-b8",
+            "quote": "In this Letter, we report the discovery of DESI-HVS1,\nan HVS candidate identified from DESI DR1 spec-\ntroscopy and Gaia DR3 astrometry."
           }
         ]
       },
@@ -74,8 +66,12 @@
             {
               "value": "16:07:59.05",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension (Gaia DR3 source, Table 1)",
+              "condition": "J2000 equatorial right ascension from Table 1",
               "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>R.A. (J2000)</td><td>16:07:59.05</td><td></td></tr>"
+                },
                 {
                   "location": "I:p2-b5"
                 }
@@ -89,8 +85,92 @@
             {
               "value": "+33:50:35.27",
               "unit": "deg",
-              "condition": "J2000 equatorial declination (Gaia DR3 source, Table 1)",
+              "condition": "J2000 equatorial declination from Table 1",
               "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>Decl. (J2000)</td><td>+33:50:35.27</td><td></td></tr>"
+                },
+                {
+                  "location": "I:p2-b5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "parallax",
+          "values": [
+            {
+              "value": "0.272",
+              "error": "0.051",
+              "unit": "mas",
+              "condition": "Gaia DR3 parallax from Table 1",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>Gaia DR3 Parallax</td><td>0.272 ± 0.051</td><td>mas</td></tr>"
+                },
+                {
+                  "location": "I:p2-b5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "proper_motion_ra",
+          "values": [
+            {
+              "value": "-18.545",
+              "error": "0.046",
+              "unit": "mas/yr",
+              "condition": "Gaia DR3 proper motion μ_α cos δ",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>Gaia DR3 Proper motion <eq>\\mu_{\\alpha} \\cos \\delta</eq></td><td>-18.545 ± 0.046</td><td><eq>mas yr^{-1}</eq></td></tr>"
+                },
+                {
+                  "location": "I:p2-b5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "proper_motion_dec",
+          "values": [
+            {
+              "value": "20.904",
+              "error": "0.056",
+              "unit": "mas/yr",
+              "condition": "Gaia DR3 proper motion μ_δ",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>Gaia DR3 Proper motion <eq>\\mu_{\\delta}</eq></td><td>20.904 ± 0.056</td><td><eq>mas yr^{-1}</eq></td></tr>"
+                },
+                {
+                  "location": "I:p2-b5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "radial_velocity",
+          "values": [
+            {
+              "value": "-145.44",
+              "error": "0.81",
+              "unit": "km/s",
+              "condition": "DESI DR1 heliocentric line-of-sight velocity v_los",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>Line-of-sight velocity <eq>v_{los}</eq></td><td>-145.44 ± 0.81</td><td><eq>km s^{-1}</eq></td></tr>"
+                },
                 {
                   "location": "I:p2-b5"
                 }
@@ -106,14 +186,11 @@
               "lower_error": "0.65",
               "upper_error": "0.96",
               "unit": "kpc",
-              "condition": "Parallax-based Bayesian heliocentric distance using Gaia DR3 parallax and a halo-like spatial prior (Equation 1; Table 1)",
+              "condition": "parallax-based heliocentric distance from Gaia DR3 parallax with zero-point correction and halo-like spatial prior (Bayesian)",
               "evidence": [
                 {
-                  "location": "I:p2-b5"
-                },
-                {
                   "location": "T:p3-b6",
-                  "quote": "a heliocentric distance of3 . 8 4 _ { - 0 . 6 5 } ^ { + 0 . 9 6 }kpc"
+                  "quote": "heliocentric distance of3 . 8 4 _ { - 0 . 6 5 } ^ { + 0 . 9 6 }kpc"
                 }
               ]
             },
@@ -122,14 +199,15 @@
               "lower_error": "0.36",
               "upper_error": "0.39",
               "unit": "kpc",
-              "condition": "Improved heliocentric distance from isochrone fitting using SDSS photometry and DESI spectroscopic constraints (Table 1)",
+              "condition": "improved heliocentric distance from isochrone fitting using SDSS photometry and DESI spectroscopic constraints, with parallax distance prior",
               "evidence": [
                 {
-                  "location": "I:p2-b5"
+                  "location": "T:p5-b7",
+                  "quote": "refined heliocentric distance of\\overline { { d \\ } } = \\ 3 . 7 7 _ { - 0 . 3 6 } ^ { + 0 . 3 9 } \\mathrm { k p c }"
                 },
                 {
-                  "location": "T:p5-b7",
-                  "quote": "distance of\\overline { { d \\ } } = \\ 3 . 7 7 _ { - 0 . 3 6 } ^ { + 0 . 3 9 } \\mathrm { k p c }"
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>Improved Distance</td><td><eq>3.77^{+0.39}_{-0.36}</eq></td><td>kpc</td></tr>"
                 }
               ]
             },
@@ -138,7 +216,7 @@
               "lower_error": "0.57",
               "upper_error": "0.93",
               "unit": "kpc",
-              "condition": "Bailer-Jones et al. (2021) geometric distance reported for comparison",
+              "condition": "geometric distance from Bailer-Jones et al. (2021), alternative distance noted to be consistent within 1σ",
               "evidence": [
                 {
                   "location": "T:p3-b6",
@@ -148,77 +226,14 @@
             },
             {
               "value": "12.88",
-              "error": "0.22",
+              "lower_error": "0.22",
+              "upper_error": "0.22",
               "unit": "mag",
-              "condition": "Refined weighted mean distance modulus from the four SDSS bands, corresponding to the improved heliocentric distance",
+              "condition": "refined weighted mean distance modulus from four SDSS bands, corresponding to the improved heliocentric distance",
               "evidence": [
                 {
                   "location": "T:p5-b7",
                   "quote": "\\mu = 1 2 . 8 8 _ { - 0 . 2 2 } ^ { + 0 . 2 2 }"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "parallax",
-          "values": [
-            {
-              "value": "0.272",
-              "error": "0.051",
-              "unit": "mas",
-              "condition": "Gaia DR3 annual parallax (Table 1)",
-              "evidence": [
-                {
-                  "location": "I:p2-b5"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "proper_motion_ra",
-          "values": [
-            {
-              "value": "-18.545",
-              "error": "0.046",
-              "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion component μ_α cos δ (Table 1)",
-              "evidence": [
-                {
-                  "location": "I:p2-b5"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "proper_motion_dec",
-          "values": [
-            {
-              "value": "20.904",
-              "error": "0.056",
-              "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion component μ_δ (Table 1)",
-              "evidence": [
-                {
-                  "location": "I:p2-b5"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "radial_velocity",
-          "values": [
-            {
-              "value": "-145.44",
-              "error": "0.81",
-              "unit": "km/s",
-              "condition": "DESI DR1 spectroscopic line-of-sight velocity v_los (Table 1)",
-              "evidence": [
-                {
-                  "location": "I:p2-b5"
                 }
               ]
             }
@@ -231,10 +246,15 @@
               "value": "7.63",
               "error": "0.03",
               "unit": "kpc",
-              "condition": "Present-day Galactocentric distance R using the improved distance (Table 1; Figure 3)",
+              "condition": "present-day Galactocentric distance using the improved distance",
               "evidence": [
                 {
-                  "location": "I:p2-b5"
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>Galactocentric distance R</td><td>7.63 ± 0.03</td><td>kpc</td></tr>"
+                },
+                {
+                  "location": "T:p4-b3",
+                  "quote": "R = 7 . 6 3 \\pm 0 . 0 3kpc"
                 }
               ]
             },
@@ -242,11 +262,11 @@
               "value": "7.65",
               "error": "0.06",
               "unit": "kpc",
-              "condition": "Present-day Galactocentric distance using the parallax-based distance (Figure 3)",
+              "condition": "present-day Galactocentric distance using the parallax-based distance",
               "evidence": [
                 {
                   "location": "T:p4-b3",
-                  "quote": "using the parallax-based distance( R ~ = ~ 7 . 6 5 \\pm 0 . 0 6kpc"
+                  "quote": "R ~ = ~ 7 . 6 5 \\pm 0 . 0 6kpc"
                 }
               ]
             }
@@ -256,31 +276,32 @@
           "quantity": "galactic_rest_frame_velocity",
           "values": [
             {
-              "value": "523.41",
-              "lower_error": "46.79",
-              "upper_error": "46.17",
-              "unit": "km/s",
-              "condition": "Galactocentric total velocity V_GSR using the improved distance; 16th/84th percentile uncertainties from MC simulations (Table 1)",
-              "evidence": [
-                {
-                  "location": "I:p2-b5"
-                },
-                {
-                  "location": "T:p3-b10",
-                  "quote": "5 2 3 . 4 1 _ { - 4 6 . 7 9 } ^ { + 4 6 . 1 7 }km\\cdot \\mathrm { s } ^ { - 1 }(using improved distance)"
-                }
-              ]
-            },
-            {
               "value": "529.96",
               "lower_error": "96.13",
               "upper_error": "99.61",
               "unit": "km/s",
-              "condition": "Galactocentric total velocity V_GSR using the parallax-based distance; 16th/84th percentile uncertainties from MC simulations",
+              "condition": "Galactocentric total velocity V_GSR using the parallax-based distance; 16th and 84th percentiles",
               "evidence": [
                 {
                   "location": "T:p3-b10",
-                  "quote": "5 2 9 . 9 6 _ { - 9 6 . 1 3 } ^ { + 9 9 . 6 1 }km\\mathrm { s } ^ { - 1 }(using parallax-based distance)"
+                  "quote": "5 2 9 . 9 6 _ { - 9 6 . 1 3 } ^ { + 9 9 . 6 1 }km"
+                }
+              ]
+            },
+            {
+              "value": "523.41",
+              "lower_error": "46.79",
+              "upper_error": "46.17",
+              "unit": "km/s",
+              "condition": "Galactocentric total velocity V_GSR using the improved distance; 16th and 84th percentiles",
+              "evidence": [
+                {
+                  "location": "T:p3-b10",
+                  "quote": "5 2 3 . 4 1 _ { - 4 6 . 7 9 } ^ { + 4 6 . 1 7 }km"
+                },
+                {
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>Total velocity <eq>V_{GSR}</eq></td><td><eq>523.41^{+46.17}_{-46.79}</eq></td><td><eq>km s^{-1}</eq></td></tr>"
                 }
               ]
             }
@@ -290,18 +311,25 @@
           "quantity": "unbound_probability",
           "values": [
             {
-              "lower_bound": "50",
-              "lower_inclusive": false,
+              "value": "~50",
               "unit": "%",
-              "condition": "Adopted galpy MWPotential2014; probability that the star is unbound is above 50%, also described as approximately 50% in the abstract",
+              "condition": "approximate unbound probability P_ub reported in the abstract",
               "evidence": [
                 {
                   "location": "T:p1-b4",
-                  "quote": "corresponding to an unbound probability ofP _ { \\mathrm { u b } } \\sim 5 0 \\%."
-                },
+                  "quote": "P _ { \\mathrm { u b } } \\sim 5 0 \\%"
+                }
+              ]
+            },
+            {
+              "lower_bound": "50",
+              "lower_inclusive": false,
+              "unit": "%",
+              "condition": "adopted Galactic potential model galpy MWPotential2014; probability that the star is unbound is stated to be above 50%",
+              "evidence": [
                 {
                   "location": "T:p3-b11",
-                  "quote": "the probability that the star is unbound is above 50%."
+                  "quote": "probability that the star is unbound is above 50%"
                 }
               ]
             },
@@ -309,7 +337,7 @@
               "lower_bound": "30",
               "upper_bound": "40",
               "unit": "%",
-              "condition": "Other Galactic potential models or observational case, reported as remaining around 30–40%",
+              "condition": "other Galactic potential models or observational case; probabilities remain around 30–40%",
               "evidence": [
                 {
                   "location": "T:p3-b11",
@@ -323,7 +351,7 @@
     }
   ],
   "notes": [
-    "DESI-HVS1 (Gaia DR3 1323614710521141120; DESI DR1 target_id 39632956725136475): the authors retain it as an HVS candidate in the abstract and final summary (T:p1-b4; T:p7-b9). Its unbound status is marginal: the abstract gives P_ub ~ 50% (T:p1-b4), while Section 2.2 reports above 50% for the adopted galpy MWPotential2014 and around 30–40% for the other models/observational case (T:p3-b11). S5-HVS1 is only a literature comparison (T:p2-b0; T:p6-b5), and DESI-312 is explicitly described as bound (T:p6-b5); neither is treated as a target of this paper.",
-    "DESI-HVS1: The paper reports V_GSR as a Galactocentric total velocity computed with two distance choices, so both values are retained. The unbound probability is potential-dependent and is given only as an approximate/inequality value for MWPotential2014 and as a 30–40% range for alternatives (T:p1-b4, T:p3-b11); no explicit bound probability is reported. The distance modulus is included under distance as reported (T:p5-b7)."
+    "DESI-HVS1: The authors retain HVS-candidate status despite the marginal escape-speed excess; they report P_ub > 50% for MWPotential2014 and about 30–40% for alternative models/potentials (T:p3-b11; T:p7-b8). Table 1 associates the name with Gaia DR3 source_id 1323614710521141120 and DESI DR1 target_id 39632956725136475 (T:p2-b5; I:p2-b5).",
+    "DESI-HVS1: No bound probability is explicitly reported; only model-dependent unbound probabilities are quoted (T:p3-b11)."
   ]
 }

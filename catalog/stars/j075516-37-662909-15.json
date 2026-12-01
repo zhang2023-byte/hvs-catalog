@@ -1,0 +1,133 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "j075516-37-662909-15",
+  "display_name": "J075516.37+662909.15",
+  "aliases": [],
+  "sources": {
+    "1506.03153v1": {
+      "title": "Red Runaways: Hypervelocity Stars, Hills Ejecta and Other Outliers in the F-M Star Regime",
+      "authors": [
+        "John J. Vickers",
+        "Martin C. Smith",
+        "Eva K. Grebel"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1506.03153v1",
+      "records": [
+        "/stars/4"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "J075516.37+662909.15",
+      "evidence": [
+        {
+          "location": "T:p9-b0",
+          "quote": "J075516.37+662909.15"
+        }
+      ],
+      "source": "1506.03153v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p8-b10",
+          "quote": "We identify hypervelocity stars as stars whose current kinetic energy is greater than the gravitational potential (described in Section 2.2) at their position."
+        },
+        {
+          "location": "T:p9-b0",
+          "quote": "Objects whose kinetic energy is greater than the gravitational potential at their given position."
+        },
+        {
+          "location": "T:p8-b16",
+          "quote": "Seven stars pass all of these quality cuts"
+        },
+        {
+          "location": "T:p13-b2",
+          "quote": "7 strong candidates"
+        }
+      ],
+      "source": "1506.03153v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "galactic_rest_frame_velocity",
+      "values": [
+        {
+          "value": "620.95",
+          "error": "146.57",
+          "unit": "km s^-1",
+          "condition": "V_Total for hypervelocity candidate J075516.37+662909.15 in Table 2 (objects whose kinetic energy exceeds the gravitational potential at their position; passes all strict proper-motion quality cuts), compared with V_esc = 506.21 km s^-1 at its position",
+          "evidence": [
+            {
+              "location": "T:p9-b0",
+              "quote": "J075516.37+662909.15</td><td>9.25</td><td>16.57</td><td>8.95</td><td>4.94</td><td>-0.72</td><td>620.95 ± 146.57</td><td>506.21</td><td>X"
+            },
+            {
+              "location": "I:p9-b0"
+            }
+          ],
+          "source": "1506.03153v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9. The fixed PDF pp. 6 and 8–10 explains the authors’ Galactic velocity calculation, Table 2 selection and the collective probability bound for the seven candidates. Coordinates are from printed SDSS designations. Round 07 already records the wrong-star velocity withdrawal.",
+          "standard": {
+            "unit": "km/s",
+            "value": "620.95",
+            "error": "146.57",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "lower_bound": "60",
+          "lower_inclusive": false,
+          "unit": "%",
+          "condition": "Stated collectively for all seven hypervelocity candidates of Table 2 (including J075516.37+662909.15); chance of being a hypervelocity star, i.e. unbound; 'greater than 60%', and none has more than a 2σ chance of being unbound",
+          "evidence": [
+            {
+              "location": "T:p10-b5",
+              "quote": "We note that while none of these candidates have more than a 2σ chance of being unbound, they all have a greater than 60% chance of being hypervelocity stars."
+            }
+          ],
+          "source": "1506.03153v1",
+          "correction": {
+            "decision": "correct-1506-03153-j075516-unbound-bound",
+            "evidence": [
+              {
+                "page": 10,
+                "location": "Section 4.2.1, probability bound",
+                "quote": "they all have a greater than 60% chance of being hypervelocity stars"
+              }
+            ]
+          },
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 10. The fixed PDF pp. 6 and 8–10 explains the authors’ Galactic velocity calculation, Table 2 selection and the collective probability bound for the seven candidates. Coordinates are from printed SDSS designations. Round 07 already records the wrong-star velocity withdrawal.",
+          "standard": {
+            "unit": "1",
+            "lower_bound": "0.60",
+            "lower_inclusive": false,
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "not_queried",
+    "reason": "No usable query or a required cached response is missing."
+  },
+  "provenance": {
+    "path": "provenance/j075516-37-662909-15_provenance.json",
+    "sha256": "f418e69b825f734a2a9bf7bb1c3fe8e25a95e9c36b6ed001deec12e755ab749c"
+  },
+  "warnings": []
+}

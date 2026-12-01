@@ -22,7 +22,7 @@
           "evidence": [
             {
               "location": "T:p1-b4",
-              "quote": "In this letter, we report the discovery of an intriguing HVS (J1443+1453) candidate that is probably from the Sagittarius Dwarf Spheroidal galaxy (Sgr dSph)."
+              "quote": "discovery of an intriguing HVS (J1443+1453) candidate"
             },
             {
               "location": "T:p1-b8",
@@ -35,7 +35,7 @@
           "evidence": [
             {
               "location": "T:p1-b17",
-              "quote": "1186023710910901760"
+              "quote": "Gaia DR2 source_id</td><td>1186023710910901760"
             },
             {
               "location": "I:p1-b17"
@@ -52,11 +52,11 @@
           },
           {
             "location": "T:p4-b2",
-            "quote": "The velocity is larger than the escape speed measured directly"
+            "quote": "placing J1443+1453 a HVS candidate"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "placing J1443+1453 a HVS candidate"
+            "location": "T:p5-b13",
+            "quote": "In this letter, we present an intriguing HVS (J1443+1453)\ncandidate"
           }
         ]
       },
@@ -67,7 +67,7 @@
             {
               "value": "14:43:25.76",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension, sexagesimal hours:minutes:seconds",
+              "condition": "Equatorial coordinates (J2000), from Table 1.",
               "evidence": [
                 {
                   "location": "T:p1-b17",
@@ -83,7 +83,7 @@
             {
               "value": "+14:53:36.3",
               "unit": "deg",
-              "condition": "J2000 equatorial declination, sexagesimal degrees:arcminutes:arcseconds",
+              "condition": "Equatorial coordinates (J2000), from Table 1.",
               "evidence": [
                 {
                   "location": "T:p1-b17",
@@ -101,15 +101,15 @@
               "lower_error": "0.48",
               "upper_error": "0.72",
               "unit": "kpc",
-              "condition": "Heliocentric distance inferred from the Gaia DR2 parallax with a Bayesian approach, using parallax zero-point -0.048 mas and a density prior P(r_GC) proportional to r_GC^-3.39",
+              "condition": "Bayesian heliocentric distance from the Gaia DR2 parallax.",
               "evidence": [
                 {
                   "location": "T:p1-b17",
                   "quote": "Distance</td><td><eq>2.90^{+0.72}_{-0.48}</eq></td><td>kpc"
                 },
                 {
-                  "location": "T:p3-b9",
-                  "quote": "A distance of2 . 9 0 _ { - 0 . 4 8 } ^ { \\bar { + } 0 . 7 2 }kpc"
+                  "location": "T:p2-b9",
+                  "quote": "We estimate the distance to J1443+1453 from the Gaia parallax with a Bayesian approach,"
                 }
               ]
             }
@@ -122,7 +122,7 @@
               "value": "0.348",
               "error": "0.065",
               "unit": "mas",
-              "condition": "Gaia DR2 measured parallax",
+              "condition": "Gaia DR2 parallax.",
               "evidence": [
                 {
                   "location": "T:p1-b17",
@@ -139,11 +139,11 @@
               "value": "-46.914",
               "error": "0.121",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in right ascension, including the cos(delta) factor",
+              "condition": "Gaia DR2 proper-motion component μ_α cos δ.",
               "evidence": [
                 {
                   "location": "T:p1-b17",
-                  "quote": "Gaia DR2 Proper motion <eq>\\mu_{\\alpha} \\cos \\delta</eq></td><td>-46.914 ± 0.121</td><td><eq>mas yr^{-1}</eq>"
+                  "quote": "Proper motion <eq>\\mu_{\\alpha} \\cos \\delta</eq></td><td>-46.914 ± 0.121</td><td><eq>mas yr^{-1}</eq>"
                 }
               ]
             }
@@ -156,11 +156,11 @@
               "value": "-1.465",
               "error": "0.096",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in declination",
+              "condition": "Gaia DR2 proper-motion component μ_δ.",
               "evidence": [
                 {
                   "location": "T:p1-b17",
-                  "quote": "Gaia DR2 Proper motion <eq>\\mu_{\\delta}</eq></td><td>-1.465 ± 0.096</td><td><eq>mas yr^{-1}</eq>"
+                  "quote": "Proper motion <eq>\\mu_{\\delta}</eq></td><td>-1.465 ± 0.096</td><td><eq>mas yr^{-1}</eq>"
                 }
               ]
             }
@@ -173,7 +173,7 @@
               "value": "194.25",
               "error": "1.97",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity from SEGUE/SSPP; weighted mean of two spectra",
+              "condition": "Heliocentric radial velocity from SEGUE spectroscopy (weighted mean).",
               "evidence": [
                 {
                   "location": "T:p1-b17",
@@ -191,7 +191,7 @@
               "lower_error": "0.34",
               "upper_error": "0.31",
               "unit": "kpc",
-              "condition": "Three-dimensional Galactocentric distance r_GC",
+              "condition": "Galactocentric distance r_GC at the present-day position.",
               "evidence": [
                 {
                   "location": "T:p1-b17",
@@ -209,7 +209,7 @@
               "lower_error": "87.40",
               "upper_error": "135.07",
               "unit": "km/s",
-              "condition": "Total velocity in the Galactic rest frame, V_GSR",
+              "condition": "Total velocity in the Galactic rest frame.",
               "evidence": [
                 {
                   "location": "T:p1-b17",
@@ -223,7 +223,7 @@
     }
   ],
   "notes": [
-    "J1443+1453: the paper reports the closest Sgr dSph encounter as 2.42 kpc from the core (T:p1-b4, T:p4-b15, T:p5-b0) but later states that it was 0.97 kpc away at 3σ confidence (T:p5-b2). This inconsistency does not change the retained HVS-candidate classification.",
-    "J1443+1453: Table 1 does not explicitly state units for the J2000 RA and Dec; they are recorded in their standard sexagesimal notation with RA in hours and Dec in degrees. T:p2-b7 also reports a Galactic rest-frame radial velocity of about 228.22 ± 1.97 km/s, but this is not recorded under radial_velocity because the requested quantity is the heliocentric or barycentric line-of-sight velocity; only the heliocentric HRV is retained."
+    "Star J1443+1453 corresponds to Gaia DR2 1186023710910901760. It is recorded as `candidates_found`: the paper states that its Galactic rest-frame velocity is larger than the escape speed at its position (T:p1-b4) and explicitly calls it a HVS candidate in the results (T:p4-b2) and summary (T:p5-b13). Other named HVSs in the introduction (T:p1-b9; T:p1-b19), such as US708, HD 271791, HE 0437-5439, and the unnamed Koposov et al. 2020 star, are cited only as background/comparison and are not studied here, so they are excluded. Numerical inconsistency: T:p5-b2 states that the closest Sgr dSph encounter is 0.97 kpc from its center at 3σ, whereas T:p4-b15 and I:p5-b0 (Table 2) report d_min = 2.42 kpc; this affects the encounter-distance description, not the star's eligibility.",
+    "J1443+1453: The paper also reports a Galactic rest-frame radial velocity of 228.22 ± 1.97 km s−1 (T:p2-b7), but the radial_velocity quantity is restricted to heliocentric or barycentric line-of-sight velocity, so only the heliocentric value is recorded. No bound or unbound probabilities are reported."
   ]
 }

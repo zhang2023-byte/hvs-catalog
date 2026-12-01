@@ -10,8 +10,8 @@ what the data are and how to read them. Visit the
 [website](https://zhang2023-byte.github.io/hvs-catalog/); see
 [Maintenance](docs/maintenance.md#website) to build it locally.
 
-The current data version is `2026-10-25-release-review`: 666 objects from 163 of 413 papers
-read. Exact counts are in [manifest.json](catalog/manifest.json); known problems are the open
+The current data version is `2026-12-01`. Of the 415 papers reviewed, 161 contribute
+records for 841 objects. Exact counts are in [manifest.json](catalog/manifest.json). Known problems are the open
 issues labelled
 [`data-defect`](https://github.com/zhang2023-byte/hvs-catalog/issues?q=is%3Aissue+label%3Adata-defect).
 

@@ -1,0 +1,362 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "j023433-42-262327-5",
+  "display_name": "J023433.42+262327.5",
+  "aliases": [],
+  "sources": {
+    "1308.3495v2": {
+      "title": "Hypervelocity Star Candidates in the SEGUE G & K Dwarf Sample",
+      "authors": [
+        "Lauren E. Palladino",
+        "Katharine J. Schlesinger",
+        "Kelly Holley-Bockelmann",
+        "Carlos Allende Prieto",
+        "Timothy C. Beers",
+        "Young Sun Lee",
+        "Donald P. Schneider"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1308.3495v2",
+      "records": [
+        "/stars/1"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "HVS 2",
+      "evidence": [
+        {
+          "location": "I:p7-b0"
+        }
+      ],
+      "source": "1308.3495v2"
+    },
+    {
+      "value": "J023433.42+262327.5",
+      "evidence": [
+        {
+          "location": "I:p7-b0"
+        }
+      ],
+      "source": "1308.3495v2"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p2-b5",
+          "quote": "We then verify that each candidate\nexceeds the escape velocity at its current location within\nthe Galaxy."
+        },
+        {
+          "location": "T:p3-b11",
+          "quote": "Thus, our final\nsample contains 20 HVS candidates, all with greater than\n98.5% probability of robust proper-motion estimates."
+        },
+        {
+          "location": "I:p7-b0"
+        }
+      ],
+      "source": "1308.3495v2"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "ra",
+      "values": [
+        {
+          "value": "02h34m33.42s",
+          "unit": "hourangle",
+          "condition": "Equatorial coordinates encoded in the candidate's IAU name (J2000 sexagesimal designation).",
+          "evidence": [
+            {
+              "location": "T:p7-b0",
+              "quote": "<td>2</td><td>J023433.42 + 262327.5</td>"
+            },
+            {
+              "location": "I:p7-b0"
+            }
+          ],
+          "source": "1308.3495v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 7. The Table 1 IAU survey designation directly encodes the coordinate component for this HVS row.",
+          "standard": {
+            "unit": "deg",
+            "value": "38.63925000000000000000000000",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "dec",
+      "values": [
+        {
+          "value": "+26d23m27.5s",
+          "unit": "deg",
+          "condition": "Equatorial coordinates encoded in the candidate's IAU name (J2000 sexagesimal designation).",
+          "evidence": [
+            {
+              "location": "T:p7-b0",
+              "quote": "<td>2</td><td>J023433.42 + 262327.5</td>"
+            },
+            {
+              "location": "I:p7-b0"
+            }
+          ],
+          "source": "1308.3495v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 7. The Table 1 IAU survey designation directly encodes the coordinate component for this HVS row.",
+          "standard": {
+            "unit": "deg",
+            "value": "26.39097222222222222222222222",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "value": "5.68",
+          "unit": "kpc",
+          "condition": "Heliocentric distance from isochrone-matching (10 Gyr Yale isochrones); table column d(kpc).",
+          "evidence": [
+            {
+              "location": "T:p7-b0",
+              "quote": "<td>5.68</td>"
+            }
+          ],
+          "source": "1308.3495v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 7. The authors fit isochrone distances (section 2), take SSPP radial velocities directly, and calculate total space velocities and bound probabilities (Table 1 notes). Central value and column checked.",
+          "standard": {
+            "unit": "kpc",
+            "value": "5.68",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "radial_velocity",
+      "values": [
+        {
+          "value": "-25.6",
+          "unit": "km/s",
+          "condition": "Radial velocity taken straight from the SSPP without any corrections.",
+          "evidence": [
+            {
+              "location": "T:p7-b0",
+              "quote": "<td>-25.6</td>"
+            },
+            {
+              "location": "T:p7-b0",
+              "quote": "Radial velocity, in km s^-1, is taken straight from the SSPP without any corrections."
+            }
+          ],
+          "source": "1308.3495v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 7. The authors fit isochrone distances (section 2), take SSPP radial velocities directly, and calculate total space velocities and bound probabilities (Table 1 notes). Central value and column checked.",
+          "standard": {
+            "unit": "km/s",
+            "value": "-25.6",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "bound_probability",
+      "values": [
+        {
+          "value": "7.43",
+          "unit": "%",
+          "condition": "Probability that the candidate may be bound given the escape velocity at its position (spherical potential); table column \"% Bound\".",
+          "evidence": [
+            {
+              "location": "T:p7-b0",
+              "quote": "<td>517.3</td><td>7.43</td><td>0.18</td><td>Clean</td>"
+            },
+            {
+              "location": "T:p4-b9",
+              "quote": "Table 1 lists the velocity of each candidate determined from the proper motions reported in DR9, the minimum velocity calculated from a million realizations of the proper motion, radial velocity, and distance errors, the escape velocity for each candidate in a spherically symmetric Galaxy, the probability that the candidate may be bound given the escape velocity at its position, and the interloper likelihood as described above."
+            }
+          ],
+          "source": "1308.3495v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 7. The authors fit isochrone distances (section 2), take SSPP radial velocities directly, and calculate total space velocities and bound probabilities (Table 1 notes). Central value and column checked.",
+          "standard": {
+            "unit": "1",
+            "value": "0.0743",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "coordinates",
+    "selected": {
+      "main_id": "SDSS J023433.42+262327.5",
+      "aliases": [
+        "Gaia DR2 126516130084395008",
+        "Gaia DR3 126516130084395008",
+        "SDSS J023433.42+262327.5",
+        "[PSH2014] HVS 2"
+      ],
+      "object_type": "*",
+      "coordinates": {
+        "ra": {
+          "value": 38.63925439593,
+          "unit": "deg"
+        },
+        "dec": {
+          "value": 26.390995909579996,
+          "unit": "deg"
+        },
+        "frame": "icrs",
+        "error_ellipse": {
+          "major": {
+            "value": 0.3188999891281128,
+            "unit": "mas"
+          },
+          "minor": {
+            "value": 0.2849999964237213,
+            "unit": "mas"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G",
+        "wavelength": "O"
+      },
+      "proper_motion": {
+        "ra_cosdec": {
+          "value": 3.49,
+          "unit": "mas / yr"
+        },
+        "dec": {
+          "value": -1.582,
+          "unit": "mas / yr"
+        },
+        "error_ellipse": {
+          "major": {
+            "value": 0.47200000286102295,
+            "unit": "mas / yr"
+          },
+          "minor": {
+            "value": 0.36899998784065247,
+            "unit": "mas / yr"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "parallax": {
+        "value": 0.4051,
+        "unit": "mas",
+        "error": 0.35089999437332153,
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "velocity": {
+        "radial_velocity": {
+          "value": -41.97388208607484,
+          "unit": "km / s"
+        },
+        "redshift": {
+          "value": -0.00014
+        },
+        "reported_as": "z",
+        "error": {
+          "value": 1.9999999494757503e-05,
+          "unit": "km / s"
+        },
+        "nature": "s",
+        "quality": "E",
+        "bibcode": "2012ApJS..203...21A",
+        "wavelength": "O"
+      },
+      "photometry": [
+        {
+          "value": 21.530000686645508,
+          "error": 0.14000000059604645,
+          "quality": "D",
+          "bibcode": "2012ApJS..203...21A",
+          "band": "u",
+          "system": "A"
+        },
+        {
+          "value": 20.025999069213867,
+          "error": 0.017000000923871994,
+          "quality": "C",
+          "bibcode": "2012ApJS..203...21A",
+          "band": "g",
+          "system": "A"
+        },
+        {
+          "value": 19.339000701904297,
+          "error": 0.014999999664723873,
+          "quality": "C",
+          "bibcode": "2012ApJS..203...21A",
+          "band": "r",
+          "system": "A"
+        },
+        {
+          "value": 19.06999969482422,
+          "error": 0.01600000075995922,
+          "quality": "C",
+          "bibcode": "2012ApJS..203...21A",
+          "band": "i",
+          "system": "A"
+        },
+        {
+          "value": 18.899999618530273,
+          "error": 0.05000000074505806,
+          "quality": "C",
+          "bibcode": "2012ApJS..203...21A",
+          "band": "z",
+          "system": "A"
+        },
+        {
+          "value": 19.412200927734375,
+          "error": 0.005173000041395426,
+          "quality": "C",
+          "bibcode": "2020yCat.1350....0G",
+          "band": "G",
+          "system": "V"
+        }
+      ]
+    },
+    "match": {
+      "coordinates": [
+        {
+          "source_record": "1308.3495v2#/stars/1",
+          "separation_arcsec": 0.09132362439681697,
+          "radius_arcsec": 5.0
+        }
+      ]
+    },
+    "last_queried_at": "2026-12-01T04:28:26.803086+00:00"
+  },
+  "provenance": {
+    "path": "provenance/j023433-42-262327-5_provenance.json",
+    "sha256": "0e4f26b69a6ad2f96a168303daa1a3ef52f53153eb60b3df9ac80ef9a17cbc89"
+  },
+  "warnings": [
+    "Association based on coordinates only; no epoch propagation.",
+    "1308.3495v2#/stars/1/quantities/3/values/0/evidence/1: quote audit unknown at T:p7-b0; check the paper evidence.",
+    "1308.3495v2#/stars/1/quantities/4/values/0/evidence/1: quote audit unknown at T:p4-b9; check the paper evidence."
+  ]
+}

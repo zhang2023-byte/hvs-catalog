@@ -20,7 +20,11 @@
           "evidence": [
             {
               "location": "T:p2-b2",
-              "quote": "Huang et al. (2021) discover a candidate HVS (J1443+1453)"
+              "quote": "Recently, Huang et al. (2021) discover a candidate HVS (J1443+1453) with a total velocity of\n559 km\\mathrm { s } ^ { - 1 }that is probably from Sgr."
+            },
+            {
+              "location": "T:p8-b3",
+              "quote": "Recently, Huang et al. (2021) discovered a candidate high-velocity star originating from Sgr. It is\nnot included in our sample because its radial velocity based only on two epochs. We test this star\nusing our method and find similar results. It is shown in Figure 1 and Figure 2."
             }
           ]
         }
@@ -29,12 +33,16 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p2-b2",
-            "quote": "Huang et al. (2021) discover a candidate HVS (J1443+1453)"
+            "location": "T:p8-b3",
+            "quote": "Recently, Huang et al. (2021) discovered a candidate high-velocity star originating from Sgr. It is\nnot included in our sample because its radial velocity based only on two epochs. We test this star\nusing our method and find similar results."
           },
           {
-            "location": "T:p8-b3",
-            "quote": "We test this star using our method and find similar results."
+            "location": "T:p6-b0",
+            "quote": "Brown\nstar with errorbars is the candidate star that probably from Sgr found by Huang et al. (2021)."
+          },
+          {
+            "location": "T:p7-b1",
+            "quote": "The candidate star that probably from Sgr found by Huang et al. (2021) is shown in\nred star."
           }
         ]
       },
@@ -45,7 +53,7 @@
             {
               "value": "559",
               "unit": "km/s",
-              "condition": "Total velocity of the candidate high-velocity star J1443+1453 discovered by Huang et al. (2021), as quoted in this paper; probably originating from Sgr",
+              "condition": "Total velocity of the candidate high-velocity star J1443+1453 as reported by Huang et al. (2021); interpreted as the star's total (3D) velocity",
               "evidence": [
                 {
                   "location": "T:p2-b2",
@@ -59,7 +67,7 @@
     }
   ],
   "notes": [
-    "J1443+1453: previously reported as a candidate HVS and reanalyzed here (T:p2-b2, T:p8-b3). The paper's 60-star Sgr-origin sample is not individually identified in the supplied materials; its v_GC > 0.75 v_esc threshold (T:p4-b6) is a high-velocity selection, not an explicit Galactic-unbound criterion. The two HVS noted within that sample (T:p1-b8, T:p5-b5) have no individual names or source IDs, so they cannot be listed separately.",
-    "J1443+1453: J1443+1453 is not one of the 60 sample stars; it is the candidate from Huang et al. (2021) that the authors re-test (T:p8-b3, Figure 1/2). For this star the paper additionally reports minimum distance to Sgr Δr_min = 3.33_{-0.51}^{+1.09} kpc, trace-back time t_trace = 39.4_{-3.2}^{+2.6} Myr, and star-Sgr velocity difference Δv = 665_{-30}^{+43} km/s from their own analysis, plus Huang et al. values Δr_min = 2.42_{-0.77}^{+1.8} kpc, t_trace = 37.8_{-6.0}^{+4.6} Myr and Δv = 690_{-65}^{+104} km/s (T:p8-b3). These are not among the requested quantity definitions (Δv is a velocity relative to Sgr, not the heliocentric/barycentric radial velocity or total Galactic-rest-frame speed). The 559 km/s total velocity is attributed to Huang et al. (2021) as quoted in the text. No right ascension, declination, parallax, distance, proper motion, radial velocity, Galactocentric radius, or bound/unbound probability is explicitly reported for this star; only its approximate location (r_GC ≈ 7.5 kpc, v_GC ≈ 500 km/s) can be read from Figure 1 (I:p6-b0), which is not tabulated."
+    "T:p1-b8, T:p5-b1, T:p5-b4, T:p9-b3: The paper's central claim is \"60 candidate high-velocity stars ... that probably origin from Sagittarius dwarf spheroidal galaxy (Sgr) by orbital analysis\" (T:p1-b8), selected with v_GC > 0.75 v_esc (T:p4-b6) and P_Sgr > 50% (T:p5-b1, T:p5-b4). No individual identifiers (Gaia EDR3 source IDs, names, or designations) for these 60 stars appear in the supplied text: the catalog is only pointed to by an external URL (\"A catalog of the properties of these stars is available at https://nadc.china-vo.org/res/r101121/\" — T:p9-b3), which is not part of the supplied material, and no table listing them is supplied (only Table 1, the radial velocity correction parameters, is given). Figure 1 and Figure 2 show the stars only as unlabelled black/blue/orange points, so no individual star among the 60 can be identified and none is entered. Note also that the authors' quoted criterion uses 0.75 of the escape velocity as their high-velocity threshold rather than an explicit Galactic-unbound candidacy statement per star, which further supports not listing unidentified members. Among supplementary objects, the only individually named star studied is J1443+1453, a candidate HVS (total velocity 559 km/s) previously identified by Huang et al. (2021) as probably from Sgr, which this paper re-tests with its own method (Delta r_min = 3.33 kpc, t_trace = 39.4 Myr, Delta v = 665 km/s) and plots in Figures 1 and 2; it is included as follow_up. The paper excludes it from its own 60-star sample because its radial velocity rests on only two epochs. Other cited stars (HVS US 708, HD 271791, HE 0437-5439, the Brown et al. 2005 B-type star, and the Koposov et al. 2020 HVS) appear only as introductory motivation and are not studied here, so they are not included.",
+    "J1443+1453: The target J1443+1453 is the candidate Sgr high-velocity star from Huang et al. (2021), which the paper explicitly states is not included in its 60-star sample because its radial velocity rests on only two epochs (T:p8-b3: \"It is\\nnot included in our sample because its radial velocity based only on two epochs.\"). The paper re-tests it and reports only quantities not in the requested list: minimum separation from Sgr Delta r_min = 3.33^{+1.09}_{-0.51} kpc (their value) versus 2.42^{+1.8}_{-0.77} kpc (Huang et al.), trace-back time t_trace = 39.4^{+2.6}_{-3.2} Myr versus 37.8^{+4.6}_{-6.0} Myr, and velocity difference Delta v = 665^{+43}_{-30} km/s versus 690^{+104}_{-65} km/s (T:p8-b3). These are separations/velocity differences relative to Sgr, not galactocentric radius, radial velocity, or rest-frame speed, so they are not recorded. The star appears in Figure 1 as the brown/red star with error bars (I:p6-b0, I:p7-b0, I:p7-b1), but no precise astrometric values (ra, dec, distance, parallax, proper motions, radial velocity) for it are given in the text."
   ]
 }

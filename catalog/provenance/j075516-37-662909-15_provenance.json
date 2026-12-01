@@ -1,0 +1,94 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "j075516-37-662909-15",
+  "associations": [],
+  "review_decisions": [
+    {
+      "id": "correct-1506-03153-j075516-unbound-bound",
+      "type": "correct",
+      "action": "edit",
+      "paper": "1506.03153v1",
+      "science_sha256": "768572a10e3f6baecdb88152c1de28b706033fdc02b88e6cfe0f30f9c6f28ba9",
+      "pdf_sha256": "9f200c1092ec52e846041a93674d7fb41263d7d74d910c6ebb48b3ea52cbe5c5",
+      "path": "/stars/4/quantities/1/values/0",
+      "original": {
+        "value": "60",
+        "unit": "%",
+        "condition": "Stated collectively for all seven hypervelocity candidates of Table 2 (including J075516.37+662909.15); chance of being a hypervelocity star, i.e. unbound; 'greater than 60%', and none has more than a 2σ chance of being unbound",
+        "evidence": [
+          {
+            "location": "T:p10-b5",
+            "quote": "We note that while none of these candidates have more than a 2σ chance of being unbound, they all have a greater than 60% chance of being hypervelocity stars."
+          }
+        ]
+      },
+      "replacement": {
+        "unit": "%",
+        "condition": "Stated collectively for all seven hypervelocity candidates of Table 2 (including J075516.37+662909.15); chance of being a hypervelocity star, i.e. unbound; 'greater than 60%', and none has more than a 2σ chance of being unbound",
+        "evidence": [
+          {
+            "location": "T:p10-b5",
+            "quote": "We note that while none of these candidates have more than a 2σ chance of being unbound, they all have a greater than 60% chance of being hypervelocity stars."
+          }
+        ],
+        "lower_bound": "60",
+        "lower_inclusive": false
+      },
+      "evidence": [
+        {
+          "page": 10,
+          "location": "Section 4.2.1, probability bound",
+          "quote": "they all have a greater than 60% chance of being hypervelocity stars"
+        }
+      ],
+      "reason": "The fixed PDF gives the same strict lower bound for each of the seven selected objects. The extraction condition retains the inequality but encodes a point estimate of 60 percent.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "withdraw-1506-03153-j075516-wrong-star-velocity",
+      "type": "correct",
+      "action": "withdraw",
+      "paper": "1506.03153v1",
+      "science_sha256": "768572a10e3f6baecdb88152c1de28b706033fdc02b88e6cfe0f30f9c6f28ba9",
+      "pdf_sha256": "9f200c1092ec52e846041a93674d7fb41263d7d74d910c6ebb48b3ea52cbe5c5",
+      "path": "/stars/4/quantities/0/values/1",
+      "original": {
+        "value": "577.78",
+        "error": "142.13",
+        "unit": "km s^-1",
+        "condition": "placeholder",
+        "evidence": [
+          {
+            "location": "T:p9-b0",
+            "quote": "J093103.04+134728.81"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 9,
+          "location": "Table 2, J093103.04+134728.81 row",
+          "quote": "J093103.04+134728.81 5.63 12.95 9.1 4.55 -0.51 577.78 ± 142.13 509.41"
+        },
+        {
+          "page": 9,
+          "location": "Table 2, J075516.37+662909.15 row",
+          "quote": "J075516.37+662909.15 9.25 16.57 8.95 4.94 -0.72 620.95 ± 146.57 506.21"
+        }
+      ],
+      "reason": "The fixed PDF assigns 577.78 ± 142.13 km/s to J093103.04+134728.81, whose own extraction already contains it. J075516.37+662909.15 has 620.95 ± 146.57 km/s in its Table 2 row, and the preceding extracted value already matches that row.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "not_queried",
+    "reason": "No usable query or a required cached response is missing.",
+    "queries": [],
+    "matches": [],
+    "alternatives": [],
+    "bindings": []
+  }
+}

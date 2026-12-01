@@ -1,0 +1,595 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr2-5217818333256869376",
+  "display_name": "Gaia DR2 5217818333256869376",
+  "aliases": [],
+  "sources": {
+    "1804.10607v2": {
+      "title": "Gaia DR2 in 6D: Searching for the fastest stars in the Galaxy",
+      "authors": [
+        "T. Marchetti",
+        "E. M. Rossi",
+        "A. G. A. Brown"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1804.10607v2",
+      "records": [
+        "/stars/46"
+      ]
+    },
+    "1808.02620v2": {
+      "title": "Nearby high-speed stars in Gaia DR2",
+      "authors": [
+        "Benjamin C. Bromley",
+        "Scott J. Kenyon",
+        "Warren R. Brown",
+        "Margaret J. Geller"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1808.02620v2",
+      "records": [
+        "/stars/19"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR2 5217818333256869376",
+      "evidence": [
+        {
+          "location": "T:p14-b0",
+          "quote": "5217818333256869376"
+        }
+      ],
+      "source": "1804.10607v2"
+    },
+    {
+      "value": "Gaia DR2 5217818333256869376",
+      "evidence": [
+        {
+          "location": "I:p8-b0"
+        }
+      ],
+      "source": "1808.02620v2"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p1-b5",
+          "quote": "with a probability greater than 50% of being unbound from the Milky Way. This cut results\nin a clean sample of 125 sources"
+        }
+      ],
+      "source": "1804.10607v2"
+    },
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p7-b6",
+          "quote": "There are 25 candidate high velocity stars"
+        },
+        {
+          "location": "T:p12-b7",
+          "quote": "unbound candidates (lime-colored symbols)"
+        }
+      ],
+      "source": "1808.02620v2"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "value": "8642",
+          "lower_error": "1139",
+          "upper_error": "1631",
+          "unit": "pc",
+          "condition": "Clean high-velocity candidate in Table C1 with 0.5 < P_ub ≤ 0.8; distance estimate from Gaia DR2.",
+          "evidence": [
+            {
+              "location": "T:p14-b0",
+              "quote": "5217818333256869376</td><td>8642<eq>^{+1631}_{-1139}</eq></td><td>585<eq>^{+118}_{-81}</eq></td><td>0.67</td>"
+            },
+            {
+              "location": "I:p14-b0"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "kpc",
+            "value": "8.642",
+            "lower_error": "1.139",
+            "upper_error": "1.631",
+            "approximate": false
+          }
+        },
+        {
+          "value": "8.5",
+          "error": "1.5",
+          "unit": "kpc",
+          "condition": "Heliocentric distance d_h from the 5σ sample and Quasi-Monte Carlo analysis with d_h = 1/varpi, Table 2.",
+          "evidence": [
+            {
+              "location": "T:p23-b0",
+              "quote": "<tr><td>5217818333256869376</td><td>(289.7,-16.2)</td><td><eq>{8.5} \\pm {1.5}</eq></td><td><eq>{9.6} \\pm {1.0}</eq></td><td><eq>{578} \\pm {105}</eq></td><td><eq>{153.1} \\pm {1.3}</eq></td><td><eq>{558} \\pm {109}</eq></td><td><eq>{26.9} \\pm {6.4}</eq></td><td><eq>{1.1} \\pm {0.8}</eq></td><td><eq>- {0.47} \\pm {0.04}</eq></td><td>0.58</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 23. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "kpc",
+            "value": "8.5",
+            "error": "1.5",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactic_rest_frame_velocity",
+      "values": [
+        {
+          "value": "585",
+          "lower_error": "81",
+          "upper_error": "118",
+          "unit": "km/s",
+          "condition": "Galactic rest-frame total velocity v_GC for the Table C1 clean high-velocity candidate with 0.5 < P_ub ≤ 0.8.",
+          "evidence": [
+            {
+              "location": "T:p14-b0",
+              "quote": "5217818333256869376</td><td>8642<eq>^{+1631}_{-1139}</eq></td><td>585<eq>^{+118}_{-81}</eq></td><td>0.67</td>"
+            },
+            {
+              "location": "I:p14-b0"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "km/s",
+            "value": "585",
+            "lower_error": "81",
+            "upper_error": "118",
+            "approximate": false
+          }
+        },
+        {
+          "value": "578",
+          "error": "105",
+          "unit": "km/s",
+          "condition": "Total Galactocentric speed v_g in the Galactic rest frame, Table 2.",
+          "evidence": [
+            {
+              "location": "T:p23-b0",
+              "quote": "<tr><td>5217818333256869376</td><td>(289.7,-16.2)</td><td><eq>{8.5} \\pm {1.5}</eq></td><td><eq>{9.6} \\pm {1.0}</eq></td><td><eq>{578} \\pm {105}</eq></td><td><eq>{153.1} \\pm {1.3}</eq></td><td><eq>{558} \\pm {109}</eq></td><td><eq>{26.9} \\pm {6.4}</eq></td><td><eq>{1.1} \\pm {0.8}</eq></td><td><eq>- {0.47} \\pm {0.04}</eq></td><td>0.58</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 23. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "km/s",
+            "value": "578",
+            "error": "105",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "value": "0.67",
+          "unit": "dimensionless",
+          "condition": "Probability P_ub of being unbound from the Galaxy for the Table C1 clean high-velocity candidate with 0.5 < P_ub ≤ 0.8.",
+          "evidence": [
+            {
+              "location": "T:p14-b0",
+              "quote": "5217818333256869376</td><td>8642<eq>^{+1631}_{-1139}</eq></td><td>585<eq>^{+118}_{-81}</eq></td><td>0.67</td>"
+            },
+            {
+              "location": "I:p14-b0"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "1",
+            "value": "0.67",
+            "approximate": false
+          }
+        },
+        {
+          "value": "0.58",
+          "unit": "dimensionless",
+          "condition": "p_unb, the probability of being unbound from the Milky Way from Quasi-Monte Carlo trials using the Kenyon et al. (2018) potential; Table 2.",
+          "evidence": [
+            {
+              "location": "T:p23-b0",
+              "quote": "<tr><td>5217818333256869376</td><td>(289.7,-16.2)</td><td><eq>{8.5} \\pm {1.5}</eq></td><td><eq>{9.6} \\pm {1.0}</eq></td><td><eq>{578} \\pm {105}</eq></td><td><eq>{153.1} \\pm {1.3}</eq></td><td><eq>{558} \\pm {109}</eq></td><td><eq>{26.9} \\pm {6.4}</eq></td><td><eq>{1.1} \\pm {0.8}</eq></td><td><eq>- {0.47} \\pm {0.04}</eq></td><td>0.58</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 23. The last column in Table 2 gives the authors’ calculated unbound probability for this Gaia ID.",
+          "standard": {
+            "unit": "1",
+            "value": "0.58",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "ra",
+      "values": [
+        {
+          "value": "141.829543",
+          "unit": "deg",
+          "condition": "Gaia DR2 basic source parameters, Table 1.",
+          "evidence": [
+            {
+              "location": "T:p8-b0",
+              "quote": "<tr><td>5217818333256869376<eq>^{M}</eq></td><td>(141.829543,-73.543300)</td><td>0.118±0.018</td><td>-13.27±0.04</td><td>8.27±0.04</td><td>375.09±1.26</td><td>12.48</td><td>13.10</td><td>1.37</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 8. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "deg",
+            "value": "141.829543",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "dec",
+      "values": [
+        {
+          "value": "-73.543300",
+          "unit": "deg",
+          "condition": "Gaia DR2 basic source parameters, Table 1.",
+          "evidence": [
+            {
+              "location": "T:p8-b0",
+              "quote": "<tr><td>5217818333256869376<eq>^{M}</eq></td><td>(141.829543,-73.543300)</td><td>0.118±0.018</td><td>-13.27±0.04</td><td>8.27±0.04</td><td>375.09±1.26</td><td>12.48</td><td>13.10</td><td>1.37</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 8. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "deg",
+            "value": "-73.543300",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "parallax",
+      "values": [
+        {
+          "value": "0.118",
+          "error": "0.018",
+          "unit": "mas",
+          "condition": "Gaia DR2 median parallax, Table 1.",
+          "evidence": [
+            {
+              "location": "T:p8-b0",
+              "quote": "<tr><td>5217818333256869376<eq>^{M}</eq></td><td>(141.829543,-73.543300)</td><td>0.118±0.018</td><td>-13.27±0.04</td><td>8.27±0.04</td><td>375.09±1.26</td><td>12.48</td><td>13.10</td><td>1.37</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 8. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "mas",
+            "value": "0.118",
+            "error": "0.018",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_ra",
+      "values": [
+        {
+          "value": "-13.27",
+          "error": "0.04",
+          "unit": "mas/yr",
+          "condition": "Gaia DR2 proper-motion component, Table 1.",
+          "evidence": [
+            {
+              "location": "T:p8-b0",
+              "quote": "<tr><td>5217818333256869376<eq>^{M}</eq></td><td>(141.829543,-73.543300)</td><td>0.118±0.018</td><td>-13.27±0.04</td><td>8.27±0.04</td><td>375.09±1.26</td><td>12.48</td><td>13.10</td><td>1.37</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 8. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "-13.27",
+            "error": "0.04",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_dec",
+      "values": [
+        {
+          "value": "8.27",
+          "error": "0.04",
+          "unit": "mas/yr",
+          "condition": "Gaia DR2 proper-motion component, Table 1.",
+          "evidence": [
+            {
+              "location": "T:p8-b0",
+              "quote": "<tr><td>5217818333256869376<eq>^{M}</eq></td><td>(141.829543,-73.543300)</td><td>0.118±0.018</td><td>-13.27±0.04</td><td>8.27±0.04</td><td>375.09±1.26</td><td>12.48</td><td>13.10</td><td>1.37</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 8. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "8.27",
+            "error": "0.04",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "radial_velocity",
+      "values": [
+        {
+          "value": "375.09",
+          "error": "1.26",
+          "unit": "km/s",
+          "condition": "Gaia DR2 radial velocity rv, Table 1.",
+          "evidence": [
+            {
+              "location": "T:p8-b0",
+              "quote": "<tr><td>5217818333256869376<eq>^{M}</eq></td><td>(141.829543,-73.543300)</td><td>0.118±0.018</td><td>-13.27±0.04</td><td>8.27±0.04</td><td>375.09±1.26</td><td>12.48</td><td>13.10</td><td>1.37</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 8. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "km/s",
+            "value": "375.09",
+            "error": "1.26",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactocentric_radius",
+      "values": [
+        {
+          "value": "9.6",
+          "error": "1.0",
+          "unit": "kpc",
+          "condition": "Galactocentric distance r_g from Table 2 using the Kenyon et al. (2018) Galactic potential.",
+          "evidence": [
+            {
+              "location": "T:p23-b0",
+              "quote": "<tr><td>5217818333256869376</td><td>(289.7,-16.2)</td><td><eq>{8.5} \\pm {1.5}</eq></td><td><eq>{9.6} \\pm {1.0}</eq></td><td><eq>{578} \\pm {105}</eq></td><td><eq>{153.1} \\pm {1.3}</eq></td><td><eq>{558} \\pm {109}</eq></td><td><eq>{26.9} \\pm {6.4}</eq></td><td><eq>{1.1} \\pm {0.8}</eq></td><td><eq>- {0.47} \\pm {0.04}</eq></td><td>0.58</td></tr>"
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 23. Section 3 (PDF p. 7) identifies Table 1 as direct Gaia data and Table 2 as the authors’ 6D kinematic analysis. Checked the central value and Gaia source-ID row.",
+          "standard": {
+            "unit": "kpc",
+            "value": "9.6",
+            "error": "1.0",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "UCAC4 083-016858",
+      "aliases": [
+        "2MASS J09271915-7332359",
+        "Gaia DR2 5217818333256869376",
+        "Gaia DR3 5217818333256869376",
+        "UCAC4 083-016858",
+        "WISE J092719.12-733235.9"
+      ],
+      "object_type": "HV*",
+      "coordinates": {
+        "ra": {
+          "value": 141.82974408727,
+          "unit": "deg"
+        },
+        "dec": {
+          "value": -73.54333640869,
+          "unit": "deg"
+        },
+        "frame": "icrs",
+        "error_ellipse": {
+          "major": {
+            "value": 0.008899999782443047,
+            "unit": "mas"
+          },
+          "minor": {
+            "value": 0.009700000286102295,
+            "unit": "mas"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G",
+        "wavelength": "O"
+      },
+      "proper_motion": {
+        "ra_cosdec": {
+          "value": -13.223,
+          "unit": "mas / yr"
+        },
+        "dec": {
+          "value": 8.418,
+          "unit": "mas / yr"
+        },
+        "error_ellipse": {
+          "major": {
+            "value": 0.012000000104308128,
+            "unit": "mas / yr"
+          },
+          "minor": {
+            "value": 0.012000000104308128,
+            "unit": "mas / yr"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "parallax": {
+        "value": 0.2399,
+        "unit": "mas",
+        "error": 0.009399999864399433,
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "velocity": {
+        "radial_velocity": {
+          "value": 375.09,
+          "unit": "km / s"
+        },
+        "redshift": {
+          "value": 0.001251949252530693
+        },
+        "reported_as": "v",
+        "error": {
+          "value": 1.2599999904632568,
+          "unit": "km / s"
+        },
+        "nature": "s",
+        "quality": "B",
+        "bibcode": "2018yCat.1345....0G",
+        "wavelength": "O"
+      },
+      "photometry": [
+        {
+          "value": 10.739999771118164,
+          "error": 0.027000000700354576,
+          "quality": "C",
+          "bibcode": "2003yCat.2246....0C",
+          "band": "J",
+          "system": "V"
+        },
+        {
+          "value": 10.121999740600586,
+          "error": 0.026000000536441803,
+          "quality": "C",
+          "bibcode": "2003yCat.2246....0C",
+          "band": "H",
+          "system": "V"
+        },
+        {
+          "value": 9.97700023651123,
+          "error": 0.02199999988079071,
+          "quality": "C",
+          "bibcode": "2003yCat.2246....0C",
+          "band": "K",
+          "system": "V"
+        },
+        {
+          "value": 12.60099983215332,
+          "error": 0.09000000357627869,
+          "quality": "E",
+          "bibcode": "2012yCat.1322....0Z",
+          "band": "R",
+          "system": "V"
+        },
+        {
+          "value": 13.892999649047852,
+          "error": 0.05999999865889549,
+          "quality": "D",
+          "bibcode": "2012yCat.1322....0Z",
+          "band": "B",
+          "system": "V"
+        },
+        {
+          "value": 12.840999603271484,
+          "error": 0.03999999910593033,
+          "quality": "D",
+          "bibcode": "2012yCat.1322....0Z",
+          "band": "V",
+          "system": "V"
+        },
+        {
+          "value": 13.319999694824219,
+          "error": 0.009999999776482582,
+          "quality": "D",
+          "bibcode": "2012yCat.1322....0Z",
+          "band": "g",
+          "system": "V"
+        },
+        {
+          "value": 12.484999656677246,
+          "error": 0.03999999910593033,
+          "quality": "D",
+          "bibcode": "2012yCat.1322....0Z",
+          "band": "r",
+          "system": "V"
+        },
+        {
+          "value": 12.098999977111816,
+          "error": 0.03999999910593033,
+          "quality": "D",
+          "bibcode": "2012yCat.1322....0Z",
+          "band": "i",
+          "system": "V"
+        },
+        {
+          "value": 12.476400375366211,
+          "error": 0.00019999999494757503,
+          "quality": "C",
+          "bibcode": "2018yCat.1345....0G",
+          "band": "G",
+          "system": "V"
+        }
+      ]
+    },
+    "match": {
+      "identifiers": [
+        "Gaia DR2 5217818333256869376"
+      ]
+    },
+    "last_queried_at": "2026-12-01T04:34:05.981024+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr2-5217818333256869376_provenance.json",
+    "sha256": "cb46919c514d09bc1d926f49029fab7bbf80e8b1c56557bf048dcf47fefbe5af"
+  },
+  "warnings": []
+}

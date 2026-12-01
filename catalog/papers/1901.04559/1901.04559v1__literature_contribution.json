@@ -30,28 +30,15 @@
     {
       "identifiers": [
         {
-          "value": "HVS",
-          "evidence": [
-            {
-              "location": "T:p6-b6",
-              "quote": "HVS (1 star)"
-            },
-            {
-              "location": "T:p7-b0",
-              "quote": "d = HVS"
-            }
-          ]
-        },
-        {
           "value": "HVS candidate",
           "evidence": [
             {
-              "location": "T:p7-b11",
-              "quote": "this HVS candidate"
+              "location": "T:p6-b6",
+              "quote": "HVS (1 star) — This star does not appear on this plot because it has no measured apocenter (at the last time step of our orbit integrations, it is ∼ 760 kpc from the Galactic center) – its observed velocities suggest it is unbound in MWPotential2014."
             },
             {
-              "location": "T:p1-b4",
-              "quote": "We also find one hypervelocity star candidate."
+              "location": "T:p7-b11",
+              "quote": "Given that this HVS candidate is an early M-giant"
             }
           ]
         }
@@ -59,10 +46,6 @@
       "contribution_type": {
         "value": "candidates_found",
         "evidence": [
-          {
-            "location": "T:p1-b4",
-            "quote": "We also find one hypervelocity star candidate."
-          },
           {
             "location": "T:p6-b6",
             "quote": "its observed velocities suggest it is unbound in MWPotential2014."
@@ -73,7 +56,7 @@
           },
           {
             "location": "T:p9-b1",
-            "quote": "in neither case was the orbit bound to the Milky Way."
+            "quote": "in nei-ther case was the orbit bound to the Milky Way."
           }
         ]
       },
@@ -85,11 +68,11 @@
               "value": "-1.91",
               "error": "0.62",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in right ascension, mu_alpha*cos(delta), for the HVS candidate",
+              "condition": "Gaia DR2 proper motion μ_α cosδ",
               "evidence": [
                 {
                   "location": "T:p9-b1",
-                  "quote": "This star’s Gaia proper motions are( \\mu _ { \\alpha \\cos \\delta } , \\mu _ { \\delta } ) =\n( - 1 . 9 1 , - 0 . 1 0 ) \\pm ( 0 . 6 2 , 0 . 4 4 )mas\\mathrm { y r } ^ { - 1 }"
+                  "quote": "( \\mu _ { \\alpha \\cos \\delta } , \\mu _ { \\delta } ) =\n( - 1 . 9 1 , - 0 . 1 0 ) \\pm ( 0 . 6 2 , 0 . 4 4 ) mas\\mathrm { y r } ^ { - 1 }"
                 }
               ]
             }
@@ -102,11 +85,11 @@
               "value": "-0.10",
               "error": "0.44",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in declination, mu_delta, for the HVS candidate",
+              "condition": "Gaia DR2 proper motion μ_δ",
               "evidence": [
                 {
                   "location": "T:p9-b1",
-                  "quote": "This star’s Gaia proper motions are( \\mu _ { \\alpha \\cos \\delta } , \\mu _ { \\delta } ) =\n( - 1 . 9 1 , - 0 . 1 0 ) \\pm ( 0 . 6 2 , 0 . 4 4 )mas\\mathrm { y r } ^ { - 1 }"
+                  "quote": "( \\mu _ { \\alpha \\cos \\delta } , \\mu _ { \\delta } ) =\n( - 1 . 9 1 , - 0 . 1 0 ) \\pm ( 0 . 6 2 , 0 . 4 4 ) mas\\mathrm { y r } ^ { - 1 }"
                 }
               ]
             }
@@ -118,7 +101,7 @@
             {
               "value": "54",
               "unit": "kpc",
-              "condition": "present-day Galactocentric distance of the HVS candidate",
+              "condition": "current Galactocentric distance, reported as ∼54 kpc",
               "evidence": [
                 {
                   "location": "T:p7-b10",
@@ -136,7 +119,7 @@
               "lower_error": "129",
               "upper_error": "209",
               "unit": "km/s",
-              "condition": "total Galactocentric space velocity of the HVS candidate; orbit integrations indicate it is unbound in MWPotential2014",
+              "condition": "total Galactocentric space velocity, reported as ∼577 km/s; star deemed unbound in MWPotential2014",
               "evidence": [
                 {
                   "location": "T:p7-b10",
@@ -150,7 +133,7 @@
     }
   ],
   "notes": [
-    "Star identifier HVS (also called the HVS candidate): it is the only supplied star explicitly assessed as completely unbound from the Milky Way (T:p6-b6, T:p7-b10, T:p9-b1), and the paper retains it as a hypervelocity-star candidate subject to future proper-motion checks. The supplied Table 1 excerpt (T:p7-b0) shows only six membership-\"a\" Sgr-stream rows and omits the membership-\"d\" HVS row, so no APOGEE/catalog identifier for this star is recoverable from the supplied material. The Sgr-stream, accreted-halo, bulge, and \"others\" stars are placed on bound calculated orbits and do not meet the Galactic-unbound criterion.",
-    "HVS: The target is the single hypervelocity star candidate among the Sgr chemical candidates (membership code d in Table 1). The paper gives no explicit parallax or distance value for it, only that its distance error is ~15%. Its v_gsr = -111 km/s is a Galactic-standard-of-rest velocity component and is not treated as a heliocentric/barycentric radial velocity. The paper describes the star as completely unbound but reports no numerical bound/unbound probability."
+    "HVS candidate: This is the paper's single HVS candidate, explicitly described as unbound in MWPotential2014 and completely unbound from the Milky Way (T:p6-b6, T:p7-b10); the paper retains the candidate language after considering proper-motion errors, and even the min/max velocity integrations remain unbound (T:p9-b1). The supplied Table 1 is truncated after six rows with membership code 'a' and states that the full list is online (T:p7-b0; I:p7-b0), so no APOGEE or Gaia catalog identifier for this HVS is supplied; 'HVS candidate' is used as the paper's descriptive identifier rather than inventing a catalog ID.",
+    "HVS candidate: The HVS candidate is described as \"completely unbound\" and \"unbound in MWPotential2014,\" but no numerical bound/unbound probability is reported. The conclusions (T:p13-b1) give a rounded total Galactocentric velocity of ∼600 km/s for this star; the measured value with uncertainties is reported in T:p7-b10 as ∼577^{+209}_{-129} km/s."
   ]
 }

@@ -1,0 +1,418 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "id-58-2401-05630",
+  "associations": [],
+  "review_decisions": [
+    {
+      "id": "r008-simbad-distance-19c7fd346a948c56",
+      "type": "simbad",
+      "groups": [
+        [
+          "2401.05630v1#/stars/61"
+        ]
+      ],
+      "papers": {
+        "2401.05630v1": "416e91a3d53623477bab0e949711f78aac2f7dbc8fa75a388fae0625f35df429"
+      },
+      "responses": {
+        "a1995b5efa2c93fd8090f946034f22a2bfe4d197b15ec2b9ed238ee0d9efaf6f": "fdbe1270aa9fae650826b3373a65e8727d44433040895d5cd14803613a1ce214"
+      },
+      "aliases": [],
+      "action": "reject",
+      "unresolved": false,
+      "reason": "Luna Table B1 identifies a VIRAC2 red-clump candidate without a Gaia DR3 counterpart at the adopted 0.5 arcsec tolerance. Its Ks=14.40 differs by 5.32 mag from SIMBAD K=9.08, and the positions differ by 4.12 arcsec in the crowded bulge. No shared name or other identifier confirms the match. Reject this proposed counterpart and retain the paper record.",
+      "evidence": [
+        {
+          "paper": "2401.05630v1",
+          "location": "PDF p. 16, Table B1, ID 58; p. 4, 0.5 arcsec Gaia matching tolerance",
+          "quote": "58 17h46m17.57s -30d41m58.40s -1.43 -1.0422 14.4 3.23"
+        }
+      ],
+      "approved_by": "Project maintainer (round 008)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "SIMBAD correspondence rejected by review r008-simbad-distance-19c7fd346a948c56: Luna Table B1 identifies a VIRAC2 red-clump candidate without a Gaia DR3 counterpart at the adopted 0.5 arcsec tolerance. Its Ks=14.40 differs by 5.32 mag from SIMBAD K=9.08, and the positions differ by 4.12 arcsec in the crowded bulge. No shared name or other identifier confirms the match. Reject this proposed counterpart and retain the paper record.",
+    "queries": [
+      {
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 266.57320833333335,
+            "dec_deg": -30.699555555555555,
+            "frame": "icrs"
+          },
+          "radius_arcsec": 5.0
+        },
+        "response_sha256": "fdbe1270aa9fae650826b3373a65e8727d44433040895d5cd14803613a1ce214",
+        "queried_at": "2026-12-01T04:39:06.669737+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "coordinate_inputs": [
+          {
+            "node": "2401.05630v1#/stars/61",
+            "position": {
+              "ra_deg": 266.57320833333335,
+              "dec_deg": -30.699555555555555,
+              "frame": "icrs",
+              "evidence": [
+                {
+                  "value": "17h46m17.57s",
+                  "unit": "hourangle",
+                  "condition": "VIRAC2-only candidate HVS ID 58 (no Gaia DR3 counterpart); equatorial right ascension from Table B1.",
+                  "evidence": [
+                    {
+                      "location": "T:p16-b0",
+                      "quote": "<tr><td>58</td><td>17h46m17.57s</td><td>-30d41m58.40s</td><td>-1.43</td><td>-1.0422</td><td>14.4</td><td>3.23</td></tr>"
+                    }
+                  ]
+                },
+                {
+                  "value": "-30d41m58.40s",
+                  "unit": "deg",
+                  "condition": "VIRAC2-only candidate HVS ID 58 (no Gaia DR3 counterpart); equatorial declination from Table B1.",
+                  "evidence": [
+                    {
+                      "location": "T:p16-b0",
+                      "quote": "<tr><td>58</td><td>17h46m17.57s</td><td>-30d41m58.40s</td><td>-1.43</td><td>-1.0422</td><td>14.4</td><td>3.23</td></tr>"
+                    }
+                  ]
+                }
+              ]
+            },
+            "interpretation": {
+              "frame": "icrs",
+              "equinox": null,
+              "frame_basis": "assumed_icrs",
+              "frame_assumed": true,
+              "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+              "epoch_propagation": false
+            }
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "ISOGAL-P J174617.6-304202",
+        "method": "coordinates",
+        "separation_arcsec": 4.118217716765289,
+        "candidate": {
+          "$ref": "#/simbad/alternatives/0"
+        },
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 266.57320833333335,
+            "dec_deg": -30.699555555555555,
+            "frame": "icrs"
+          },
+          "radius_arcsec": 5.0
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "main_id": "ISOGAL-P J174617.6-304202",
+        "aliases": [
+          "2MASS J17461754-3042025",
+          "ISOGAL-P J174617.6-304202",
+          "SSTGLMC G358.5689-01.0427",
+          "TIC 112007303"
+        ],
+        "position": {
+          "ra_deg": 266.5730833333334,
+          "dec_deg": -30.70069444444444,
+          "frame": "icrs"
+        },
+        "fields": {
+          "main_id": {
+            "value": "ISOGAL-P J174617.6-304202"
+          },
+          "nbref": {
+            "value": 1
+          },
+          "otype": {
+            "value": "NIR"
+          },
+          "ra": {
+            "value": 266.5730833333334,
+            "unit": "deg"
+          },
+          "ra_prec": {
+            "value": 6
+          },
+          "dec": {
+            "value": -30.70069444444444,
+            "unit": "deg"
+          },
+          "dec_prec": {
+            "value": 6
+          },
+          "coo_err_maj": {
+            "value": 60.0,
+            "unit": "mas"
+          },
+          "coo_err_maj_prec": {
+            "value": 0
+          },
+          "coo_err_min": {
+            "value": 60.0,
+            "unit": "mas"
+          },
+          "coo_err_min_prec": {
+            "value": 0
+          },
+          "coo_err_angle": {
+            "value": 90,
+            "unit": "deg"
+          },
+          "coo_qual": {
+            "value": "C"
+          },
+          "coo_wavelength": {
+            "value": "I"
+          },
+          "coo_bibcode": {
+            "value": "2003yCat.2246....0C"
+          },
+          "hpx": {
+            "value": 7377832
+          },
+          "pm_qual": {
+            "value": ""
+          },
+          "pm_bibcode": {
+            "value": ""
+          },
+          "plx_qual": {
+            "value": ""
+          },
+          "plx_bibcode": {
+            "value": ""
+          },
+          "rvz_type": {
+            "value": ""
+          },
+          "rvz_nature": {
+            "value": ""
+          },
+          "rvz_qual": {
+            "value": ""
+          },
+          "rvz_bibcode": {
+            "value": ""
+          },
+          "vlsr_wavelength": {
+            "value": ""
+          },
+          "vlsr_bibcode": {
+            "value": ""
+          },
+          "sp_type": {
+            "value": ""
+          },
+          "sp_qual": {
+            "value": ""
+          },
+          "sp_bibcode": {
+            "value": ""
+          },
+          "morph_type": {
+            "value": ""
+          },
+          "morph_qual": {
+            "value": ""
+          },
+          "morph_bibcode": {
+            "value": ""
+          },
+          "galdim_qual": {
+            "value": ""
+          },
+          "galdim_wavelength": {
+            "value": ""
+          },
+          "galdim_bibcode": {
+            "value": ""
+          },
+          "update_date": {
+            "value": "2021-03-19"
+          },
+          "otype_txt": {
+            "value": "NIR"
+          },
+          "rvz_wavelength": {
+            "value": ""
+          }
+        },
+        "photometry": [
+          {
+            "band": "J",
+            "fields": {
+              "flux_err_prec": {
+                "value": 3
+              },
+              "flux_prec": {
+                "value": 3
+              },
+              "oidref": {
+                "value": 2417509
+              },
+              "filter": {
+                "value": "J"
+              },
+              "flux": {
+                "value": 13.156999588012695
+              },
+              "system": {
+                "value": ""
+              },
+              "flux_err": {
+                "value": 0.027000000700354576
+              },
+              "qual": {
+                "value": "C"
+              },
+              "bibcode": {
+                "value": "2003yCat.2246....0C"
+              }
+            }
+          },
+          {
+            "band": "H",
+            "fields": {
+              "flux_err_prec": {
+                "value": 3
+              },
+              "flux_prec": {
+                "value": 3
+              },
+              "oidref": {
+                "value": 2417509
+              },
+              "filter": {
+                "value": "H"
+              },
+              "flux": {
+                "value": 10.442000389099121
+              },
+              "system": {
+                "value": ""
+              },
+              "flux_err": {
+                "value": 0.02500000037252903
+              },
+              "qual": {
+                "value": "C"
+              },
+              "bibcode": {
+                "value": "2003yCat.2246....0C"
+              }
+            }
+          },
+          {
+            "band": "K",
+            "fields": {
+              "flux_err_prec": {
+                "value": 3
+              },
+              "flux_prec": {
+                "value": 3
+              },
+              "oidref": {
+                "value": 2417509
+              },
+              "filter": {
+                "value": "K"
+              },
+              "flux": {
+                "value": 9.076000213623047
+              },
+              "system": {
+                "value": ""
+              },
+              "flux_err": {
+                "value": 0.02199999988079071
+              },
+              "qual": {
+                "value": "C"
+              },
+              "bibcode": {
+                "value": "2003yCat.2246....0C"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "bindings": [
+      {
+        "method": "coordinates",
+        "left": "2401.05630v1#/stars/61",
+        "right": "simbad:ISOGAL-P J174617.6-304202",
+        "accepted": false,
+        "details": {
+          "left_position": {
+            "ra_deg": 266.57320833333335,
+            "dec_deg": -30.699555555555555,
+            "frame": "icrs",
+            "evidence": [
+              {
+                "value": "17h46m17.57s",
+                "unit": "hourangle",
+                "condition": "VIRAC2-only candidate HVS ID 58 (no Gaia DR3 counterpart); equatorial right ascension from Table B1.",
+                "evidence": [
+                  {
+                    "location": "T:p16-b0",
+                    "quote": "<tr><td>58</td><td>17h46m17.57s</td><td>-30d41m58.40s</td><td>-1.43</td><td>-1.0422</td><td>14.4</td><td>3.23</td></tr>"
+                  }
+                ]
+              },
+              {
+                "value": "-30d41m58.40s",
+                "unit": "deg",
+                "condition": "VIRAC2-only candidate HVS ID 58 (no Gaia DR3 counterpart); equatorial declination from Table B1.",
+                "evidence": [
+                  {
+                    "location": "T:p16-b0",
+                    "quote": "<tr><td>58</td><td>17h46m17.57s</td><td>-30d41m58.40s</td><td>-1.43</td><td>-1.0422</td><td>14.4</td><td>3.23</td></tr>"
+                  }
+                ]
+              }
+            ]
+          },
+          "coordinate_interpretation": {
+            "frame": "icrs",
+            "equinox": null,
+            "frame_basis": "assumed_icrs",
+            "frame_assumed": true,
+            "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+            "epoch_propagation": false
+          },
+          "right_position": {
+            "ra_deg": 266.5730833333334,
+            "dec_deg": -30.70069444444444,
+            "frame": "icrs"
+          },
+          "separation_arcsec": 4.118217716765289,
+          "threshold_arcsec": 5.0,
+          "epoch_propagation": false,
+          "selection": "nearest",
+          "query": {
+            "$ref": "#/simbad/queries/0"
+          },
+          "candidates": [
+            {
+              "$ref": "#/simbad/matches/0"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

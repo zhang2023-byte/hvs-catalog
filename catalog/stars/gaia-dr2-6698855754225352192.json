@@ -1,0 +1,415 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr2-6698855754225352192",
+  "display_name": "Gaia DR2 6698855754225352192",
+  "aliases": [],
+  "sources": {
+    "1808.02620v2": {
+      "title": "Nearby high-speed stars in Gaia DR2",
+      "authors": [
+        "Benjamin C. Bromley",
+        "Scott J. Kenyon",
+        "Warren R. Brown",
+        "Margaret J. Geller"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1808.02620v2",
+      "records": [
+        "/stars/48"
+      ]
+    },
+    "1907.06348v1": {
+      "title": "New nearby hypervelocity stars and their spatial distribution from Gaia DR2",
+      "authors": [
+        "Cuihua Du",
+        "Hefan Li",
+        "Yepeng Yan",
+        "Heidi Jo Newberg",
+        "Jianrong Shi",
+        "Jun Ma",
+        "Yuqin Chen",
+        "Zhenyu Wu"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1907.06348v1",
+      "records": [
+        "/stars/0"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR2 6698855754225352192",
+      "evidence": [
+        {
+          "location": "T:p22-b3",
+          "quote": "Two are new candidates (Gaia DR2 6182941362050295424 and Gaia DR2 6698855754225352192) within 6 kpc of the Sun."
+        }
+      ],
+      "source": "1808.02620v2"
+    },
+    {
+      "value": "Gaia DR2 6698855754225352192",
+      "evidence": [
+        {
+          "location": "T:p9-b1",
+          "quote": "6698855754225352192"
+        }
+      ],
+      "source": "1907.06348v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p22-b3",
+          "quote": "An analysis with an exponential prior andL ~ = ~ 1 . 5kpc (equation (2)) flags 17 stars withp _ { \\mathrm { u n b } } ~ \\geq ~ 0 . 9 5, 15 of which are in Table 3. Two are new candidates (Gaia DR2 6182941362050295424 and Gaia DR2 6698855754225352192) within 6 kpc of the Sun."
+        }
+      ],
+      "source": "1808.02620v2"
+    },
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p9-b1",
+          "quote": "TABLE 2 HVS identified from tangential velocity selection of Gaia DR2 5D information"
+        },
+        {
+          "location": "T:p1-b5",
+          "quote": "Of these, 28 nearby (less than 6 kpc) late-type Hypervelocity\nstars (HVSs) with over 99% possibility of unbound are discovered."
+        }
+      ],
+      "source": "1907.06348v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "upper_bound": "6",
+          "unit": "kpc",
+          "condition": "Bayesian distance analysis with an exponential prior and L = 1.5 kpc; new candidate located within 6 kpc of the Sun",
+          "evidence": [
+            {
+              "location": "T:p22-b3",
+              "quote": "Two are new candidates (Gaia DR2 6182941362050295424 and Gaia DR2 6698855754225352192) within 6 kpc of the Sun."
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 22. The paper names these Gaia IDs in its Bayesian-prior analysis. The distance and unbound-probability statements in the paragraph apply to the stated group.",
+          "standard": {
+            "unit": "kpc",
+            "upper_bound": "6",
+            "approximate": false
+          }
+        },
+        {
+          "value": "2.11",
+          "lower_error": "0.19",
+          "upper_error": "0.24",
+          "unit": "kpc",
+          "condition": "Heliocentric distance from full Bayesian approach with exponentially decreasing space density prior",
+          "evidence": [
+            {
+              "location": "T:p9-b1",
+              "quote": "-86.57 ± 0.05</td><td>2.11^{+0.24}_{-0.19}</td>"
+            },
+            {
+              "location": "I:p9-b1"
+            }
+          ],
+          "source": "1907.06348v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, Gaia 6698855754225352192, distance column. The authors derive heliocentric and Galactocentric distances and velocities in Sections 2–3 from the Gaia sample.",
+          "standard": {
+            "unit": "kpc",
+            "value": "2.11",
+            "lower_error": "0.19",
+            "upper_error": "0.24",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "lower_bound": "0.95",
+          "lower_inclusive": true,
+          "unit": "dimensionless",
+          "condition": "Bayesian analysis with an exponential prior and L = 1.5 kpc; one of 17 stars flagged with p_unb ≥ 0.95",
+          "evidence": [
+            {
+              "location": "T:p22-b3",
+              "quote": "An analysis with an exponential prior and L = 1.5 kpc (equation (2)) flags 17 stars with p_unb ≥ 0.95, 15 of which are in Table 3. Two are new candidates (Gaia DR2 6182941362050295424 and Gaia DR2 6698855754225352192) within 6 kpc of the Sun."
+            }
+          ],
+          "source": "1808.02620v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 22. The paper names these Gaia IDs in its Bayesian-prior analysis. The distance and unbound-probability statements in the paragraph apply to the stated group.",
+          "standard": {
+            "unit": "1",
+            "lower_bound": "0.95",
+            "lower_inclusive": true,
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "parallax",
+      "values": [
+        {
+          "value": "0.494",
+          "error": "0.047",
+          "unit": "mas",
+          "condition": "Gaia DR2 parallax; selected in 5D tangential-velocity HVS sample (P_ub > 0.99)",
+          "evidence": [
+            {
+              "location": "T:p9-b1",
+              "quote": "6698855754225352192^{S}</td><td>(6.57,-28.38)</td><td>0.494 ± 0.047"
+            },
+            {
+              "location": "I:p9-b1"
+            }
+          ],
+          "source": "1907.06348v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, Gaia 6698855754225352192, parallax column. Tables 2–3 reproduce Gaia DR2 astrometry; Table 3 also gives Gaia DR2 radial velocities.",
+          "standard": {
+            "unit": "mas",
+            "value": "0.494",
+            "error": "0.047",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_ra",
+      "values": [
+        {
+          "value": "-38.97",
+          "error": "0.07",
+          "unit": "mas/yr",
+          "condition": "Gaia DR2 proper motion in right ascension (mu_alpha*); 5D HVS sample",
+          "evidence": [
+            {
+              "location": "T:p9-b1",
+              "quote": "0.494 ± 0.047</td><td>-38.97 ± 0.07</td><td>-86.57 ± 0.05"
+            },
+            {
+              "location": "I:p9-b1"
+            }
+          ],
+          "source": "1907.06348v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, Gaia 6698855754225352192, proper_motion_ra column. Tables 2–3 reproduce Gaia DR2 astrometry; Table 3 also gives Gaia DR2 radial velocities.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "-38.97",
+            "error": "0.07",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_dec",
+      "values": [
+        {
+          "value": "-86.57",
+          "error": "0.05",
+          "unit": "mas/yr",
+          "condition": "Gaia DR2 proper motion in declination (mu_delta); 5D HVS sample",
+          "evidence": [
+            {
+              "location": "T:p9-b1",
+              "quote": "-38.97 ± 0.07</td><td>-86.57 ± 0.05"
+            },
+            {
+              "location": "I:p9-b1"
+            }
+          ],
+          "source": "1907.06348v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, Gaia 6698855754225352192, proper_motion_dec column. Tables 2–3 reproduce Gaia DR2 astrometry; Table 3 also gives Gaia DR2 radial velocities.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "-86.57",
+            "error": "0.05",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactocentric_radius",
+      "values": [
+        {
+          "value": "6.44",
+          "lower_error": "0.18",
+          "upper_error": "0.15",
+          "unit": "kpc",
+          "condition": "Galactocentric distance r_gc",
+          "evidence": [
+            {
+              "location": "T:p9-b1",
+              "quote": "2.11^{+0.24}_{-0.19}</td><td>6.44^{+0.15}_{-0.18}</td>"
+            },
+            {
+              "location": "I:p9-b1"
+            }
+          ],
+          "source": "1907.06348v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, Gaia 6698855754225352192, galactocentric_radius column. The authors derive heliocentric and Galactocentric distances and velocities in Sections 2–3 from the Gaia sample.",
+          "standard": {
+            "unit": "kpc",
+            "value": "6.44",
+            "lower_error": "0.18",
+            "upper_error": "0.15",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactic_rest_frame_velocity",
+      "values": [
+        {
+          "value": "717",
+          "lower_error": "85",
+          "upper_error": "106",
+          "unit": "km s^-1",
+          "condition": "Total velocity in the Galactic rest frame (v_gc) from 5D information (parallax and proper motion)",
+          "evidence": [
+            {
+              "location": "T:p9-b1",
+              "quote": "6.44^{+0.15}_{-0.18}</td><td>717^{+106}_{-85}"
+            },
+            {
+              "location": "I:p9-b1"
+            }
+          ],
+          "source": "1907.06348v1",
+          "attribution": "mismatch",
+          "attribution_reason": "Sections 2.3–2.4, Figure 1 and conclusions. For these 5D sources without radial velocities, the Table 2 speed estimate is tangential, whereas the catalog field requires total Galactic rest-frame velocity.",
+          "standard": {
+            "unit": "km/s",
+            "value": "717",
+            "lower_error": "85",
+            "upper_error": "106",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "Gaia DR3 6698855754225988864",
+      "aliases": [
+        "Gaia DR2 6698855754225352192",
+        "Gaia DR3 6698855754225988864"
+      ],
+      "object_type": "PM*",
+      "coordinates": {
+        "ra": {
+          "value": 300.11574785102,
+          "unit": "deg"
+        },
+        "dec": {
+          "value": -34.36175317281,
+          "unit": "deg"
+        },
+        "frame": "icrs",
+        "error_ellipse": {
+          "major": {
+            "value": 0.030400000512599945,
+            "unit": "mas"
+          },
+          "minor": {
+            "value": 0.025200000032782555,
+            "unit": "mas"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G",
+        "wavelength": "O"
+      },
+      "proper_motion": {
+        "ra_cosdec": {
+          "value": -39.167,
+          "unit": "mas / yr"
+        },
+        "dec": {
+          "value": -86.697,
+          "unit": "mas / yr"
+        },
+        "error_ellipse": {
+          "major": {
+            "value": 0.03799999877810478,
+            "unit": "mas / yr"
+          },
+          "minor": {
+            "value": 0.02800000086426735,
+            "unit": "mas / yr"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "parallax": {
+        "value": 0.581,
+        "unit": "mas",
+        "error": 0.03739999979734421,
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "photometry": [
+        {
+          "value": 15.388117790222168,
+          "error": 0.0028639999218285084,
+          "quality": "C",
+          "bibcode": "2020yCat.1350....0G",
+          "band": "G",
+          "system": "V"
+        }
+      ]
+    },
+    "match": {
+      "identifiers": [
+        "Gaia DR2 6698855754225352192"
+      ]
+    },
+    "last_queried_at": "2026-12-01T04:36:05.237782+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr2-6698855754225352192_provenance.json",
+    "sha256": "62d3bc11b2c55fa00879b9fc3eeb30cb364ba9c0c019f460747935f33be6119a"
+  },
+  "warnings": [
+    "1808.02620v2#/stars/48/contribution_type/evidence/0: quote audit unknown at T:p22-b3; check the paper evidence.",
+    "1808.02620v2#/stars/48/quantities/1/values/0/evidence/0: quote audit unknown at T:p22-b3; check the paper evidence.",
+    "1907.06348v1#/stars/0/quantities/0/values/0/evidence/0: quote audit unknown at T:p9-b1; check the paper evidence.",
+    "1907.06348v1#/stars/0/quantities/3/values/0/evidence/0: quote audit unknown at T:p9-b1; check the paper evidence.",
+    "1907.06348v1#/stars/0/quantities/4/values/0/evidence/0: quote audit unknown at T:p9-b1; check the paper evidence.",
+    "1907.06348v1#/stars/0/quantities/5/values/0/evidence/0: quote audit unknown at T:p9-b1; check the paper evidence."
+  ]
+}

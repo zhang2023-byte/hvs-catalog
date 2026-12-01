@@ -1,0 +1,133 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "desi-hvs1",
+  "associations": [],
+  "review_decisions": [],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "DESI -HVS1"
+        },
+        "response_sha256": "ed9ad71a93cf4060cb7df0d30616d93993378557da8002ab2e72b75fbc33817d",
+        "queried_at": "2026-12-01T04:27:10.003967+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2604.21646v2#/stars/0",
+            "original_identifier": {
+              "value": "DESI-HVS1",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "Table 1. Detailed information of the HVS candidate DESI-HVS1."
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR3 1323614710521141120"
+        },
+        "response_sha256": "ed0c41267897b0243f8cff626029cb6d6af482b8dac9a1f51c054130fc38625b",
+        "queried_at": "2026-12-01T04:27:09.390366+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2604.21646v2#/stars/0",
+            "original_identifier": {
+              "value": "Gaia DR3 1323614710521141120",
+              "evidence": [
+                {
+                  "location": "I:p2-b5"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 241.99604166666666,
+            "dec_deg": 33.843130555555554,
+            "frame": "fk5",
+            "equinox": "J2000"
+          },
+          "radius_arcsec": 5.0
+        },
+        "response_sha256": "9e813003f2530e79baab20efc50343bbbae0d3a153057716c7de380811b011a6",
+        "queried_at": "2026-12-01T04:39:18.598227+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "coordinate_inputs": [
+          {
+            "node": "2604.21646v2#/stars/0",
+            "position": {
+              "ra_deg": 241.99604166666666,
+              "dec_deg": 33.843130555555554,
+              "frame": "fk5",
+              "equinox": "J2000",
+              "evidence": [
+                {
+                  "value": "16:07:59.05",
+                  "unit": "hourangle",
+                  "condition": "J2000 equatorial right ascension from Table 1",
+                  "evidence": [
+                    {
+                      "location": "T:p2-b5",
+                      "quote": "<tr><td>R.A. (J2000)</td><td>16:07:59.05</td><td></td></tr>"
+                    },
+                    {
+                      "location": "I:p2-b5"
+                    }
+                  ]
+                },
+                {
+                  "value": "+33:50:35.27",
+                  "unit": "deg",
+                  "condition": "J2000 equatorial declination from Table 1",
+                  "evidence": [
+                    {
+                      "location": "T:p2-b5",
+                      "quote": "<tr><td>Decl. (J2000)</td><td>+33:50:35.27</td><td></td></tr>"
+                    },
+                    {
+                      "location": "I:p2-b5"
+                    }
+                  ]
+                }
+              ]
+            },
+            "interpretation": {
+              "frame": "fk5",
+              "equinox": "J2000",
+              "frame_basis": "coordinate_conditions",
+              "frame_assumed": false,
+              "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+              "epoch_propagation": false
+            }
+          }
+        ]
+      }
+    ],
+    "matches": [],
+    "alternatives": [],
+    "bindings": []
+  }
+}

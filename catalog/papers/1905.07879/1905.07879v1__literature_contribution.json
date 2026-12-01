@@ -27,8 +27,8 @@
           "value": "Pal14 ID 4",
           "evidence": [
             {
-              "location": "T:p9-b8",
-              "quote": "5.1. SDSS J113102.87+665751.1 (Pal14 ID 4)"
+              "location": "T:p4-b1",
+              "quote": "<tr><td>J113102.87+665751.1</td><td>4</td>"
             }
           ]
         }
@@ -37,16 +37,24 @@
         "value": "follow_up",
         "evidence": [
           {
+            "location": "T:p1-b9",
+            "quote": "Hypervelocity stars (HVSs) are unbound"
+          },
+          {
             "location": "T:p1-b6",
-            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)."
+            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)"
           },
           {
             "location": "T:p2-b9",
-            "quote": "Among the 20 HVS candidates reported by Pal14, we obtained spectroscopy for six stars"
+            "quote": "Among the 20 HVS candidates reported by Pal14, we"
           },
           {
-            "location": "T:p9-b8",
-            "quote": "5.1. SDSS J113102.87+665751.1 (Pal14 ID 4)"
+            "location": "T:p2-b9",
+            "quote": "obtained spectroscopy for six stars"
+          },
+          {
+            "location": "T:p4-b1",
+            "quote": "<tr><td>J113102.87+665751.1</td><td>4</td>"
           }
         ]
       },
@@ -55,12 +63,12 @@
           "quantity": "ra",
           "values": [
             {
-              "value": "11:31:02.87",
+              "value": "11 31 02.87",
               "unit": "hourangle",
-              "condition": "transcribed from the SDSS identifier J113102.87+665751.1 (JHHMMSS.ss+DDMMSS.s notation)",
+              "condition": "From the SDSS J2000 designation; no separate right-ascension column is tabulated.",
               "evidence": [
                 {
-                  "location": "T:p2-b5",
+                  "location": "T:p6-b0",
                   "quote": "J113102.87+665751.1"
                 }
               ]
@@ -71,12 +79,12 @@
           "quantity": "dec",
           "values": [
             {
-              "value": "+66:57:51.1",
+              "value": "+66 57 51.1",
               "unit": "deg",
-              "condition": "transcribed from the SDSS identifier J113102.87+665751.1 (JHHMMSS.ss+DDMMSS.s notation)",
+              "condition": "From the SDSS J2000 designation; no separate declination column is tabulated.",
               "evidence": [
                 {
-                  "location": "T:p2-b5",
+                  "location": "T:p6-b0",
                   "quote": "J113102.87+665751.1"
                 }
               ]
@@ -89,10 +97,11 @@
             {
               "value": "1.14",
               "unit": "kpc",
-              "condition": "adopted distance d in Table 5; used with Gaia DR2 proper motions and radial velocity for kinematic/orbital analysis",
+              "condition": "Photometric distance from SSPP adopted in Table 5; the text states a typical distance uncertainty of 15–20%, but no error is attached to this tabulated value.",
               "evidence": [
                 {
-                  "location": "I:p6-b1"
+                  "location": "T:p6-b1",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-65.4 ± 3.2</td><td>1.14</td><td>24.6 ± 13.1</td><td>-179.9 ± 30.2</td><td>14.1 ± 11.5</td><td>0.90 ± 0.65</td><td>8.71 ± 0.20</td><td>1.04 ± 0.26</td><td>0.83 ± 0.12</td><td>49.1 ± 17.8</td></tr>"
                 }
               ]
             }
@@ -105,10 +114,11 @@
               "value": "-117.2",
               "error": "5.9",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion reported in Table 4; μ_α cosδ",
+              "condition": "SDSS proper motion, the values adopted by Pal14, listed in Table 4.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-117.2 ± 5.9</td><td>206.8 ± 5.9</td><td>-12.9 ± 2.4</td><td>-20.0 ± 4.1</td><td>-18.01 ± 0.07</td><td>-26.86 ± 0.07</td></tr>"
                 }
               ]
             },
@@ -116,10 +126,11 @@
               "value": "-12.9",
               "error": "2.4",
               "unit": "mas/yr",
-              "condition": "Ziegerer et al. (2015) proper motion reported in Table 4; μ_α cosδ",
+              "condition": "Ziegerer et al. (2015) re-derived proper motion, listed in Table 4.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-117.2 ± 5.9</td><td>206.8 ± 5.9</td><td>-12.9 ± 2.4</td><td>-20.0 ± 4.1</td><td>-18.01 ± 0.07</td><td>-26.86 ± 0.07</td></tr>"
                 }
               ]
             },
@@ -127,10 +138,11 @@
               "value": "-18.01",
               "error": "0.07",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion reported in Table 4 and adopted for the present-day kinematic/orbital analysis; μ_α cosδ",
+              "condition": "Gaia DR2 proper motion, listed in Table 4 and used in the kinematic analysis.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-117.2 ± 5.9</td><td>206.8 ± 5.9</td><td>-12.9 ± 2.4</td><td>-20.0 ± 4.1</td><td>-18.01 ± 0.07</td><td>-26.86 ± 0.07</td></tr>"
                 }
               ]
             }
@@ -143,10 +155,11 @@
               "value": "206.8",
               "error": "5.9",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion reported in Table 4; μ_δ",
+              "condition": "SDSS proper motion, the values adopted by Pal14, listed in Table 4.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-117.2 ± 5.9</td><td>206.8 ± 5.9</td><td>-12.9 ± 2.4</td><td>-20.0 ± 4.1</td><td>-18.01 ± 0.07</td><td>-26.86 ± 0.07</td></tr>"
                 }
               ]
             },
@@ -154,10 +167,11 @@
               "value": "-20.0",
               "error": "4.1",
               "unit": "mas/yr",
-              "condition": "Ziegerer et al. (2015) proper motion reported in Table 4; μ_δ",
+              "condition": "Ziegerer et al. (2015) re-derived proper motion, listed in Table 4.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-117.2 ± 5.9</td><td>206.8 ± 5.9</td><td>-12.9 ± 2.4</td><td>-20.0 ± 4.1</td><td>-18.01 ± 0.07</td><td>-26.86 ± 0.07</td></tr>"
                 }
               ]
             },
@@ -165,10 +179,11 @@
               "value": "-26.86",
               "error": "0.07",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion reported in Table 4 and adopted for the present-day kinematic/orbital analysis; μ_δ",
+              "condition": "Gaia DR2 proper motion, listed in Table 4 and used in the kinematic analysis.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-117.2 ± 5.9</td><td>206.8 ± 5.9</td><td>-12.9 ± 2.4</td><td>-20.0 ± 4.1</td><td>-18.01 ± 0.07</td><td>-26.86 ± 0.07</td></tr>"
                 }
               ]
             }
@@ -181,10 +196,11 @@
               "value": "-65.4",
               "error": "3.2",
               "unit": "km/s",
-              "condition": "radial velocity v_r in Table 5, measured from the program spectrum and used for space-velocity and orbit calculations",
+              "condition": "Radial velocity measured from the obtained spectra, as listed in Table 5.",
               "evidence": [
                 {
-                  "location": "I:p6-b1"
+                  "location": "T:p6-b1",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-65.4 ± 3.2</td><td>1.14</td><td>24.6 ± 13.1</td><td>-179.9 ± 30.2</td><td>14.1 ± 11.5</td><td>0.90 ± 0.65</td><td>8.71 ± 0.20</td><td>1.04 ± 0.26</td><td>0.83 ± 0.12</td><td>49.1 ± 17.8</td></tr>"
                 }
               ]
             }
@@ -197,10 +213,11 @@
               "value": "49.1",
               "error": "17.8",
               "unit": "km/s",
-              "condition": "V_GRF in Table 5, computed from Gaia DR2 proper motions, radial velocity, and adopted distance, assuming V_LSR = 220 km/s and solar peculiar motion (Hogg et al. 2005)",
+              "condition": "Galactic rest-frame velocity V_GRF, computed with U, V, W assuming V_LSR = 220 km/s and solar peculiar motion (-10.1, 4.0, 6.7) km/s.",
               "evidence": [
                 {
-                  "location": "I:p6-b1"
+                  "location": "T:p6-b1",
+                  "quote": "<tr><td>J113102.87+665751.1</td><td>4</td><td>-65.4 ± 3.2</td><td>1.14</td><td>24.6 ± 13.1</td><td>-179.9 ± 30.2</td><td>14.1 ± 11.5</td><td>0.90 ± 0.65</td><td>8.71 ± 0.20</td><td>1.04 ± 0.26</td><td>0.83 ± 0.12</td><td>49.1 ± 17.8</td></tr>"
                 }
               ]
             }
@@ -223,8 +240,8 @@
           "value": "Pal14 ID 7",
           "evidence": [
             {
-              "location": "T:p10-b2",
-              "quote": "5.2. SDSS J064337.13+291410.0 (Pal14 ID 7)"
+              "location": "T:p4-b1",
+              "quote": "<tr><td>J064337.13+291410.0</td><td>7</td>"
             }
           ]
         }
@@ -233,34 +250,78 @@
         "value": "follow_up",
         "evidence": [
           {
+            "location": "T:p1-b9",
+            "quote": "Hypervelocity stars (HVSs) are unbound"
+          },
+          {
             "location": "T:p1-b6",
-            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)."
+            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)"
           },
           {
             "location": "T:p2-b9",
-            "quote": "Among the 20 HVS candidates reported by Pal14, we obtained spectroscopy for six stars"
+            "quote": "Among the 20 HVS candidates reported by Pal14, we"
           },
           {
-            "location": "T:p10-b2",
-            "quote": "5.2. SDSS J064337.13+291410.0 (Pal14 ID 7)"
+            "location": "T:p2-b9",
+            "quote": "obtained spectroscopy for six stars"
+          },
+          {
+            "location": "T:p4-b1",
+            "quote": "<tr><td>J064337.13+291410.0</td><td>7</td>"
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "ra",
+          "values": [
+            {
+              "value": "06 43 37.13",
+              "unit": "hourangle",
+              "condition": "SDSS J2000 designation; position encoded in the object name rather than a separate coordinate table.",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "J064337.13+291410.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "dec",
+          "values": [
+            {
+              "value": "+29 14 10.0",
+              "unit": "deg",
+              "condition": "SDSS J2000 designation; position encoded in the object name rather than a separate coordinate table.",
+              "evidence": [
+                {
+                  "location": "T:p2-b5",
+                  "quote": "J064337.13+291410.0"
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "distance",
           "values": [
             {
               "value": "3.16",
               "unit": "kpc",
-              "condition": "Adopted heliocentric distance listed in Table 5; the text gives an overall distance uncertainty of 15–20%, not tabulated for this star.",
+              "condition": "Adopted distance in Table 5; photometric distance from SSPP. The paper quotes a typical 15–20% distance uncertainty rather than a per-star error.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
-                  "quote": "<tr><td>J064337.13+291410.0</td><td>7</td><td>9.6 ± 3.4</td><td>3.16</td><td>-2.2 ± 3.6</td><td>-32.1 ± 8.5</td><td>-1.7 ± 5.4</td><td>8.56 ± 0.46</td><td>11.11 ± 0.64</td><td>0.65 ± 0.14</td><td>0.13 ± 0.04</td><td>187.9 ± 8.4</td></tr>"
+                  "location": "I:p6-b1"
                 },
                 {
-                  "location": "I:p6-b1"
+                  "location": "T:p5-b9",
+                  "quote": "SEGUE Stellar Parameter Pipeline"
+                },
+                {
+                  "location": "T:p5-b9",
+                  "quote": "The quoted distance uncertainty is on the order of 15–20%."
                 }
               ]
             }
@@ -273,12 +334,8 @@
               "value": "-23.6",
               "error": "2.6",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion in right ascension, μ_α cos δ, as used by Pal14 (Table 4).",
+              "condition": "SDSS proper motion (μ_α cosδ), the values used by Pal14.",
               "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064337.13+291410.0</td><td>7</td><td>-23.6 ± 2.6</td><td>29.9 ± 2.6</td><td>...</td><td>...</td><td>0.35 ± 0.38</td><td>-2.43 ± 0.33</td></tr>"
-                },
                 {
                   "location": "I:p6-b0"
                 }
@@ -288,12 +345,8 @@
               "value": "0.35",
               "error": "0.38",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in right ascension, μ_α cos δ (Table 4).",
+              "condition": "Gaia DR2 proper motion (μ_α cosδ).",
               "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064337.13+291410.0</td><td>7</td><td>-23.6 ± 2.6</td><td>29.9 ± 2.6</td><td>...</td><td>...</td><td>0.35 ± 0.38</td><td>-2.43 ± 0.33</td></tr>"
-                },
                 {
                   "location": "I:p6-b0"
                 }
@@ -308,12 +361,8 @@
               "value": "29.9",
               "error": "2.6",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion in declination, μ_δ, as used by Pal14 (Table 4).",
+              "condition": "SDSS proper motion (μ_δ), the values used by Pal14.",
               "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064337.13+291410.0</td><td>7</td><td>-23.6 ± 2.6</td><td>29.9 ± 2.6</td><td>...</td><td>...</td><td>0.35 ± 0.38</td><td>-2.43 ± 0.33</td></tr>"
-                },
                 {
                   "location": "I:p6-b0"
                 }
@@ -323,12 +372,8 @@
               "value": "-2.43",
               "error": "0.33",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion in declination, μ_δ (Table 4).",
+              "condition": "Gaia DR2 proper motion (μ_δ).",
               "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064337.13+291410.0</td><td>7</td><td>-23.6 ± 2.6</td><td>29.9 ± 2.6</td><td>...</td><td>...</td><td>0.35 ± 0.38</td><td>-2.43 ± 0.33</td></tr>"
-                },
                 {
                   "location": "I:p6-b0"
                 }
@@ -343,14 +388,14 @@
               "value": "9.6",
               "error": "3.4",
               "unit": "km/s",
-              "condition": "Radial velocity v_r measured from the program spectra and listed in Table 5.",
+              "condition": "v_r from Table 5, measured from the program spectra via cross-correlation; the reference frame is not explicitly specified.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
-                  "quote": "<tr><td>J064337.13+291410.0</td><td>7</td><td>9.6 ± 3.4</td><td>3.16</td><td>-2.2 ± 3.6</td><td>-32.1 ± 8.5</td><td>-1.7 ± 5.4</td><td>8.56 ± 0.46</td><td>11.11 ± 0.64</td><td>0.65 ± 0.14</td><td>0.13 ± 0.04</td><td>187.9 ± 8.4</td></tr>"
+                  "location": "I:p6-b1"
                 },
                 {
-                  "location": "I:p6-b1"
+                  "location": "T:p3-b3",
+                  "quote": "Radial velocities were measured using the cross-correlation function"
                 }
               ]
             }
@@ -363,14 +408,18 @@
               "value": "187.9",
               "error": "8.4",
               "unit": "km/s",
-              "condition": "Galactic rest-frame velocity V_GRF listed in Table 5; computed with Gaia DR2 proper motions and the adopted LSR/solar-motion conventions.",
+              "condition": "Galactic rest-frame velocity V_GRF from Table 5, computed with Gaia DR2 proper motions, radial velocities, SSPP distances, and MWPotential2014 with R0 = 8.0 kpc.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
-                  "quote": "<tr><td>J064337.13+291410.0</td><td>7</td><td>9.6 ± 3.4</td><td>3.16</td><td>-2.2 ± 3.6</td><td>-32.1 ± 8.5</td><td>-1.7 ± 5.4</td><td>8.56 ± 0.46</td><td>11.11 ± 0.64</td><td>0.65 ± 0.14</td><td>0.13 ± 0.04</td><td>187.9 ± 8.4</td></tr>"
+                  "location": "I:p6-b1"
                 },
                 {
-                  "location": "I:p6-b1"
+                  "location": "T:p6-b1",
+                  "quote": "V<sub>GRF</sub> is the Galactic rest-frame velocity."
+                },
+                {
+                  "location": "T:p6-b5",
+                  "quote": "MWPotential2014 (Bovy 2015)"
                 }
               ]
             }
@@ -393,8 +442,8 @@
           "value": "Pal14 ID 10",
           "evidence": [
             {
-              "location": "T:p10-b5",
-              "quote": "5.3. SDSS J172630.60+075544.0 (Pal14 ID 10)"
+              "location": "T:p4-b1",
+              "quote": "<tr><td>J172630.60+075544.0</td><td>10</td>"
             }
           ]
         }
@@ -403,16 +452,24 @@
         "value": "follow_up",
         "evidence": [
           {
+            "location": "T:p1-b9",
+            "quote": "Hypervelocity stars (HVSs) are unbound"
+          },
+          {
             "location": "T:p1-b6",
-            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)."
+            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)"
           },
           {
             "location": "T:p2-b9",
-            "quote": "Among the 20 HVS candidates reported by Pal14, we obtained spectroscopy for six stars"
+            "quote": "Among the 20 HVS candidates reported by Pal14, we"
           },
           {
-            "location": "T:p10-b5",
-            "quote": "5.3. SDSS J172630.60+075544.0 (Pal14 ID 10)"
+            "location": "T:p2-b9",
+            "quote": "obtained spectroscopy for six stars"
+          },
+          {
+            "location": "T:p4-b1",
+            "quote": "<tr><td>J172630.60+075544.0</td><td>10</td>"
           }
         ]
       },
@@ -423,11 +480,11 @@
             {
               "value": "17:26:30.60",
               "unit": "hourangle",
-              "condition": "Equatorial right ascension encoded in the SDSS identifier (J2000); no separate coordinate table is provided.",
+              "condition": "J2000 equatorial coordinates encoded in the SDSS designation J172630.60+075544.0.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
-                  "quote": "J172630.60+075544.0"
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>18.46</td><td>2014.05.03</td><td>3600, 4500</td><td>3</td><td>30</td><td>10</td></tr>"
                 }
               ]
             }
@@ -439,11 +496,11 @@
             {
               "value": "+07:55:44.0",
               "unit": "deg",
-              "condition": "Equatorial declination encoded in the SDSS identifier (J2000); no separate coordinate table is provided.",
+              "condition": "J2000 equatorial coordinates encoded in the SDSS designation J172630.60+075544.0.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
-                  "quote": "J172630.60+075544.0"
+                  "location": "T:p2-b5",
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>18.46</td><td>2014.05.03</td><td>3600, 4500</td><td>3</td><td>30</td><td>10</td></tr>"
                 }
               ]
             }
@@ -455,14 +512,11 @@
             {
               "value": "3.35",
               "unit": "kpc",
-              "condition": "Adopted distance d from Table 5; estimated via the SSPP methodology (Section 4.1). The paper states distance uncertainties are on the order of 15–20%.",
+              "condition": "Adopted SSPP photometric distance; the paper states a typical distance uncertainty of 15–20%.",
               "evidence": [
                 {
                   "location": "T:p6-b1",
-                  "quote": "J172630.60+075544.0</td><td>10</td><td>-37.6 ± 3.9</td><td>3.35</td>"
-                },
-                {
-                  "location": "I:p6-b1"
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>10</td><td>-37.6 ± 3.9</td><td>3.35</td><td>42.0 ± 6.8</td><td>-51.1 ± 9.5</td><td>84.4 ± 19.6</td><td>3.77 ± 0.54</td><td>7.02 ± 0.21</td><td>2.53 ± 0.57</td><td>0.41 ± 0.07</td><td>193.4 ± 7.9</td></tr>"
                 },
                 {
                   "location": "T:p5-b9",
@@ -479,14 +533,11 @@
               "value": "19.7",
               "error": "2.9",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion μ_α cosδ, the set adopted by Pal14.",
+              "condition": "μ_α cos δ from SDSS proper motions, as listed in Table 4.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J172630.60+075544.0</td><td>10</td><td>19.7 ± 2.9</td><td>-56.4 ± 2.9</td>"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>10</td><td>19.7 ± 2.9</td><td>-56.4 ± 2.9</td><td>...</td><td>...</td><td>-6.21 ± 0.51</td><td>1.56 ± 0.48</td></tr>"
                 }
               ]
             },
@@ -494,14 +545,11 @@
               "value": "-6.21",
               "error": "0.51",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion μ_α cosδ.",
+              "condition": "μ_α cos δ from Gaia DR2, as listed in Table 4.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "-6.21 ± 0.51</td><td>1.56 ± 0.48"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>10</td><td>19.7 ± 2.9</td><td>-56.4 ± 2.9</td><td>...</td><td>...</td><td>-6.21 ± 0.51</td><td>1.56 ± 0.48</td></tr>"
                 }
               ]
             }
@@ -514,14 +562,11 @@
               "value": "-56.4",
               "error": "2.9",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion μ_δ, the set adopted by Pal14.",
+              "condition": "μ_δ from SDSS proper motions, as listed in Table 4.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J172630.60+075544.0</td><td>10</td><td>19.7 ± 2.9</td><td>-56.4 ± 2.9</td>"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>10</td><td>19.7 ± 2.9</td><td>-56.4 ± 2.9</td><td>...</td><td>...</td><td>-6.21 ± 0.51</td><td>1.56 ± 0.48</td></tr>"
                 }
               ]
             },
@@ -529,14 +574,11 @@
               "value": "1.56",
               "error": "0.48",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion μ_δ.",
+              "condition": "μ_δ from Gaia DR2, as listed in Table 4.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "-6.21 ± 0.51</td><td>1.56 ± 0.48"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>10</td><td>19.7 ± 2.9</td><td>-56.4 ± 2.9</td><td>...</td><td>...</td><td>-6.21 ± 0.51</td><td>1.56 ± 0.48</td></tr>"
                 }
               ]
             }
@@ -549,14 +591,11 @@
               "value": "-37.6",
               "error": "3.9",
               "unit": "km/s",
-              "condition": "Radial velocity v_r measured from the obtained spectrum (Table 5).",
+              "condition": "Radial velocity measured from the paper's spectra; heliocentric line-of-sight velocity listed in Table 5.",
               "evidence": [
                 {
                   "location": "T:p6-b1",
-                  "quote": "J172630.60+075544.0</td><td>10</td><td>-37.6 ± 3.9</td>"
-                },
-                {
-                  "location": "I:p6-b1"
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>10</td><td>-37.6 ± 3.9</td><td>3.35</td><td>42.0 ± 6.8</td><td>-51.1 ± 9.5</td><td>84.4 ± 19.6</td><td>3.77 ± 0.54</td><td>7.02 ± 0.21</td><td>2.53 ± 0.57</td><td>0.41 ± 0.07</td><td>193.4 ± 7.9</td></tr>"
                 }
               ]
             }
@@ -569,14 +608,11 @@
               "value": "193.4",
               "error": "7.9",
               "unit": "km/s",
-              "condition": "Galactic rest-frame velocity V_GRF from Table 5, using Gaia DR2 proper motions, radial velocity, and adopted distance.",
+              "condition": "V_GRF computed using Gaia DR2 proper motions, radial velocity, and adopted distance.",
               "evidence": [
                 {
                   "location": "T:p6-b1",
-                  "quote": "2.53 ± 0.57</td><td>0.41 ± 0.07</td><td>193.4 ± 7.9"
-                },
-                {
-                  "location": "I:p6-b1"
+                  "quote": "<tr><td>J172630.60+075544.0</td><td>10</td><td>-37.6 ± 3.9</td><td>3.35</td><td>42.0 ± 6.8</td><td>-51.1 ± 9.5</td><td>84.4 ± 19.6</td><td>3.77 ± 0.54</td><td>7.02 ± 0.21</td><td>2.53 ± 0.57</td><td>0.41 ± 0.07</td><td>193.4 ± 7.9</td></tr>"
                 }
               ]
             }
@@ -599,8 +635,8 @@
           "value": "Pal14 ID 15",
           "evidence": [
             {
-              "location": "T:p10-b8",
-              "quote": "5.4. SDSS J095816.39+005224.4 (Pal14 ID 15)"
+              "location": "T:p4-b1",
+              "quote": "<tr><td>J095816.39+005224.4</td><td>15</td>"
             }
           ]
         }
@@ -609,34 +645,71 @@
         "value": "follow_up",
         "evidence": [
           {
+            "location": "T:p1-b9",
+            "quote": "Hypervelocity stars (HVSs) are unbound"
+          },
+          {
             "location": "T:p1-b6",
-            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)."
+            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)"
           },
           {
             "location": "T:p2-b9",
-            "quote": "Among the 20 HVS candidates reported by Pal14, we obtained spectroscopy for six stars"
+            "quote": "Among the 20 HVS candidates reported by Pal14, we"
           },
           {
-            "location": "T:p10-b8",
-            "quote": "5.4. SDSS J095816.39+005224.4 (Pal14 ID 15)"
+            "location": "T:p2-b9",
+            "quote": "obtained spectroscopy for six stars"
+          },
+          {
+            "location": "T:p4-b1",
+            "quote": "<tr><td>J095816.39+005224.4</td><td>15</td>"
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "ra",
+          "values": [
+            {
+              "value": "09h58m16.39s",
+              "unit": "hourangle",
+              "condition": "J2000 equatorial right ascension read from the SDSS designation J095816.39+005224.4; no separate astrometric position is tabulated.",
+              "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "J095816.39+005224.4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "dec",
+          "values": [
+            {
+              "value": "+00d52m24.4s",
+              "unit": "deg",
+              "condition": "J2000 equatorial declination read from the SDSS designation J095816.39+005224.4; no separate astrometric position is tabulated.",
+              "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "J095816.39+005224.4"
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "distance",
           "values": [
             {
               "value": "2.19",
               "unit": "kpc",
-              "condition": "Adopted SSPP photometric distance listed in Table 5; the paper quotes a global distance uncertainty of 15–20%.",
+              "condition": "Adopted heliocentric distance used in the kinematic/orbital analysis (Table 5); the paper quotes typical distance uncertainties of 15–20% but no individual error for this star.",
               "evidence": [
                 {
                   "location": "T:p6-b1",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>3.2 ± 3.4</td><td>2.19</td><td>18.9 ± 8.4</td><td>-13.8 ± 7.4</td><td>-23.7 ± 8.3</td><td>8.36 ± 0.49</td><td>9.52 ± 0.34</td><td>1.67 ± 0.39</td><td>0.06 ± 0.03</td><td>208.4 ± 6.7</td></tr>"
-                },
-                {
-                  "location": "I:p6-b1"
                 }
               ]
             }
@@ -649,14 +722,11 @@
               "value": "-58.6",
               "error": "5.4",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion μ_α cos δ, as listed in Table 4 and used by Pal14.",
+              "condition": "SDSS μ_α cosδ from Table 4 (the SDSS proper motions used by Pal14); not adopted for the final kinematics.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>-58.6 ± 5.4</td><td>8.1 ± 5.4</td><td>1.1 ± 2.2</td><td>-2.2 ± 2.3</td><td>-4.20 ± 0.57</td><td>-1.27 ± 0.85</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -664,14 +734,11 @@
               "value": "1.1",
               "error": "2.2",
               "unit": "mas/yr",
-              "condition": "Proper motion μ_α cos δ rederived by Ziegerer et al. (2015), as listed in Table 4.",
+              "condition": "Ziegerer et al. (2015) μ_α cosδ from Table 4, based on SDSS/DSS/UKIDSS images; not adopted for the final kinematics.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>-58.6 ± 5.4</td><td>8.1 ± 5.4</td><td>1.1 ± 2.2</td><td>-2.2 ± 2.3</td><td>-4.20 ± 0.57</td><td>-1.27 ± 0.85</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -679,14 +746,11 @@
               "value": "-4.20",
               "error": "0.57",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion μ_α cos δ, as listed in Table 4.",
+              "condition": "Gaia DR2 μ_α cosδ from Table 4; adopted for the final kinematic/orbital analysis.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>-58.6 ± 5.4</td><td>8.1 ± 5.4</td><td>1.1 ± 2.2</td><td>-2.2 ± 2.3</td><td>-4.20 ± 0.57</td><td>-1.27 ± 0.85</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -699,14 +763,11 @@
               "value": "8.1",
               "error": "5.4",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion μ_δ, as listed in Table 4 and used by Pal14.",
+              "condition": "SDSS μ_δ from Table 4 (the SDSS proper motions used by Pal14); not adopted for the final kinematics.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>-58.6 ± 5.4</td><td>8.1 ± 5.4</td><td>1.1 ± 2.2</td><td>-2.2 ± 2.3</td><td>-4.20 ± 0.57</td><td>-1.27 ± 0.85</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -714,14 +775,11 @@
               "value": "-2.2",
               "error": "2.3",
               "unit": "mas/yr",
-              "condition": "Proper motion μ_δ rederived by Ziegerer et al. (2015), as listed in Table 4.",
+              "condition": "Ziegerer et al. (2015) μ_δ from Table 4, based on SDSS/DSS/UKIDSS images; not adopted for the final kinematics.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>-58.6 ± 5.4</td><td>8.1 ± 5.4</td><td>1.1 ± 2.2</td><td>-2.2 ± 2.3</td><td>-4.20 ± 0.57</td><td>-1.27 ± 0.85</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -729,14 +787,11 @@
               "value": "-1.27",
               "error": "0.85",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion μ_δ, as listed in Table 4.",
+              "condition": "Gaia DR2 μ_δ from Table 4; adopted for the final kinematic/orbital analysis.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>-58.6 ± 5.4</td><td>8.1 ± 5.4</td><td>1.1 ± 2.2</td><td>-2.2 ± 2.3</td><td>-4.20 ± 0.57</td><td>-1.27 ± 0.85</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -749,14 +804,11 @@
               "value": "3.2",
               "error": "3.4",
               "unit": "km/s",
-              "condition": "Radial velocity measured from the program-star spectra and listed in Table 5.",
+              "condition": "Spectroscopic radial velocity v_r listed in Table 5 and used with Gaia DR2 proper motions in the kinematic/orbital analysis.",
               "evidence": [
                 {
                   "location": "T:p6-b1",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>3.2 ± 3.4</td><td>2.19</td><td>18.9 ± 8.4</td><td>-13.8 ± 7.4</td><td>-23.7 ± 8.3</td><td>8.36 ± 0.49</td><td>9.52 ± 0.34</td><td>1.67 ± 0.39</td><td>0.06 ± 0.03</td><td>208.4 ± 6.7</td></tr>"
-                },
-                {
-                  "location": "I:p6-b1"
                 }
               ]
             }
@@ -769,14 +821,11 @@
               "value": "208.4",
               "error": "6.7",
               "unit": "km/s",
-              "condition": "Galactic rest-frame velocity V_GRF listed in Table 5, computed with the Gaia DR2 proper motions, SSPP distance, and measured radial velocity.",
+              "condition": "Galactic rest-frame velocity V_GRF from Table 5, computed with Gaia DR2 proper motions and the adopted distance and radial velocity.",
               "evidence": [
                 {
                   "location": "T:p6-b1",
                   "quote": "<tr><td>J095816.39+005224.4</td><td>15</td><td>3.2 ± 3.4</td><td>2.19</td><td>18.9 ± 8.4</td><td>-13.8 ± 7.4</td><td>-23.7 ± 8.3</td><td>8.36 ± 0.49</td><td>9.52 ± 0.34</td><td>1.67 ± 0.39</td><td>0.06 ± 0.03</td><td>208.4 ± 6.7</td></tr>"
-                },
-                {
-                  "location": "I:p6-b1"
                 }
               ]
             }
@@ -799,7 +848,8 @@
           "value": "Pal14 ID 16",
           "evidence": [
             {
-              "location": "I:p10-b0"
+              "location": "T:p4-b1",
+              "quote": "<tr><td>J074728.84+185520.4</td><td>16</td>"
             }
           ]
         }
@@ -808,67 +858,43 @@
         "value": "follow_up",
         "evidence": [
           {
+            "location": "T:p1-b9",
+            "quote": "Hypervelocity stars (HVSs) are unbound"
+          },
+          {
             "location": "T:p1-b6",
-            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)."
+            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)"
           },
           {
             "location": "T:p2-b9",
-            "quote": "Among the 20 HVS candidates reported by Pal14, we obtained spectroscopy for six stars"
+            "quote": "Among the 20 HVS candidates reported by Pal14, we"
           },
           {
-            "location": "T:p10-b12",
-            "quote": "5.5. SDSS J074728.84+185520.4 (Pal ID 16)"
+            "location": "T:p2-b9",
+            "quote": "obtained spectroscopy for six stars"
+          },
+          {
+            "location": "T:p4-b1",
+            "quote": "<tr><td>J074728.84+185520.4</td><td>16</td>"
           }
         ]
       },
       "quantities": [
-        {
-          "quantity": "ra",
-          "values": [
-            {
-              "value": "07:47:28.84",
-              "unit": "hourangle",
-              "condition": "SDSS coordinate designation J074728.84+185520.4",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "J074728.84+185520.4"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "dec",
-          "values": [
-            {
-              "value": "+18:55:20.4",
-              "unit": "deg",
-              "condition": "SDSS coordinate designation J074728.84+185520.4",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "J074728.84+185520.4"
-                }
-              ]
-            }
-          ]
-        },
         {
           "quantity": "distance",
           "values": [
             {
               "value": "3.71",
               "unit": "kpc",
-              "condition": "adopted distance used for the kinematic/orbital analysis (Table 5); SSPP and Gaia DR2 distances are discussed in the text",
+              "condition": "Adopted distance used in the kinematic/orbital calculations in Table 5; text states distances were estimated with SSPP and the quoted distance uncertainty is on the order of 15–20% (no per-star error tabulated).",
               "evidence": [
                 {
                   "location": "T:p6-b1",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>35.5 ± 3.0</td><td>3.71</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>35.5 ± 3.0</td><td>3.71</td><td>41.3 ± 5.2</td><td>-9.8 ± 3.7</td><td>-33.2 ± 9.9</td><td>10.77 ± 0.71</td><td>12.70 ± 1.20</td><td>2.05 ± 0.67</td><td>0.06 ± 0.02</td><td>216.7 ± 4.6</td></tr>"
                 },
                 {
                   "location": "T:p5-b9",
-                  "quote": "distances estimated by SEGUE Stellar Parameter Pipeline (SSPP; Allende Prieto et al. 2008; Lee et al. 2008a,b), based on the methodology of Beers et al. (2000, 2012)."
+                  "quote": "The quoted distance uncertainty is on the order of 15–20%."
                 }
               ]
             }
@@ -881,11 +907,14 @@
               "value": "0.8",
               "error": "5.7",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion μ_α cosδ",
+              "condition": "SDSS proper motion in Table 4, μ_α cos δ component (the SDSS catalog was used by Pal14).",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -893,11 +922,14 @@
               "value": "-5.2",
               "error": "4.6",
               "unit": "mas/yr",
-              "condition": "Ziegerer et al. (2015) proper motion μ_α cosδ",
+              "condition": "Proper motion from Ziegerer et al. (2015) in Table 4, μ_α cos δ component.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -905,11 +937,14 @@
               "value": "-3.07",
               "error": "0.29",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion μ_α cosδ",
+              "condition": "Gaia DR2 proper motion in Table 4, μ_α cos δ component; Gaia DR2 proper motions were adopted for the kinematic analysis.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -922,11 +957,14 @@
               "value": "-58.1",
               "error": "5.7",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion μ_δ",
+              "condition": "SDSS proper motion in Table 4, μ_δ component (the SDSS catalog was used by Pal14).",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -934,11 +972,14 @@
               "value": "1.1",
               "error": "5.1",
               "unit": "mas/yr",
-              "condition": "Ziegerer et al. (2015) proper motion μ_δ",
+              "condition": "Proper motion from Ziegerer et al. (2015) in Table 4, μ_δ component.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             },
@@ -946,11 +987,14 @@
               "value": "-0.91",
               "error": "0.24",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion μ_δ",
+              "condition": "Gaia DR2 proper motion in Table 4, μ_δ component; Gaia DR2 proper motions were adopted for the kinematic analysis.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>0.8 ± 5.7</td><td>-58.1 ± 5.7</td><td>-5.2 ± 4.6</td><td>1.1 ± 5.1</td><td>-3.07 ± 0.29</td><td>-0.91 ± 0.24</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -963,11 +1007,14 @@
               "value": "35.5",
               "error": "3.0",
               "unit": "km/s",
-              "condition": "radial velocity measured from the obtained spectrum (Table 5)",
+              "condition": "Measured radial velocity listed in Table 5 and used with the Gaia DR2 proper motions and adopted distance in the kinematic/orbital calculations.",
               "evidence": [
                 {
                   "location": "T:p6-b1",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>35.5 ± 3.0</td><td>3.71</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>35.5 ± 3.0</td><td>3.71</td><td>41.3 ± 5.2</td><td>-9.8 ± 3.7</td><td>-33.2 ± 9.9</td><td>10.77 ± 0.71</td><td>12.70 ± 1.20</td><td>2.05 ± 0.67</td><td>0.06 ± 0.02</td><td>216.7 ± 4.6</td></tr>"
+                },
+                {
+                  "location": "I:p6-b1"
                 }
               ]
             }
@@ -980,15 +1027,14 @@
               "value": "216.7",
               "error": "4.6",
               "unit": "km/s",
-              "condition": "Galactic rest-frame velocity (V_GRF) computed with Gaia DR2 proper motions, radial velocity, and distance",
+              "condition": "Galactic rest-frame velocity V_GRF listed in Table 5, computed from the Gaia DR2 proper motions, measured radial velocity, and adopted distance.",
               "evidence": [
                 {
                   "location": "T:p6-b1",
-                  "quote": "J074728.84+185520.4</td><td>16</td><td>35.5 ± 3.0</td><td>3.71</td><td>41.3 ± 5.2</td><td>-9.8 ± 3.7</td><td>-33.2 ± 9.9</td><td>10.77 ± 0.71</td><td>12.70 ± 1.20</td><td>2.05 ± 0.67</td><td>0.06 ± 0.02</td><td>216.7 ± 4.6</td>"
+                  "quote": "<tr><td>J074728.84+185520.4</td><td>16</td><td>35.5 ± 3.0</td><td>3.71</td><td>41.3 ± 5.2</td><td>-9.8 ± 3.7</td><td>-33.2 ± 9.9</td><td>10.77 ± 0.71</td><td>12.70 ± 1.20</td><td>2.05 ± 0.67</td><td>0.06 ± 0.02</td><td>216.7 ± 4.6</td></tr>"
                 },
                 {
-                  "location": "T:p6-b1",
-                  "quote": "V<sub>GRF</sub> is the Galactic rest-frame velocity."
+                  "location": "I:p6-b1"
                 }
               ]
             }
@@ -1011,7 +1057,8 @@
           "value": "Pal14 ID 17",
           "evidence": [
             {
-              "location": "I:p10-b0"
+              "location": "T:p4-b1",
+              "quote": "<tr><td>J064257.02+371604.2</td><td>17</td>"
             }
           ]
         }
@@ -1020,16 +1067,24 @@
         "value": "follow_up",
         "evidence": [
           {
+            "location": "T:p1-b9",
+            "quote": "Hypervelocity stars (HVSs) are unbound"
+          },
+          {
             "location": "T:p1-b6",
-            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)."
+            "quote": "previously claimed to be candidate hypervelocity stars (HVSs)"
           },
           {
             "location": "T:p2-b9",
-            "quote": "Among the 20 HVS candidates reported by Pal14, we obtained spectroscopy for six stars"
+            "quote": "Among the 20 HVS candidates reported by Pal14, we"
           },
           {
-            "location": "T:p10-b15",
-            "quote": "5.6. SDSS J064257.02+371604.2 (Pal ID 17)"
+            "location": "T:p2-b9",
+            "quote": "obtained spectroscopy for six stars"
+          },
+          {
+            "location": "T:p4-b1",
+            "quote": "<tr><td>J064257.02+371604.2</td><td>17</td>"
           }
         ]
       },
@@ -1040,11 +1095,14 @@
             {
               "value": "06:42:57.02",
               "unit": "hourangle",
-              "condition": "Right ascension encoded in the SDSS identifier J064257.02+371604.2; no separate astrometric position is listed in the paper.",
+              "condition": "Equatorial coordinates encoded in the SDSS identifier J064257.02+371604.2; not separately tabulated in the paper.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
+                  "location": "T:p6-b0",
                   "quote": "J064257.02+371604.2"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1056,11 +1114,14 @@
             {
               "value": "+37:16:04.2",
               "unit": "deg",
-              "condition": "Declination encoded in the SDSS identifier J064257.02+371604.2; no separate astrometric position is listed in the paper.",
+              "condition": "Equatorial coordinates encoded in the SDSS identifier J064257.02+371604.2; not separately tabulated in the paper.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
+                  "location": "T:p6-b0",
                   "quote": "J064257.02+371604.2"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1072,11 +1133,14 @@
             {
               "value": "1.88",
               "unit": "kpc",
-              "condition": "Photometric distance from SSPP adopted in Table 5; the paper states a general distance uncertainty of order 15–20%.",
+              "condition": "Photometric distance from SSPP adopted in Table 5 for the kinematic/orbital analysis.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
-                  "quote": "J064257.02+371604.2</td><td>17</td><td>-1.7 ± 3.2</td><td>1.88</td>"
+                  "location": "I:p6-b1"
+                },
+                {
+                  "location": "T:p5-b9",
+                  "quote": "distances estimated by SEGUE Stellar Parameter Pipeline (SSPP; Allende Prieto et al. 2008; Lee et al. 2008a,b)"
                 }
               ]
             }
@@ -1089,11 +1153,14 @@
               "value": "25.2",
               "error": "2.5",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion μ_α cos δ used by Pal14.",
+              "condition": "SDSS proper motion (Munn et al. 2004, 2008), as used by Pal14; Table 4.",
               "evidence": [
                 {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064257.02+371604.2</td><td>17</td><td>25.2 ± 2.5</td><td>42.1 ± 2.5</td><td>12.5 ± 3.2</td><td>13.0 ± 3.5</td><td>1.40 ± 0.20</td><td>-2.74 ± 0.19</td></tr>"
+                  "location": "I:p6-b0"
+                },
+                {
+                  "location": "T:p5-b5",
+                  "quote": "Pal14 used the SDSS proper motions (Munn et al. 2004, 2008)"
                 }
               ]
             },
@@ -1101,11 +1168,14 @@
               "value": "12.5",
               "error": "3.2",
               "unit": "mas/yr",
-              "condition": "Proper motion μ_α cos δ re-derived by Ziegerer et al. (2015) from SDSS, DSS, and UKIDSS images.",
+              "condition": "Proper motion re-derived by Ziegerer et al. (2015); Table 4.",
               "evidence": [
                 {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064257.02+371604.2</td><td>17</td><td>25.2 ± 2.5</td><td>42.1 ± 2.5</td><td>12.5 ± 3.2</td><td>13.0 ± 3.5</td><td>1.40 ± 0.20</td><td>-2.74 ± 0.19</td></tr>"
+                  "location": "I:p6-b0"
+                },
+                {
+                  "location": "T:p5-b5",
+                  "quote": "Ziegerer et al. (2015) derived the proper motions with the images from SDSS, DSS, and UKIDSS"
                 }
               ]
             },
@@ -1113,11 +1183,14 @@
               "value": "1.40",
               "error": "0.20",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion μ_α cos δ.",
+              "condition": "Gaia DR2 proper motion; adopted for the kinematic/orbital analysis; Table 4.",
               "evidence": [
                 {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064257.02+371604.2</td><td>17</td><td>25.2 ± 2.5</td><td>42.1 ± 2.5</td><td>12.5 ± 3.2</td><td>13.0 ± 3.5</td><td>1.40 ± 0.20</td><td>-2.74 ± 0.19</td></tr>"
+                  "location": "I:p6-b0"
+                },
+                {
+                  "location": "T:p5-b9",
+                  "quote": "using radial velocities measured from the obtained spectra, proper motions from Gaia DR2"
                 }
               ]
             }
@@ -1130,11 +1203,14 @@
               "value": "42.1",
               "error": "2.5",
               "unit": "mas/yr",
-              "condition": "SDSS proper motion μ_δ used by Pal14.",
+              "condition": "SDSS proper motion (Munn et al. 2004, 2008), as used by Pal14; Table 4.",
               "evidence": [
                 {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064257.02+371604.2</td><td>17</td><td>25.2 ± 2.5</td><td>42.1 ± 2.5</td><td>12.5 ± 3.2</td><td>13.0 ± 3.5</td><td>1.40 ± 0.20</td><td>-2.74 ± 0.19</td></tr>"
+                  "location": "I:p6-b0"
+                },
+                {
+                  "location": "T:p5-b5",
+                  "quote": "Pal14 used the SDSS proper motions (Munn et al. 2004, 2008)"
                 }
               ]
             },
@@ -1142,11 +1218,14 @@
               "value": "13.0",
               "error": "3.5",
               "unit": "mas/yr",
-              "condition": "Proper motion μ_δ re-derived by Ziegerer et al. (2015) from SDSS, DSS, and UKIDSS images.",
+              "condition": "Proper motion re-derived by Ziegerer et al. (2015); Table 4.",
               "evidence": [
                 {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064257.02+371604.2</td><td>17</td><td>25.2 ± 2.5</td><td>42.1 ± 2.5</td><td>12.5 ± 3.2</td><td>13.0 ± 3.5</td><td>1.40 ± 0.20</td><td>-2.74 ± 0.19</td></tr>"
+                  "location": "I:p6-b0"
+                },
+                {
+                  "location": "T:p5-b5",
+                  "quote": "Ziegerer et al. (2015) derived the proper motions with the images from SDSS, DSS, and UKIDSS"
                 }
               ]
             },
@@ -1154,11 +1233,14 @@
               "value": "-2.74",
               "error": "0.19",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 proper motion μ_δ.",
+              "condition": "Gaia DR2 proper motion; adopted for the kinematic/orbital analysis; Table 4.",
               "evidence": [
                 {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>J064257.02+371604.2</td><td>17</td><td>25.2 ± 2.5</td><td>42.1 ± 2.5</td><td>12.5 ± 3.2</td><td>13.0 ± 3.5</td><td>1.40 ± 0.20</td><td>-2.74 ± 0.19</td></tr>"
+                  "location": "I:p6-b0"
+                },
+                {
+                  "location": "T:p5-b9",
+                  "quote": "using radial velocities measured from the obtained spectra, proper motions from Gaia DR2"
                 }
               ]
             }
@@ -1171,11 +1253,14 @@
               "value": "-1.7",
               "error": "3.2",
               "unit": "km/s",
-              "condition": "Radial velocity measured from the obtained spectra, as listed in Table 5.",
+              "condition": "Radial velocity measured from the obtained spectra and listed in Table 5.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
-                  "quote": "J064257.02+371604.2</td><td>17</td><td>-1.7 ± 3.2</td>"
+                  "location": "I:p6-b1"
+                },
+                {
+                  "location": "T:p5-b9",
+                  "quote": "using radial velocities measured from the obtained spectra"
                 }
               ]
             }
@@ -1188,11 +1273,18 @@
               "value": "197.1",
               "error": "6.2",
               "unit": "km/s",
-              "condition": "Galactic rest-frame velocity V_GRF from Table 5, computed assuming V_LSR = 220 km/s and solar peculiar motion (U⊙, V⊙, W⊙) = (-10.1, 4.0, 6.7) km/s.",
+              "condition": "Galactic rest-frame velocity V_GRF from Table 5, computed using Gaia DR2 proper motions, the spectroscopic radial velocity, SSPP distance, MWPotential2014, and R_0 = 8.0 kpc.",
               "evidence": [
                 {
-                  "location": "T:p6-b1",
-                  "quote": "J064257.02+371604.2</td><td>17</td><td>-1.7 ± 3.2</td><td>1.88</td><td>-11.3 ± 2.9</td><td>-23.4 ± 6.3</td><td>8.1 ± 1.8</td><td>8.20 ± 0.18</td><td>9.83 ± 0.37</td><td>0.56 ± 0.11</td><td>0.10 ± 0.03</td><td>197.1 ± 6.2</td>"
+                  "location": "I:p6-b1"
+                },
+                {
+                  "location": "T:p6-b5",
+                  "quote": "computed under the Galactic gravitational potential MWPotential2014 (Bovy 2015)"
+                },
+                {
+                  "location": "T:p6-b5",
+                  "quote": "The adopted position of the Sun from the Galactic center is R_⊙ = 8.0 kpc."
                 }
               ]
             }
@@ -1202,12 +1294,12 @@
     }
   ],
   "notes": [
-    "All six stars—SDSS J113102.87+665751.1 (Pal14 ID 4), SDSS J064337.13+291410.0 (Pal14 ID 7), SDSS J172630.60+075544.0 (Pal14 ID 10), SDSS J095816.39+005224.4 (Pal14 ID 15), SDSS J074728.84+185520.4 (Pal14 ID 16), and SDSS J064257.02+371604.2 (Pal14 ID 17)—were selected for follow-up as prior Pal14 HVS candidates. The paper's final finding at T:p7-b8 is that all are bound to the Milky Way, so none qualifies under candidates_found; the possible origins in Table 6 (I:p10-b0) (runaway, heated, or accreted) are not findings of Galactic unbound status. The supplied material provides Gaia DR2 proper motions but no Gaia source IDs, so only SDSS and Pal14 identifiers are recorded.",
-    "SDSS J113102.87+665751.1: RA and Dec are transcribed from the SDSS designation J113102.87+665751.1 (T:p2-b5); the paper does not otherwise tabulate coordinates or a parallax for this star. The paper states that all six program stars are bound to the Milky Way but does not give numerical bound/unbound probabilities. Table 5 lists orbital r_min = 0.90 ± 0.65 kpc and r_max = 8.71 ± 0.20 kpc (T:p6-b1), also repeated as r_min = 0.90 kpc and r_max = 8.71 kpc in §5.1 (T:p9-b10); these are orbital minimum/maximum galactocentric distances, not the present-day galactocentric radius, so they are not reported as galactocentric_radius. The Table 5 distance d = 1.14 kpc has no tabulated uncertainty; the text quotes a general 15–20% distance uncertainty (T:p5-b9).",
-    "SDSS J064337.13+291410.0: Target is SDSS J064337.13+291410.0 = Pal14 ID 7. At T:p6-b0 the Ziegerer et al. (2015) proper-motion entries for this star are ellipses, so no value from that study is listed. No independent equatorial RA/Dec or numerical parallax is tabulated; the SDSS designation encodes J2000 coordinates but is not treated here as an astrometric measurement. The text at T:p7-b8 states that all program stars are bound to the Milky Way but gives no numerical per-star bound or unbound probability, so no probability value is listed. The adopted distance at T:p6-b1 is 3.16 kpc; the global 15–20% distance uncertainty described at T:p5-b9 is not tabulated for this star.",
-    "SDSS J172630.60+075544.0: RA and Dec are decoded from the SDSS identifier \"J172630.60+075544.0\" in T:p6-b1 (also T:p2-b5); the paper provides no separate coordinate table. No parallax is reported for the target. The paper states that all program stars are bound to the MW (T:p7-b8, T:p10-b18) but gives no numerical bound or unbound probability, so none is entered. Table 5 r_min, r_max, and Z_max (T:p6-b1; I:p6-b1) are orbital extrema, not the present-day galactocentric radius, so galactocentric_radius is not entered. The Ziegerer et al. (2015) proper-motion entry for this star is \"...\" (no measurement).",
-    "SDSS J095816.39+005224.4: Target identified as SDSS J095816.39+005224.4 (Pal14 ID 15). Table 4 (T:p6-b0 / I:p6-b0) reports three historical proper-motion sets, all retained. The paper does not report explicit RA or Dec values, a parallax, a current Galactocentric radius, or a numerical bound/unbound probability for this star. It states that all six program stars are bound to the Milky Way (T:p7-b8) without giving a probability. Table 5 (T:p6-b1 / I:p6-b1) gives the single distance 2.19 kpc without a per-star tabulated uncertainty; T:p5-b9 quotes a global 15–20% distance uncertainty. The Table 5 r_min and r_max values are orbital extrema, not the present-day Galactocentric radius, so they were not extracted as galactocentric_radius.",
-    "SDSS J074728.84+185520.4: The paper states that all program stars are bound to the Milky Way but does not report a numerical bound or unbound probability for this star, so no probability value is included. The table gives orbital minimum and maximum galactocentric distances (r_min = 10.77 ± 0.71 kpc; r_max = 12.70 ± 1.20 kpc), not a present-day galactocentric radius. The RA and Dec are parsed from the reported SDSS designation because no separate coordinate table is supplied; no coordinate conversion was performed. The distance uncertainty is not given per star; the text states typical distance uncertainties of 15–20% (and about 10% for four Gaia DR2-based distances).",
-    "SDSS J064257.02+371604.2: Target: SDSS J064257.02+371604.2 (Pal14 ID 17). The paper does not list an independent RA/Dec astrometric solution; the coordinates above are taken from the SDSS identifier. No numerical bound or unbound probability is reported for this star; the paper only concludes that all six program stars are bound to the Milky Way. Table 5 lists r_min = 8.20 ± 0.18 kpc and r_max = 9.83 ± 0.37 kpc, but these are orbital minimum/maximum Galactocentric distances, not the present-day galactocentric radius, so they were not recorded as galactocentric_radius. The general Table 5 distance uncertainty is stated to be about 15–20%, with no individual uncertainty for this star."
+    "All six program stars are included as follow_up, not candidates_found: the paper studies them as previously claimed Pal14 HVS candidates (T:p1-b6; T:p2-b9) but concludes they are bound to the Milky Way (T:p1-b6; T:p10-b18). Program stars: SDSS J113102.87+665751.1 (Pal14 ID 4); SDSS J064337.13+291410.0 (Pal14 ID 7); SDSS J172630.60+075544.0 (Pal14 ID 10); SDSS J095816.39+005224.4 (Pal14 ID 15); SDSS J074728.84+185520.4 (Pal14 ID 16); SDSS J064257.02+371604.2 (Pal14 ID 17). Table 6's Possible origin(s) entries (T:p10-b0) are proposed origins, not present-day unbound candidacy; no Gaia numeric source IDs are supplied.",
+    "SDSS J113102.87+665751.1: RA and Dec are not tabulated separately; they are recorded from the SDSS J2000 designation in the target name (T:p6-b0). Table 5 reports orbital r_min/r_max and Z_max, but not the current galactocentric radius, so no galactocentric_radius is recorded (T:p6-b1). No numerical bound or unbound probability is reported; the paper states that all program stars are bound from 10^6 Monte Carlo realizations (T:p7-b8). The text describes a typical distance uncertainty of 15–20%, but Table 5 gives d = 1.14 kpc without an error (T:p5-b9, T:p6-b1).",
+    "SDSS J064337.13+291410.0: No numerical parallax or bound/unbound probability is reported for this star; the paper only states that all six program stars are bound (T:p7-b8). Ziegerer et al. (2015) proper motions are unavailable for Pal14 ID 7, shown as ellipses in Table 4 (I:p6-b0). RA/Dec are taken from the SDSS designation (T:p2-b5). The Table 5 distance has a typical 15–20% uncertainty rather than a per-star error (T:p5-b9); r_min/r_max are orbital extrema, not the present-day galactocentric radius (I:p6-b1).",
+    "SDSS J172630.60+075544.0: Coordinates for Pal14 ID 10 are taken from the SDSS designation J172630.60+075544.0 (Table 1, T:p2-b5). The distance is the adopted SSPP photometric value in Table 5 (T:p6-b1); the paper gives a typical 15–20% distance uncertainty but no target-specific error (T:p5-b9). Table 4 (T:p6-b0) lists SDSS and Gaia DR2 proper motions; Ziegerer et al. (2015) did not measure this star (T:p5-b6). Table 5 gives r_min, r_max, and Z_max as orbital extrema, not the current galactocentric radius, so no present-day galactocentric radius is reported. The paper states all program stars are bound but does not tabulate a numerical bound/unbound probability (T:p7-b8). No Gaia DR2 parallax value for this star is given in the supplied tables.",
+    "SDSS J095816.39+005224.4: Target: SDSS J095816.39+005224.4 (Pal14 ID 15). Table 4 (T:p6-b0) gives three proper-motion sets; the final kinematic/orbital quantities in Table 5 (T:p6-b1) use Gaia DR2 proper motions. RA and Dec are not separately tabulated and were read directly from the SDSS J2000 designation. No individual parallax, current galactocentric radius, or numerical bound/unbound probability is reported for this star; the text only states that all six program stars are bound to the Milky Way.",
+    "SDSS J074728.84+185520.4: The paper does not tabulate RA, Dec, or parallax values for the target. It states that all six program stars are bound to the Milky Way (T:p7-b8), but no per-star bound or unbound probability is reported. Table 5 gives orbital extrema r_min and r_max (10.77 ± 0.71 and 12.70 ± 1.20 kpc) rather than a present-day galactocentric radius, so no galactocentric_radius value is recorded (T:p6-b1).",
+    "SDSS J064257.02+371604.2: The paper does not tabulate separate J2000 right ascension and declination; these were taken from the supplied SDSS designation J064257.02+371604.2. Table 4 reports three distinct proper-motion sets for this star (SDSS/Pal14, Ziegerer et al. 2015, and Gaia DR2), so all are recorded. The paper states that all program stars are bound to the Milky Way but does not give a numerical bound probability for this star, so no bound/unbound probability is recorded. The reported r_min = 8.20 ± 0.18 kpc and r_max = 9.83 ± 0.37 kpc are orbital minimum/maximum Galactocentric distances, not the present-day three-dimensional galactocentric radius, so no galactocentric_radius value is recorded."
   ]
 }

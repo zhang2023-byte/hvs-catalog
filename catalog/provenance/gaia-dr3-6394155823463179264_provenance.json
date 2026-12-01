@@ -1,0 +1,107 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-6394155823463179264",
+  "associations": [],
+  "review_decisions": [
+    {
+      "id": "r004-2402.10714v1-stars-70-identifiers-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2402.10714v1",
+      "science_sha256": "770539cb1e64b5513b5a06d58425b5c52ede1a1c5e7ee7f3433e41ade19618d3",
+      "pdf_sha256": "54a154fdfb596155f09b62e437ea3c1ddf54fc0379d1bd4a7729a82bd288cadf",
+      "path": "/stars/70/identifiers/0",
+      "original": {
+        "value": "Gaia DR3 6394155832318479264",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "Gaia DR3 6394155823463179264",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 19,
+          "location": "Table 2, row 71",
+          "quote": "71 6394155823463179264 19.640 30 0.847 3.23 +93.41±0.25 -154.87±0.27 0.00 0.000 0.00 0.406 0.0048 1.00 9.28 0."
+        }
+      ],
+      "reason": "The fixed table prints the complete identifier. The brightness-sorted row and its adjacent astrometric columns establish the correspondence.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r004-2402.10714v1-stars-70-quantities-3-values-0",
+      "type": "correct",
+      "action": "withdraw",
+      "paper": "2402.10714v1",
+      "science_sha256": "770539cb1e64b5513b5a06d58425b5c52ede1a1c5e7ee7f3433e41ade19618d3",
+      "pdf_sha256": "54a154fdfb596155f09b62e437ea3c1ddf54fc0379d1bd4a7729a82bd288cadf",
+      "path": "/stars/70/quantities/3/values/0",
+      "original": {
+        "value": "+1012",
+        "error": "314",
+        "unit": "km/s",
+        "condition": "Gaia DR3 measured radial velocity; Table 2 row No. 71.",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 19,
+          "location": "Table 2 row 71",
+          "quote": "71 6394155823463179264 19.640 30 0.847 3.23 +93.41±0.25 -154.87±0.27 0.00 0.000 0.00 0.406 0.0048 1.00 9.28 0.90 ... 1012±314 789"
+        }
+      ],
+      "reason": "The radial-velocity column is blank. 1012 ± 314 km/s is the tangential velocity.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR3 6394155823463179264"
+        },
+        "response_sha256": "3adc1f03124c854897ace62c75afb6800f8cc80709779a0ab054915e3cb16edf",
+        "queried_at": "2026-12-01T04:28:53.653601+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2402.10714v1#/stars/70",
+            "original_identifier": {
+              "value": "Gaia DR3 6394155823463179264",
+              "evidence": [
+                {
+                  "location": "I:p19-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [],
+    "alternatives": [],
+    "bindings": []
+  }
+}

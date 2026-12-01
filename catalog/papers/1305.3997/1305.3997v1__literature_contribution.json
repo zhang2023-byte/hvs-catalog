@@ -17,7 +17,7 @@
           "evidence": [
             {
               "location": "T:p4-b7",
-              "quote": "US708 withv _ { \\mathrm { r f } } \\simeq 7 5 0km/s (Hirsch et al. 2005)"
+              "quote": "US708 withv _ { \\mathrm {rf}} \\simeq 7 5 0km/s (Hirsch et al. 2005)"
             },
             {
               "location": "T:p6-b11",
@@ -31,44 +31,23 @@
         "evidence": [
           {
             "location": "T:p1-b7",
-            "quote": "with a sub-population of unbound\nHVSs having v<sub>rf</sub> > 400 km/s."
-          },
-          {
-            "location": "T:p4-b4",
-            "quote": "400 km/s Galactic escape velocity"
+            "quote": "a sub-population of unbound\nHVSs having v<sub>rf</sub> > 400 km/s."
           },
           {
             "location": "T:p4-b7",
-            "quote": "US708 withv _ { \\mathrm { r f } } \\simeq 7 5 0km/s (Hirsch et al. 2005)"
+            "quote": "cannot explain the fastest known HVSs, for example\nUS708 withv _ { \\mathrm {rf}} \\simeq 7 5 0km/s (Hirsch et al. 2005)"
           },
           {
             "location": "T:p6-b11",
-            "quote": "the HVS US708 (Hirsch et al. 2005)"
+            "quote": "recently interpreted the HVS US708 (Hirsch et al. 2005)"
           }
         ]
       },
-      "quantities": [
-        {
-          "quantity": "galactic_rest_frame_velocity",
-          "values": [
-            {
-              "value": "750",
-              "unit": "km/s",
-              "condition": "Galactic rest-frame radial velocity (v_rf) of US708, as reported from Hirsch et al. (2005); described as the fastest known HVS",
-              "evidence": [
-                {
-                  "location": "T:p4-b7",
-                  "quote": "US708 withv _ { \\mathrm { r f } } \\simeq 7 5 0km/s (Hirsch et al. 2005)"
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "quantities": []
     }
   ],
   "notes": [
-    "US708 is the only individually identifiable star in the supplied paper. It is discussed as a known HVS and compared with the models (T:p4-b7), and later mentioned as a possible former Type Ia SN companion (T:p6-b11); I therefore record it as follow-up rather than a candidate newly found here. Its quoted v_rf ≈ 750 km/s satisfies the paper's quoted 400 km/s Galactic-escape criterion (T:p4-b4; see also T:p1-b7). The simulated stars and the unnamed observed HVS samples are not individually identifiable, so they are not separate roster entries.",
-    "US708: US708 appears only as a comparison object; the only numeric value given is v_rf ≃ 750 km/s from Hirsch et al. (2005) (also referenced at T:p6-b11 without numbers). The paper defines v_rf as the Galactic rest-frame radial velocity (T:p1-b7), so it is recorded as a Galactic rest-frame velocity rather than a heliocentric/barycentric radial velocity."
+    "US708: The paper’s only individually named star; “HVS US708” refers to the same object. It is treated as a previously known HVS (Hirsch et al. 2005) and used as a velocity benchmark. The paper defines unbound HVSs by v_rf > 400 km/s and reports v_rf ≈ 750 km/s for US708, so it is recorded as follow_up rather than a newly found candidate. The Type Ia-origin discussion does not change this classification. No other individual stars are identified; other HVS/S-star references are unnamed populations. Locations: T:p1-b7, T:p4-b7, T:p6-b11.",
+    "US708: US708 is mentioned at T:p4-b7 as having v_rf ≃ 750 km/s (Hirsch et al. 2005). The paper defines v_rf as a Galactic rest-frame radial velocity (e.g., T:p1-b7), not a heliocentric or barycentric line-of-sight velocity, so it is excluded from `radial_velocity` per the scientific rules. It is also not a total three-dimensional Galactic rest-frame speed, so it does not qualify as `galactic_rest_frame_velocity`. US708 is additionally mentioned at T:p6-b11 without any quantitative value. No other quantities for US708 are reported."
   ]
 }

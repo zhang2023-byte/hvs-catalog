@@ -27,7 +27,7 @@
           "evidence": [
             {
               "location": "T:p1-b5",
-              "quote": "(J0136+2425 for short)"
+              "quote": "J0136+2425 for short"
             }
           ]
         }
@@ -41,7 +41,11 @@
           },
           {
             "location": "T:p3-b7",
-            "quote": "If the former\nwere correct, J0136+2425 would be unbound, while it would be\nbound in the latter case."
+            "quote": "slightly exceeds the local escape velocity"
+          },
+          {
+            "location": "T:p3-b7",
+            "quote": "J0136+2425 would be unbound, while it would be bound in the latter case."
           }
         ]
       },
@@ -53,14 +57,15 @@
               "value": "-2.2",
               "error": "1.3",
               "unit": "mas/yr",
-              "condition": "Equatorial proper-motion component μ_α cos δ from the linear proper-motion fit; Table 1.",
+              "condition": "Equatorial proper-motion component mu_alpha cos(delta), from the linear proper-motion fit.",
               "evidence": [
                 {
                   "location": "T:p2-b7",
                   "quote": "<td><eq>\\mu_{\\alpha} \\cos(\\delta)</eq> (mas yr<eq>^{-1}</eq>)</td><td>-2.2 ± 1.3</td><td><eq>\\mu_{\\delta}</eq> (mas yr<eq>^{-1}</eq>)</td><td>-8.2 ± 2.2</td>"
                 },
                 {
-                  "location": "I:p2-b7"
+                  "location": "T:p2-b4",
+                  "quote": "For J0136+2425, we obtain\n\\mu _ { \\alpha } \\cos ( \\delta ) = - 2 . 2 \\pm 1 . 3mas\\mathrm { y r } ^ { - 1 }and\\mu _ { \\delta } = - 8 . 2 \\pm 2 . 2 \\mathrm { { m a s } \\ y r ^ { - 1 } }"
                 }
               ]
             }
@@ -73,34 +78,15 @@
               "value": "-8.2",
               "error": "2.2",
               "unit": "mas/yr",
-              "condition": "Equatorial proper-motion component μ_δ from the linear proper-motion fit; Table 1.",
+              "condition": "Equatorial proper-motion component mu_delta, from the linear proper-motion fit.",
               "evidence": [
                 {
                   "location": "T:p2-b7",
                   "quote": "<td><eq>\\mu_{\\alpha} \\cos(\\delta)</eq> (mas yr<eq>^{-1}</eq>)</td><td>-2.2 ± 1.3</td><td><eq>\\mu_{\\delta}</eq> (mas yr<eq>^{-1}</eq>)</td><td>-8.2 ± 2.2</td>"
                 },
                 {
-                  "location": "I:p2-b7"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "distance",
-          "values": [
-            {
-              "value": "10.90",
-              "error": "2.00",
-              "unit": "kpc",
-              "condition": "Spectroscopic distance from the quantitative spectral analysis; Table 1. The distance error is dominated by the gravity error.",
-              "evidence": [
-                {
-                  "location": "T:p2-b7",
-                  "quote": "<td>d (kpc)</td><td>10.90 ± 2.00</td><td><eq>v_{\\text{grf}}</eq> (km s<eq>^{-1}</eq>)</td><td>587<eq>^{+144}_{-89}</eq></td>"
-                },
-                {
-                  "location": "I:p2-b7"
+                  "location": "T:p2-b4",
+                  "quote": "For J0136+2425, we obtain\n\\mu _ { \\alpha } \\cos ( \\delta ) = - 2 . 2 \\pm 1 . 3mas\\mathrm { y r } ^ { - 1 }and\\mu _ { \\delta } = - 8 . 2 \\pm 2 . 2 \\mathrm { { m a s } \\ y r ^ { - 1 } }"
                 }
               ]
             }
@@ -113,14 +99,32 @@
               "value": "324.3",
               "error": "5.9",
               "unit": "km/s",
-              "condition": "Spectroscopic radial velocity from χ² fitting of suitable synthetic spectra over the full spectral range; Table 1.",
+              "condition": "Spectroscopic radial velocity from chi-squared fitting of synthetic spectra; no significant RV variability was found.",
               "evidence": [
                 {
                   "location": "T:p2-b7",
                   "quote": "<td><eq>v_{\\text{rad}}</eq> (km s<eq>^{-1}</eq>)</td><td>324.3 ± 5.9</td><td><eq>v_{\\text{rot}}</eq> sin i (km s<eq>^{-1}</eq>)</td><td>250</td>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "10.90",
+              "error": "2.00",
+              "unit": "kpc",
+              "condition": "Spectroscopic distance derived following Ramspeck et al. (2001) using the mass, effective temperature, gravity, extinction-corrected apparent magnitude, and model fluxes; error dominated by the gravity error.",
+              "evidence": [
+                {
+                  "location": "T:p2-b7",
+                  "quote": "<td>d (kpc)</td><td>10.90 ± 2.00</td><td><eq>v_{\\text{grf}}</eq> (km s<eq>^{-1}</eq>)</td><td>587<eq>^{+144}_{-89}</eq></td>"
                 },
                 {
-                  "location": "I:p2-b7"
+                  "location": "T:p3-b3",
+                  "quote": "Using the mass, efective temperature, gravity, and extinction-\ncorrected apparent magnitude, we derive the distance follow-\ning Ramspeck et al. (2001) using the fluxes from the final model\nspectrum. The distance error is dominated by the gravity error."
                 }
               ]
             }
@@ -134,7 +138,7 @@
               "lower_error": "89",
               "upper_error": "144",
               "unit": "km/s",
-              "condition": "Median Galactic rest-frame velocity at the present location from 1000 Monte Carlo realizations using the Galactic potential of Allen & Santillan (1991); Table 1.",
+              "condition": "Median Galactic rest-frame velocity at the present location from Monte Carlo simulations using the Allen & Santillan (1991) Galactic potential.",
               "evidence": [
                 {
                   "location": "T:p2-b7",
@@ -142,10 +146,7 @@
                 },
                 {
                   "location": "T:p3-b7",
-                  "quote": "the GRF velocity of5 8 7 _ { - 8 9 } ^ { + 1 4 4 }km\\mathbf { s } ^ { - 1 }"
-                },
-                {
-                  "location": "I:p2-b7"
+                  "quote": "For J0136+2425, the GRF velocity of5 8 7 _ { - 8 9 } ^ { + 1 4 4 }km\\mathbf { s } ^ { - 1 }\nslightly exceeds the local escape velocity."
                 }
               ]
             }
@@ -155,7 +156,7 @@
     }
   ],
   "notes": [
-    "SDSS J013655.91+242546.0 (J0136+2425): the paper retains a conditional Galactic-unbound candidacy; the GRF speed only slightly exceeds the local escape speed, and the conclusion depends on the adopted dark-matter halo potential (T:p3-b7). Table 1 lists t_evol = 245 Myr (T:p2-b7), whereas the text states 450 Myr (T:p3-b7); this conflicting evolutionary age does not affect the bound/unbound candidacy.",
-    "SDSS J013655.91+242546.0: No numerical right ascension, declination, parallax, or bound/unbound probability is reported. The 12.5–18 kpc Galactic radii (T:p3-b7, T:p4-b4) refer to the place of origin, not the present-day galactocentric radius, so no galactocentric_radius was extracted. The abstract's ≈590 km/s (T:p1-b5) is an approximate rounding of the tabulated 587^{+144}_{-89} km/s and was not recorded as a separate result."
+    "J0136+2425: The paper retains it as a Galactic unbound candidate only conditionally: the abstract calls it “possibly unbound” (T:p1-b5), while T:p3-b7 states that its GRF velocity slightly exceeds the local escape velocity and that boundness depends on the adopted Galactic halo mass. This accepted conditional possibility supports the candidates_found classification.",
+    "SDSS J013655.91+242546.0: The interval 12.5–18 kpc in T:p3-b7 and T:p4-b4 is the Galactic radius of the star's place of origin, not its present-day three-dimensional galactocentric radius, so it is not recorded as galactocentric_radius. No numerical right ascension, declination, parallax, or bound/unbound probability is reported."
   ]
 }

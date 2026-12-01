@@ -1,0 +1,787 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr2-1484524973071001984",
+  "associations": [
+    {
+      "method": "coordinates",
+      "left": "2011.10206v1#/stars/6",
+      "right": "2207.04406v2#/stars/34",
+      "accepted": true,
+      "details": {
+        "separation_arcsec": 0.0,
+        "threshold_arcsec": 1.0,
+        "left_position": {
+          "ra_deg": 214.976283,
+          "dec_deg": 37.669366,
+          "frame": "icrs",
+          "evidence": [
+            {
+              "value": "214.9762830",
+              "unit": "deg",
+              "condition": "Gaia DR2 equatorial right ascension",
+              "evidence": [
+                {
+                  "location": "T:p7-b0",
+                  "quote": "Hivel7</td><td>214.9762830</td>"
+                }
+              ]
+            },
+            {
+              "value": "37.66936600",
+              "unit": "deg",
+              "condition": "Gaia DR2 equatorial declination",
+              "evidence": [
+                {
+                  "location": "T:p7-b0",
+                  "quote": "Hivel7</td><td>214.9762830</td><td>37.66936600</td>"
+                }
+              ]
+            }
+          ]
+        },
+        "right_position": {
+          "ra_deg": 214.976283,
+          "dec_deg": 37.669366,
+          "frame": "icrs",
+          "evidence": [
+            {
+              "value": "214.976283",
+              "unit": "deg",
+              "condition": "Gaia EDR3 equatorial position for LG-HVS35",
+              "evidence": [
+                {
+                  "location": "I:p9-b0"
+                },
+                {
+                  "location": "I:p17-b0"
+                }
+              ]
+            },
+            {
+              "value": "37.669366",
+              "unit": "deg",
+              "condition": "Gaia EDR3 equatorial position for LG-HVS35",
+              "evidence": [
+                {
+                  "location": "I:p9-b0"
+                },
+                {
+                  "location": "I:p17-b0"
+                }
+              ]
+            }
+          ]
+        },
+        "coordinate_interpretations": {
+          "left": {
+            "frame": "icrs",
+            "equinox": null,
+            "frame_basis": "gaia_coordinate_source",
+            "frame_assumed": false,
+            "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+            "epoch_propagation": false
+          },
+          "right": {
+            "frame": "icrs",
+            "equinox": null,
+            "frame_basis": "assumed_icrs",
+            "frame_assumed": true,
+            "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+            "epoch_propagation": false
+          }
+        },
+        "epoch_propagation": false
+      }
+    },
+    {
+      "method": "review",
+      "left": "1808.02620v2#/stars/41",
+      "right": "2011.10206v1#/stars/6",
+      "accepted": true,
+      "details": {
+        "decision_id": "r008-identity-ffa4bfb6efe656ac",
+        "reason": "Both fixed PDFs print the same Gaia source number under their respective releases. The independent release-qualified SIMBAD queries resolve to the same main identifier and supply the external cross-identification."
+      }
+    },
+    {
+      "method": "review",
+      "left": "2011.10206v1#/stars/6",
+      "right": "2207.04406v2#/stars/34",
+      "accepted": true,
+      "details": {
+        "decision_id": "r008-identity-ffa4bfb6efe656ac",
+        "reason": "Both fixed PDFs print the same Gaia source number under their respective releases. The independent release-qualified SIMBAD queries resolve to the same main identifier and supply the external cross-identification."
+      }
+    }
+  ],
+  "review_decisions": [
+    {
+      "id": "correct-2011-10206v1-hivel7-galactic-rest-frame-velocity-uncertainties",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2011.10206v1",
+      "science_sha256": "d968223082e46c975cec30513818d4037f4578c294e4e4d513bed5335084ebff",
+      "pdf_sha256": "865b24465f662f4824791783508c874cc41bf0e7052e61567e07d945b122ee84",
+      "path": "/stars/6/quantities/7/values/0",
+      "original": {
+        "value": "789",
+        "lower_error": "194",
+        "upper_error": "126",
+        "unit": "km/s",
+        "condition": "Median total velocity in the Galactic rest frame V_GC with 16th/84th percentile uncertainties",
+        "evidence": [
+          {
+            "location": "T:p8-b0",
+            "quote": "8.8+0.4-0.2</td><td>-382+48-73</td><td>-676+112-168</td><td>138+73-50</td><td>789+194-126</td>"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "789",
+        "lower_error": "126",
+        "upper_error": "194",
+        "unit": "km/s",
+        "condition": "Median total velocity in the Galactic rest frame V_GC with 16th/84th percentile uncertainties",
+        "evidence": [
+          {
+            "location": "T:p8-b0",
+            "quote": "8.8+0.4-0.2</td><td>-382+48-73</td><td>-676+112-168</td><td>138+73-50</td><td>789+194-126</td>"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 8,
+          "location": "Table 2, Hivel7 row",
+          "quote": "789+194 −126"
+        }
+      ],
+      "reason": "The lower and upper uncertainties were transposed. The fixed PDF places the positive uncertainty above the central value and the negative uncertainty below it. Table A1 on PDF page 21 repeats the same uncertainties.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "correct-2011-10206v1-hivel7-galactocentric-radius-uncertainties",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2011.10206v1",
+      "science_sha256": "d968223082e46c975cec30513818d4037f4578c294e4e4d513bed5335084ebff",
+      "pdf_sha256": "865b24465f662f4824791783508c874cc41bf0e7052e61567e07d945b122ee84",
+      "path": "/stars/6/quantities/6/values/0",
+      "original": {
+        "value": "8.8",
+        "lower_error": "0.4",
+        "upper_error": "0.2",
+        "unit": "kpc",
+        "condition": "Median Galactocentric distance with 16th/84th percentile uncertainties (no parallax zero-point correction)",
+        "evidence": [
+          {
+            "location": "T:p8-b0",
+            "quote": "<td>Hivel7</td><td>-7.6+0.1-0.1</td><td>1.5+0.3-0.2</td><td>4.2+0.8-0.6</td><td>8.8+0.4-0.2</td>"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "8.8",
+        "lower_error": "0.2",
+        "upper_error": "0.4",
+        "unit": "kpc",
+        "condition": "Median Galactocentric distance with 16th/84th percentile uncertainties (no parallax zero-point correction)",
+        "evidence": [
+          {
+            "location": "T:p8-b0",
+            "quote": "<td>Hivel7</td><td>-7.6+0.1-0.1</td><td>1.5+0.3-0.2</td><td>4.2+0.8-0.6</td><td>8.8+0.4-0.2</td>"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 8,
+          "location": "Table 2, Hivel7 row",
+          "quote": "8.8+0.4 −0.2"
+        }
+      ],
+      "reason": "The lower and upper uncertainties were transposed. The fixed PDF places the positive uncertainty above the central value and the negative uncertainty below it. Table A1 on PDF page 21 repeats the same uncertainties.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r001-2207.04406v2-stars-34-quantities-1-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2207.04406v2",
+      "science_sha256": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9",
+      "pdf_sha256": "457f47491be4e2c1c983e5d1c04de1eb2f4345c356e3bc2aaa2578b0b5b80765",
+      "path": "/stars/34/quantities/1/values/0",
+      "original": {
+        "value": "-42.857",
+        "unit": "deg",
+        "condition": "Gaia EDR3 equatorial position for LG-HVS35",
+        "evidence": [
+          {
+            "location": "I:p9-b0"
+          },
+          {
+            "location": "I:p17-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "37.669366",
+        "unit": "deg",
+        "condition": "Gaia EDR3 equatorial position for LG-HVS35",
+        "evidence": [
+          {
+            "location": "I:p9-b0"
+          },
+          {
+            "location": "I:p17-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 9,
+          "location": "Table 2, PDF p. 9, LG-HVS35 / Gaia 1484524973071001984.",
+          "quote": "LG-HVS35 214.976283 -42.857 -17.186 -245.320 3.358 549.047 0.47 0.45 0.64 0.74 0.66\n1484524973071001984 37.669366 0.023 0.029 14.680 0.345 71.489"
+        },
+        {
+          "page": 17,
+          "location": "Table A1. Gaia 1484524973071001984, declination on the Gaia-ID row.",
+          "quote": "35 LG-HVS35 214.976283 −42.857 −17.186 −245.32 3.36 6238 3.97 −1.60 – −154.56 549.05 this workb\n1484524973071001984 37.669366 0.023 0.029 14.68 0.35 214 0.34 0.20 – 14.68 71.49"
+        }
+      ],
+      "reason": "The fixed PDF uses a designation line and a Gaia-ID line per source. The recorded fields must match the appropriate column on the named object’s row.",
+      "approved_by": "Project maintainer (round 001)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r001-2207.04406v2-stars-34-quantities-3-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2207.04406v2",
+      "science_sha256": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9",
+      "pdf_sha256": "457f47491be4e2c1c983e5d1c04de1eb2f4345c356e3bc2aaa2578b0b5b80765",
+      "path": "/stars/34/quantities/3/values/0",
+      "original": {
+        "value": "-17.186",
+        "error": "0.023",
+        "unit": "mas/yr",
+        "condition": "mu_alpha cos(delta) from Gaia EDR3, as listed for LG-HVS35",
+        "evidence": [
+          {
+            "location": "I:p9-b0"
+          },
+          {
+            "location": "I:p17-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "-42.857",
+        "error": "0.023",
+        "unit": "mas/yr",
+        "condition": "mu_alpha cos(delta) from Gaia EDR3, as listed for LG-HVS35",
+        "evidence": [
+          {
+            "location": "I:p9-b0"
+          },
+          {
+            "location": "I:p17-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 9,
+          "location": "Table 2, PDF p. 9, LG-HVS35 / Gaia 1484524973071001984.",
+          "quote": "LG-HVS35 214.976283 -42.857 -17.186 -245.320 3.358 549.047 0.47 0.45 0.64 0.74 0.66\n1484524973071001984 37.669366 0.023 0.029 14.680 0.345 71.489"
+        }
+      ],
+      "reason": "The fixed PDF uses a designation line and a Gaia-ID line per source. The recorded fields must match the appropriate column on the named object’s row.",
+      "approved_by": "Project maintainer (round 001)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r001-2207.04406v2-stars-34-quantities-4-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2207.04406v2",
+      "science_sha256": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9",
+      "pdf_sha256": "457f47491be4e2c1c983e5d1c04de1eb2f4345c356e3bc2aaa2578b0b5b80765",
+      "path": "/stars/34/quantities/4/values/0",
+      "original": {
+        "value": "-245.320",
+        "error": "0.029",
+        "unit": "mas/yr",
+        "condition": "mu_delta from Gaia EDR3, as listed for LG-HVS35",
+        "evidence": [
+          {
+            "location": "I:p9-b0"
+          },
+          {
+            "location": "I:p17-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "-17.186",
+        "error": "0.029",
+        "unit": "mas/yr",
+        "condition": "mu_delta from Gaia EDR3, as listed for LG-HVS35",
+        "evidence": [
+          {
+            "location": "I:p9-b0"
+          },
+          {
+            "location": "I:p17-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 9,
+          "location": "Table 2, PDF p. 9, LG-HVS35 / Gaia 1484524973071001984.",
+          "quote": "LG-HVS35 214.976283 -42.857 -17.186 -245.320 3.358 549.047 0.47 0.45 0.64 0.74 0.66\n1484524973071001984 37.669366 0.023 0.029 14.680 0.345 71.489"
+        }
+      ],
+      "reason": "The fixed PDF uses a designation line and a Gaia-ID line per source. The recorded fields must match the appropriate column on the named object’s row.",
+      "approved_by": "Project maintainer (round 001)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r001-2207.04406v2-stars-34-quantities-5-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2207.04406v2",
+      "science_sha256": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9",
+      "pdf_sha256": "457f47491be4e2c1c983e5d1c04de1eb2f4345c356e3bc2aaa2578b0b5b80765",
+      "path": "/stars/34/quantities/5/values/0",
+      "original": {
+        "value": "-549.047",
+        "error": "14.680",
+        "unit": "km/s",
+        "condition": "heliocentric line-of-sight velocity v_los from the adopted spectroscopic survey value",
+        "evidence": [
+          {
+            "location": "I:p9-b0"
+          },
+          {
+            "location": "I:p17-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "-245.32",
+        "error": "14.680",
+        "unit": "km/s",
+        "condition": "heliocentric line-of-sight velocity v_los from the adopted spectroscopic survey value",
+        "evidence": [
+          {
+            "location": "I:p9-b0"
+          },
+          {
+            "location": "I:p17-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 17,
+          "location": "PDF p. 17, Table A1 row 35, LG-HVS35, reference this workb.",
+          "quote": "35 LG-HVS35 214.976283 -42.857 -17.186 -245.32 3.36 6238 3.97 -1.60 – -154.56 549.05 this workb\n1484524973071001984 37.669366 0.023 0.029 14.68 0.35 214 0.34 0.20 – 14.68 71.49"
+        }
+      ],
+      "reason": "The fixed PDF uses a designation line and a Gaia-ID line per source. The recorded fields must match the appropriate column on the named object’s row.",
+      "approved_by": "Project maintainer (round 001)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r008-identity-ffa4bfb6efe656ac",
+      "type": "merge",
+      "groups": [
+        [
+          "1808.02620v2#/stars/41"
+        ],
+        [
+          "2011.10206v1#/stars/6",
+          "2207.04406v2#/stars/34"
+        ]
+      ],
+      "papers": {
+        "1808.02620v2": "44a513b552a9647b66b64426c8df44dfbde2cb569d601e5128ef57aef553fbe9",
+        "2011.10206v1": "d968223082e46c975cec30513818d4037f4578c294e4e4d513bed5335084ebff",
+        "2207.04406v2": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9"
+      },
+      "responses": {},
+      "aliases": [],
+      "unresolved": false,
+      "reason": "Both fixed PDFs print the same Gaia source number under their respective releases. The independent release-qualified SIMBAD queries resolve to the same main identifier and supply the external cross-identification.",
+      "evidence": [
+        {
+          "paper": "1808.02620v2",
+          "location": "Fixed PDF p. 23, Gaia DR2 1484524973071001984, 1808.02620v2#/stars/41. SIMBAD response SHA-256 7dde4aeddf54dfc4c3e3c07bf44123c7d4fd57c3c7bf7347c24a84a26c1a9f6f.",
+          "quote": "28.60,-64.49) 7.86 ±1.50 8.9 ±1.0 795.0 ±190.1 0.96 1484524973071001984 15.83 0.64 ( 68.04, 68.64) 4.50 ±0.77 8.6 ±0.3 779.1 ±170.1 0.96 6358539652542070912 13.95 1.2"
+        },
+        {
+          "paper": "2207.04406v2",
+          "location": "Fixed PDF p. 9, Gaia EDR3 1484524973071001984, 2207.04406v2#/stars/34. SIMBAD response SHA-256 9e9fddadaaffa9bc307be5a1cc11a122f663dcc0dc9b5019b06a5e112380d134.",
+          "quote": "186 −245.320 3.358 549.047 0.47 0.45 0.64 0.74 0.66 1484524973071001984 37.669366 0.023 0.029 14.680 0.345 71.489 SG-HVS36 216.185130 −27.628 −20.628 −338.217 4.151 5"
+        }
+      ],
+      "approved_by": "Project maintainer (round 008)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r008-identity-ffa4bfb6efe656ac-simbad",
+      "type": "simbad",
+      "groups": [
+        [
+          "1808.02620v2#/stars/41",
+          "2011.10206v1#/stars/6",
+          "2207.04406v2#/stars/34"
+        ]
+      ],
+      "papers": {
+        "1808.02620v2": "44a513b552a9647b66b64426c8df44dfbde2cb569d601e5128ef57aef553fbe9",
+        "2011.10206v1": "d968223082e46c975cec30513818d4037f4578c294e4e4d513bed5335084ebff",
+        "2207.04406v2": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9"
+      },
+      "responses": {
+        "db1650a8c534b730ade3ed58a848048dab245462c36a684294fda0c3671387ce": "7dde4aeddf54dfc4c3e3c07bf44123c7d4fd57c3c7bf7347c24a84a26c1a9f6f",
+        "ed1fa0aecf7c7e4ab4e534f02134e404259a3fad4e08633a0fe0290258e834c8": "9e9fddadaaffa9bc307be5a1cc11a122f663dcc0dc9b5019b06a5e112380d134"
+      },
+      "aliases": [],
+      "action": "approve",
+      "main_id": "Gaia DR3 1484524973071001984",
+      "unresolved": false,
+      "reason": "Bind the frozen SIMBAD cross-identification supporting r008-identity-ffa4bfb6efe656ac.",
+      "evidence": [
+        {
+          "paper": "1808.02620v2",
+          "location": "Fixed PDF p. 23, Gaia DR2 1484524973071001984, 1808.02620v2#/stars/41. SIMBAD response SHA-256 7dde4aeddf54dfc4c3e3c07bf44123c7d4fd57c3c7bf7347c24a84a26c1a9f6f.",
+          "quote": "28.60,-64.49) 7.86 ±1.50 8.9 ±1.0 795.0 ±190.1 0.96 1484524973071001984 15.83 0.64 ( 68.04, 68.64) 4.50 ±0.77 8.6 ±0.3 779.1 ±170.1 0.96 6358539652542070912 13.95 1.2"
+        },
+        {
+          "paper": "2207.04406v2",
+          "location": "Fixed PDF p. 9, Gaia EDR3 1484524973071001984, 2207.04406v2#/stars/34. SIMBAD response SHA-256 9e9fddadaaffa9bc307be5a1cc11a122f663dcc0dc9b5019b06a5e112380d134.",
+          "quote": "186 −245.320 3.358 549.047 0.47 0.45 0.64 0.74 0.66 1484524973071001984 37.669366 0.023 0.029 14.680 0.345 71.489 SG-HVS36 216.185130 −27.628 −20.628 −338.217 4.151 5"
+        }
+      ],
+      "approved_by": "Project maintainer (round 008)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "review",
+    "selected": {
+      "main_id": "Gaia DR3 1484524973071001984",
+      "aliases": [
+        "Gaia DR2 1484524973071001984",
+        "Gaia DR3 1484524973071001984"
+      ],
+      "position": {
+        "ra_deg": 214.97642976534996,
+        "dec_deg": 37.66941622707,
+        "frame": "icrs"
+      },
+      "fields": {
+        "main_id": {
+          "value": "Gaia DR3 1484524973071001984"
+        },
+        "nbref": {
+          "value": 3
+        },
+        "otype": {
+          "value": "HV*"
+        },
+        "ra": {
+          "value": 214.97642976534996,
+          "unit": "deg"
+        },
+        "ra_prec": {
+          "value": 14
+        },
+        "dec": {
+          "value": 37.66941622707,
+          "unit": "deg"
+        },
+        "dec_prec": {
+          "value": 14
+        },
+        "coo_err_maj": {
+          "value": 0.019200000911951065,
+          "unit": "mas"
+        },
+        "coo_err_maj_prec": {
+          "value": 4
+        },
+        "coo_err_min": {
+          "value": 0.021800000220537186,
+          "unit": "mas"
+        },
+        "coo_err_min_prec": {
+          "value": 4
+        },
+        "coo_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "coo_qual": {
+          "value": "A"
+        },
+        "coo_wavelength": {
+          "value": "O"
+        },
+        "coo_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "hpx": {
+          "value": 2700335
+        },
+        "pmra": {
+          "value": -42.857,
+          "unit": "mas / yr"
+        },
+        "pmra_prec": {
+          "value": 3
+        },
+        "pmdec": {
+          "value": -17.186,
+          "unit": "mas / yr"
+        },
+        "pmdec_prec": {
+          "value": 3
+        },
+        "pm_err_maj": {
+          "value": 0.023000000044703484,
+          "unit": "mas / yr"
+        },
+        "pm_err_maj_prec": {
+          "value": 3
+        },
+        "pm_err_min": {
+          "value": 0.028999999165534973,
+          "unit": "mas / yr"
+        },
+        "pm_err_min_prec": {
+          "value": 3
+        },
+        "pm_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "pm_qual": {
+          "value": "A"
+        },
+        "pm_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "plx_value": {
+          "value": 0.2795,
+          "unit": "mas"
+        },
+        "plx_prec": {
+          "value": 4
+        },
+        "plx_err": {
+          "value": 0.029999999329447746,
+          "unit": "mas"
+        },
+        "plx_err_prec": {
+          "value": 2
+        },
+        "plx_qual": {
+          "value": "A"
+        },
+        "plx_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "rvz_type": {
+          "value": "v"
+        },
+        "rvz_radvel": {
+          "value": -250.0,
+          "unit": "km / s"
+        },
+        "rvz_radvel_prec": {
+          "value": 0
+        },
+        "rvz_redshift": {
+          "value": -0.0008335628246247673
+        },
+        "rvz_redshift_prec": {
+          "value": 6
+        },
+        "rvz_err": {
+          "value": 15.0,
+          "unit": "km / s"
+        },
+        "rvz_err_prec": {
+          "value": 0
+        },
+        "rvz_nature": {
+          "value": "s"
+        },
+        "rvz_qual": {
+          "value": "E"
+        },
+        "rvz_bibcode": {
+          "value": "2021ApJS..252....3L"
+        },
+        "vlsr_wavelength": {
+          "value": ""
+        },
+        "vlsr_bibcode": {
+          "value": ""
+        },
+        "sp_type": {
+          "value": "F0"
+        },
+        "sp_qual": {
+          "value": "D"
+        },
+        "sp_bibcode": {
+          "value": "2021ApJS..252....3L"
+        },
+        "morph_type": {
+          "value": ""
+        },
+        "morph_qual": {
+          "value": ""
+        },
+        "morph_bibcode": {
+          "value": ""
+        },
+        "galdim_qual": {
+          "value": ""
+        },
+        "galdim_wavelength": {
+          "value": ""
+        },
+        "galdim_bibcode": {
+          "value": ""
+        },
+        "update_date": {
+          "value": "2024-06-11"
+        },
+        "otype_txt": {
+          "value": "HV*"
+        },
+        "rvz_wavelength": {
+          "value": "O"
+        }
+      },
+      "photometry": [
+        {
+          "band": "G",
+          "fields": {
+            "flux_err_prec": {
+              "value": 6
+            },
+            "flux_prec": {
+              "value": 6
+            },
+            "oidref": {
+              "value": 14958651
+            },
+            "filter": {
+              "value": "G"
+            },
+            "flux": {
+              "value": 15.820121765136719
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.0027779999654740095
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2020yCat.1350....0G"
+            }
+          }
+        }
+      ]
+    },
+    "reason": "SIMBAD correspondence approved by review r008-identity-ffa4bfb6efe656ac-simbad: Bind the frozen SIMBAD cross-identification supporting r008-identity-ffa4bfb6efe656ac.",
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR2 1484524973071001984"
+        },
+        "response_sha256": "7dde4aeddf54dfc4c3e3c07bf44123c7d4fd57c3c7bf7347c24a84a26c1a9f6f",
+        "queried_at": "2026-12-01T04:36:13.098851+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "1808.02620v2#/stars/41",
+            "original_identifier": {
+              "value": "Gaia DR2 1484524973071001984",
+              "evidence": [
+                {
+                  "location": "I:p23-b1"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia EDR3 1484524973071001984"
+        },
+        "response_sha256": "9e9fddadaaffa9bc307be5a1cc11a122f663dcc0dc9b5019b06a5e112380d134",
+        "queried_at": "2026-12-01T04:33:21.502394+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2207.04406v2#/stars/34",
+            "original_identifier": {
+              "value": "Gaia EDR3 1484524973071001984",
+              "evidence": [
+                {
+                  "location": "T:p9-b0",
+                  "quote": "1484524973071001984"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "Gaia DR3 1484524973071001984",
+        "method": "identifier",
+        "identifier": "Gaia DR2 1484524973071001984",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      },
+      {
+        "main_id": "Gaia DR3 1484524973071001984",
+        "method": "identifier",
+        "identifier": "Gaia EDR3 1484524973071001984",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      }
+    ],
+    "alternatives": [],
+    "bindings": []
+  }
+}

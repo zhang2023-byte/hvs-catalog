@@ -1,0 +1,769 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr2-1552278116525348096",
+  "associations": [
+    {
+      "method": "review",
+      "left": "1805.03194v3#/stars/12",
+      "right": "2407.02593v1#/stars/8",
+      "accepted": true,
+      "details": {
+        "decision_id": "r008-identity-2b44b82abc5b3d9e",
+        "reason": "Both fixed PDFs print the same Gaia source number under their respective releases. The independent release-qualified SIMBAD queries resolve to the same main identifier and supply the external cross-identification."
+      }
+    }
+  ],
+  "review_decisions": [
+    {
+      "id": "r005-nelson-9-galactic_rest_frame_velocity",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2407.02593v1",
+      "science_sha256": "3d3903713edc3ac349d061dc976b21a7685b76a7ed4ecf8ff9fc32ff390987d1",
+      "pdf_sha256": "dfb442d8abc11c5c61d7ce2784aff3031c46edf17c1c10e2b7c7fa352477a1e5",
+      "path": "/stars/8/quantities/5/values/0",
+      "original": {
+        "value": "~390",
+        "unit": "km/s",
+        "condition": "Total velocity v_total, read approximately from Figure 2; derived using the Bailer-Jones et al. (2021) distance, ground-based RV, and Gaia DR3 astrometry.",
+        "evidence": [
+          {
+            "location": "I:p10-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "~365",
+        "unit": "km/s",
+        "condition": "Total velocity v_total, read approximately from Figure 2; derived using the Bailer-Jones et al. (2021) distance, ground-based RV, and Gaia DR3 astrometry.",
+        "evidence": [
+          {
+            "location": "I:p10-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 10,
+          "location": "Figure 2, star 9, galactic_rest_frame_velocity, center of the plotted error bars.",
+          "quote": "9"
+        }
+      ],
+      "reason": "Figure 2 gives a graphical central value of approximately 366.048 km/s. Adopt the approved rounded figure reading.",
+      "approved_by": "Project maintainer (round 005)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r005-nelson-9-galactocentric_radius",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2407.02593v1",
+      "science_sha256": "3d3903713edc3ac349d061dc976b21a7685b76a7ed4ecf8ff9fc32ff390987d1",
+      "pdf_sha256": "dfb442d8abc11c5c61d7ce2784aff3031c46edf17c1c10e2b7c7fa352477a1e5",
+      "path": "/stars/8/quantities/4/values/0",
+      "original": {
+        "value": "~8.8",
+        "unit": "kpc",
+        "condition": "Spherical distance from the Galactic center r, read approximately from Figure 2; computed using the Bailer-Jones et al. (2021) distance, ground-based RV, and Gaia DR3 astrometry.",
+        "evidence": [
+          {
+            "location": "I:p10-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "~8.4",
+        "unit": "kpc",
+        "condition": "Spherical distance from the Galactic center r, read approximately from Figure 2; computed using the Bailer-Jones et al. (2021) distance, ground-based RV, and Gaia DR3 astrometry.",
+        "evidence": [
+          {
+            "location": "I:p10-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 10,
+          "location": "Figure 2, star 9, galactocentric_radius, center of the plotted error bars.",
+          "quote": "9"
+        }
+      ],
+      "reason": "Figure 2 gives a graphical central value of approximately 8.411 kpc. Adopt the approved rounded figure reading.",
+      "approved_by": "Project maintainer (round 005)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r008-identity-2b44b82abc5b3d9e",
+      "type": "merge",
+      "groups": [
+        [
+          "1805.03194v3#/stars/12"
+        ],
+        [
+          "2407.02593v1#/stars/8"
+        ]
+      ],
+      "papers": {
+        "1805.03194v3": "250c957d67cc5dacb5e9c949a729a0492935eb1ad51d94bd547efa7d6b7f66ea",
+        "2407.02593v1": "3d3903713edc3ac349d061dc976b21a7685b76a7ed4ecf8ff9fc32ff390987d1"
+      },
+      "responses": {},
+      "aliases": [],
+      "unresolved": false,
+      "reason": "Both fixed PDFs print the same Gaia source number under their respective releases. The independent release-qualified SIMBAD queries resolve to the same main identifier and supply the external cross-identification.",
+      "evidence": [
+        {
+          "paper": "1805.03194v3",
+          "location": "Fixed PDF p. 4, Gaia DR2 1552278116525348096, 1805.03194v3#/stars/12. SIMBAD response SHA-256 41727bee4106bd3a7094d06ae48b7310f1b226b16bddca4276caae00eba27f48.",
+          "quote": "547.0 -32.1 -11.5 13880 -2307 0.68 LMC? Gaia-T-ES13 1552278116525348096 102.44 67.05 2 .23 ± 0.19 8.5 530.4 490.3 -83.6 13824 -1401 0.70 − Gaia-T-ES14 519525463666558"
+        },
+        {
+          "paper": "2407.02593v1",
+          "location": "Fixed PDF p. 5, Gaia DR3 1552278116525348096, 2407.02593v1#/stars/8. SIMBAD response SHA-256 7b1f460bb7cc4a059ee62062acb18c0cceacb8983c8286f62c68df1e4a3673d3.",
+          "quote": "7129 5805 13.08 -246.1 0.6 27 Bromley et al. (2018) 1552278116525348096 star 9 McD 204.6690 48.1565 1603 12.66 -76.3 0.3 43 Hattori et al. (2018) 3705761936916676864 "
+        }
+      ],
+      "approved_by": "Project maintainer (round 008)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r008-identity-2b44b82abc5b3d9e-simbad",
+      "type": "simbad",
+      "groups": [
+        [
+          "1805.03194v3#/stars/12",
+          "2407.02593v1#/stars/8"
+        ]
+      ],
+      "papers": {
+        "1805.03194v3": "250c957d67cc5dacb5e9c949a729a0492935eb1ad51d94bd547efa7d6b7f66ea",
+        "2407.02593v1": "3d3903713edc3ac349d061dc976b21a7685b76a7ed4ecf8ff9fc32ff390987d1"
+      },
+      "responses": {
+        "0f9f71d4add8d6d5429343fda6ecdbd14d28e1d4e05fae78f554c0b06a421082": "41727bee4106bd3a7094d06ae48b7310f1b226b16bddca4276caae00eba27f48",
+        "233c6f77aacbbdbe4bcf519ea62754df28512a0f6f81734dceecd6eb9946037a": "7b1f460bb7cc4a059ee62062acb18c0cceacb8983c8286f62c68df1e4a3673d3"
+      },
+      "aliases": [],
+      "action": "approve",
+      "main_id": "UCAC4 691-052684",
+      "unresolved": false,
+      "reason": "Bind the frozen SIMBAD cross-identification supporting r008-identity-2b44b82abc5b3d9e.",
+      "evidence": [
+        {
+          "paper": "1805.03194v3",
+          "location": "Fixed PDF p. 4, Gaia DR2 1552278116525348096, 1805.03194v3#/stars/12. SIMBAD response SHA-256 41727bee4106bd3a7094d06ae48b7310f1b226b16bddca4276caae00eba27f48.",
+          "quote": "547.0 -32.1 -11.5 13880 -2307 0.68 LMC? Gaia-T-ES13 1552278116525348096 102.44 67.05 2 .23 ± 0.19 8.5 530.4 490.3 -83.6 13824 -1401 0.70 − Gaia-T-ES14 519525463666558"
+        },
+        {
+          "paper": "2407.02593v1",
+          "location": "Fixed PDF p. 5, Gaia DR3 1552278116525348096, 2407.02593v1#/stars/8. SIMBAD response SHA-256 7b1f460bb7cc4a059ee62062acb18c0cceacb8983c8286f62c68df1e4a3673d3.",
+          "quote": "7129 5805 13.08 -246.1 0.6 27 Bromley et al. (2018) 1552278116525348096 star 9 McD 204.6690 48.1565 1603 12.66 -76.3 0.3 43 Hattori et al. (2018) 3705761936916676864 "
+        }
+      ],
+      "approved_by": "Project maintainer (round 008)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "review",
+    "selected": {
+      "main_id": "UCAC4 691-052684",
+      "aliases": [
+        "2MASS J13384065+4809234",
+        "Gaia DR2 1552278116525348096",
+        "Gaia DR3 1552278116525348096",
+        "UCAC4 691-052684"
+      ],
+      "position": {
+        "ra_deg": 204.66942620512998,
+        "dec_deg": 48.1564975299,
+        "frame": "icrs"
+      },
+      "fields": {
+        "main_id": {
+          "value": "UCAC4 691-052684"
+        },
+        "nbref": {
+          "value": 4
+        },
+        "otype": {
+          "value": "HV*"
+        },
+        "ra": {
+          "value": 204.66942620512998,
+          "unit": "deg"
+        },
+        "ra_prec": {
+          "value": 14
+        },
+        "dec": {
+          "value": 48.1564975299,
+          "unit": "deg"
+        },
+        "dec_prec": {
+          "value": 14
+        },
+        "coo_err_maj": {
+          "value": 0.027699999511241913,
+          "unit": "mas"
+        },
+        "coo_err_maj_prec": {
+          "value": 4
+        },
+        "coo_err_min": {
+          "value": 0.028999999165534973,
+          "unit": "mas"
+        },
+        "coo_err_min_prec": {
+          "value": 4
+        },
+        "coo_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "coo_qual": {
+          "value": "A"
+        },
+        "coo_wavelength": {
+          "value": "O"
+        },
+        "coo_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "hpx": {
+          "value": 2823577
+        },
+        "pmra": {
+          "value": -58.851,
+          "unit": "mas / yr"
+        },
+        "pmra_prec": {
+          "value": 3
+        },
+        "pmdec": {
+          "value": 8.36,
+          "unit": "mas / yr"
+        },
+        "pmdec_prec": {
+          "value": 3
+        },
+        "pm_err_maj": {
+          "value": 0.03200000151991844,
+          "unit": "mas / yr"
+        },
+        "pm_err_maj_prec": {
+          "value": 3
+        },
+        "pm_err_min": {
+          "value": 0.035999998450279236,
+          "unit": "mas / yr"
+        },
+        "pm_err_min_prec": {
+          "value": 3
+        },
+        "pm_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "pm_qual": {
+          "value": "A"
+        },
+        "pm_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "plx_value": {
+          "value": 0.5934,
+          "unit": "mas"
+        },
+        "plx_prec": {
+          "value": 4
+        },
+        "plx_err": {
+          "value": 0.03700000047683716,
+          "unit": "mas"
+        },
+        "plx_err_prec": {
+          "value": 3
+        },
+        "plx_qual": {
+          "value": "A"
+        },
+        "plx_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "rvz_type": {
+          "value": "v"
+        },
+        "rvz_radvel": {
+          "value": -85.05,
+          "unit": "km / s"
+        },
+        "rvz_radvel_prec": {
+          "value": 2
+        },
+        "rvz_redshift": {
+          "value": -0.0002836560325951698
+        },
+        "rvz_redshift_prec": {
+          "value": 6
+        },
+        "rvz_err": {
+          "value": 1.2699999809265137,
+          "unit": "km / s"
+        },
+        "rvz_err_prec": {
+          "value": 2
+        },
+        "rvz_nature": {
+          "value": "s"
+        },
+        "rvz_qual": {
+          "value": "B"
+        },
+        "rvz_bibcode": {
+          "value": "2022yCat.1355....0G"
+        },
+        "vlsr_wavelength": {
+          "value": ""
+        },
+        "vlsr_bibcode": {
+          "value": ""
+        },
+        "sp_type": {
+          "value": "G0"
+        },
+        "sp_qual": {
+          "value": "D"
+        },
+        "sp_bibcode": {
+          "value": "2021ApJS..252....3L"
+        },
+        "morph_type": {
+          "value": ""
+        },
+        "morph_qual": {
+          "value": ""
+        },
+        "morph_bibcode": {
+          "value": ""
+        },
+        "galdim_qual": {
+          "value": ""
+        },
+        "galdim_wavelength": {
+          "value": ""
+        },
+        "galdim_bibcode": {
+          "value": ""
+        },
+        "update_date": {
+          "value": "2025-10-31"
+        },
+        "otype_txt": {
+          "value": "HV*"
+        },
+        "rvz_wavelength": {
+          "value": "O"
+        }
+      },
+      "photometry": [
+        {
+          "band": "G",
+          "fields": {
+            "flux_err_prec": {
+              "value": 6
+            },
+            "flux_prec": {
+              "value": 6
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "G"
+            },
+            "flux": {
+              "value": 12.664166450500488
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.0027860000263899565
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2022yCat.1355....0G"
+            }
+          }
+        },
+        {
+          "band": "R",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "R"
+            },
+            "flux": {
+              "value": 12.763999938964844
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.07999999821186066
+            },
+            "qual": {
+              "value": "E"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "B",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "B"
+            },
+            "flux": {
+              "value": 13.314000129699707
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.05000000074505806
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "V",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "V"
+            },
+            "flux": {
+              "value": 12.8149995803833
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.03999999910593033
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "g",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "g"
+            },
+            "flux": {
+              "value": 12.914999961853027
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.07999999821186066
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "r",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "r"
+            },
+            "flux": {
+              "value": 12.593000411987305
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.029999999329447746
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "i",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "i"
+            },
+            "flux": {
+              "value": 12.399999618530273
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.019999999552965164
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "J",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "J"
+            },
+            "flux": {
+              "value": 11.517999649047852
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.020999999716877937
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "H",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "H"
+            },
+            "flux": {
+              "value": 11.13700008392334
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.026000000536441803
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "K",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 13286275
+            },
+            "filter": {
+              "value": "K"
+            },
+            "flux": {
+              "value": 11.109999656677246
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.023000000044703484
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        }
+      ]
+    },
+    "reason": "SIMBAD correspondence approved by review r008-identity-2b44b82abc5b3d9e-simbad: Bind the frozen SIMBAD cross-identification supporting r008-identity-2b44b82abc5b3d9e.",
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR2 1552278116525348096"
+        },
+        "response_sha256": "41727bee4106bd3a7094d06ae48b7310f1b226b16bddca4276caae00eba27f48",
+        "queried_at": "2026-12-01T04:36:01.980351+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "1805.03194v3#/stars/12",
+            "original_identifier": {
+              "value": "Gaia DR2 1552278116525348096",
+              "evidence": [
+                {
+                  "location": "I:p4-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR3 1552278116525348096"
+        },
+        "response_sha256": "7b1f460bb7cc4a059ee62062acb18c0cceacb8983c8286f62c68df1e4a3673d3",
+        "queried_at": "2026-12-01T04:28:22.300769+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2407.02593v1#/stars/8",
+            "original_identifier": {
+              "value": "Gaia DR3 1552278116525348096",
+              "evidence": [
+                {
+                  "location": "T:p5-b0",
+                  "quote": "1552278116525348096</td><td>star 9</td><td>McD</td><td>204.6690</td><td>48.1565</td><td>1603</td><td>12.66</td><td>-76.3</td><td>0.3</td><td>43</td><td>Hattori et al. (2018)</td>"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "UCAC4 691-052684",
+        "method": "identifier",
+        "identifier": "Gaia DR2 1552278116525348096",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      },
+      {
+        "main_id": "UCAC4 691-052684",
+        "method": "identifier",
+        "identifier": "Gaia DR3 1552278116525348096",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      }
+    ],
+    "alternatives": [],
+    "bindings": []
+  }
+}

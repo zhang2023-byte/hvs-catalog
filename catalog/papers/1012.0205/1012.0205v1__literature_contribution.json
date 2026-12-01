@@ -20,20 +20,26 @@
     {
       "identifiers": [
         {
-          "value": "J1211+1437",
-          "evidence": [
-            {
-              "location": "T:p6-b7",
-              "quote": "J1211+1437 is a HVS candidate"
-            }
-          ]
-        },
-        {
           "value": "SDSSJ121150.27+143716.2",
           "evidence": [
             {
               "location": "T:p4-b0",
-              "quote": "<tr><td rowspan=\"2\">SDSSJ121150.27+143716.2</td><td rowspan=\"2\">J1211+1437</td><td rowspan=\"2\">sdB</td>"
+              "quote": "SDSSJ121150.27+143716.2"
+            },
+            {
+              "location": "I:p4-b0"
+            }
+          ]
+        },
+        {
+          "value": "J1211+1437",
+          "evidence": [
+            {
+              "location": "T:p4-b0",
+              "quote": "J1211+1437"
+            },
+            {
+              "location": "I:p4-b0"
             }
           ]
         }
@@ -46,48 +52,23 @@
             "quote": "J1211+1437 (G2) is a HVS candidate, as it is unbound to the Galaxy if the standard Galactic potential is adopted."
           },
           {
+            "location": "T:p1-b10",
+            "quote": "J1211+1437 is the first unbound subdwarf B star, for which we can rule out the slingshot mechanism."
+          },
+          {
             "location": "T:p6-b7",
-            "quote": "The Galactic rest-frame velocity of J1211+1437 is so high"
+            "quote": "J1211+1437 is a HVS candidate that could have been ejected from the Galactic centre by the Hills mechanism."
           },
           {
             "location": "T:p10-b8",
-            "quote": "it would be unbound to the Galaxy if the standard"
+            "quote": "The extreme halo star J1211+1437 is of particular interest as it would be unbound to the Galaxy if the standard Galactic potential was applied."
+          },
+          {
+            "location": "I:p6-b0"
           }
         ]
       },
       "quantities": [
-        {
-          "quantity": "ra",
-          "values": [
-            {
-              "value": "12:11:50.27",
-              "unit": "hourangle",
-              "condition": "Equatorial right ascension encoded in the SDSS identifier SDSSJ121150.27+143716.2; no separate astrometric coordinate table is provided.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "SDSSJ121150.27+143716.2"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "dec",
-          "values": [
-            {
-              "value": "+14:37:16.2",
-              "unit": "deg",
-              "condition": "Equatorial declination encoded in the SDSS identifier SDSSJ121150.27+143716.2; no separate astrometric coordinate table is provided.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "SDSSJ121150.27+143716.2"
-                }
-              ]
-            }
-          ]
-        },
         {
           "quantity": "distance",
           "values": [
@@ -95,15 +76,14 @@
               "value": "6.45",
               "error": "0.68",
               "unit": "kpc",
-              "condition": "Spectroscopic distance derived from atmospheric parameters and apparent magnitude, adopting a canonical mass of 0.48 M_sun (Table 4).",
+              "condition": "Spectroscopic distance from quantitative spectral analysis, adopting the canonical mass 0.48 M_sun; Table 4 value.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J1211+1437</td><td>6.45 ±0.68</td>"
+                  "quote": "<tr><td>J1211+1437</td><td>6.45 ±0.68</td><td>220.1 ±9.5</td><td>713+155-139</td><td>507</td></tr>"
                 },
                 {
-                  "location": "T:p4-b7",
-                  "quote": "The distance is derived from the atmo-spheric parameters and the apparent magnitude, by adopt-ing the canonical mass of 0.48 M<sub>⊙</sub>."
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -116,11 +96,14 @@
               "value": "-12.1",
               "error": "1.8",
               "unit": "mas/yr",
-              "condition": "Absolute proper motion component μ_α cos δ from Table 2.",
+              "condition": "mu_alpha cos(delta); absolute proper motion measured in this paper from multi-epoch positions.",
               "evidence": [
                 {
                   "location": "T:p4-b1",
-                  "quote": "J1211+1437</td><td>17.87 ±0.03</td><td>-12.1 ±1.8</td><td>-27.2 ±1.4</td>"
+                  "quote": "<tr><td>J1211+1437</td><td>17.87 ±0.03</td><td>-12.1 ±1.8</td><td>-27.2 ±1.4</td><td>13/14</td></tr>"
+                },
+                {
+                  "location": "I:p4-b1"
                 }
               ]
             }
@@ -133,11 +116,14 @@
               "value": "-27.2",
               "error": "1.4",
               "unit": "mas/yr",
-              "condition": "Absolute proper motion component μ_δ from Table 2.",
+              "condition": "mu_delta; absolute proper motion measured in this paper from multi-epoch positions.",
               "evidence": [
                 {
                   "location": "T:p4-b1",
-                  "quote": "J1211+1437</td><td>17.87 ±0.03</td><td>-12.1 ±1.8</td><td>-27.2 ±1.4</td>"
+                  "quote": "<tr><td>J1211+1437</td><td>17.87 ±0.03</td><td>-12.1 ±1.8</td><td>-27.2 ±1.4</td><td>13/14</td></tr>"
+                },
+                {
+                  "location": "I:p4-b1"
                 }
               ]
             }
@@ -150,11 +136,14 @@
               "value": "+220.2",
               "error": "9.5",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity from the SDSS epoch in Table 1.",
+              "condition": "Table 1 SDSS epoch (MJD 2453466.7114641), heliocentric radial velocity.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>SDSS</td><td>2453466.7114641</td><td>+220.2 ±9.5</td>"
+                  "quote": "<tr><td rowspan=\"2\">SDSSJ121150.27+143716.2</td><td rowspan=\"2\">J1211+1437</td><td rowspan=\"2\">sdB</td><td>SDSS</td><td>2453466.7114641</td><td>+220.2 ±9.5</td><td>32</td></tr><tr><td>FORS</td><td>2454575.76860445</td><td>+207.5 ±25.6</td><td>11</td></tr>"
+                },
+                {
+                  "location": "I:p4-b0"
                 }
               ]
             },
@@ -162,11 +151,14 @@
               "value": "+207.5",
               "error": "25.6",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity from the FORS epoch in Table 1.",
+              "condition": "Table 1 FORS epoch (MJD 2454575.76860445), heliocentric radial velocity.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>FORS</td><td>2454575.76860445</td><td>+207.5 ±25.6</td>"
+                  "quote": "<tr><td rowspan=\"2\">SDSSJ121150.27+143716.2</td><td rowspan=\"2\">J1211+1437</td><td rowspan=\"2\">sdB</td><td>SDSS</td><td>2453466.7114641</td><td>+220.2 ±9.5</td><td>32</td></tr><tr><td>FORS</td><td>2454575.76860445</td><td>+207.5 ±25.6</td><td>11</td></tr>"
+                },
+                {
+                  "location": "I:p4-b0"
                 }
               ]
             },
@@ -174,11 +166,14 @@
               "value": "220.1",
               "error": "9.5",
               "unit": "km/s",
-              "condition": "Adopted radial velocity listed in Table 4.",
+              "condition": "Adopted value listed in Table 4; heliocentric radial velocity.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "J1211+1437</td><td>6.45 ±0.68</td><td>220.1 ±9.5</td>"
+                  "quote": "<tr><td>J1211+1437</td><td>6.45 ±0.68</td><td>220.1 ±9.5</td><td>713+155-139</td><td>507</td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -192,15 +187,18 @@
               "lower_error": "139",
               "upper_error": "155",
               "unit": "km/s",
-              "condition": "Median Galactic rest-frame velocity at the present location from the Monte Carlo kinematic analysis using the Allen & Santillan (1991) potential.",
+              "condition": "Median Galactic rest-frame velocity at the present location from the Monte Carlo analysis, using the Galactic potential of Allen & Santillan (1991); exceeds the local escape velocity 507 km/s.",
               "evidence": [
                 {
-                  "location": "T:p6-b7",
-                  "quote": "v _ { G R F } = 7 1 3 _ { - 1 3 9 } ^ { + 1 5 5 } \\ \\mathrm { k m \\ s ^ { - 1 } }"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>J1211+1437</td><td>6.45 ±0.68</td><td>220.1 ±9.5</td><td>713+155-139</td><td>507</td></tr>"
                 },
                 {
-                  "location": "T:p6-b0",
-                  "quote": "J1211+1437</td><td>6.45 ±0.68</td><td>220.1 ±9.5</td><td>713+155-139</td>"
+                  "location": "I:p6-b0"
+                },
+                {
+                  "location": "T:p6-b7",
+                  "quote": "( \\mathrm { v } _ { G R F } = 7 1 3 _ { - 1 3 9 } ^ { + 1 5 5 } \\ \\mathrm { k m \\ s ^ { - 1 } }, see Fig 8)"
                 }
               ]
             }
@@ -210,7 +208,7 @@
     }
   ],
   "notes": [
-    "J1211+1437 is retained as the Galactic-unbound/HVS candidate because its measured Galactic rest-frame velocity exceeds the local escape velocity for the standard Allen & Santillan potential, although the paper also explores an alternative bound population-II interpretation. The designation \"J1211+2423\" appears twice at T:p7-b6 in discussion of the dark-halo analysis; no such target occurs in the supplied tables, and the context concerns J1211+1437, so it is treated as a typographical error rather than a separate star or identifier.",
-    "J1211+1437: The RA and Dec are decoded from the SDSS source identifier SDSSJ121150.27+143716.2 because the paper does not provide a separate numeric coordinate table for J1211+1437. No parallax, target galactocentric radius, or bound/unbound probabilities are reported for this star."
+    "J1211+1437: The paper retains it as an explicit Galactic-unbound HVS candidate under the standard Allen & Santillan potential, while other programme objects are discussed as halo/thick-disc or bound stars; G1/G2 membership alone is not treated as an unbound claim. The occurrences of “J1211+2423” at T:p7-b6 are treated as typographical errors for J1211+1437 because no such target appears in Table 1 and the surrounding discussion concerns J1211+1437’s dark-halo analysis; they are not recorded as a separate identifier.",
+    "SDSSJ121150.27+143716.2: Table 4 (T:p6-b0) lists an adopted v_rad = 220.1 ± 9.5 km/s, while Table 1 (T:p4-b0) lists epoch values +220.2 ± 9.5 km/s (SDSS) and +207.5 ± 25.6 km/s (FORS); all are retained as reported. Section 5.2 (T:p7-b6) refers to \"J1211+2423\"; this appears to be a typographical error for J1211+1437, since the target and all table entries are J1211+1437, so no separate value was extracted under J1211+2423. The paper does not report a numerical parallax, Galactocentric radius, or bound/unbound probability for this star, and RA/Dec are not tabulated separately beyond the SDSS designation."
   ]
 }

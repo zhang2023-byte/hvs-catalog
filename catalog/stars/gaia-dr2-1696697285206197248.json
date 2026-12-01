@@ -1,0 +1,496 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr2-1696697285206197248",
+  "display_name": "Gaia DR2 1696697285206197248",
+  "aliases": [],
+  "sources": {
+    "1804.10607v2": {
+      "title": "Gaia DR2 in 6D: Searching for the fastest stars in the Galaxy",
+      "authors": [
+        "T. Marchetti",
+        "E. M. Rossi",
+        "A. G. A. Brown"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1804.10607v2",
+      "records": [
+        "/stars/96"
+      ]
+    },
+    "1906.05227v3": {
+      "title": "Flying far and fast: the distribution of distant hypervelocity star candidates from Gaia DR2 data",
+      "authors": [
+        "R. de la Fuente Marcos",
+        "C. de la Fuente Marcos"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1906.05227v3",
+      "records": [
+        "/stars/17"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR2 1696697285206197248",
+      "evidence": [
+        {
+          "location": "T:p14-b1",
+          "quote": "1696697285206197248"
+        }
+      ],
+      "source": "1804.10607v2"
+    },
+    {
+      "value": "Gaia DR2 1696697285206197248",
+      "evidence": [
+        {
+          "location": "T:p13-b0",
+          "quote": "1696697285206197248"
+        },
+        {
+          "location": "I:p13-b0"
+        }
+      ],
+      "source": "1906.05227v3"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p1-b5",
+          "quote": "with a probability greater than 50% of being unbound from the Milky Way. This cut results\nin a clean sample of 125 sources"
+        }
+      ],
+      "source": "1804.10607v2"
+    },
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p1-b10",
+          "quote": "those that are not gravitationally bound to the Milky Way galaxy"
+        },
+        {
+          "location": "T:p8-b4",
+          "quote": "which is our threshold\nfor hypervelocity candidacy"
+        },
+        {
+          "location": "T:p10-b6",
+          "quote": "the 539 (174) sources can be consid-\nered hypervelocity star candidates"
+        },
+        {
+          "location": "I:p13-b1"
+        },
+        {
+          "location": "I:p14-b1"
+        }
+      ],
+      "source": "1906.05227v3"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "value": "23235",
+          "lower_error": "3909",
+          "upper_error": "5014",
+          "unit": "pc",
+          "condition": "Table C1 (Appendix C): clean high velocity star sample with 0.5 < P_ub ≤ 0.8; median of the posterior distance distribution, uncertainties from 16th and 84th percentiles",
+          "evidence": [
+            {
+              "location": "T:p14-b1",
+              "quote": "1696697285206197248</td><td>23235<eq>^{+5014}_{-3909}</eq></td><td>464<eq>^{+111}_{-81}</eq></td><td>0.56"
+            },
+            {
+              "location": "I:p14-b1"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "kpc",
+            "value": "23.235",
+            "lower_error": "3.909",
+            "upper_error": "5.014",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactic_rest_frame_velocity",
+      "values": [
+        {
+          "value": "464",
+          "lower_error": "81",
+          "upper_error": "111",
+          "unit": "km/s",
+          "condition": "Table C1 (Appendix C): total velocity in the Galactic rest frame v_GC for the clean high velocity star sample with 0.5 < P_ub ≤ 0.8; median of the posterior distribution with 16th/84th percentile uncertainties",
+          "evidence": [
+            {
+              "location": "T:p14-b1",
+              "quote": "1696697285206197248</td><td>23235<eq>^{+5014}_{-3909}</eq></td><td>464<eq>^{+111}_{-81}</eq></td><td>0.56"
+            },
+            {
+              "location": "I:p14-b1"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "km/s",
+            "value": "464",
+            "lower_error": "81",
+            "upper_error": "111",
+            "approximate": false
+          }
+        },
+        {
+          "value": "856",
+          "lower_error": "324",
+          "upper_error": "1093",
+          "unit": "km/s",
+          "condition": "Galactocentric total speed v_GC; Monte Carlo median with 16th and 84th percentiles; target in the best 174 reliable-astrometry sample (Table 5; repeated in Table 7).",
+          "evidence": [
+            {
+              "location": "T:p13-b1",
+              "quote": "<tr><td>1696697285206197248</td><td><eq>43.0^{+44.8}_{-13.8}</eq></td><td><eq>856^{+1093}_{-324}</eq></td><td><eq>68.1^{+12.2}_{-13.0}</eq></td><td>1.171</td></tr>"
+            }
+          ],
+          "source": "1906.05227v3",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 13, Galactocentric parameter table, Gaia DR2 1696697285206197248, galactic_rest_frame_velocity. The paper computes d_GC and v_GC by Monte Carlo and lists medians with percentile errors.",
+          "standard": {
+            "unit": "km/s",
+            "value": "856",
+            "lower_error": "324",
+            "upper_error": "1093",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "value": "0.56",
+          "unit": "dimensionless",
+          "condition": "Probability of being unbound from the Galaxy, P_ub, from Table C1 (0.5 < P_ub ≤ 0.8 sample)",
+          "evidence": [
+            {
+              "location": "T:p14-b1",
+              "quote": "1696697285206197248</td><td>23235<eq>^{+5014}_{-3909}</eq></td><td>464<eq>^{+111}_{-81}</eq></td><td>0.56"
+            },
+            {
+              "location": "I:p14-b1"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "1",
+            "value": "0.56",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "ra",
+      "values": [
+        {
+          "value": "236.71959038696",
+          "unit": "deg",
+          "condition": "Gaia DR2 equatorial right ascension for the target in the best-candidate Table 4 (same entry repeated in Table 6).",
+          "evidence": [
+            {
+              "location": "T:p13-b0",
+              "quote": "<tr><td>1696697285206197248</td><td>236.71959038696</td><td>+73.23047076409</td><td>108.14355244960</td><td>+38.44334319408</td><td>0.0248±0.0134</td><td>-4.688±0.026</td><td>+1.991±0.024</td><td>+11.81±1.69</td></tr>"
+            }
+          ],
+          "source": "1906.05227v3",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 13, Gaia 1696697285206197248, ra column. Tables 2, 4 and 6 explicitly use Gaia DR2 coordinates, parallaxes, proper motions and radial velocities.",
+          "standard": {
+            "unit": "deg",
+            "value": "236.71959038696",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "dec",
+      "values": [
+        {
+          "value": "+73.23047076409",
+          "unit": "deg",
+          "condition": "Gaia DR2 equatorial declination for the target in the best-candidate Table 4 (same entry repeated in Table 6).",
+          "evidence": [
+            {
+              "location": "T:p13-b0",
+              "quote": "<tr><td>1696697285206197248</td><td>236.71959038696</td><td>+73.23047076409</td><td>108.14355244960</td><td>+38.44334319408</td><td>0.0248±0.0134</td><td>-4.688±0.026</td><td>+1.991±0.024</td><td>+11.81±1.69</td></tr>"
+            }
+          ],
+          "source": "1906.05227v3",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 13, Gaia 1696697285206197248, dec column. Tables 2, 4 and 6 explicitly use Gaia DR2 coordinates, parallaxes, proper motions and radial velocities.",
+          "standard": {
+            "unit": "deg",
+            "value": "73.23047076409",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "parallax",
+      "values": [
+        {
+          "value": "0.0248",
+          "error": "0.0134",
+          "unit": "mas",
+          "condition": "Gaia DR2 parallax; no global parallax zero-point correction applied; target in best-candidate Table 4.",
+          "evidence": [
+            {
+              "location": "T:p13-b0",
+              "quote": "<tr><td>1696697285206197248</td><td>236.71959038696</td><td>+73.23047076409</td><td>108.14355244960</td><td>+38.44334319408</td><td>0.0248±0.0134</td><td>-4.688±0.026</td><td>+1.991±0.024</td><td>+11.81±1.69</td></tr>"
+            }
+          ],
+          "source": "1906.05227v3",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 13, Gaia 1696697285206197248, parallax column. Tables 2, 4 and 6 explicitly use Gaia DR2 coordinates, parallaxes, proper motions and radial velocities.",
+          "standard": {
+            "unit": "mas",
+            "value": "0.0248",
+            "error": "0.0134",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_ra",
+      "values": [
+        {
+          "value": "-4.688",
+          "error": "0.026",
+          "unit": "mas/yr",
+          "condition": "Gaia DR2 proper motion in right ascension for the target in best-candidate Table 4.",
+          "evidence": [
+            {
+              "location": "T:p13-b0",
+              "quote": "<tr><td>1696697285206197248</td><td>236.71959038696</td><td>+73.23047076409</td><td>108.14355244960</td><td>+38.44334319408</td><td>0.0248±0.0134</td><td>-4.688±0.026</td><td>+1.991±0.024</td><td>+11.81±1.69</td></tr>"
+            }
+          ],
+          "source": "1906.05227v3",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 13, Gaia 1696697285206197248, proper_motion_ra column. Tables 2, 4 and 6 explicitly use Gaia DR2 coordinates, parallaxes, proper motions and radial velocities.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "-4.688",
+            "error": "0.026",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_dec",
+      "values": [
+        {
+          "value": "+1.991",
+          "error": "0.024",
+          "unit": "mas/yr",
+          "condition": "Gaia DR2 proper motion in declination for the target in best-candidate Table 4.",
+          "evidence": [
+            {
+              "location": "T:p13-b0",
+              "quote": "<tr><td>1696697285206197248</td><td>236.71959038696</td><td>+73.23047076409</td><td>108.14355244960</td><td>+38.44334319408</td><td>0.0248±0.0134</td><td>-4.688±0.026</td><td>+1.991±0.024</td><td>+11.81±1.69</td></tr>"
+            }
+          ],
+          "source": "1906.05227v3",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 13, Gaia 1696697285206197248, proper_motion_dec column. Tables 2, 4 and 6 explicitly use Gaia DR2 coordinates, parallaxes, proper motions and radial velocities.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "1.991",
+            "error": "0.024",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "radial_velocity",
+      "values": [
+        {
+          "value": "+11.81",
+          "error": "1.69",
+          "unit": "km/s",
+          "condition": "Gaia DR2 radial velocity Vr for the target in best-candidate Table 4.",
+          "evidence": [
+            {
+              "location": "T:p13-b0",
+              "quote": "<tr><td>1696697285206197248</td><td>236.71959038696</td><td>+73.23047076409</td><td>108.14355244960</td><td>+38.44334319408</td><td>0.0248±0.0134</td><td>-4.688±0.026</td><td>+1.991±0.024</td><td>+11.81±1.69</td></tr>"
+            }
+          ],
+          "source": "1906.05227v3",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 13, Gaia 1696697285206197248, radial_velocity column. Tables 2, 4 and 6 explicitly use Gaia DR2 coordinates, parallaxes, proper motions and radial velocities.",
+          "standard": {
+            "unit": "km/s",
+            "value": "11.81",
+            "error": "1.69",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactocentric_radius",
+      "values": [
+        {
+          "value": "43.0",
+          "lower_error": "13.8",
+          "upper_error": "44.8",
+          "unit": "kpc",
+          "condition": "Galactocentric distance d_GC; Monte Carlo median with 16th and 84th percentiles; target in the best 174 reliable-astrometry sample (Table 5; repeated in Table 7).",
+          "evidence": [
+            {
+              "location": "T:p13-b1",
+              "quote": "<tr><td>1696697285206197248</td><td><eq>43.0^{+44.8}_{-13.8}</eq></td><td><eq>856^{+1093}_{-324}</eq></td><td><eq>68.1^{+12.2}_{-13.0}</eq></td><td>1.171</td></tr>"
+            }
+          ],
+          "source": "1906.05227v3",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 13, Galactocentric parameter table, Gaia DR2 1696697285206197248, galactocentric_radius. The paper computes d_GC and v_GC by Monte Carlo and lists medians with percentile errors.",
+          "standard": {
+            "unit": "kpc",
+            "value": "43.0",
+            "lower_error": "13.8",
+            "upper_error": "44.8",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "Gaia DR3 1696697285206197248",
+      "aliases": [
+        "Gaia DR2 1696697285206197248",
+        "Gaia DR3 1696697285206197248"
+      ],
+      "object_type": "HV*",
+      "coordinates": {
+        "ra": {
+          "value": 236.71965975651,
+          "unit": "deg"
+        },
+        "dec": {
+          "value": 73.23046231442,
+          "unit": "deg"
+        },
+        "frame": "icrs",
+        "error_ellipse": {
+          "major": {
+            "value": 0.01119999960064888,
+            "unit": "mas"
+          },
+          "minor": {
+            "value": 0.01080000028014183,
+            "unit": "mas"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G",
+        "wavelength": "O"
+      },
+      "proper_motion": {
+        "ra_cosdec": {
+          "value": -4.652,
+          "unit": "mas / yr"
+        },
+        "dec": {
+          "value": 1.96,
+          "unit": "mas / yr"
+        },
+        "error_ellipse": {
+          "major": {
+            "value": 0.013000000268220901,
+            "unit": "mas / yr"
+          },
+          "minor": {
+            "value": 0.014000000432133675,
+            "unit": "mas / yr"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "parallax": {
+        "value": 0.0575,
+        "unit": "mas",
+        "error": 0.011500000022351742,
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "velocity": {
+        "radial_velocity": {
+          "value": 11.81,
+          "unit": "km / s"
+        },
+        "redshift": {
+          "value": 3.939469561387021e-05
+        },
+        "reported_as": "v",
+        "error": {
+          "value": 1.690000057220459,
+          "unit": "km / s"
+        },
+        "nature": "s",
+        "quality": "B",
+        "bibcode": "2018yCat.1345....0G",
+        "wavelength": "O"
+      },
+      "photometry": [
+        {
+          "value": 13.336899757385254,
+          "error": 0.0003000000142492354,
+          "quality": "C",
+          "bibcode": "2018yCat.1345....0G",
+          "band": "G",
+          "system": "V"
+        }
+      ]
+    },
+    "match": {
+      "identifiers": [
+        "Gaia DR2 1696697285206197248"
+      ]
+    },
+    "last_queried_at": "2026-12-01T04:35:47.637544+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr2-1696697285206197248_provenance.json",
+    "sha256": "549c7aad21d74b56d5d8f0e75e48b9dc6614411aeae0c933da2f7bbdc04c77f4"
+  },
+  "warnings": []
+}

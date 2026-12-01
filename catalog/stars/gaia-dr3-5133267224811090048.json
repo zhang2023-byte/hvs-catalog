@@ -1,0 +1,142 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-5133267224811090048",
+  "display_name": "Gaia DR3 5133267224811090048",
+  "aliases": [],
+  "sources": {
+    "2402.10714v1": {
+      "title": "Hypervelocity star candidates from Gaia DR2 and DR3 proper motions and parallaxes",
+      "authors": [
+        "Ralf-Dieter Scholz"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2402.10714v1",
+      "records": [
+        "/stars/60"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR3 5133267224811090048",
+      "evidence": [
+        {
+          "location": "I:p19-b0"
+        }
+      ],
+      "source": "2402.10714v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p19-b0",
+          "quote": "Basic DR3 data on 72 nearest extreme HVS candidates"
+        }
+      ],
+      "source": "2402.10714v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "parallax",
+      "values": [
+        {
+          "value": "0.597",
+          "unit": "mas",
+          "condition": "Gaia DR3; target is one of the 72 nearest extreme HVS candidates (high priority, RPlx>5; vtan_g>700 km/s and parallactic distance <4 kpc).",
+          "evidence": [
+            {
+              "location": "I:p19-b0"
+            }
+          ],
+          "source": "2402.10714v1",
+          "correction": {
+            "decision": "r004-2402.10714v1-stars-60-quantities-0-values-0",
+            "evidence": [
+              {
+                "page": 19,
+                "location": "Table 2, row 61, parallax",
+                "quote": "61 5133267224811090048 18.397 17 0.597 3.27 +105.22±0.21 -56.25±0.18 2.41 0.604 2.21 0.303 0.0199 1.10 7.28 0.88 ... 947±290 720"
+              }
+            ]
+          },
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19. Table 2, p. 19, gives the directly used Gaia DR3 astrometry for the corresponding numbered row.",
+          "standard": {
+            "unit": "mas",
+            "value": "0.597",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_ra",
+      "values": [
+        {
+          "value": "+105.22",
+          "error": "0.21",
+          "unit": "mas/yr",
+          "condition": "Gaia DR3; target is one of the 72 nearest extreme HVS candidates (high priority, RPlx>5; vtan_g>700 km/s and parallactic distance <4 kpc).",
+          "evidence": [
+            {
+              "location": "T:p19-b0",
+              "quote": "60</td><td>5133267224811090048</td><td>18.397</td><td>17</td><td>3.17</td><td>5.97</td><td>+105.22±0.21</td><td>-56.25±0.18</td>"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19, Gaia 5133267224811090048, proper_motion_ra column. Table 2 is headed Basic DR3 data and specifies Gaia astrometric columns and RV.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "105.22",
+            "error": "0.21",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_dec",
+      "values": [
+        {
+          "value": "-56.25",
+          "error": "0.18",
+          "unit": "mas/yr",
+          "condition": "Gaia DR3; target is one of the 72 nearest extreme HVS candidates (high priority, RPlx>5; vtan_g>700 km/s and parallactic distance <4 kpc).",
+          "evidence": [
+            {
+              "location": "T:p19-b0",
+              "quote": "60</td><td>5133267224811090048</td><td>18.397</td><td>17</td><td>3.17</td><td>5.97</td><td>+105.22±0.21</td><td>-56.25±0.18</td>"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19, Gaia 5133267224811090048, proper_motion_dec column. Table 2 is headed Basic DR3 data and specifies Gaia astrometric columns and RV.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "-56.25",
+            "error": "0.18",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "last_queried_at": "2026-12-01T04:29:03.634046+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr3-5133267224811090048_provenance.json",
+    "sha256": "3333e620f98a14ee34eb3d6a3c6bcae8e8c95e532a27ba929c10bbe476d0a2da"
+  },
+  "warnings": [
+    "2402.10714v1#/stars/60/quantities/1/values/0/evidence/0: quote audit unknown at T:p19-b0; check the paper evidence.",
+    "2402.10714v1#/stars/60/quantities/2/values/0/evidence/0: quote audit unknown at T:p19-b0; check the paper evidence."
+  ]
+}

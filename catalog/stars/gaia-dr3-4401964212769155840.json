@@ -1,0 +1,156 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-4401964212769155840",
+  "display_name": "Gaia DR3 4401964212769155840",
+  "aliases": [],
+  "sources": {
+    "2402.10714v1": {
+      "title": "Hypervelocity star candidates from Gaia DR2 and DR3 proper motions and parallaxes",
+      "authors": [
+        "Ralf-Dieter Scholz"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2402.10714v1",
+      "records": [
+        "/stars/47"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR3 4401964212769155840",
+      "evidence": [
+        {
+          "location": "I:p19-b0"
+        }
+      ],
+      "source": "2402.10714v1",
+      "correction": {
+        "decision": "r004-2402.10714v1-stars-47-identifiers-0",
+        "evidence": [
+          {
+            "page": 19,
+            "location": "Table 2, row 48",
+            "quote": "48 4401964212769155840 17.804 15 0.376 3.00 -68.92±0.14 +18.09±0.13 -0.03 0.000 0.00 0.215 0.0109 1.00 5.68 0."
+          }
+        ]
+      }
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p19-b0",
+          "quote": "Basic DR3 data on 72 nearest extreme HVS candidates"
+        }
+      ],
+      "source": "2402.10714v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "parallax",
+      "values": [
+        {
+          "value": "0.376",
+          "unit": "mas",
+          "condition": "Gaia DR3 parallax for the target (Table 2, No. 48)",
+          "evidence": [
+            {
+              "location": "T:p19-b0",
+              "quote": "Gaia DR3</td><td>G[mag]</td><td>Nper</td><td>Plx[mas]</td><td>RPlx</td><td>pmRA[mas/yr]</td><td>pmDE[mas/yr]"
+            },
+            {
+              "location": "T:p19-b0",
+              "quote": "4401964212769158404</td><td>17.804</td><td>15</td><td>0.376</td><td>3.00</td><td>-68.92±0.14</td><td>+18.09±0.13"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19. Table 2, p. 19, gives the directly used Gaia DR3 astrometry for the corresponding numbered row.",
+          "standard": {
+            "unit": "mas",
+            "value": "0.376",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_ra",
+      "values": [
+        {
+          "value": "-68.92",
+          "error": "0.14",
+          "unit": "mas/yr",
+          "condition": "Gaia DR3 pmRA equatorial proper-motion component (Table 2, No. 48)",
+          "evidence": [
+            {
+              "location": "T:p19-b0",
+              "quote": "Gaia DR3</td><td>G[mag]</td><td>Nper</td><td>Plx[mas]</td><td>RPlx</td><td>pmRA[mas/yr]</td><td>pmDE[mas/yr]"
+            },
+            {
+              "location": "T:p19-b0",
+              "quote": "4401964212769158404</td><td>17.804</td><td>15</td><td>0.376</td><td>3.00</td><td>-68.92±0.14</td><td>+18.09±0.13"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19. Table 2, p. 19, gives the directly used Gaia DR3 astrometry for the corresponding numbered row.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "-68.92",
+            "error": "0.14",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_dec",
+      "values": [
+        {
+          "value": "+18.09",
+          "error": "0.13",
+          "unit": "mas/yr",
+          "condition": "Gaia DR3 pmDE equatorial proper-motion component (Table 2, No. 48)",
+          "evidence": [
+            {
+              "location": "T:p19-b0",
+              "quote": "Gaia DR3</td><td>G[mag]</td><td>Nper</td><td>Plx[mas]</td><td>RPlx</td><td>pmRA[mas/yr]</td><td>pmDE[mas/yr]"
+            },
+            {
+              "location": "T:p19-b0",
+              "quote": "4401964212769158404</td><td>17.804</td><td>15</td><td>0.376</td><td>3.00</td><td>-68.92±0.14</td><td>+18.09±0.13"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19. Table 2, p. 19, gives the directly used Gaia DR3 astrometry for the corresponding numbered row.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "18.09",
+            "error": "0.13",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "last_queried_at": "2026-12-01T04:29:13.148419+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr3-4401964212769155840_provenance.json",
+    "sha256": "c5205a186848cc9b80f8e419e23aba2b18055fac8f9b18c84f149798cbd9c206"
+  },
+  "warnings": [
+    "2402.10714v1#/stars/47/quantities/0/values/0/evidence/1: quote audit unknown at T:p19-b0; check the paper evidence.",
+    "2402.10714v1#/stars/47/quantities/1/values/0/evidence/1: quote audit unknown at T:p19-b0; check the paper evidence.",
+    "2402.10714v1#/stars/47/quantities/2/values/0/evidence/1: quote audit unknown at T:p19-b0; check the paper evidence."
+  ]
+}

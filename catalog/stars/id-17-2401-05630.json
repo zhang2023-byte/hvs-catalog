@@ -1,0 +1,186 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "id-17-2401-05630",
+  "display_name": "ID 17 (2401.05630)",
+  "aliases": [],
+  "sources": {
+    "2401.05630v1": {
+      "title": "New candidate hypervelocity red clump stars in the inner Galactic bulge",
+      "authors": [
+        "A. Luna",
+        "T. Marchetti",
+        "M. Rejkuba",
+        "N. W. C. Leigh",
+        "J. Alonso-García",
+        "A. Valenzuela Navarro",
+        "D. Minniti",
+        "L. C. Smith"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2401.05630v1",
+      "records": [
+        "/stars/20"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "ID 17",
+      "evidence": [
+        {
+          "location": "T:p16-b0",
+          "quote": "<td>17</td><td>17h41m30.29s</td><td>-29d16m18.41s</td>"
+        }
+      ],
+      "source": "2401.05630v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p9-b10",
+          "quote": "We have identified 69 HVS candidates in the MW bulge that appear to be ejected from the GC. From those, 4 have a Gaia DR3 counterpart, but with Gaia proper motions that are not reliable and 65 were detected only in the VIRAC2 sample."
+        }
+      ],
+      "source": "2401.05630v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "ra",
+      "values": [
+        {
+          "value": "17h41m30.29s",
+          "unit": "hourangle",
+          "condition": "ICRS equatorial coordinates from VIRAC2-only HVS candidate table (ID 17); Galactic longitude/latitude quoted to 0.5 arcsec precision.",
+          "evidence": [
+            {
+              "location": "T:p16-b0",
+              "quote": "17h41m30.29s"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 16, printed row 17, ra column. Survey position in the Gaia/VIRAC2 sample or VIRAC2-only position table (Tables 2 and B1).",
+          "standard": {
+            "unit": "deg",
+            "value": "265.3762083333333333333333333",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "dec",
+      "values": [
+        {
+          "value": "-29d16m18.41s",
+          "unit": "deg",
+          "condition": "ICRS equatorial coordinates from VIRAC2-only HVS candidate table (ID 17); Galactic longitude/latitude quoted to 0.5 arcsec precision.",
+          "evidence": [
+            {
+              "location": "T:p16-b0",
+              "quote": "-29d16m18.41s"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 16, printed row 17, dec column. Survey position in the Gaia/VIRAC2 sample or VIRAC2-only position table (Tables 2 and B1).",
+          "standard": {
+            "unit": "deg",
+            "value": "-29.27178055555555555555555556",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "value": "11.5",
+          "unit": "kpc",
+          "condition": "Heliocentric distance derived from the red clump photometric calibration and population correction (VIRAC2-only sample, ID 17).",
+          "evidence": [
+            {
+              "location": "T:p17-b2",
+              "quote": "11.5"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 17, printed row 17, distance column. The authors calculate red-clump distances and the resulting Galactocentric radii for these samples.",
+          "standard": {
+            "unit": "kpc",
+            "value": "11.5",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactocentric_radius",
+      "values": [
+        {
+          "value": "3.39",
+          "unit": "kpc",
+          "condition": "Three-dimensional galactocentric distance r_GC derived from the heliocentric distance and adopted GC/Sun parameters (VIRAC2-only sample, ID 17).",
+          "evidence": [
+            {
+              "location": "T:p17-b2",
+              "quote": "3.39"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 17, printed row 17, galactocentric_radius column. The authors calculate red-clump distances and the resulting Galactocentric radii for these samples.",
+          "standard": {
+            "unit": "kpc",
+            "value": "3.39",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "value": "1.0",
+          "unit": "dimensionless",
+          "condition": "Probability P of exceeding the escape velocity, defined as V_tan,16th(r_GC)/V_esc(r_GC) using the galpy Irrgang13III potential; ID 17.",
+          "evidence": [
+            {
+              "location": "T:p17-b2",
+              "quote": "1.0"
+            },
+            {
+              "location": "T:p18-b1",
+              "quote": "The last column is the probability of exceeding the escape velocity"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "mismatch",
+          "attribution_reason": "PDF p. 8, Section 4: P is the capped ratio of the 16th percentile of tangential speed to escape speed in the Irrgang13III potential. Preserve the reported statistic under mismatch.",
+          "standard": {
+            "unit": "1",
+            "value": "1.0",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "last_queried_at": "2026-12-01T04:38:14.881947+00:00"
+  },
+  "provenance": {
+    "path": "provenance/id-17-2401-05630_provenance.json",
+    "sha256": "6a2ec5d7493f8878307d26177adf48a2eaf0da3dcf455918cb7bbcb4815019f8"
+  },
+  "warnings": []
+}

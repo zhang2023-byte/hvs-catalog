@@ -1,0 +1,188 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "id-50-2401-05630",
+  "display_name": "ID 50 (2401.05630)",
+  "aliases": [],
+  "sources": {
+    "2401.05630v1": {
+      "title": "New candidate hypervelocity red clump stars in the inner Galactic bulge",
+      "authors": [
+        "A. Luna",
+        "T. Marchetti",
+        "M. Rejkuba",
+        "N. W. C. Leigh",
+        "J. Alonso-García",
+        "A. Valenzuela Navarro",
+        "D. Minniti",
+        "L. C. Smith"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2401.05630v1",
+      "records": [
+        "/stars/53"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "ID 50",
+      "evidence": [
+        {
+          "location": "T:p16-b0",
+          "quote": "<td>50</td><td>17h48m34.48s</td><td>-29d33m48.56s</td>"
+        }
+      ],
+      "source": "2401.05630v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p9-b10",
+          "quote": "We have identified 69 HVS candidates in the MW bulge that appear to be ejected from the GC. From those, 4 have a Gaia DR3 counterpart, but with Gaia proper motions that are not reliable and 65 were detected only in the VIRAC2 sample."
+        }
+      ],
+      "source": "2401.05630v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "ra",
+      "values": [
+        {
+          "value": "17h48m34.48s",
+          "unit": "hourangle",
+          "condition": "VIRAC2-only red sample; equatorial coordinates from Table B1/B2 (ID 50).",
+          "evidence": [
+            {
+              "location": "T:p16-b0",
+              "quote": "<tr><td>50</td><td>17h48m34.48s</td><td>-29d33m48.56s</td><td>-0.2024</td><td>-0.8763</td><td>14.21</td><td>2.09</td></tr>"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 16, printed row 50, ra column. Survey position in the Gaia/VIRAC2 sample or VIRAC2-only position table (Tables 2 and B1).",
+          "standard": {
+            "unit": "deg",
+            "value": "267.1436666666666666666666667",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "dec",
+      "values": [
+        {
+          "value": "-29d33m48.56s",
+          "unit": "deg",
+          "condition": "VIRAC2-only red sample; equatorial coordinates from Table B1/B2 (ID 50).",
+          "evidence": [
+            {
+              "location": "T:p16-b0",
+              "quote": "<tr><td>50</td><td>17h48m34.48s</td><td>-29d33m48.56s</td><td>-0.2024</td><td>-0.8763</td><td>14.21</td><td>2.09</td></tr>"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 16, printed row 50, dec column. Survey position in the Gaia/VIRAC2 sample or VIRAC2-only position table (Tables 2 and B1).",
+          "standard": {
+            "unit": "deg",
+            "value": "-29.56348888888888888888888889",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "value": "10.54",
+          "unit": "kpc",
+          "condition": "Heliocentric distance derived from RC calibration (Table B2, ID 50).",
+          "evidence": [
+            {
+              "location": "T:p17-b2",
+              "quote": "<tr><td>50</td><td>17.76</td><td>10.54</td><td>2.42</td><td>893.5</td><td>768377</td><td>0.245</td><td>1.0</td></tr>"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 18, printed row 50, distance column. The authors calculate red-clump distances and the resulting Galactocentric radii for these samples.",
+          "standard": {
+            "unit": "kpc",
+            "value": "10.54",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactocentric_radius",
+      "values": [
+        {
+          "value": "2.42",
+          "unit": "kpc",
+          "condition": "Galactocentric distance r_GC for ID 50 (Table B2).",
+          "evidence": [
+            {
+              "location": "T:p17-b2",
+              "quote": "<tr><td>50</td><td>17.76</td><td>10.54</td><td>2.42</td><td>893.5</td><td>768377</td><td>0.245</td><td>1.0</td></tr>"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 18, printed row 50, galactocentric_radius column. The authors calculate red-clump distances and the resulting Galactocentric radii for these samples.",
+          "standard": {
+            "unit": "kpc",
+            "value": "2.42",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "value": "1.0",
+          "unit": "dimensionless",
+          "condition": "P is the probability of exceeding the escape velocity, defined as V_tan,16th(r_GC)/V_esc(r_GC), where V_esc is from the galpy Irrgang13III potential; values exceeding escape velocity are set to 1 (Table B2, ID 50).",
+          "evidence": [
+            {
+              "location": "T:p17-b2",
+              "quote": "<tr><td>50</td><td>17.76</td><td>10.54</td><td>2.42</td><td>893.5</td><td>768377</td><td>0.245</td><td>1.0</td></tr>"
+            },
+            {
+              "location": "T:p18-b1",
+              "quote": "The last column is the probability of exceeding the escape velocity"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "mismatch",
+          "attribution_reason": "PDF p. 8, Section 4: P is the capped ratio of the 16th percentile of tangential speed to escape speed in the Irrgang13III potential. Preserve the reported statistic under mismatch.",
+          "standard": {
+            "unit": "1",
+            "value": "1.0",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "last_queried_at": "2026-12-01T04:38:56.109305+00:00"
+  },
+  "provenance": {
+    "path": "provenance/id-50-2401-05630_provenance.json",
+    "sha256": "711973bd900f064d7a70b42df43fe9af2bb45ecf63b4a765daf1d334f5e091d4"
+  },
+  "warnings": [
+    "Coordinate reference frame was not reported; ICRS was assumed for matching."
+  ]
+}

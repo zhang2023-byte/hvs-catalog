@@ -1,0 +1,106 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-edr3-2038763839481341056",
+  "associations": [],
+  "review_decisions": [],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia EDR3 2038763839481341056"
+        },
+        "response_sha256": "4504cb6f489c44b6b70f99476fd30074f5d8a1e84a818f63a744529f1a9fd5fb",
+        "queried_at": "2026-12-01T04:33:09.878130+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2012.02123v2#/stars/15",
+            "original_identifier": {
+              "value": "Gaia EDR3 2038763839481341056",
+              "evidence": [
+                {
+                  "location": "T:p8-b0",
+                  "quote": "2038763839481341056"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 290.711,
+            "dec_deg": 29.843,
+            "frame": "icrs"
+          },
+          "radius_arcsec": 5.0
+        },
+        "response_sha256": "e30e01c3a993c129d74d5ec4e81fea64320ebd20d5b99942ee56b1db8ccb6e45",
+        "queried_at": "2026-12-01T04:37:53.781008+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "coordinate_inputs": [
+          {
+            "node": "2012.02123v2#/stars/15",
+            "position": {
+              "ra_deg": 290.711,
+              "dec_deg": 29.843,
+              "frame": "icrs",
+              "evidence": [
+                {
+                  "value": "290.711",
+                  "unit": "deg",
+                  "condition": "Gaia EDR3 position from Table 3; target is in the P_ub>0.8 clean sample, without parallax zero-point correction.",
+                  "evidence": [
+                    {
+                      "location": "I:p8-b0"
+                    },
+                    {
+                      "location": "T:p8-b0",
+                      "quote": "2038763839481341056</td><td>(290.711, 29.843)"
+                    }
+                  ]
+                },
+                {
+                  "value": "29.843",
+                  "unit": "deg",
+                  "condition": "Gaia EDR3 position from Table 3; target is in the P_ub>0.8 clean sample, without parallax zero-point correction.",
+                  "evidence": [
+                    {
+                      "location": "I:p8-b0"
+                    },
+                    {
+                      "location": "T:p8-b0",
+                      "quote": "2038763839481341056</td><td>(290.711, 29.843)"
+                    }
+                  ]
+                }
+              ]
+            },
+            "interpretation": {
+              "frame": "icrs",
+              "equinox": null,
+              "frame_basis": "assumed_icrs",
+              "frame_assumed": true,
+              "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+              "epoch_propagation": false
+            }
+          }
+        ]
+      }
+    ],
+    "matches": [],
+    "alternatives": [],
+    "bindings": []
+  }
+}

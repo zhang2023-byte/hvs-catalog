@@ -1,0 +1,761 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr2-4395399303719163904",
+  "associations": [
+    {
+      "method": "identifier",
+      "identifier": "Gaia DR2 4395399303719163904",
+      "nodes": [
+        "1804.10607v2#/stars/6",
+        "1906.05227v3#/stars/1"
+      ],
+      "accepted": true
+    },
+    {
+      "method": "coordinates",
+      "left": "1906.05227v3#/stars/1",
+      "right": "2407.02593v1#/stars/10",
+      "accepted": true,
+      "details": {
+        "separation_arcsec": 0.17309774303314637,
+        "threshold_arcsec": 1.0,
+        "left_position": {
+          "ra_deg": 258.7500913302,
+          "dec_deg": 8.73144731293,
+          "frame": "icrs",
+          "evidence": [
+            {
+              "value": "258.75009133020",
+              "unit": "deg",
+              "condition": "Gaia DR2 equatorial coordinates listed in Table 1; processing-pipeline validation star, not part of the primary sample.",
+              "evidence": [
+                {
+                  "location": "T:p9-b0",
+                  "quote": "4395399303719163904</td><td rowspan=\"2\">258.75009133020</td><td rowspan=\"2\">+08.73144731293</td>"
+                }
+              ]
+            },
+            {
+              "value": "+08.73144731293",
+              "unit": "deg",
+              "condition": "Gaia DR2 equatorial coordinates listed in Table 1; processing-pipeline validation star, not part of the primary sample.",
+              "evidence": [
+                {
+                  "location": "T:p9-b0",
+                  "quote": "4395399303719163904</td><td rowspan=\"2\">258.75009133020</td><td rowspan=\"2\">+08.73144731293</td>"
+                }
+              ]
+            }
+          ]
+        },
+        "right_position": {
+          "ra_deg": 258.7501,
+          "dec_deg": 8.7314,
+          "frame": "icrs",
+          "evidence": [
+            {
+              "value": "258.7501",
+              "unit": "deg",
+              "condition": "Gaia DR3 astrometry adopted in Table 1",
+              "evidence": [
+                {
+                  "location": "T:p5-b0",
+                  "quote": "<td>4395399303719163904</td><td>star 11</td><td>McD</td><td>258.7501</td><td>8.7314</td><td>6591</td><td>13.17</td><td>26.6</td><td>0.2</td>"
+                }
+              ]
+            },
+            {
+              "value": "8.7314",
+              "unit": "deg",
+              "condition": "Gaia DR3 astrometry adopted in Table 1",
+              "evidence": [
+                {
+                  "location": "T:p5-b0",
+                  "quote": "<td>4395399303719163904</td><td>star 11</td><td>McD</td><td>258.7501</td><td>8.7314</td><td>6591</td><td>13.17</td><td>26.6</td><td>0.2</td>"
+                }
+              ]
+            }
+          ]
+        },
+        "coordinate_interpretations": {
+          "left": {
+            "frame": "icrs",
+            "equinox": null,
+            "frame_basis": "gaia_coordinate_source",
+            "frame_assumed": false,
+            "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+            "epoch_propagation": false
+          },
+          "right": {
+            "frame": "icrs",
+            "equinox": null,
+            "frame_basis": "assumed_icrs",
+            "frame_assumed": true,
+            "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+            "epoch_propagation": false
+          }
+        },
+        "epoch_propagation": false
+      }
+    }
+  ],
+  "review_decisions": [
+    {
+      "id": "r005-nelson-11-galactic_rest_frame_velocity",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2407.02593v1",
+      "science_sha256": "3d3903713edc3ac349d061dc976b21a7685b76a7ed4ecf8ff9fc32ff390987d1",
+      "pdf_sha256": "dfb442d8abc11c5c61d7ce2784aff3031c46edf17c1c10e2b7c7fa352477a1e5",
+      "path": "/stars/10/quantities/5/values/0",
+      "original": {
+        "value": "400",
+        "unit": "km/s",
+        "condition": "Approximate total Galactocentric velocity read from the labeled star 11 point in Figure 2; same kinematic inputs as the Galactocentric-radius entry",
+        "evidence": [
+          {
+            "location": "I:p10-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "390",
+        "unit": "km/s",
+        "condition": "Approximate total Galactocentric velocity read from the labeled star 11 point in Figure 2; same kinematic inputs as the Galactocentric-radius entry",
+        "evidence": [
+          {
+            "location": "I:p10-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 10,
+          "location": "Figure 2, star 11, galactic_rest_frame_velocity, center of the plotted error bars.",
+          "quote": "11"
+        }
+      ],
+      "reason": "Figure 2 gives a graphical central value of approximately 391.361 km/s. Adopt the approved rounded figure reading.",
+      "approved_by": "Project maintainer (round 005)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "UCAC4 494-068898",
+      "aliases": [
+        "2MASS J17150003+0843529",
+        "Gaia DR2 4395399303719163904",
+        "Gaia DR3 4395399303719163904",
+        "UCAC4 494-068898"
+      ],
+      "position": {
+        "ra_deg": 258.75013440062,
+        "dec_deg": 8.73142624701,
+        "frame": "icrs"
+      },
+      "fields": {
+        "main_id": {
+          "value": "UCAC4 494-068898"
+        },
+        "nbref": {
+          "value": 4
+        },
+        "otype": {
+          "value": "HV*"
+        },
+        "ra": {
+          "value": 258.75013440062,
+          "unit": "deg"
+        },
+        "ra_prec": {
+          "value": 14
+        },
+        "dec": {
+          "value": 8.73142624701,
+          "unit": "deg"
+        },
+        "dec_prec": {
+          "value": 14
+        },
+        "coo_err_maj": {
+          "value": 0.008799999952316284,
+          "unit": "mas"
+        },
+        "coo_err_maj_prec": {
+          "value": 4
+        },
+        "coo_err_min": {
+          "value": 0.007000000216066837,
+          "unit": "mas"
+        },
+        "coo_err_min_prec": {
+          "value": 4
+        },
+        "coo_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "coo_qual": {
+          "value": "A"
+        },
+        "coo_wavelength": {
+          "value": "O"
+        },
+        "coo_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "hpx": {
+          "value": 7995184
+        },
+        "pmra": {
+          "value": -9.888,
+          "unit": "mas / yr"
+        },
+        "pmra_prec": {
+          "value": 3
+        },
+        "pmdec": {
+          "value": 4.887,
+          "unit": "mas / yr"
+        },
+        "pmdec_prec": {
+          "value": 3
+        },
+        "pm_err_maj": {
+          "value": 0.012000000104308128,
+          "unit": "mas / yr"
+        },
+        "pm_err_maj_prec": {
+          "value": 3
+        },
+        "pm_err_min": {
+          "value": 0.009999999776482582,
+          "unit": "mas / yr"
+        },
+        "pm_err_min_prec": {
+          "value": 3
+        },
+        "pm_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "pm_qual": {
+          "value": "A"
+        },
+        "pm_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "plx_value": {
+          "value": 0.104,
+          "unit": "mas"
+        },
+        "plx_prec": {
+          "value": 3
+        },
+        "plx_err": {
+          "value": 0.013000000268220901,
+          "unit": "mas"
+        },
+        "plx_err_prec": {
+          "value": 3
+        },
+        "plx_qual": {
+          "value": "A"
+        },
+        "plx_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "rvz_type": {
+          "value": "v"
+        },
+        "rvz_radvel": {
+          "value": 23.95,
+          "unit": "km / s"
+        },
+        "rvz_radvel_prec": {
+          "value": 2
+        },
+        "rvz_redshift": {
+          "value": 7.989179214917819e-05
+        },
+        "rvz_redshift_prec": {
+          "value": 6
+        },
+        "rvz_err": {
+          "value": 1.100000023841858,
+          "unit": "km / s"
+        },
+        "rvz_err_prec": {
+          "value": 2
+        },
+        "rvz_nature": {
+          "value": "s"
+        },
+        "rvz_qual": {
+          "value": "B"
+        },
+        "rvz_bibcode": {
+          "value": "2022yCat.1355....0G"
+        },
+        "vlsr_wavelength": {
+          "value": ""
+        },
+        "vlsr_bibcode": {
+          "value": ""
+        },
+        "sp_type": {
+          "value": ""
+        },
+        "sp_qual": {
+          "value": ""
+        },
+        "sp_bibcode": {
+          "value": ""
+        },
+        "morph_type": {
+          "value": ""
+        },
+        "morph_qual": {
+          "value": ""
+        },
+        "morph_bibcode": {
+          "value": ""
+        },
+        "galdim_qual": {
+          "value": ""
+        },
+        "galdim_wavelength": {
+          "value": ""
+        },
+        "galdim_bibcode": {
+          "value": ""
+        },
+        "update_date": {
+          "value": "2025-10-31"
+        },
+        "otype_txt": {
+          "value": "HV*"
+        },
+        "rvz_wavelength": {
+          "value": "O"
+        }
+      },
+      "photometry": [
+        {
+          "band": "G",
+          "fields": {
+            "flux_err_prec": {
+              "value": 6
+            },
+            "flux_prec": {
+              "value": 6
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "G"
+            },
+            "flux": {
+              "value": 13.171914100646973
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.002759000053629279
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2022yCat.1355....0G"
+            }
+          }
+        },
+        {
+          "band": "R",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "R"
+            },
+            "flux": {
+              "value": 13.381999969482422
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.10000000149011612
+            },
+            "qual": {
+              "value": "E"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "B",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "B"
+            },
+            "flux": {
+              "value": 14.817999839782715
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.029999999329447746
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "V",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "V"
+            },
+            "flux": {
+              "value": 13.579000473022461
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.009999999776482582
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "g",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "g"
+            },
+            "flux": {
+              "value": 14.159000396728516
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.009999999776482582
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "r",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "r"
+            },
+            "flux": {
+              "value": 13.175999641418457
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.019999999552965164
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "i",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "i"
+            },
+            "flux": {
+              "value": 12.739999771118164
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.019999999552965164
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2012yCat.1322....0Z"
+            }
+          }
+        },
+        {
+          "band": "J",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "J"
+            },
+            "flux": {
+              "value": 11.354999542236328
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.023000000044703484
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "H",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "H"
+            },
+            "flux": {
+              "value": 10.696000099182129
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.02500000037252903
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "K",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 15837960
+            },
+            "filter": {
+              "value": "K"
+            },
+            "flux": {
+              "value": 10.553000450134277
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.02500000037252903
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        }
+      ]
+    },
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR2 4395399303719163904"
+        },
+        "response_sha256": "efbf31216bef1fdc556903e1a3b2de48cd28db4d2e2628327111766c3043c85e",
+        "queried_at": "2026-12-01T04:34:30.519547+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "1804.10607v2#/stars/6",
+            "original_identifier": {
+              "value": "Gaia DR2 4395399303719163904",
+              "evidence": [
+                {
+                  "location": "T:p10-b0",
+                  "quote": "4395399303719163904"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          },
+          {
+            "source_record": "1906.05227v3#/stars/1",
+            "original_identifier": {
+              "value": "Gaia DR2 4395399303719163904",
+              "evidence": [
+                {
+                  "location": "T:p9-b0",
+                  "quote": "4395399303719163904"
+                },
+                {
+                  "location": "I:p9-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR3 4395399303719163904"
+        },
+        "response_sha256": "d9e0e5916a31f7ed52d9f76ecb22c9e060f9d3b0fcec32995379893380929300",
+        "queried_at": "2026-12-01T04:34:32.228405+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2407.02593v1#/stars/10",
+            "original_identifier": {
+              "value": "Gaia DR3 4395399303719163904",
+              "evidence": [
+                {
+                  "location": "T:p5-b0",
+                  "quote": "4395399303719163904</td><td>star 11</td><td>McD</td><td>258.7501</td><td>8.7314</td><td>6591</td><td>13.17</td><td>26.6</td><td>0.2</td><td>26</td><td>Marchetti et al. (2019)</td>"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "UCAC4 494-068898",
+        "method": "identifier",
+        "identifier": "Gaia DR2 4395399303719163904",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      },
+      {
+        "main_id": "UCAC4 494-068898",
+        "method": "identifier",
+        "identifier": "Gaia DR3 4395399303719163904",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      }
+    ],
+    "alternatives": [],
+    "bindings": []
+  }
+}

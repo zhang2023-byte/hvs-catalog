@@ -1,0 +1,83 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-2608631816965886720",
+  "associations": [],
+  "review_decisions": [
+    {
+      "id": "r004-2402.10714v1-stars-58-quantities-1-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2402.10714v1",
+      "science_sha256": "770539cb1e64b5513b5a06d58425b5c52ede1a1c5e7ee7f3433e41ade19618d3",
+      "pdf_sha256": "54a154fdfb596155f09b62e437ea3c1ddf54fc0379d1bd4a7729a82bd288cadf",
+      "path": "/stars/58/quantities/1/values/0",
+      "original": {
+        "value": "+27.28",
+        "error": "0.09",
+        "unit": "mas/yr",
+        "condition": "Gaia DR3 pmRA (Table 2, entry No. 59)",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "-27.28",
+        "error": "0.21",
+        "unit": "mas/yr",
+        "condition": "Gaia DR3 pmRA (Table 2, entry No. 59)",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 19,
+          "location": "Table 2, row 59, proper_motion_ra",
+          "quote": "59 2608631816965886720 18.291 15 0.500 3.10 -27.28±0.21 -86.47±0.19 0.99 0.000 0.00 0.312 0.1304 1.05 6.79 0.78 ... 860±278 703"
+        }
+      ],
+      "reason": "The Table 2 row gives the identifier, parallax and both proper-motion components with errors and signs.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR3 2608631816965886720"
+        },
+        "response_sha256": "ecd037902e53550b7c307df8a87a942e8efa81a29f9a7b7c361019f2a389b3b3",
+        "queried_at": "2026-12-01T04:29:05.046449+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2402.10714v1#/stars/58",
+            "original_identifier": {
+              "value": "Gaia DR3 2608631816965886720",
+              "evidence": [
+                {
+                  "location": "I:p19-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [],
+    "alternatives": [],
+    "bindings": []
+  }
+}

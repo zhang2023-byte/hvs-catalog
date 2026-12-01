@@ -1,0 +1,307 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "id-41-2401-05630",
+  "associations": [],
+  "review_decisions": [
+    {
+      "id": "r008-simbad-distance-1e03eaebd1d41ba0",
+      "type": "simbad",
+      "groups": [
+        [
+          "2401.05630v1#/stars/44"
+        ]
+      ],
+      "papers": {
+        "2401.05630v1": "416e91a3d53623477bab0e949711f78aac2f7dbc8fa75a388fae0625f35df429"
+      },
+      "responses": {
+        "1e8c6a9ba4f1fe1a7327b65ac67f1d798ab57d3c47bd99dc40cfffdca581804b": "d387ed045bd3ec01d0a85c2015e35eec1eb0b67663bfc7ba8d38e0932fb86a5c"
+      },
+      "aliases": [],
+      "action": "reject",
+      "unresolved": true,
+      "reason": "Luna Table B1 gives Ks=14.58 at its VIRAC2 position. The SIMBAD candidate is an X-ray source 2.11 arcsec away; the cached response has no infrared identification or photometry to tie it to the red-clump candidate. A chance association in this crowded Galactic-centre field cannot be distinguished. Withhold the match and mark the possible correspondence unresolved.",
+      "evidence": [
+        {
+          "paper": "2401.05630v1",
+          "location": "PDF p. 16, Table B1, ID 41; p. 4, 0.5 arcsec Gaia matching tolerance",
+          "quote": "41 17h45m47.85s -28d57m43.36s -0.0019 -0.0466 14.58 4.74"
+        }
+      ],
+      "approved_by": "Project maintainer (round 008)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "ambiguous",
+    "reason": "SIMBAD correspondence rejected by review r008-simbad-distance-1e03eaebd1d41ba0: Luna Table B1 gives Ks=14.58 at its VIRAC2 position. The SIMBAD candidate is an X-ray source 2.11 arcsec away; the cached response has no infrared identification or photometry to tie it to the red-clump candidate. A chance association in this crowded Galactic-centre field cannot be distinguished. Withhold the match and mark the possible correspondence unresolved.",
+    "queries": [
+      {
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 266.449375,
+            "dec_deg": -28.962044444444444,
+            "frame": "icrs"
+          },
+          "radius_arcsec": 5.0
+        },
+        "response_sha256": "d387ed045bd3ec01d0a85c2015e35eec1eb0b67663bfc7ba8d38e0932fb86a5c",
+        "queried_at": "2026-12-01T04:38:44.088191+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "coordinate_inputs": [
+          {
+            "node": "2401.05630v1#/stars/44",
+            "position": {
+              "ra_deg": 266.449375,
+              "dec_deg": -28.962044444444444,
+              "frame": "icrs",
+              "evidence": [
+                {
+                  "value": "17h45m47.85s",
+                  "unit": "hourangle",
+                  "condition": "ICRS coordinates (VIRAC2 red sample, no Gaia DR3 counterpart), from Table B1",
+                  "evidence": [
+                    {
+                      "location": "T:p16-b0",
+                      "quote": "<tr><td>41</td><td>17h45m47.85s</td><td>-28d57m43.36s</td><td>-0.0019</td><td>-0.0466</td><td>14.58</td><td>4.74</td></tr>"
+                    }
+                  ]
+                },
+                {
+                  "value": "-28d57m43.36s",
+                  "unit": "deg",
+                  "condition": "ICRS coordinates (VIRAC2 red sample, no Gaia DR3 counterpart), from Table B1",
+                  "evidence": [
+                    {
+                      "location": "T:p16-b0",
+                      "quote": "<tr><td>41</td><td>17h45m47.85s</td><td>-28d57m43.36s</td><td>-0.0019</td><td>-0.0466</td><td>14.58</td><td>4.74</td></tr>"
+                    }
+                  ]
+                }
+              ]
+            },
+            "interpretation": {
+              "frame": "icrs",
+              "equinox": null,
+              "frame_basis": "coordinate_conditions",
+              "frame_assumed": false,
+              "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+              "epoch_propagation": false
+            }
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "CXOU J174547.7-285744",
+        "method": "coordinates",
+        "separation_arcsec": 2.1112884737619866,
+        "candidate": {
+          "$ref": "#/simbad/alternatives/0"
+        },
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 266.449375,
+            "dec_deg": -28.962044444444444,
+            "frame": "icrs"
+          },
+          "radius_arcsec": 5.0
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "main_id": "CXOU J174547.7-285744",
+        "aliases": [
+          "CXOGC J174547.7-285744",
+          "CXOU J174547.7-285744"
+        ],
+        "position": {
+          "ra_deg": 266.4487916666667,
+          "dec_deg": -28.962333333333326,
+          "frame": "icrs"
+        },
+        "fields": {
+          "main_id": {
+            "value": "CXOU J174547.7-285744"
+          },
+          "nbref": {
+            "value": 2
+          },
+          "otype": {
+            "value": "X"
+          },
+          "ra": {
+            "value": 266.4487916666667,
+            "unit": "deg"
+          },
+          "ra_prec": {
+            "value": 6
+          },
+          "dec": {
+            "value": -28.962333333333326,
+            "unit": "deg"
+          },
+          "dec_prec": {
+            "value": 6
+          },
+          "coo_err_maj_prec": {
+            "value": -1
+          },
+          "coo_err_min_prec": {
+            "value": -1
+          },
+          "coo_qual": {
+            "value": "D"
+          },
+          "coo_wavelength": {
+            "value": "X"
+          },
+          "coo_bibcode": {
+            "value": "2003ApJ...589..225M"
+          },
+          "hpx": {
+            "value": 7380517
+          },
+          "pm_qual": {
+            "value": ""
+          },
+          "pm_bibcode": {
+            "value": ""
+          },
+          "plx_qual": {
+            "value": ""
+          },
+          "plx_bibcode": {
+            "value": ""
+          },
+          "rvz_type": {
+            "value": ""
+          },
+          "rvz_nature": {
+            "value": ""
+          },
+          "rvz_qual": {
+            "value": ""
+          },
+          "rvz_bibcode": {
+            "value": ""
+          },
+          "vlsr_wavelength": {
+            "value": ""
+          },
+          "vlsr_bibcode": {
+            "value": ""
+          },
+          "sp_type": {
+            "value": ""
+          },
+          "sp_qual": {
+            "value": ""
+          },
+          "sp_bibcode": {
+            "value": ""
+          },
+          "morph_type": {
+            "value": ""
+          },
+          "morph_qual": {
+            "value": ""
+          },
+          "morph_bibcode": {
+            "value": ""
+          },
+          "galdim_qual": {
+            "value": ""
+          },
+          "galdim_wavelength": {
+            "value": ""
+          },
+          "galdim_bibcode": {
+            "value": ""
+          },
+          "update_date": {
+            "value": "2008-10-20"
+          },
+          "otype_txt": {
+            "value": "X"
+          },
+          "rvz_wavelength": {
+            "value": ""
+          }
+        },
+        "photometry": []
+      }
+    ],
+    "bindings": [
+      {
+        "method": "coordinates",
+        "left": "2401.05630v1#/stars/44",
+        "right": "simbad:CXOU J174547.7-285744",
+        "accepted": false,
+        "details": {
+          "left_position": {
+            "ra_deg": 266.449375,
+            "dec_deg": -28.962044444444444,
+            "frame": "icrs",
+            "evidence": [
+              {
+                "value": "17h45m47.85s",
+                "unit": "hourangle",
+                "condition": "ICRS coordinates (VIRAC2 red sample, no Gaia DR3 counterpart), from Table B1",
+                "evidence": [
+                  {
+                    "location": "T:p16-b0",
+                    "quote": "<tr><td>41</td><td>17h45m47.85s</td><td>-28d57m43.36s</td><td>-0.0019</td><td>-0.0466</td><td>14.58</td><td>4.74</td></tr>"
+                  }
+                ]
+              },
+              {
+                "value": "-28d57m43.36s",
+                "unit": "deg",
+                "condition": "ICRS coordinates (VIRAC2 red sample, no Gaia DR3 counterpart), from Table B1",
+                "evidence": [
+                  {
+                    "location": "T:p16-b0",
+                    "quote": "<tr><td>41</td><td>17h45m47.85s</td><td>-28d57m43.36s</td><td>-0.0019</td><td>-0.0466</td><td>14.58</td><td>4.74</td></tr>"
+                  }
+                ]
+              }
+            ]
+          },
+          "coordinate_interpretation": {
+            "frame": "icrs",
+            "equinox": null,
+            "frame_basis": "coordinate_conditions",
+            "frame_assumed": false,
+            "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+            "epoch_propagation": false
+          },
+          "right_position": {
+            "ra_deg": 266.4487916666667,
+            "dec_deg": -28.962333333333326,
+            "frame": "icrs"
+          },
+          "separation_arcsec": 2.1112884737619866,
+          "threshold_arcsec": 5.0,
+          "epoch_propagation": false,
+          "selection": "nearest",
+          "query": {
+            "$ref": "#/simbad/queries/0"
+          },
+          "candidates": [
+            {
+              "$ref": "#/simbad/matches/0"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

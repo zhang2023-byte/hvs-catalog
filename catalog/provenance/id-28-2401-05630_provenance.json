@@ -1,0 +1,476 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "id-28-2401-05630",
+  "associations": [],
+  "review_decisions": [
+    {
+      "id": "r008-simbad-distance-afdbba771c940c4d",
+      "type": "simbad",
+      "groups": [
+        [
+          "2401.05630v1#/stars/31"
+        ]
+      ],
+      "papers": {
+        "2401.05630v1": "416e91a3d53623477bab0e949711f78aac2f7dbc8fa75a388fae0625f35df429"
+      },
+      "responses": {
+        "1654874f36149bb8bb469e70af9fbbe7cca108552983eb8eff1a2978f2bfe223": "365aa3d76307bd05e6ae9381f466c1941dafc858403b9d0a9853954fc5976f24"
+      },
+      "aliases": [],
+      "action": "reject",
+      "unresolved": false,
+      "reason": "Luna Table B1 identifies a VIRAC2 red-clump candidate without a Gaia DR3 counterpart at the adopted 0.5 arcsec tolerance. Its Ks=13.89 differs by 3.49 mag from SIMBAD K=10.40, and the positions differ by 1.27 arcsec in the crowded bulge. No shared name or other identifier confirms the match. Reject this proposed counterpart and retain the paper record.",
+      "evidence": [
+        {
+          "paper": "2401.05630v1",
+          "location": "PDF p. 16, Table B1, ID 28; p. 4, 0.5 arcsec Gaia matching tolerance",
+          "quote": "28 17h34m24.30s -30d25m27.57s -2.5551 1.2727 13.89 1.36"
+        }
+      ],
+      "approved_by": "Project maintainer (round 008)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "SIMBAD correspondence rejected by review r008-simbad-distance-afdbba771c940c4d: Luna Table B1 identifies a VIRAC2 red-clump candidate without a Gaia DR3 counterpart at the adopted 0.5 arcsec tolerance. Its Ks=13.89 differs by 3.49 mag from SIMBAD K=10.40, and the positions differ by 1.27 arcsec in the crowded bulge. No shared name or other identifier confirms the match. Reject this proposed counterpart and retain the paper record.",
+    "queries": [
+      {
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 263.60125,
+            "dec_deg": -30.424325,
+            "frame": "icrs"
+          },
+          "radius_arcsec": 5.0
+        },
+        "response_sha256": "365aa3d76307bd05e6ae9381f466c1941dafc858403b9d0a9853954fc5976f24",
+        "queried_at": "2026-12-01T04:38:26.766292+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "coordinate_inputs": [
+          {
+            "node": "2401.05630v1#/stars/31",
+            "position": {
+              "ra_deg": 263.60125,
+              "dec_deg": -30.424325,
+              "frame": "icrs",
+              "evidence": [
+                {
+                  "value": "17h34m24.30s",
+                  "unit": "hourangle",
+                  "evidence": [
+                    {
+                      "location": "T:p16-b0",
+                      "quote": "28</td><td>17h34m24.30s</td><td>-30d25m27.57s</td><td>-2.5551</td><td>1.2727</td><td>13.89</td><td>1.36"
+                    }
+                  ]
+                },
+                {
+                  "value": "-30d25m27.57s",
+                  "unit": "deg",
+                  "evidence": [
+                    {
+                      "location": "T:p16-b0",
+                      "quote": "28</td><td>17h34m24.30s</td><td>-30d25m27.57s</td><td>-2.5551</td><td>1.2727</td><td>13.89</td><td>1.36"
+                    }
+                  ]
+                }
+              ]
+            },
+            "interpretation": {
+              "frame": "icrs",
+              "equinox": null,
+              "frame_basis": "assumed_icrs",
+              "frame_assumed": true,
+              "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+              "epoch_propagation": false
+            }
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "2MASS J17342427-3025263",
+        "method": "coordinates",
+        "separation_arcsec": 1.2664806020904673,
+        "candidate": {
+          "$ref": "#/simbad/alternatives/0"
+        },
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 263.60125,
+            "dec_deg": -30.424325,
+            "frame": "icrs"
+          },
+          "radius_arcsec": 5.0
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "main_id": "2MASS J17342427-3025263",
+        "aliases": [
+          "2MASS J17342427-3025263",
+          "Gaia DR3 4058455030538609536"
+        ],
+        "position": {
+          "ra_deg": 263.60117089870835,
+          "dec_deg": -30.42397987555722,
+          "frame": "icrs"
+        },
+        "fields": {
+          "main_id": {
+            "value": "2MASS J17342427-3025263"
+          },
+          "nbref": {
+            "value": 1
+          },
+          "otype": {
+            "value": "LP?"
+          },
+          "ra": {
+            "value": 263.60117089870835,
+            "unit": "deg"
+          },
+          "ra_prec": {
+            "value": 14
+          },
+          "dec": {
+            "value": -30.42397987555722,
+            "unit": "deg"
+          },
+          "dec_prec": {
+            "value": 14
+          },
+          "coo_err_maj": {
+            "value": 0.15209999680519104,
+            "unit": "mas"
+          },
+          "coo_err_maj_prec": {
+            "value": 4
+          },
+          "coo_err_min": {
+            "value": 0.11379999667406082,
+            "unit": "mas"
+          },
+          "coo_err_min_prec": {
+            "value": 4
+          },
+          "coo_err_angle": {
+            "value": 90,
+            "unit": "deg"
+          },
+          "coo_qual": {
+            "value": "A"
+          },
+          "coo_wavelength": {
+            "value": "O"
+          },
+          "coo_bibcode": {
+            "value": "2020yCat.1350....0G"
+          },
+          "hpx": {
+            "value": 7382286
+          },
+          "pmra": {
+            "value": -5.668,
+            "unit": "mas / yr"
+          },
+          "pmra_prec": {
+            "value": 3
+          },
+          "pmdec": {
+            "value": -8.126,
+            "unit": "mas / yr"
+          },
+          "pmdec_prec": {
+            "value": 3
+          },
+          "pm_err_maj": {
+            "value": 0.22599999606609344,
+            "unit": "mas / yr"
+          },
+          "pm_err_maj_prec": {
+            "value": 3
+          },
+          "pm_err_min": {
+            "value": 0.14399999380111694,
+            "unit": "mas / yr"
+          },
+          "pm_err_min_prec": {
+            "value": 3
+          },
+          "pm_err_angle": {
+            "value": 90,
+            "unit": "deg"
+          },
+          "pm_qual": {
+            "value": "A"
+          },
+          "pm_bibcode": {
+            "value": "2020yCat.1350....0G"
+          },
+          "plx_qual": {
+            "value": ""
+          },
+          "plx_bibcode": {
+            "value": ""
+          },
+          "rvz_type": {
+            "value": ""
+          },
+          "rvz_nature": {
+            "value": ""
+          },
+          "rvz_qual": {
+            "value": ""
+          },
+          "rvz_bibcode": {
+            "value": ""
+          },
+          "vlsr_wavelength": {
+            "value": ""
+          },
+          "vlsr_bibcode": {
+            "value": ""
+          },
+          "sp_type": {
+            "value": ""
+          },
+          "sp_qual": {
+            "value": ""
+          },
+          "sp_bibcode": {
+            "value": ""
+          },
+          "morph_type": {
+            "value": ""
+          },
+          "morph_qual": {
+            "value": ""
+          },
+          "morph_bibcode": {
+            "value": ""
+          },
+          "galdim_qual": {
+            "value": ""
+          },
+          "galdim_wavelength": {
+            "value": ""
+          },
+          "galdim_bibcode": {
+            "value": ""
+          },
+          "update_date": {
+            "value": "2023-10-07"
+          },
+          "otype_txt": {
+            "value": "LP?"
+          },
+          "rvz_wavelength": {
+            "value": ""
+          }
+        },
+        "photometry": [
+          {
+            "band": "G",
+            "fields": {
+              "flux_err_prec": {
+                "value": 6
+              },
+              "flux_prec": {
+                "value": 6
+              },
+              "oidref": {
+                "value": 21772882
+              },
+              "filter": {
+                "value": "G"
+              },
+              "flux": {
+                "value": 17.376134872436523
+              },
+              "system": {
+                "value": "V"
+              },
+              "flux_err": {
+                "value": 0.0073979999870061874
+              },
+              "qual": {
+                "value": "C"
+              },
+              "bibcode": {
+                "value": "2022yCat.1355....0G"
+              }
+            }
+          },
+          {
+            "band": "J",
+            "fields": {
+              "flux_err_prec": {
+                "value": 3
+              },
+              "flux_prec": {
+                "value": 3
+              },
+              "oidref": {
+                "value": 21772882
+              },
+              "filter": {
+                "value": "J"
+              },
+              "flux": {
+                "value": 12.293999671936035
+              },
+              "system": {
+                "value": "V"
+              },
+              "flux_err": {
+                "value": 0.028999999165534973
+              },
+              "qual": {
+                "value": "C"
+              },
+              "bibcode": {
+                "value": "2003yCat.2246....0C"
+              }
+            }
+          },
+          {
+            "band": "H",
+            "fields": {
+              "flux_err_prec": {
+                "value": 3
+              },
+              "flux_prec": {
+                "value": 3
+              },
+              "oidref": {
+                "value": 21772882
+              },
+              "filter": {
+                "value": "H"
+              },
+              "flux": {
+                "value": 10.968999862670898
+              },
+              "system": {
+                "value": "V"
+              },
+              "flux_err": {
+                "value": 0.020999999716877937
+              },
+              "qual": {
+                "value": "C"
+              },
+              "bibcode": {
+                "value": "2003yCat.2246....0C"
+              }
+            }
+          },
+          {
+            "band": "K",
+            "fields": {
+              "flux_err_prec": {
+                "value": 3
+              },
+              "flux_prec": {
+                "value": 3
+              },
+              "oidref": {
+                "value": 21772882
+              },
+              "filter": {
+                "value": "K"
+              },
+              "flux": {
+                "value": 10.402000427246094
+              },
+              "system": {
+                "value": "V"
+              },
+              "flux_err": {
+                "value": 0.02800000086426735
+              },
+              "qual": {
+                "value": "C"
+              },
+              "bibcode": {
+                "value": "2003yCat.2246....0C"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "bindings": [
+      {
+        "method": "coordinates",
+        "left": "2401.05630v1#/stars/31",
+        "right": "simbad:2MASS J17342427-3025263",
+        "accepted": false,
+        "details": {
+          "left_position": {
+            "ra_deg": 263.60125,
+            "dec_deg": -30.424325,
+            "frame": "icrs",
+            "evidence": [
+              {
+                "value": "17h34m24.30s",
+                "unit": "hourangle",
+                "evidence": [
+                  {
+                    "location": "T:p16-b0",
+                    "quote": "28</td><td>17h34m24.30s</td><td>-30d25m27.57s</td><td>-2.5551</td><td>1.2727</td><td>13.89</td><td>1.36"
+                  }
+                ]
+              },
+              {
+                "value": "-30d25m27.57s",
+                "unit": "deg",
+                "evidence": [
+                  {
+                    "location": "T:p16-b0",
+                    "quote": "28</td><td>17h34m24.30s</td><td>-30d25m27.57s</td><td>-2.5551</td><td>1.2727</td><td>13.89</td><td>1.36"
+                  }
+                ]
+              }
+            ]
+          },
+          "coordinate_interpretation": {
+            "frame": "icrs",
+            "equinox": null,
+            "frame_basis": "assumed_icrs",
+            "frame_assumed": true,
+            "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+            "epoch_propagation": false
+          },
+          "right_position": {
+            "ra_deg": 263.60117089870835,
+            "dec_deg": -30.42397987555722,
+            "frame": "icrs"
+          },
+          "separation_arcsec": 1.2664806020904673,
+          "threshold_arcsec": 5.0,
+          "epoch_propagation": false,
+          "selection": "nearest",
+          "query": {
+            "$ref": "#/simbad/queries/0"
+          },
+          "candidates": [
+            {
+              "$ref": "#/simbad/matches/0"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

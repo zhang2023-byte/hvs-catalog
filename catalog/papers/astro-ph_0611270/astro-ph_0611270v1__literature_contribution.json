@@ -7,8 +7,113 @@
       "Oleg Y. Gnedin"
     ]
   },
-  "stars": [],
+  "stars": [
+    {
+      "identifiers": [
+        {
+          "value": "HVS1",
+          "evidence": [
+            {
+              "location": "T:p3-b1",
+              "quote": "Expected proper motions of HVS1 (left) and HVS2 (right)"
+            }
+          ]
+        }
+      ],
+      "contribution_type": {
+        "value": "follow_up",
+        "evidence": [
+          {
+            "location": "T:p3-b3",
+            "quote": "Such an independent test is now provided by the recently discovered HyperVelocity Stars (Brown et al. 2005, 2006a, 2006b; Hirsch et al. 2005; Edelmann et al. 2005)."
+          },
+          {
+            "location": "T:p3-b3",
+            "quote": "The velocities of all HVSs exceed the plausible limit for a runaway star ejected from a binary in which one component has undergone a supernova explosion."
+          },
+          {
+            "location": "T:p3-b5",
+            "quote": "Figure 2 shows predictions for the proper motions of the first two HVSs, consistent with their positions in the sky and the observed line-of-sight velocities."
+          }
+        ]
+      },
+      "quantities": [
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "lower_bound": "61",
+              "upper_bound": "90",
+              "unit": "kpc",
+              "condition": "Model distance range used for the predicted proper motions of HVS1, assuming a spherical dark-matter halo; the stellar distance is varied along the solid line and is not a measured distance.",
+              "evidence": [
+                {
+                  "location": "T:p3-b1",
+                  "quote": "The solid line shows the predicted proper motions for the HVS1 distance from Earth varying from 61 (bottom) to 90 kpc (top), assuming a spherical dark-matter halo."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifiers": [
+        {
+          "value": "HVS2",
+          "evidence": [
+            {
+              "location": "T:p3-b1",
+              "quote": "Expected proper motions of HVS1 (left) and HVS2 (right)"
+            }
+          ]
+        }
+      ],
+      "contribution_type": {
+        "value": "follow_up",
+        "evidence": [
+          {
+            "location": "T:p3-b3",
+            "quote": "Such an independent test is now provided by the recently discovered HyperVelocity Stars (Brown et al. 2005, 2006a, 2006b; Hirsch et al. 2005; Edelmann et al. 2005)."
+          },
+          {
+            "location": "T:p3-b3",
+            "quote": "The velocities of all HVSs exceed the plausible limit for a runaway star ejected from a binary in which one component has undergone a supernova explosion."
+          },
+          {
+            "location": "T:p3-b5",
+            "quote": "Figure 2 shows predictions for the proper motions of the first two HVSs, consistent with their positions in the sky and the observed line-of-sight velocities."
+          },
+          {
+            "location": "T:p4-b2",
+            "quote": "In the case of HVS2, for example, if the major axis of the halo is aligned with the direction to the Galactic center"
+          }
+        ]
+      },
+      "quantities": [
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "lower_bound": "18",
+              "upper_bound": "20",
+              "unit": "kpc",
+              "condition": "Predicted/model HVS2 distance range from Earth used for the solid-line proper-motion curves, assuming a spherical dark-matter halo (Figure 2).",
+              "evidence": [
+                {
+                  "location": "T:p3-b1",
+                  "quote": "the predicted proper motions for the HVS1 distance from Earth varying from 61 (bottom) to 90 kpc (top), and the HVS2 distance from 18 to 20 kpc, assuming a spherical dark-matter halo."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "notes": [
-    "Strict eligibility note: T:p3-b1 and T:p3-b5 name and model HVS1 and HVS2, while T:p3-b3 reports their high radial velocities and Galactic-center ejection and T:p3-b4 says an HVS trajectory is expected to be nearly a straight line. The supplied paper never explicitly states that HVS1 or HVS2 is unbound from the Milky Way or that either satisfies an escape-velocity criterion; its HVS label, proposed Galactic-center origin, and ejection mechanism are therefore insufficient. The \"first three\", \"other four\", and five-HVS HST samples (T:p3-b3; T:p4-b1) are not individually identified."
+    "HVS1: The supplied paper gives only this shorthand name, with no catalog or survey identifier. It is presented as one of the previously discovered HyperVelocity Stars rather than as a newly announced candidate, and the paper analyzes its predicted proper motion; it is therefore classified as follow_up (T:p3-b1, T:p3-b3, T:p3-b5). HVS2: Only the shorthand HVS2 is supplied. It is likewise presented as a previously discovered HVS and is analyzed in detail for the halo-shape test, so it is also follow_up (T:p3-b1, T:p3-b3, T:p3-b5, T:p4-b2). The paper also refers only in aggregate to the 'first three', the 'other four', and five HVSs in the HST program; those additional stars are not individually identified or unambiguously mapped to names, so they are not separate roster entries.",
+    "HVS1: HVS1 is discussed in Figure 2 (T:p3-b1; I:p3-b0). The predicted proper motions shown there are Galactic l and b components, not equatorial proper-motion components, so they were not entered as proper_motion_ra/proper_motion_dec. The paper reports no individual right ascension, declination, parallax, or measured proper motion for HVS1. The group statement at T:p3-b3 that the first three HVSs have heliocentric radial velocities above +700 km/s was not assigned to HVS1 because HVS1 is not explicitly named among those stars.",
+    "HVS2: The paper reports HVS2 proper-motion predictions in Galactic coordinates (μ_l, μ_b), including a constraint μ_l = 2.62 ± 0.01 mas yr−1 for the case where the halo major axis is in the direction of solar rotation (T:p4-b2). These are not equatorial proper_motion_ra/proper_motion_dec values, and no conversion was performed. The Figure 2 caption gives the HVS2 distance range 18–20 kpc for the spherical-halo curves (T:p3-b1; right panel I:p3-b1). No HVS2-specific equatorial coordinates, parallax, radial velocity, galactocentric radius, Galactic rest-frame speed, or bound/unbound probability is reported."
   ]
 }

@@ -16,15 +16,17 @@
           "value": "HVS1",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS1"
             }
           ]
         },
         {
-          "value": "SDSS J090744.99+024506.91",
+          "value": "SDSS J090744.99+024506.9",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J090744.99+024506.9"
             }
           ]
         }
@@ -37,34 +39,47 @@
             "quote": "the discovery of the first HVS"
           },
           {
-            "location": "T:p1-b6",
-            "quote": "twice the Milky Way’s escape velocity"
+            "location": "T:p6-b0",
+            "quote": "(1) Brown et al. (2005);"
           },
           {
-            "location": "T:p1-b11",
-            "quote": "the first HVS (Brown et al. 2005)"
-          },
-          {
-            "location": "I:p6-b0"
+            "location": "T:p3-b11",
+            "quote": "we find 14 unbound HVSs"
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "110",
+              "unit": "kpc",
+              "condition": "Heliocentric distance quoted in the introduction for the first HVS (HVS1; Brown et al. 2005)",
+              "evidence": [
+                {
+                  "location": "T:p1-b6",
+                  "quote": "more than twice the Milky Way’s escape velocity at the star’s distance of 110 kpc (Brown et al. 2005)"
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "radial_velocity",
           "values": [
             {
               "value": "840",
               "unit": "km/s",
-              "condition": "heliocentric radial velocity (v_⊙) in the combined HVS survey; weighted average velocity measurement",
+              "condition": "Heliocentric radial velocity v_sun from Table 1 (weighted average velocity measurement)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS1 B -0.3 19.83 111 227.33 +31.33 840 696 SDSS J090744.99+024506.91"
+                  "quote": "HVS1 B -0.3 19.83 111 227.33 +31.33 840 696 SDSS J090744.99+024506.9"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "Galactocentric distance R ,Galactic coordinates (l, b), heliocentric radial velocity v_odot, minimum Galactic rest-frame velocity v_rf (not a full space velocity), and catalog identification."
+                  "quote": "Columns include HVS number, stellar type, absolute magnitude M_V, apparent V magnitude derived from SDSS photometry, Galactocentric distance R, Galactic coordinates (l, b), heliocentric radial velocity v_⊙, minimum Galactic rest-frame velocity v_rf (not a full space velocity), and catalog identification."
                 }
               ]
             }
@@ -76,22 +91,15 @@
             {
               "value": "111",
               "unit": "kpc",
-              "condition": "R_GC for HVS1 in Table 1",
+              "condition": "Galactocentric distance R_GC from Table 1",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS1 B -0.3 19.83 111 227.33 +31.33 840 696 SDSS J090744.99+024506.91"
-                }
-              ]
-            },
-            {
-              "value": "110",
-              "unit": "kpc",
-              "condition": "distance of HVS1 reported in the discovery paper (Brown et al. 2005); consistent with the Galactocentric distance R_GC = 111 kpc in Table 1",
-              "evidence": [
+                  "quote": "HVS1 B -0.3 19.83 111 227.33 +31.33 840 696 SDSS J090744.99+024506.9"
+                },
                 {
-                  "location": "T:p1-b6",
-                  "quote": "a Galactic rest frame velocity of at least +700 ± 12 km s−1, more than twice the Milky Way’s escape velocity at the star’s distance of 110 kpc (Brown et al. 2005)."
+                  "location": "T:p7-b6",
+                  "quote": "Galactocentric distance R"
                 }
               ]
             }
@@ -103,11 +111,11 @@
             {
               "value": "696",
               "unit": "km/s",
-              "condition": "minimum Galactic rest-frame velocity v_rf (not a full space velocity); Table 1 weighted average",
+              "condition": "Minimum Galactic rest-frame velocity v_rf from Table 1; not a full space velocity",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS1 B -0.3 19.83 111 227.33 +31.33 840 696 SDSS J090744.99+024506.91"
+                  "quote": "HVS1 B -0.3 19.83 111 227.33 +31.33 840 696 SDSS J090744.99+024506.9"
                 },
                 {
                   "location": "T:p7-b6",
@@ -119,11 +127,11 @@
               "value": "700",
               "error": "12",
               "unit": "km/s",
-              "condition": "at least +700 ± 12 km/s Galactic rest-frame velocity reported for the first HVS (Brown et al. 2005); a lower limit",
+              "condition": "Lower limit on Galactic rest-frame velocity reported in the introduction (Brown et al. 2005): at least +700 ± 12 km/s",
               "evidence": [
                 {
                   "location": "T:p1-b6",
-                  "quote": "a Galactic rest frame velocity of at least +700 ± 12 km s−1, more than twice the Milky Way’s escape velocity at the star’s distance of 110 kpc (Brown et al. 2005)."
+                  "quote": "a 3 M_⊙ main sequence star traveling with a Galactic rest frame velocity of at least +700 ± 12 km s^-1"
                 }
               ]
             }
@@ -137,7 +145,8 @@
           "value": "HVS2",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS2"
             }
           ]
         },
@@ -145,7 +154,8 @@
           "value": "US 708",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "US 708"
             }
           ]
         }
@@ -155,14 +165,15 @@
         "evidence": [
           {
             "location": "T:p1-b11",
-            "quote": "a helium-rich subluminous O star leaving the"
+            "quote": "helium-rich subluminous O star leaving the"
           },
           {
             "location": "T:p1-b11",
-            "quote": "Galaxy with a rest-frame velocity of at least +717 km"
+            "quote": "rest-frame velocity of at least +717 km"
           },
           {
-            "location": "I:p6-b0"
+            "location": "T:p6-b0",
+            "quote": "(2) Hirsch et al. (2005);"
           }
         ]
       },
@@ -173,18 +184,11 @@
             {
               "value": "708",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v⊙ listed in Table 1 (HVS2 = US 708, sdO star)",
+              "condition": "Heliocentric radial velocity v_⊙ listed for HVS2/US 708 in Table 1.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
-                },
-                {
-                  "location": "T:p7-b6",
-                  "quote": "heliocentric radial velocityv"
-                },
-                {
-                  "location": "T:p1-b11",
-                  "quote": "Hirsch et al. (2005) reported a helium-rich subluminous O star leaving the Galaxy with a rest-frame velocity of at least +717 km"
+                  "location": "T:p6-b0",
+                  "quote": "HVS2</td><td>sdO</td><td>+2.6</td><td>19.05</td><td>26</td><td>175.99</td><td>+47.05</td><td>708</td><td>717</td><td>US 708"
                 }
               ]
             }
@@ -196,10 +200,11 @@
             {
               "value": "26",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC from Table 1",
+              "condition": "Galactocentric distance R_GC listed for HVS2/US 708 in Table 1.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "HVS2</td><td>sdO</td><td>+2.6</td><td>19.05</td><td>26</td><td>175.99</td><td>+47.05</td><td>708</td><td>717</td><td>US 708"
                 }
               ]
             }
@@ -210,19 +215,21 @@
           "values": [
             {
               "lower_bound": "717",
+              "lower_inclusive": true,
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf from radial velocity only (not a full space velocity); reported as 'at least +717 km/s'",
+              "condition": "Minimum Galactic rest-frame velocity v_rf, line-of-sight only and not a full space velocity; Hirsch et al. (2005) reported the star with a rest-frame velocity of at least +717 km/s.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "HVS2</td><td>sdO</td><td>+2.6</td><td>19.05</td><td>26</td><td>175.99</td><td>+47.05</td><td>708</td><td>717</td><td>US 708"
                 },
                 {
                   "location": "T:p1-b11",
-                  "quote": "reported a helium-rich subluminous O star leaving the Galaxy with a rest-frame velocity of at least +717 km"
+                  "quote": "a helium-rich subluminous O star leaving the Galaxy with a rest-frame velocity of at least +717 km"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame velocityv"
+                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -236,7 +243,8 @@
           "value": "HVS3",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS3"
             }
           ]
         },
@@ -244,7 +252,8 @@
           "value": "HE 0437-5439",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HE 0437-5439"
             }
           ]
         }
@@ -257,7 +266,8 @@
             "quote": "the unbound HVS very near the LMC"
           },
           {
-            "location": "I:p6-b0"
+            "location": "T:p6-b0",
+            "quote": "(3) Edelmann et al. (2005);"
           }
         ]
       },
@@ -268,14 +278,14 @@
             {
               "value": "723",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v⊙ from Table 1 (weighted average measurement).",
+              "condition": "Heliocentric radial velocity from the weighted average velocity measurements in Table 1; no individual uncertainty is listed in the table.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>HVS3</td><td>B</td><td>-2.7</td><td>16.20</td><td>62</td><td>263.04</td><td>-40.91</td><td>723</td><td>548</td><td>HE 0437-5439<eq>^3</eq></td></tr>"
                 },
                 {
-                  "location": "T:p7-b6",
-                  "quote": "heliocen-\ntric radial velocityv _ { \\odot }"
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -287,8 +297,12 @@
             {
               "value": "62",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC from Table 1.",
+              "condition": "Galactocentric distance R_GC inferred from spectrum and colors; no individual uncertainty is listed in the table.",
               "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>HVS3</td><td>B</td><td>-2.7</td><td>16.20</td><td>62</td><td>263.04</td><td>-40.91</td><td>723</td><td>548</td><td>HE 0437-5439<eq>^3</eq></td></tr>"
+                },
                 {
                   "location": "I:p6-b0"
                 }
@@ -303,18 +317,22 @@
               "lower_bound": "548",
               "lower_inclusive": true,
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame line-of-sight velocity v_rf from Table 1; because this is not the full space velocity, it is reported as a lower bound on the total Galactic rest-frame speed.",
+              "condition": "Minimum Galactic rest-frame velocity v_rf, which is line-of-sight only and not a full space velocity; therefore it is a lower bound on the total Galactic rest-frame speed. The introduction reports at least +548 km s^-1 for this star.",
               "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>HVS3</td><td>B</td><td>-2.7</td><td>16.20</td><td>62</td><td>263.04</td><td>-40.91</td><td>723</td><td>548</td><td>HE 0437-5439<eq>^3</eq></td></tr>"
+                },
                 {
                   "location": "I:p6-b0"
                 },
                 {
-                  "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
+                  "location": "T:p1-b11",
+                  "quote": "at least +548 km\\mathrm { s } ^ { - 1 }"
                 },
                 {
-                  "location": "T:p1-b11",
-                  "quote": "reported an 9\\mathrm { M _ { \\odot } }main\nsequence B star with a Galactic rest frame velocity of\nat least +548 km\\mathrm { s } ^ { - 1 }"
+                  "location": "T:p7-b6",
+                  "quote": "(not a full space velocity)"
                 }
               ]
             }
@@ -328,15 +346,17 @@
           "value": "HVS4",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS4"
             }
           ]
         },
         {
-          "value": "SDSS J091301.01+305119.84",
+          "value": "SDSS J091301.01+305119.8",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J091301.01+305119.8"
             }
           ]
         }
@@ -346,17 +366,15 @@
         "evidence": [
           {
             "location": "T:p1-b11",
-            "quote": "7 B-type HVSs discovered in a targeted HVS"
+            "quote": "7 B-type HVSs"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "(4) Brown et al. (2006a);"
           },
           {
             "location": "T:p3-b11",
             "quote": "we find 14 unbound HVSs"
-          },
-          {
-            "location": "I:p6-b0"
-          },
-          {
-            "location": "I:p4-b0"
           }
         ]
       },
@@ -367,14 +385,15 @@
             {
               "value": "611",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_sun from the weighted average listed in Table 1 for HVS4.",
+              "condition": "Heliocentric radial velocity v_⊙ listed in Table 1 for HVS4 (weighted average velocity measurement); no error reported.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "HVS4 B -0.9 18.50 82 194.76 +42.56 611 566 SDSS J091301.01+305119.8"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "heliocentric radial velocityv _ { \\odot }, minimum Galactic rest-frame velocityv _ { r f }(not a full space velocity)"
+                  "quote": "helio-centric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve-locityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -386,14 +405,15 @@
             {
               "value": "82",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC from the main-sequence fit listed in Table 1 for HVS4.",
+              "condition": "Galactocentric distance R inferred assuming HVS4 is a main sequence B star (M_V = -0.9); no error reported.",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "HVS4 B -0.9 18.50 82 194.76 +42.56 611 566 SDSS J091301.01+305119.8"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "Galactocentric distanceR"
+                  "quote": "Magnitudes and radial velocities are observed quantities, whereas luminosities and distances are in-ferred from spectra and colors. Columns include HVS number, stellar type, absolute magnitudeM _ { V }, apparent Vmagnitude derived from SDSS photometry, Galacto-centric distanceR"
                 }
               ]
             }
@@ -405,14 +425,19 @@
             {
               "value": "566",
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf along the line of sight; explicitly not a full space velocity (Table 1).",
+              "condition": "Minimum Galactic rest-frame (line-of-sight) velocity v_rf > +275 km/s from Table 1; explicitly not a full space velocity (proper-motion component unconstrained).",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "HVS4 B -0.9 18.50 82 194.76 +42.56 611 566 SDSS J091301.01+305119.8"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame velocityv _ { r f }(not a full space velocity)"
+                  "quote": "minimum Galactic rest-frame ve-locityv _ { r f }(not a full space velocity)"
+                },
+                {
+                  "location": "T:p7-b7",
+                  "quote": "we have no constraint on the proper motion component of the rest frame velocity"
                 }
               ]
             }
@@ -426,15 +451,17 @@
           "value": "HVS5",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS5"
             }
           ]
         },
         {
-          "value": "SDSS J091759.48+672238.34",
+          "value": "SDSS J091759.48+672238.3",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J091759.48+672238.3"
             }
           ]
         }
@@ -444,17 +471,15 @@
         "evidence": [
           {
             "location": "T:p1-b11",
-            "quote": "7 B-type HVSs discovered in a targeted HVS"
+            "quote": "7 B-type HVSs"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "(4) Brown et al. (2006a);"
           },
           {
             "location": "T:p3-b11",
             "quote": "we find 14 unbound HVSs"
-          },
-          {
-            "location": "I:p6-b0"
-          },
-          {
-            "location": "I:p4-b0"
           }
         ]
       },
@@ -463,16 +488,13 @@
           "quantity": "ra",
           "values": [
             {
-              "value": "09:17:59.48",
+              "value": "09 17 59.48",
               "unit": "hourangle",
-              "condition": "Equatorial coordinates (J2000) from the SDSS catalog designation for HVS5.",
+              "condition": "J2000 equatorial coordinates encoded in the SDSS catalog designation listed for HVS5; no separate coordinate uncertainty is reported.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS5 B -0.3 17.70 45 146.23 +38.70 553 649 SDSS J091759.48+672238.34"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<td>HVS5</td><td>B</td><td>-0.3</td><td>17.70</td><td>45</td><td>146.23</td><td>+38.70</td><td>553</td><td>649</td><td>SDSS J091759.48+672238.3<eq>^4</eq></td>"
                 }
               ]
             }
@@ -482,16 +504,13 @@
           "quantity": "dec",
           "values": [
             {
-              "value": "+67:22:38.34",
+              "value": "+67 22 38.3",
               "unit": "deg",
-              "condition": "Equatorial coordinates (J2000) from the SDSS catalog designation for HVS5.",
+              "condition": "J2000 equatorial coordinates encoded in the SDSS catalog designation listed for HVS5; no separate coordinate uncertainty is reported.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS5 B -0.3 17.70 45 146.23 +38.70 553 649 SDSS J091759.48+672238.34"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<td>HVS5</td><td>B</td><td>-0.3</td><td>17.70</td><td>45</td><td>146.23</td><td>+38.70</td><td>553</td><td>649</td><td>SDSS J091759.48+672238.3<eq>^4</eq></td>"
                 }
               ]
             }
@@ -503,18 +522,15 @@
             {
               "value": "553",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_⊙ from Table 1; weighted average velocity measurement.",
+              "condition": "Heliocentric radial velocity v_⊙ from Table 1; weighted average, with no uncertainty listed.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS5 B -0.3 17.70 45 146.23 +38.70 553 649 SDSS J091759.48+672238.34"
+                  "quote": "<td>HVS5</td><td>B</td><td>-0.3</td><td>17.70</td><td>45</td><td>146.23</td><td>+38.70</td><td>553</td><td>649</td><td>SDSS J091759.48+672238.3<eq>^4</eq></td>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "Table 1 lists the 26 stars in our HVS survey with v_rf > +275 km s−1, plus HVS2 and HVS3 for completeness. Magnitudes and radial velocities are observed quantities"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "heliocentric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve-locityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -526,14 +542,15 @@
             {
               "value": "45",
               "unit": "kpc",
-              "condition": "Galactocentric distance R from Table 1, inferred from spectrum and colors under the main-sequence assumption.",
+              "condition": "Galactocentric distance R_GC inferred from spectrum and colors, assuming a main-sequence B star; no uncertainty is listed.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS5 B -0.3 17.70 45 146.23 +38.70 553 649 SDSS J091759.48+672238.34"
+                  "quote": "<td>HVS5</td><td>B</td><td>-0.3</td><td>17.70</td><td>45</td><td>146.23</td><td>+38.70</td><td>553</td><td>649</td><td>SDSS J091759.48+672238.3<eq>^4</eq></td>"
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p7-b6",
+                  "quote": "Magnitudes and radial velocities are observed quantities, whereas luminosities and distances are inferred from spectra and colors."
                 }
               ]
             }
@@ -543,20 +560,17 @@
           "quantity": "galactic_rest_frame_velocity",
           "values": [
             {
-              "value": "649",
+              "lower_bound": "649",
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf from Table 1; this is not a full space velocity (proper-motion component not constrained).",
+              "condition": "Minimum Galactic rest-frame velocity v_rf (line-of-sight only; not a full space velocity), hence a lower limit on the total Galactic rest-frame speed.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS5 B -0.3 17.70 45 146.23 +38.70 553 649 SDSS J091759.48+672238.34"
+                  "quote": "<td>HVS5</td><td>B</td><td>-0.3</td><td>17.70</td><td>45</td><td>146.23</td><td>+38.70</td><td>553</td><td>649</td><td>SDSS J091759.48+672238.3<eq>^4</eq></td>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame velocity v_rf (not a full space velocity)"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "heliocentric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve-locityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -570,15 +584,17 @@
           "value": "HVS6",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS6"
             }
           ]
         },
         {
-          "value": "SDSS J110557.45+093439.55",
+          "value": "SDSS J110557.45+093439.5",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J110557.45+093439.5"
             }
           ]
         }
@@ -588,48 +604,30 @@
         "evidence": [
           {
             "location": "T:p1-b11",
-            "quote": "7 B-type HVSs discovered in a targeted HVS"
+            "quote": "7 B-type HVSs"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "(5) Brown et al. (2006b);"
           },
           {
             "location": "T:p3-b11",
             "quote": "we find 14 unbound HVSs"
-          },
-          {
-            "location": "I:p6-b0"
-          },
-          {
-            "location": "I:p4-b0"
           }
         ]
       },
       "quantities": [
         {
-          "quantity": "ra",
+          "quantity": "galactocentric_radius",
           "values": [
             {
-              "value": "11:05:57.45",
-              "unit": "hourangle",
-              "condition": "J2000 equatorial coordinates parsed from the SDSS catalog identifier",
+              "value": "78",
+              "unit": "kpc",
+              "condition": "Galactocentric distance R_GC inferred from spectra and colors (Table 1).",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<td>HVS6</td><td>B</td><td>-0.3</td><td>19.11</td><td>78</td><td>243.12</td><td>+59.56</td><td>626</td><td>528</td><td>SDSS J110557.45+093439.55</td>"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "dec",
-          "values": [
-            {
-              "value": "+09:34:39.55",
-              "unit": "deg",
-              "condition": "J2000 equatorial coordinates parsed from the SDSS catalog identifier",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<td>HVS6</td><td>B</td><td>-0.3</td><td>19.11</td><td>78</td><td>243.12</td><td>+59.56</td><td>626</td><td>528</td><td>SDSS J110557.45+093439.55</td>"
+                  "quote": "<tr><td>HVS6</td><td>B</td><td>-0.3</td><td>19.11</td><td>78</td><td>243.12</td><td>+59.56</td><td>626</td><td>528</td><td>SDSS J110557.45+093439.5<eq>^5</eq></td></tr>"
                 }
               ]
             }
@@ -641,35 +639,15 @@
             {
               "value": "626",
               "unit": "km/s",
-              "condition": "heliocentric radial velocity v_odot from Table 1",
+              "condition": "Heliocentric radial velocity v_⊙ from Table 1; weighted average measurement.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<td>HVS6</td><td>B</td><td>-0.3</td><td>19.11</td><td>78</td><td>243.12</td><td>+59.56</td><td>626</td><td>528</td><td>SDSS J110557.45+093439.55</td>"
+                  "quote": "<tr><td>HVS6</td><td>B</td><td>-0.3</td><td>19.11</td><td>78</td><td>243.12</td><td>+59.56</td><td>626</td><td>528</td><td>SDSS J110557.45+093439.5<eq>^5</eq></td></tr>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "heliocentric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "galactocentric_radius",
-          "values": [
-            {
-              "value": "78",
-              "unit": "kpc",
-              "condition": "Galactocentric distance R_GC from Table 1, inferred assuming a main-sequence star",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<td>HVS6</td><td>B</td><td>-0.3</td><td>19.11</td><td>78</td><td>243.12</td><td>+59.56</td><td>626</td><td>528</td><td>SDSS J110557.45+093439.55</td>"
-                },
-                {
-                  "location": "T:p7-b6",
-                  "quote": "Galactocentric distanceR ,Galactic coordinates (l, b), heliocentric radial velocityv _ { \\odot }"
+                  "quote": "heliocentric radial velocityv _ { \\odot }, minimum Galactic rest-frame velocityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -681,11 +659,11 @@
             {
               "lower_bound": "528",
               "unit": "km/s",
-              "condition": "minimum Galactic rest-frame velocity v_rf, explicitly not the full space velocity",
+              "condition": "Minimum Galactic rest-frame velocity v_rf along the line of sight, not a full space velocity; treated as a lower bound on the star's total Galactic rest-frame speed.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<td>HVS6</td><td>B</td><td>-0.3</td><td>19.11</td><td>78</td><td>243.12</td><td>+59.56</td><td>626</td><td>528</td><td>SDSS J110557.45+093439.55</td>"
+                  "quote": "<tr><td>HVS6</td><td>B</td><td>-0.3</td><td>19.11</td><td>78</td><td>243.12</td><td>+59.56</td><td>626</td><td>528</td><td>SDSS J110557.45+093439.5<eq>^5</eq></td></tr>"
                 },
                 {
                   "location": "T:p7-b6",
@@ -703,15 +681,17 @@
           "value": "HVS7",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS7"
             }
           ]
         },
         {
-          "value": "SDSS J113312.12+010824.95",
+          "value": "SDSS J113312.12+010824.9",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J113312.12+010824.9"
             }
           ]
         }
@@ -721,17 +701,19 @@
         "evidence": [
           {
             "location": "T:p1-b11",
-            "quote": "7 B-type HVSs discovered in a targeted HVS"
+            "quote": "7 B-type HVSs"
+          },
+          {
+            "location": "T:p1-b12",
+            "quote": "HVS7 is a chemically peculiar B main"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "(5) Brown et al. (2006b);"
           },
           {
             "location": "T:p3-b11",
             "quote": "we find 14 unbound HVSs"
-          },
-          {
-            "location": "I:p6-b0"
-          },
-          {
-            "location": "I:p4-b0"
           }
         ]
       },
@@ -742,11 +724,14 @@
             {
               "value": "11:33:12.12",
               "unit": "hourangle",
-              "condition": "Equatorial right ascension encoded in the SDSS catalog identifier for HVS7 in Table 1; sexagesimal notation",
+              "condition": "J2000 equatorial right ascension, from the SDSS designation SDSS J113312.12+010824.9",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS7 B -1.1 17.80 60 263.83 +57.95 529 416 SDSS J113312.12+010824.95"
+                  "quote": "<tr><td>HVS7</td><td>B</td><td>-1.1</td><td>17.80</td><td>60</td><td>263.83</td><td>+57.95</td><td>529</td><td>416</td><td>SDSS J113312.12+010824.9<eq>^5</eq></td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -756,33 +741,16 @@
           "quantity": "dec",
           "values": [
             {
-              "value": "+01:08:24.95",
+              "value": "+01:08:24.9",
               "unit": "deg",
-              "condition": "Equatorial declination encoded in the SDSS catalog identifier for HVS7 in Table 1; sexagesimal notation",
+              "condition": "J2000 equatorial declination, from the SDSS designation SDSS J113312.12+010824.9",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS7 B -1.1 17.80 60 263.83 +57.95 529 416 SDSS J113312.12+010824.95"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "radial_velocity",
-          "values": [
-            {
-              "value": "529",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_⊙ from Table 1; weighted average velocity measurement, no uncertainty reported",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "HVS7 B -1.1 17.80 60 263.83 +57.95 529 416 SDSS J113312.12+010824.95"
+                  "quote": "<tr><td>HVS7</td><td>B</td><td>-1.1</td><td>17.80</td><td>60</td><td>263.83</td><td>+57.95</td><td>529</td><td>416</td><td>SDSS J113312.12+010824.9<eq>^5</eq></td></tr>"
                 },
                 {
-                  "location": "T:p7-b6",
-                  "quote": "heliocentric radial velocityv _ { \\odot }"
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -794,15 +762,33 @@
             {
               "value": "60",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC from Table 1, inferred from spectra and colors",
+              "condition": "R_GC from Table 1; Galactocentric distance",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS7 B -1.1 17.80 60 263.83 +57.95 529 416 SDSS J113312.12+010824.95"
+                  "quote": "<tr><td>HVS7</td><td>B</td><td>-1.1</td><td>17.80</td><td>60</td><td>263.83</td><td>+57.95</td><td>529</td><td>416</td><td>SDSS J113312.12+010824.9<eq>^5</eq></td></tr>"
                 },
                 {
-                  "location": "T:p7-b6",
-                  "quote": "Galactocentric distanceR"
+                  "location": "I:p6-b0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "radial_velocity",
+          "values": [
+            {
+              "value": "529",
+              "unit": "km/s",
+              "condition": "heliocentric radial velocity v_⊙ from Table 1; weighted average measurement",
+              "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>HVS7</td><td>B</td><td>-1.1</td><td>17.80</td><td>60</td><td>263.83</td><td>+57.95</td><td>529</td><td>416</td><td>SDSS J113312.12+010824.9<eq>^5</eq></td></tr>"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -812,17 +798,21 @@
           "quantity": "galactic_rest_frame_velocity",
           "values": [
             {
-              "value": "416",
+              "lower_bound": "416",
+              "lower_inclusive": true,
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf from Table 1; explicitly not a full space velocity",
+              "condition": "minimum Galactic rest-frame velocity v_rf, based on the radial component only and explicitly not a full space velocity; lower limit on the total Galactic rest-frame speed",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS7 B -1.1 17.80 60 263.83 +57.95 529 416 SDSS J113312.12+010824.95"
+                  "quote": "<tr><td>HVS7</td><td>B</td><td>-1.1</td><td>17.80</td><td>60</td><td>263.83</td><td>+57.95</td><td>529</td><td>416</td><td>SDSS J113312.12+010824.9<eq>^5</eq></td></tr>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame velocityv _ { r f }(not a full space velocity)"
+                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -836,15 +826,17 @@
           "value": "HVS8",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS8"
             }
           ]
         },
         {
-          "value": "SDSS J094214.04+200322.16",
+          "value": "SDSS J094214.04+200322.1",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J094214.04+200322.1"
             }
           ]
         }
@@ -854,17 +846,15 @@
         "evidence": [
           {
             "location": "T:p1-b11",
-            "quote": "7 B-type HVSs discovered in a targeted HVS"
+            "quote": "7 B-type HVSs"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "(6) Brown et al. (2007b)"
           },
           {
             "location": "T:p3-b11",
             "quote": "we find 14 unbound HVSs"
-          },
-          {
-            "location": "I:p6-b0"
-          },
-          {
-            "location": "I:p4-b0"
           }
         ]
       },
@@ -873,16 +863,13 @@
           "quantity": "ra",
           "values": [
             {
-              "value": "09:42:14.04",
+              "value": "09 42 14.04",
               "unit": "hourangle",
-              "condition": "Equatorial J2000 right ascension encoded in the SDSS catalog designation SDSS J094214.04+200322.16",
+              "condition": "Equatorial coordinates (J2000) encoded in the SDSS designation; no separate sexagesimal table entry",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS8</td><td>B</td><td>-0.3</td><td>18.09</td><td>53</td><td>211.70</td><td>+46.33</td><td>489</td><td>407</td><td>SDSS J094214.04+200322.16"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "HVS8</td><td>B</td><td>-0.3</td><td>18.09</td><td>53</td><td>211.70</td><td>+46.33</td><td>489</td><td>407</td><td>SDSS J094214.04+200322.1"
                 }
               ]
             }
@@ -892,16 +879,13 @@
           "quantity": "dec",
           "values": [
             {
-              "value": "+20:03:22.16",
+              "value": "+20 03 22.1",
               "unit": "deg",
-              "condition": "Equatorial J2000 declination encoded in the SDSS catalog designation SDSS J094214.04+200322.16",
+              "condition": "Equatorial coordinates (J2000) encoded in the SDSS designation; no separate sexagesimal table entry",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "HVS8</td><td>B</td><td>-0.3</td><td>18.09</td><td>53</td><td>211.70</td><td>+46.33</td><td>489</td><td>407</td><td>SDSS J094214.04+200322.16"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "SDSS J094214.04+200322.1"
                 }
               ]
             }
@@ -913,14 +897,15 @@
             {
               "value": "489",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_odot from Table 1; weighted-average measurement, with no uncertainty given in Table 1",
+              "condition": "Heliocentric radial velocity v_⊙ (weighted average measurement), assuming the star is a B-type main sequence star",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "HVS8</td><td>B</td><td>-0.3</td><td>18.09</td><td>53</td><td>211.70</td><td>+46.33</td><td>489</td><td>407</td><td>SDSS J094214.04+200322.1"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "heliocen-\ntric radial velocityv _ { \\odot }, minimum Galactic rest-frame velocityv _ { r f }(not a full space velocity)"
+                  "quote": "heliocentric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve-locityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -932,14 +917,15 @@
             {
               "value": "53",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC from Table 1",
+              "condition": "Galactocentric distance inferred from spectrum and colors assuming a B-type main sequence star",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "HVS8</td><td>B</td><td>-0.3</td><td>18.09</td><td>53</td><td>211.70</td><td>+46.33</td><td>489</td><td>407</td><td>SDSS J094214.04+200322.1"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "Galactocentric distanceR ,Galactic coordinates (l, b)"
+                  "quote": "Magnitudes and radial velocities are observed quantities, whereas luminosities and distances are inferred from spectra and colors."
                 }
               ]
             }
@@ -951,14 +937,15 @@
             {
               "value": "407",
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf from the line of sight; the paper explicitly states this is not a full space velocity",
+              "condition": "Minimum Galactic rest-frame velocity v_rf along the line of sight; explicitly not a full space velocity (proper-motion component unconstrained)",
               "evidence": [
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<td>489</td><td>407</td><td>SDSS J094214.04+200322.1"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame velocityv _ { r f }(not a full space velocity)"
+                  "quote": "minimum Galactic rest-frame ve-locityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -972,15 +959,17 @@
           "value": "HVS9",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS9"
             }
           ]
         },
         {
-          "value": "SDSS J102137.08-005234.86",
+          "value": "SDSS J102137.08−005234.8",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J102137.08−005234.8"
             }
           ]
         }
@@ -990,17 +979,15 @@
         "evidence": [
           {
             "location": "T:p1-b11",
-            "quote": "7 B-type HVSs discovered in a targeted HVS"
+            "quote": "7 B-type HVSs"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "(6) Brown et al. (2007b)"
           },
           {
             "location": "T:p3-b11",
             "quote": "we find 14 unbound HVSs"
-          },
-          {
-            "location": "I:p6-b0"
-          },
-          {
-            "location": "I:p4-b0"
           }
         ]
       },
@@ -1011,15 +998,15 @@
             {
               "value": "628",
               "unit": "km/s",
-              "condition": "Table 1 heliocentric radial velocity v_⊙; no uncertainty reported.",
+              "condition": "Heliocentric radial velocity v_⊙ for HVS9, listed as a weighted average measurement in Table 1.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS9</td><td>B</td><td>-0.3</td><td>18.76</td><td>68</td><td>244.63</td><td>+44.38</td><td>628</td><td>485</td><td>SDSS J102137.08-005234.86</td></tr>"
+                  "quote": "HVS9</td><td>B</td><td>-0.3</td><td>18.76</td><td>68</td><td>244.63</td><td>+44.38</td><td>628</td><td>485</td><td>SDSS J102137.08-005234.8"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "Galactocentric distanceR ,Galactic coordinates (l, b), heliocen- tric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve- locityv _ { r f }(not a full space velocity)"
+                  "quote": "heliocentric radial velocityv _ { \\odot }"
                 },
                 {
                   "location": "I:p6-b0"
@@ -1034,15 +1021,34 @@
             {
               "value": "68",
               "unit": "kpc",
-              "condition": "Table 1 Galactocentric distance R_GC; no uncertainty reported.",
+              "condition": "Galactocentric distance R_GC listed in Table 1 for HVS9.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS9</td><td>B</td><td>-0.3</td><td>18.76</td><td>68</td><td>244.63</td><td>+44.38</td><td>628</td><td>485</td><td>SDSS J102137.08-005234.86</td></tr>"
+                  "quote": "HVS9</td><td>B</td><td>-0.3</td><td>18.76</td><td>68</td><td>244.63</td><td>+44.38</td><td>628</td><td>485</td><td>SDSS J102137.08-005234.8"
+                },
+                {
+                  "location": "I:p6-b0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "485",
+              "unit": "km/s",
+              "condition": "Minimum Galactic rest-frame velocity v_rf for HVS9; line-of-sight minimum, not a full space velocity.",
+              "evidence": [
+                {
+                  "location": "T:p6-b0",
+                  "quote": "HVS9</td><td>B</td><td>-0.3</td><td>18.76</td><td>68</td><td>244.63</td><td>+44.38</td><td>628</td><td>485</td><td>SDSS J102137.08-005234.8"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "Columns include HVS number, stellar type, absolute magnitudeM _ { V }, apparent Vmagnitude derived from SDSS photometry, Galactocentric distanceR"
+                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
                 },
                 {
                   "location": "I:p6-b0"
@@ -1059,15 +1065,17 @@
           "value": "HVS10",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "HVS10"
             }
           ]
         },
         {
-          "value": "SDSS J120337.85+180250.46",
+          "value": "SDSS J120337.85+180250.4",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J120337.85+180250.4"
             }
           ]
         }
@@ -1077,68 +1085,37 @@
         "evidence": [
           {
             "location": "T:p1-b11",
-            "quote": "7 B-type HVSs discovered in a targeted HVS"
+            "quote": "7 B-type HVSs"
+          },
+          {
+            "location": "T:p6-b0",
+            "quote": "(6) Brown et al. (2007b)"
           },
           {
             "location": "T:p3-b11",
             "quote": "we find 14 unbound HVSs"
-          },
-          {
-            "location": "I:p6-b0"
-          },
-          {
-            "location": "I:p4-b0"
           }
         ]
       },
       "quantities": [
-        {
-          "quantity": "ra",
-          "values": [
-            {
-              "value": "12:03:37.85",
-              "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension inferred from the SDSS catalog designation in Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS10</td><td>B</td><td>-0.3</td><td>19.36</td><td>87</td><td>249.93</td><td>+75.72</td><td>478</td><td>432</td><td>SDSS J120337.85+180250.46</td></tr>"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "dec",
-          "values": [
-            {
-              "value": "+18:02:50.46",
-              "unit": "deg",
-              "condition": "J2000 equatorial declination inferred from the SDSS catalog designation in Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS10</td><td>B</td><td>-0.3</td><td>19.36</td><td>87</td><td>249.93</td><td>+75.72</td><td>478</td><td>432</td><td>SDSS J120337.85+180250.46</td></tr>"
-                }
-              ]
-            }
-          ]
-        },
         {
           "quantity": "radial_velocity",
           "values": [
             {
               "value": "478",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_odot from Table 1; weighted average, with no individual error reported.",
+              "condition": "Heliocentric radial velocity v_⊙ from Table 1 (weighted average velocity measurement); no error quoted",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS10</td><td>B</td><td>-0.3</td><td>19.36</td><td>87</td><td>249.93</td><td>+75.72</td><td>478</td><td>432</td><td>SDSS J120337.85+180250.46</td></tr>"
+                  "quote": "<tr><td>HVS10</td><td>B</td><td>-0.3</td><td>19.36</td><td>87</td><td>249.93</td><td>+75.72</td><td>478</td><td>432</td><td>SDSS J120337.85+180250.4<eq>^6</eq></td></tr>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "heliocen-\ntric radial velocityv _ { \\odot }"
+                  "quote": "heliocen-tric radial velocityv _ { \\odot }"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1150,15 +1127,18 @@
             {
               "value": "87",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC from Table 1, inferred from spectrum and colors.",
+              "condition": "Galactocentric distance R_GC inferred from spectrum/color assuming a main-sequence B star (M_V = -0.3 mag)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS10</td><td>B</td><td>-0.3</td><td>19.36</td><td>87</td><td>249.93</td><td>+75.72</td><td>478</td><td>432</td><td>SDSS J120337.85+180250.46</td></tr>"
+                  "quote": "<tr><td>HVS10</td><td>B</td><td>-0.3</td><td>19.36</td><td>87</td><td>249.93</td><td>+75.72</td><td>478</td><td>432</td><td>SDSS J120337.85+180250.4<eq>^6</eq></td></tr>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "Galactocentric distanceR ,Galactic coordinates (l, b), heliocen-\ntric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity), and catalog identi-\nfication."
+                  "quote": "luminosities and distances are in-ferred from spectra and colors. Columns include HVS number, stellar type, absolute magnitudeM _ { V }, apparent Vmagnitude derived from SDSS photometry, Galactocentric distanceR"
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1169,17 +1149,22 @@
           "values": [
             {
               "lower_bound": "432",
-              "lower_inclusive": true,
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf, not a full space velocity because the proper-motion component is unconstrained.",
+              "condition": "Minimum Galactic rest-frame velocity v_rf from Table 1; the paper states this is not a full space velocity (it is a radial-velocity-based lower limit on the total Galactic rest-frame speed)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS10</td><td>B</td><td>-0.3</td><td>19.36</td><td>87</td><td>249.93</td><td>+75.72</td><td>478</td><td>432</td><td>SDSS J120337.85+180250.46</td></tr>"
+                  "quote": "<tr><td>HVS10</td><td>B</td><td>-0.3</td><td>19.36</td><td>87</td><td>249.93</td><td>+75.72</td><td>478</td><td>432</td><td>SDSS J120337.85+180250.4<eq>^6</eq></td></tr>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
+                  "quote": "minimum Galactic rest-frame ve-locityv _ { r f }(not a full space velocity)"
+                },
+                {
+                  "location": "I:p6-b0"
+                },
+                {
+                  "location": "I:p4-b0"
                 }
               ]
             }
@@ -1204,9 +1189,6 @@
             {
               "location": "T:p5-b12",
               "quote": "SDSS J095906.48+000853.40, hereafter HVS11"
-            },
-            {
-              "location": "I:p6-b0"
             }
           ]
         }
@@ -1215,8 +1197,8 @@
         "value": "candidates_found",
         "evidence": [
           {
-            "location": "T:p5-b11",
-            "quote": "6 unbound HVSs"
+            "location": "T:p1-b3",
+            "quote": "We report the discovery of 6 unbound HVSs"
           },
           {
             "location": "T:p5-b12",
@@ -1234,11 +1216,11 @@
             {
               "value": "09:59:06.48",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension from the SDSS designation; present-day position",
+              "condition": "J2000 equatorial coordinates encoded in the SDSS catalog identifier for HVS11",
               "evidence": [
                 {
-                  "location": "T:p5-b12",
-                  "quote": "SDSS J095906.48+000853.40"
+                  "location": "T:p6-b0",
+                  "quote": "SDSS J095906.48+000853.4"
                 }
               ]
             }
@@ -1248,13 +1230,13 @@
           "quantity": "dec",
           "values": [
             {
-              "value": "+00:08:53.40",
+              "value": "+00:08:53.4",
               "unit": "deg",
-              "condition": "J2000 equatorial declination from the SDSS designation; present-day position",
+              "condition": "J2000 equatorial coordinates encoded in the SDSS catalog identifier for HVS11",
               "evidence": [
                 {
-                  "location": "T:p5-b12",
-                  "quote": "SDSS J095906.48+000853.40"
+                  "location": "T:p6-b0",
+                  "quote": "SDSS J095906.48+000853.4"
                 }
               ]
             }
@@ -1267,15 +1249,11 @@
               "value": "482",
               "error": "19",
               "unit": "km/s",
-              "condition": "heliocentric radial velocity; Table 1 gives the weighted average value 482 km s^-1 without tabulated error",
+              "condition": "heliocentric radial velocity",
               "evidence": [
                 {
                   "location": "T:p5-b12",
-                  "quote": "\\mathrm { a + 4 8 2 \\pm 1 9 }km\\mathrm { s } ^ { - 1 }heliocentric radial"
-                },
-                {
-                  "location": "T:p6-b0",
-                  "quote": "HVS11 A +0.6 19.70 70 238.76 +40.63 482 336 SDSS J095906.48+000853.4"
+                  "quote": "has an A1 spectral type, a +482 ± 19 km s−1 heliocentric radial velocity, and a minimum velocity of +336 km s−1 in the Galactic rest frame"
                 }
               ]
             }
@@ -1287,15 +1265,11 @@
             {
               "value": "70",
               "unit": "kpc",
-              "condition": "approximate Galactocentric distance assuming a solar-metallicity 2.5 Msun main-sequence star",
+              "condition": "approximate Galactocentric distance inferred for a solar-metallicity main-sequence star",
               "evidence": [
                 {
                   "location": "T:p5-b12",
                   "quote": "places HVS11 at an approximate Galactocentric distance\n\\mathrm { \\bar { \\mathit { R } } = 7 0 \\ k p c }"
-                },
-                {
-                  "location": "T:p6-b0",
-                  "quote": "HVS11 A +0.6 19.70 70 238.76 +40.63 482 336 SDSS J095906.48+000853.4"
                 }
               ]
             }
@@ -1306,20 +1280,17 @@
           "values": [
             {
               "lower_bound": "336",
+              "lower_inclusive": true,
               "unit": "km/s",
-              "condition": "minimum Galactic rest-frame velocity from radial velocity only; proper motion is unconstrained and the value is not a full space velocity, so it is a lower limit on the total 3D speed",
+              "condition": "minimum line-of-sight Galactic rest-frame velocity; lower bound on total space velocity because proper motion is not included",
               "evidence": [
                 {
                   "location": "T:p5-b12",
-                  "quote": "minimum velocity of +336 km\\mathrm { s } ^ { - 1 }in the\nGalactic rest frame"
+                  "quote": "minimum velocity of +336 km\\mathrm { s } ^ { - 1 }in the Galactic rest frame"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame velocityv _ { r f }(not a full space velocity)"
-                },
-                {
-                  "location": "T:p7-b7",
-                  "quote": "we have no constraint on the proper motion component of the rest frame velocity"
+                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -1344,9 +1315,6 @@
             {
               "location": "T:p5-b14",
               "quote": "SDSS J105009.60+031550.67, hereafter HVS12"
-            },
-            {
-              "location": "I:p6-b0"
             }
           ]
         }
@@ -1355,8 +1323,8 @@
         "value": "candidates_found",
         "evidence": [
           {
-            "location": "T:p5-b11",
-            "quote": "6 unbound HVSs"
+            "location": "T:p1-b3",
+            "quote": "We report the discovery of 6 unbound HVSs"
           },
           {
             "location": "T:p8-b0",
@@ -1374,7 +1342,7 @@
             {
               "value": "10:50:09.60",
               "unit": "hourangle",
-              "condition": "J2000 equatorial right ascension encoded in the SDSS designation",
+              "condition": "Equatorial coordinate from the SDSS J2000 designation; Table 1 gives Galactic coordinates rather than a separate RA column.",
               "evidence": [
                 {
                   "location": "T:p5-b14",
@@ -1390,7 +1358,7 @@
             {
               "value": "+03:15:50.67",
               "unit": "deg",
-              "condition": "J2000 equatorial declination encoded in the SDSS designation",
+              "condition": "Equatorial coordinate from the SDSS J2000 designation; Table 1 gives Galactic coordinates rather than a separate Dec column.",
               "evidence": [
                 {
                   "location": "T:p5-b14",
@@ -1404,29 +1372,26 @@
           "quantity": "radial_velocity",
           "values": [
             {
-              "value": "+552",
+              "value": "552",
               "error": "11",
               "unit": "km/s",
-              "condition": "heliocentric radial velocity; Table 1 lists the weighted average 552 without an error",
+              "condition": "Heliocentric radial velocity from this paper; Table 1 lists v⊙ = 552 km s−1 without an error.",
               "evidence": [
                 {
                   "location": "T:p5-b14",
-                  "quote": "5 5 2 \\pm 1 1km\\mathrm { s } ^ { - 1 }heliocentric"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "has an A0 spectral type,\\mathrm { ~ a ~ } + 5 5 2 \\pm 1 1km\\mathrm { s } ^ { - 1 }heliocentric ra- dial velocity"
                 }
               ]
             },
             {
-              "value": "+532",
+              "value": "532",
               "error": "35",
               "unit": "km/s",
-              "condition": "previous heliocentric velocity reported by Sirko et al. (2004a)",
+              "condition": "Heliocentric velocity reported by Sirko et al. (2004a), as quoted in this paper; consistent with the new measurement at 1σ.",
               "evidence": [
                 {
                   "location": "T:p8-b1",
-                  "quote": "For HVS12 they report a5 3 2 \\pm 3 5km"
+                  "quote": "For HVS12 they report a5 3 2 \\pm 3 5km\\mathrm { s } ^ { - 1 ^ { \\bullet } }heliocentric velocity"
                 }
               ]
             }
@@ -1438,11 +1403,11 @@
             {
               "value": "70",
               "unit": "kpc",
-              "condition": "approximate Galactocentric distance assuming a solar-metallicity 2.5 M⊙ main-sequence star with M_V = +0.6; Table 1 R_GC",
+              "condition": "Approximate Galactocentric distance assuming HVS12 is a solar-metallicity 2.5 M⊙ main-sequence star; Table 1 R_GC.",
               "evidence": [
                 {
                   "location": "T:p5-b14",
-                  "quote": "approximate Galactocentric distance R = 70 kpc"
+                  "quote": "placing its at an approximate Galactocentric distance R = 70 kpc"
                 },
                 {
                   "location": "I:p6-b0"
@@ -1452,34 +1417,11 @@
             {
               "value": "50",
               "unit": "kpc",
-              "condition": "if HVS12 is a BHB star with [Fe/H] = -1.5 and M_V(BHB) ≃ +1.2",
+              "condition": "Galactocentric distance if HVS12 is a BHB star with [Fe/H] = −1.5 and M_V(BHB) ≃ +1.2.",
               "evidence": [
                 {
                   "location": "T:p8-b0",
-                  "quote": " \\simeq \\mathrm { ~ 5 0 ~ }kpc"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "galactic_rest_frame_velocity",
-          "values": [
-            {
-              "value": "+429",
-              "unit": "km/s",
-              "condition": "minimum Galactic rest-frame velocity along the line of sight, not the full space velocity; Table 1 weighted average",
-              "evidence": [
-                {
-                  "location": "T:p5-b14",
-                  "quote": "minimum velocity of+ 4 2 9 \\ \\mathrm { k m \\ s ^ { - 1 } }"
-                },
-                {
-                  "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "If HVS12 is a BHB star with[ \\mathrm { F e / H } ] { = - 1 . 5 }, then it hasM _ { V } ( \\mathrm { B H B } ) { \\simeq } ~ + 1 . 2 (Brown et al. 2008a) and is located at\\mathrm { ~ \\textit ~ { ~ R ~ } ~ } \\simeq \\mathrm { ~ 5 0 ~ }kpc."
                 }
               ]
             }
@@ -1499,14 +1441,11 @@
           ]
         },
         {
-          "value": "SDSS J105248.31-000133.94",
+          "value": "SDSS J105248.31−000133.94",
           "evidence": [
             {
               "location": "T:p6-b2",
               "quote": "SDSS J105248.31−000133.94, hereafter HVS13"
-            },
-            {
-              "location": "I:p6-b0"
             }
           ]
         }
@@ -1515,16 +1454,16 @@
         "value": "candidates_found",
         "evidence": [
           {
-            "location": "T:p5-b11",
-            "quote": "6 unbound HVSs"
-          },
-          {
-            "location": "T:p8-b9",
-            "quote": "discovery of 6 new unbound HVSs"
+            "location": "T:p1-b3",
+            "quote": "We report the discovery of 6 unbound HVSs"
           },
           {
             "location": "T:p6-b2",
             "quote": "minimum velocity of +443 km"
+          },
+          {
+            "location": "T:p6-b2",
+            "quote": "places HVS13 at R = 125 kpc"
           },
           {
             "location": "I:p4-b0"
@@ -1538,7 +1477,7 @@
             {
               "value": "10:52:48.31",
               "unit": "hourangle",
-              "condition": "J2000; parsed from the SDSS designation SDSS J105248.31−000133.94",
+              "condition": "J2000 equatorial position from the SDSS J designation; text gives HVS13 = SDSS J105248.31−000133.94",
               "evidence": [
                 {
                   "location": "T:p6-b2",
@@ -1554,7 +1493,7 @@
             {
               "value": "-00:01:33.94",
               "unit": "deg",
-              "condition": "J2000; parsed from the SDSS designation SDSS J105248.31−000133.94",
+              "condition": "J2000 equatorial position from the SDSS J designation; text gives HVS13 = SDSS J105248.31−000133.94",
               "evidence": [
                 {
                   "location": "T:p6-b2",
@@ -1571,14 +1510,15 @@
               "value": "575",
               "error": "11",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; weighted average reported in Table 1",
+              "condition": "heliocentric radial velocity; Table 1 lists the weighted-average value 575 km/s without a tabulated error",
               "evidence": [
                 {
                   "location": "T:p6-b2",
-                  "quote": "+575±11 km\\mathrm { s } ^ { - 1 }heliocentric radial velocity"
+                  "quote": "hereafter HVS13, has a\n+575±11 km\\mathrm { s } ^ { - 1 }heliocentric radial velocity"
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>HVS13</td><td>B</td><td>-0.3</td><td>20.16</td><td>125</td><td>251.65</td><td>+50.64</td><td>575</td><td>443</td><td>SDSS J105248.31-000133.9</td></tr>"
                 }
               ]
             }
@@ -1590,14 +1530,15 @@
             {
               "value": "125",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC, assuming a solar-metallicity 3 Msun main-sequence star",
+              "condition": "approximate Galactocentric distance inferred for a solar-metallicity 3 Msun main-sequence star; Table 1 R_GC",
               "evidence": [
                 {
                   "location": "T:p6-b2",
                   "quote": "places HVS13 at R = 125 kpc."
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>HVS13</td><td>B</td><td>-0.3</td><td>20.16</td><td>125</td><td>251.65</td><td>+50.64</td><td>575</td><td>443</td><td>SDSS J105248.31-000133.9</td></tr>"
                 }
               ]
             }
@@ -1607,16 +1548,17 @@
           "quantity": "galactic_rest_frame_velocity",
           "values": [
             {
-              "lower_bound": "443",
+              "value": "443",
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity (line-of-sight only), not a full space velocity; recorded as a lower limit on total speed",
+              "condition": "minimum Galactic rest-frame velocity (line-of-sight lower limit), not a full space velocity; Table 1 v_rf",
               "evidence": [
                 {
                   "location": "T:p6-b2",
-                  "quote": "minimum velocity of +443 km\\mathrm { s } ^ { - 1 }in the Galactic rest frame"
+                  "quote": "velocity of +443 km\\mathrm { s } ^ { - 1 }in the Galactic rest frame."
                 },
                 {
-                  "location": "I:p6-b0"
+                  "location": "T:p6-b0",
+                  "quote": "<tr><td>HVS13</td><td>B</td><td>-0.3</td><td>20.16</td><td>125</td><td>251.65</td><td>+50.64</td><td>575</td><td>443</td><td>SDSS J105248.31-000133.9</td></tr>"
                 }
               ]
             }
@@ -1641,9 +1583,6 @@
             {
               "location": "T:p6-b3",
               "quote": "SDSS J104401.75+061139.03, hereafter HVS14"
-            },
-            {
-              "location": "I:p6-b0"
             }
           ]
         }
@@ -1652,12 +1591,8 @@
         "value": "candidates_found",
         "evidence": [
           {
-            "location": "T:p5-b11",
-            "quote": "6 unbound HVSs"
-          },
-          {
-            "location": "T:p8-b9",
-            "quote": "discovery of 6 new unbound HVSs"
+            "location": "T:p1-b3",
+            "quote": "We report the discovery of 6 unbound HVSs"
           },
           {
             "location": "T:p6-b3",
@@ -1676,7 +1611,7 @@
               "value": "532",
               "error": "13",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; weighted average measurement reported in Table 1, with uncertainty from the text.",
+              "condition": "Heliocentric radial velocity; Table 1 gives the weighted average value without an error, while the text reports ±13 km/s.",
               "evidence": [
                 {
                   "location": "T:p6-b3",
@@ -1684,7 +1619,7 @@
                 },
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS14</td><td>B</td><td>-0.3</td><td>19.89</td><td>112</td><td>241.78</td><td>+53.20</td><td>532</td><td>416</td><td>SDSS J104401.75+061139.0</td></tr>"
+                  "quote": "HVS14</td><td>B</td><td>-0.3</td><td>19.89</td><td>112</td><td>241.78</td><td>+53.20</td><td>532</td><td>416</td><td>SDSS J104401.75+061139.0"
                 }
               ]
             }
@@ -1696,22 +1631,42 @@
             {
               "value": "112",
               "unit": "kpc",
-              "condition": "Galactocentric distance inferred assuming HVS14 is a main-sequence star; Table 1 value.",
+              "condition": "Galactocentric distance R_GC from Table 1, inferred assuming a main-sequence star.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>HVS14</td><td>B</td><td>-0.3</td><td>19.89</td><td>112</td><td>241.78</td><td>+53.20</td><td>532</td><td>416</td><td>SDSS J104401.75+061139.0</td></tr>"
+                  "quote": "HVS14</td><td>B</td><td>-0.3</td><td>19.89</td><td>112</td><td>241.78</td><td>+53.20</td><td>532</td><td>416</td><td>SDSS J104401.75+061139.0"
                 }
               ]
             },
             {
               "value": "110",
               "unit": "kpc",
-              "condition": "Approximate Galactocentric distance assuming HVS14 is a main-sequence star; text value.",
+              "condition": "Approximate Galactocentric distance from the text, using M_V for a solar-metallicity 3 Msun main-sequence star.",
               "evidence": [
                 {
                   "location": "T:p6-b3",
-                  "quote": "At\ng = 1 9 . 7 2 \\pm 0 . 0 2, HVS14, like HVS13, has a very large\nGalactocentric distantR = 1 1 0 ~ \\mathrm { k p c }"
+                  "quote": "HVS14, like HVS13, has a very large\nGalactocentric distantR = 1 1 0 ~ \\mathrm { k p c }"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "416",
+              "unit": "km/s",
+              "condition": "Minimum Galactic rest-frame velocity v_rf from the line of sight; not a full space velocity and therefore a lower limit on the total Galactic rest-frame speed.",
+              "evidence": [
+                {
+                  "location": "T:p6-b3",
+                  "quote": "and a minimum velocity of 416 km\\mathrm { s } ^ { - 1 }in the\nGalactic rest frame."
+                },
+                {
+                  "location": "T:p7-b6",
+                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
                 }
               ]
             }
@@ -1731,14 +1686,11 @@
           ]
         },
         {
-          "value": "SDSS J113341.09-012114.25",
+          "value": "SDSS J113341.09−012114.25",
           "evidence": [
             {
               "location": "T:p6-b4",
               "quote": "SDSS J113341.09−012114.25, hereafter HVS15"
-            },
-            {
-              "location": "I:p6-b0"
             }
           ]
         }
@@ -1747,12 +1699,19 @@
         "value": "candidates_found",
         "evidence": [
           {
+            "location": "T:p1-b3",
+            "quote": "We report the discovery of 6 unbound HVSs"
+          },
+          {
+            "location": "T:p6-b4",
+            "quote": "minimum velocity of 343 km"
+          },
+          {
             "location": "T:p6-b5",
             "quote": "both HVS15 and HVS16 are very likely unbound"
           },
           {
-            "location": "T:p5-b11",
-            "quote": "6 unbound HVSs"
+            "location": "I:p4-b0"
           }
         ]
       },
@@ -1764,11 +1723,11 @@
               "value": "463",
               "error": "11",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; text measurement, consistent with the Table 1 weighted-average heliocentric velocity v_sun (Table 1 does not list an error).",
+              "condition": "heliocentric radial velocity",
               "evidence": [
                 {
                   "location": "T:p6-b4",
-                  "quote": "a 463 ± 11 km\\mathrm { s } ^ { - 1 }heliocentric radial\nvelocity"
+                  "quote": "a 463 ± 11 km\\mathrm { s } ^ { - 1 }heliocentric radial"
                 },
                 {
                   "location": "I:p6-b0"
@@ -1783,11 +1742,11 @@
             {
               "value": "85",
               "unit": "kpc",
-              "condition": "Galactocentric distance R for the main-sequence interpretation; Table 1 R_GC and text probable R = 85 kpc.",
+              "condition": "probable Galactocentric distance assuming HVS15 is a main-sequence star",
               "evidence": [
                 {
                   "location": "T:p6-b4",
-                  "quote": "probable R = 85 kpc distance the star is almost\ncertainly unbound"
+                  "quote": "probable R = 85 kpc distance"
                 },
                 {
                   "location": "I:p6-b0"
@@ -1797,30 +1756,11 @@
             {
               "value": "37",
               "unit": "kpc",
-              "condition": "Alternative Galactocentric distance R if HVS15 were a hot BHB star.",
+              "condition": "Galactocentric distance if HVS15 were a hot BHB star",
               "evidence": [
                 {
                   "location": "T:p6-b4",
-                  "quote": "HVS15 would be located atR = 3 7\nkpc if it were a hot BHB star"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "galactic_rest_frame_velocity",
-          "values": [
-            {
-              "lower_bound": "343",
-              "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf from the line-of-sight component; explicitly not a full space velocity, so treated as a lower limit on the total Galactic rest-frame speed.",
-              "evidence": [
-                {
-                  "location": "T:p6-b4",
-                  "quote": "a minimum velocity of 343 km\\mathrm { s } ^ { - 1 }in the\nGalactic rest frame"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "would be located atR = 3 7\nkpc if it were a hot BHB star"
                 }
               ]
             }
@@ -1845,9 +1785,6 @@
             {
               "location": "T:p6-b5",
               "quote": "SDSS J122523.40+052233.85, hereafter HVS16"
-            },
-            {
-              "location": "I:p6-b0"
             }
           ]
         }
@@ -1856,12 +1793,19 @@
         "value": "candidates_found",
         "evidence": [
           {
+            "location": "T:p1-b3",
+            "quote": "We report the discovery of 6 unbound HVSs"
+          },
+          {
+            "location": "T:p6-b5",
+            "quote": "minimum velocity of 367 km"
+          },
+          {
             "location": "T:p6-b5",
             "quote": "both HVS15 and HVS16 are very likely unbound"
           },
           {
-            "location": "T:p5-b11",
-            "quote": "6 unbound HVSs"
+            "location": "I:p4-b0"
           }
         ]
       },
@@ -1872,15 +1816,11 @@
             {
               "value": "12:25:23.40",
               "unit": "hourangle",
-              "condition": "J2000 right ascension encoded in the SDSS designation; not listed in a separate coordinate column",
+              "condition": "From the SDSS catalog designation for HVS16 (SDSS J122523.40+052233.85); Table 1 has no separate RA column.",
               "evidence": [
                 {
                   "location": "T:p6-b5",
-                  "quote": "SDSS J122523.40+052233.85, hereafter HVS16"
-                },
-                {
-                  "location": "T:p6-b0",
-                  "quote": "HVS16</td><td>B</td><td>-0.3</td><td>19.49</td><td>90</td><td>285.86</td><td>+67.38</td><td>443</td><td>367</td><td>SDSS J122523.40+052233.8</td></tr>"
+                  "quote": "SDSS J122523.40+052233.85, hereafter HVS16, has a\nB9 spectral type, a 443 ± 14 km\\mathrm { s } ^ { - 1 }heliocentric radial\nvelocity, and a minimum velocity of 367 km\\mathrm { s } ^ { - 1 }in the\nGalactic rest frame."
                 }
               ]
             }
@@ -1892,15 +1832,11 @@
             {
               "value": "+05:22:33.85",
               "unit": "deg",
-              "condition": "J2000 declination encoded in the SDSS designation; not listed in a separate coordinate column",
+              "condition": "From the SDSS catalog designation for HVS16 (SDSS J122523.40+052233.85); Table 1 truncates the designation to +052233.8.",
               "evidence": [
                 {
                   "location": "T:p6-b5",
-                  "quote": "SDSS J122523.40+052233.85, hereafter HVS16"
-                },
-                {
-                  "location": "T:p6-b0",
-                  "quote": "HVS16</td><td>B</td><td>-0.3</td><td>19.49</td><td>90</td><td>285.86</td><td>+67.38</td><td>443</td><td>367</td><td>SDSS J122523.40+052233.8</td></tr>"
+                  "quote": "SDSS J122523.40+052233.85, hereafter HVS16, has a\nB9 spectral type, a 443 ± 14 km\\mathrm { s } ^ { - 1 }heliocentric radial\nvelocity, and a minimum velocity of 367 km\\mathrm { s } ^ { - 1 }in the\nGalactic rest frame."
                 }
               ]
             }
@@ -1913,15 +1849,14 @@
               "value": "443",
               "error": "14",
               "unit": "km/s",
-              "condition": "heliocentric radial velocity; weighted average in Table 1, with uncertainty from the text",
+              "condition": "Heliocentric radial velocity. Table 1 lists the weighted-average v_⊙ = 443 km s−1 without an error; the text reports 443 ± 14 km s−1.",
               "evidence": [
                 {
                   "location": "T:p6-b5",
-                  "quote": "443 ± 14 km\\mathrm { s } ^ { - 1 }heliocentric radial"
+                  "quote": "SDSS J122523.40+052233.85, hereafter HVS16, has a\nB9 spectral type, a 443 ± 14 km\\mathrm { s } ^ { - 1 }heliocentric radial\nvelocity, and a minimum velocity of 367 km\\mathrm { s } ^ { - 1 }in the\nGalactic rest frame."
                 },
                 {
-                  "location": "T:p6-b0",
-                  "quote": "HVS16</td><td>B</td><td>-0.3</td><td>19.49</td><td>90</td><td>285.86</td><td>+67.38</td><td>443</td><td>367</td><td>SDSS J122523.40+052233.8</td></tr>"
+                  "location": "I:p6-b0"
                 }
               ]
             }
@@ -1933,46 +1868,25 @@
             {
               "value": "90",
               "unit": "kpc",
-              "condition": "Galactocentric distance assuming HVS16 is a 3 Msun main-sequence star",
+              "condition": "Approximate Galactocentric distance assuming a 3 M⊙ main-sequence star; Table 1 gives R_GC = 90 kpc.",
               "evidence": [
                 {
                   "location": "T:p6-b5",
-                  "quote": "which places HVS16\nat an approximate Galactocentric distanceR = 9 0kpc."
+                  "quote": "Its broadband colors are consistent\nwith a 3\\mathrm { M _ { \\odot } }main sequence star, which places HVS16\nat an approximate Galactocentric distanceR = 9 0kpc.\nSimilar to HVS15, HVS16 would be located aboutR =\n44 kpc if it were a hot BHB star, but its minimum rest\nframe velocity would still be in excess of the Xue et al.\n(2008) Galactic escape velocity estimate."
                 },
                 {
-                  "location": "T:p6-b0",
-                  "quote": "HVS16</td><td>B</td><td>-0.3</td><td>19.49</td><td>90</td><td>285.86</td><td>+67.38</td><td>443</td><td>367</td><td>SDSS J122523.40+052233.8</td></tr>"
+                  "location": "I:p6-b0"
                 }
               ]
             },
             {
               "value": "44",
               "unit": "kpc",
-              "condition": "Galactocentric distance if HVS16 were a hot BHB star",
+              "condition": "Alternate Galactocentric distance if HVS16 is a hot BHB star.",
               "evidence": [
                 {
                   "location": "T:p6-b5",
-                  "quote": "44 kpc if it were a hot BHB star"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "galactic_rest_frame_velocity",
-          "values": [
-            {
-              "lower_bound": "367",
-              "unit": "km/s",
-              "condition": "minimum Galactic rest-frame velocity derived from the line-of-sight velocity; the paper states v_rf is not a full space velocity, so this is a lower bound on the total Galactic rest-frame speed",
-              "evidence": [
-                {
-                  "location": "T:p6-b5",
-                  "quote": "a minimum velocity of 367 km\\mathrm { s } ^ { - 1 }in the\nGalactic rest frame."
-                },
-                {
-                  "location": "T:p6-b0",
-                  "quote": "HVS16</td><td>B</td><td>-0.3</td><td>19.49</td><td>90</td><td>285.86</td><td>+67.38</td><td>443</td><td>367</td><td>SDSS J122523.40+052233.8</td></tr>"
+                  "quote": "Its broadband colors are consistent\nwith a 3\\mathrm { M _ { \\odot } }main sequence star, which places HVS16\nat an approximate Galactocentric distanceR = 9 0kpc.\nSimilar to HVS15, HVS16 would be located aboutR =\n44 kpc if it were a hot BHB star, but its minimum rest\nframe velocity would still be in excess of the Xue et al.\n(2008) Galactic escape velocity estimate."
                 }
               ]
             }
@@ -1986,11 +1900,12 @@
           "value": "SDSS J094014.56+530901.74",
           "evidence": [
             {
-              "location": "I:p6-b0"
-            },
-            {
               "location": "T:p7-b3",
               "quote": "J094014.56+530901.74"
+            },
+            {
+              "location": "T:p6-b0",
+              "quote": "SDSS J094014.56+530901.7"
             }
           ]
         }
@@ -1999,16 +1914,20 @@
         "value": "candidates_found",
         "evidence": [
           {
+            "location": "T:p7-b1",
+            "quote": "4.2. Four Possible HVSs"
+          },
+          {
             "location": "T:p7-b2",
             "quote": "There are four HVS candidates"
           },
           {
             "location": "T:p7-b4",
-            "quote": "the four stars are very possibly unbound"
+            "quote": "Although the four stars are very possibly unbound"
           },
           {
-            "location": "T:p8-b9",
-            "quote": "4 additional unbound HVSs"
+            "location": "T:p6-b0",
+            "quote": "Possible HVSs"
           },
           {
             "location": "I:p4-b0"
@@ -2017,66 +1936,20 @@
       },
       "quantities": [
         {
-          "quantity": "ra",
-          "values": [
-            {
-              "value": "09h40m14.56s",
-              "unit": "hourangle",
-              "condition": "Equatorial right ascension from the SDSS catalog identifier for the target (first 'Possible HVSs' row in Table 1).",
-              "evidence": [
-                {
-                  "location": "T:p7-b3",
-                  "quote": "J094014.56+530901.74"
-                },
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td></td><td>A</td><td>+1.3</td><td>20.18</td><td>65</td><td>162.98</td><td>+46.34</td><td>235</td><td>279</td><td>SDSS J094014.56+530901.7</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "dec",
-          "values": [
-            {
-              "value": "+53d09m01.74s",
-              "unit": "deg",
-              "condition": "Equatorial declination from the SDSS catalog identifier for the target (first 'Possible HVSs' row in Table 1).",
-              "evidence": [
-                {
-                  "location": "T:p7-b3",
-                  "quote": "J094014.56+530901.74"
-                },
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<tr><td></td><td>A</td><td>+1.3</td><td>20.18</td><td>65</td><td>162.98</td><td>+46.34</td><td>235</td><td>279</td><td>SDSS J094014.56+530901.7</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "quantity": "radial_velocity",
           "values": [
             {
               "value": "235",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_sun from Table 1; weighted average velocity measurement.",
+              "condition": "Heliocentric radial velocity v_odot from Table 1 (listed among 'Possible HVSs')",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td></td><td>A</td><td>+1.3</td><td>20.18</td><td>65</td><td>162.98</td><td>+46.34</td><td>235</td><td>279</td><td>SDSS J094014.56+530901.7</td></tr>"
+                  "quote": "<td>A</td><td>+1.3</td><td>20.18</td><td>65</td><td>162.98</td><td>+46.34</td><td>235</td><td>279</td><td>SDSS J094014.56+530901.7</td>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "heliocen-\ntric radial velocityv _ { \\odot }"
+                  "quote": "heliocentric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve- locityv _ { r f }(not a full space velocity)"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2091,15 +1964,11 @@
             {
               "value": "65",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC listed in Table 1 for the target, inferred from spectrum and colors assuming a main-sequence star.",
+              "condition": "Galactocentric distance R_GC inferred assuming a main-sequence star (Table 1)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td></td><td>A</td><td>+1.3</td><td>20.18</td><td>65</td><td>162.98</td><td>+46.34</td><td>235</td><td>279</td><td>SDSS J094014.56+530901.7</td></tr>"
-                },
-                {
-                  "location": "T:p7-b6",
-                  "quote": "Galactocentric distanceR"
+                  "quote": "<td>A</td><td>+1.3</td><td>20.18</td><td>65</td><td>162.98</td><td>+46.34</td><td>235</td><td>279</td><td>SDSS J094014.56+530901.7</td>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2112,18 +1981,17 @@
           "quantity": "galactic_rest_frame_velocity",
           "values": [
             {
-              "lower_bound": "279",
-              "lower_inclusive": true,
+              "value": "279",
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf from Table 1. The paper states that v_rf is not a full space velocity, so this is a lower limit on the total Galactic rest-frame speed.",
+              "condition": "Minimum Galactic rest-frame line-of-sight velocity v_rf (not a full space velocity); Table 1",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td></td><td>A</td><td>+1.3</td><td>20.18</td><td>65</td><td>162.98</td><td>+46.34</td><td>235</td><td>279</td><td>SDSS J094014.56+530901.7</td></tr>"
+                  "quote": "<td>A</td><td>+1.3</td><td>20.18</td><td>65</td><td>162.98</td><td>+46.34</td><td>235</td><td>279</td><td>SDSS J094014.56+530901.7</td>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "not a full space velocity"
+                  "quote": "minimum Galactic rest-frame ve- locityv _ { r f }(not a full space velocity)"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2140,11 +2008,12 @@
           "value": "SDSS J101359.79+563111.66",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p7-b3",
+              "quote": "J101359.79+563111.66"
             },
             {
-              "location": "T:p7-b3",
-              "quote": "SDSS J101359.79+563111.66"
+              "location": "T:p6-b0",
+              "quote": "SDSS J101359.79+563111.7"
             }
           ]
         }
@@ -2153,16 +2022,20 @@
         "value": "candidates_found",
         "evidence": [
           {
+            "location": "T:p7-b1",
+            "quote": "4.2. Four Possible HVSs"
+          },
+          {
             "location": "T:p7-b2",
             "quote": "There are four HVS candidates"
           },
           {
             "location": "T:p7-b4",
-            "quote": "the four stars are very possibly unbound"
+            "quote": "Although the four stars are very possibly unbound"
           },
           {
-            "location": "T:p8-b9",
-            "quote": "4 additional unbound HVSs"
+            "location": "T:p6-b0",
+            "quote": "Possible HVSs"
           },
           {
             "location": "I:p4-b0"
@@ -2171,23 +2044,35 @@
       },
       "quantities": [
         {
-          "quantity": "galactocentric_radius",
+          "quantity": "ra",
           "values": [
             {
-              "value": "79",
-              "unit": "kpc",
-              "condition": "Galactocentric distance R_GC listed in Table 1 for this possible HVS (main-sequence distance estimate)",
+              "value": "10 13 59.79",
+              "unit": "hourangle",
+              "condition": "J2000 equatorial coordinates as encoded in the SDSS catalog designation SDSS J101359.79+563111.66; not listed separately in Table 1",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>A</td><td>+0.6</td><td>19.95</td><td>79</td><td>155.49</td><td>+49.45</td><td>228</td><td>289</td><td>SDSS J101359.79+563111.7</td></tr>"
+                  "quote": "SDSS J101359.79+563111.7"
                 },
                 {
                   "location": "I:p6-b0"
-                },
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "dec",
+          "values": [
+            {
+              "value": "+56 31 11.66",
+              "unit": "deg",
+              "condition": "J2000 equatorial coordinates as encoded in the SDSS catalog designation SDSS J101359.79+563111.66; not listed separately in Table 1",
+              "evidence": [
                 {
-                  "location": "T:p7-b6",
-                  "quote": "Columns include HVS number, stellar type, absolute magnitude M_V, apparent V magnitude derived from SDSS photometry, Galactocentric distance R, Galactic coordinates (l, b), heliocentric radial velocity v_⊙, minimum Galactic rest-frame velocity v_rf (not a full space velocity), and catalog identification."
+                  "location": "T:p6-b0",
+                  "quote": "SDSS J101359.79+563111.7"
                 }
               ]
             }
@@ -2199,41 +2084,49 @@
             {
               "value": "228",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_⊙ listed in Table 1",
+              "condition": "Heliocentric radial velocity v_⊙ from Table 1 (weighted average measurement; Table 1 reports no formal errors)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>A</td><td>+0.6</td><td>19.95</td><td>79</td><td>155.49</td><td>+49.45</td><td>228</td><td>289</td><td>SDSS J101359.79+563111.7</td></tr>"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "<td>A</td><td>+0.6</td><td>19.95</td><td>79</td><td>155.49</td><td>+49.45</td><td>228</td><td>289</td><td>SDSS J101359.79+563111.7</td>"
                 },
                 {
                   "location": "T:p7-b6",
                   "quote": "Columns include HVS number, stellar type, absolute magnitude M_V, apparent V magnitude derived from SDSS photometry, Galactocentric distance R, Galactic coordinates (l, b), heliocentric radial velocity v_⊙, minimum Galactic rest-frame velocity v_rf (not a full space velocity), and catalog identification."
+                },
+                {
+                  "location": "I:p6-b0"
                 }
               ]
             }
           ]
         },
         {
-          "quantity": "galactic_rest_frame_velocity",
+          "quantity": "galactocentric_radius",
           "values": [
             {
-              "value": "289",
-              "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf along the line of sight (Table 1); the paper states this is not a full space velocity",
+              "value": "79",
+              "unit": "kpc",
+              "condition": "Galactocentric distance R_GC from Table 1, inferred assuming a main-sequence star (solar-metallicity ~2-2.5 M_⊙); part of the \"Possible HVSs\" group",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<tr><td>A</td><td>+0.6</td><td>19.95</td><td>79</td><td>155.49</td><td>+49.45</td><td>228</td><td>289</td><td>SDSS J101359.79+563111.7</td></tr>"
+                  "quote": "<td>A</td><td>+0.6</td><td>19.95</td><td>79</td><td>155.49</td><td>+49.45</td><td>228</td><td>289</td><td>SDSS J101359.79+563111.7</td>"
                 },
                 {
                   "location": "I:p6-b0"
-                },
+                }
+              ]
+            },
+            {
+              "lower_bound": "55",
+              "upper_bound": "85",
+              "unit": "kpc",
+              "condition": "Reported range of main-sequence star and BHB star distances for the four possible HVSs (SDSS J094014.56+530901.74, SDSS J101359.79+563111.66, SDSS J141342.50+442550.03, SDSS J154556.10+243708.94), which includes this star",
+              "evidence": [
                 {
-                  "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame velocity v_rf (not a full space velocity)"
+                  "location": "T:p7-b3",
+                  "quote": "Their main-sequence star and BHB distances range 55 - 85 kpc (see Figure 3)."
                 }
               ]
             }
@@ -2247,7 +2140,8 @@
           "value": "SDSS J140306.54+145005.0",
           "evidence": [
             {
-              "location": "I:p6-b0"
+              "location": "T:p6-b0",
+              "quote": "SDSS J140306.54+145005.0"
             }
           ]
         }
@@ -2256,16 +2150,20 @@
         "value": "candidates_found",
         "evidence": [
           {
+            "location": "T:p7-b1",
+            "quote": "4.2. Four Possible HVSs"
+          },
+          {
             "location": "T:p7-b2",
             "quote": "There are four HVS candidates"
           },
           {
             "location": "T:p7-b4",
-            "quote": "the four stars are very possibly unbound"
+            "quote": "Although the four stars are very possibly unbound"
           },
           {
-            "location": "T:p8-b9",
-            "quote": "4 additional unbound HVSs"
+            "location": "T:p6-b0",
+            "quote": "Possible HVSs"
           },
           {
             "location": "I:p4-b0"
@@ -2274,36 +2172,44 @@
       },
       "quantities": [
         {
-          "quantity": "radial_velocity",
+          "quantity": "galactocentric_radius",
           "values": [
             {
-              "value": "279",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_⊙ (Table 1, weighted average measurement)",
+              "value": "59",
+              "unit": "kpc",
+              "condition": "Galactocentric distance R listed in Table 1 for this star (possible HVS, spectral type A, adopted M_V = +0.6)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "+0.6</td><td>19.54</td><td>59</td><td>0.14</td><td>+69.28</td><td>279</td><td>289</td><td>SDSS J140306.54+145005.0"
-                },
+                  "quote": "<tr><td>A</td><td>+0.6</td><td>19.54</td><td>59</td><td>0.14</td><td>+69.28</td><td>279</td><td>289</td><td>SDSS J140306.54+145005.0</td></tr>"
+                }
+              ]
+            },
+            {
+              "lower_bound": "55",
+              "upper_bound": "85",
+              "unit": "kpc",
+              "condition": "Group statement: main-sequence star and BHB star distance range for all four possible HVSs (see Figure 3)",
+              "evidence": [
                 {
-                  "location": "T:p7-b6",
-                  "quote": "heliocentric radial velocityv _ { \\odot }, minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
+                  "location": "T:p7-b3",
+                  "quote": "Their main-sequence star and BHB distances range 55 - 85"
                 }
               ]
             }
           ]
         },
         {
-          "quantity": "galactocentric_radius",
+          "quantity": "radial_velocity",
           "values": [
             {
-              "value": "59",
-              "unit": "kpc",
-              "condition": "Galactocentric distance R_GC inferred from spectra and colors (Table 1)",
+              "value": "279",
+              "unit": "km/s",
+              "condition": "Heliocentric radial velocity v_⊙ from Table 1 (weighted average measurement)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "+0.6</td><td>19.54</td><td>59</td><td>0.14</td><td>+69.28</td><td>279</td><td>289</td><td>SDSS J140306.54+145005.0"
+                  "quote": "<tr><td>A</td><td>+0.6</td><td>19.54</td><td>59</td><td>0.14</td><td>+69.28</td><td>279</td><td>289</td><td>SDSS J140306.54+145005.0</td></tr>"
                 }
               ]
             }
@@ -2315,15 +2221,15 @@
             {
               "value": "289",
               "unit": "km/s",
-              "condition": "Minimum Galactic rest-frame velocity v_rf (line-of-sight only, not a full space velocity)",
+              "condition": "Minimum Galactic rest-frame velocity v_rf from the line-of-sight velocity only; the paper explicitly states this is not a full space velocity (Table 1)",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "+0.6</td><td>19.54</td><td>59</td><td>0.14</td><td>+69.28</td><td>279</td><td>289</td><td>SDSS J140306.54+145005.0"
+                  "quote": "<tr><td>A</td><td>+0.6</td><td>19.54</td><td>59</td><td>0.14</td><td>+69.28</td><td>279</td><td>289</td><td>SDSS J140306.54+145005.0</td></tr>"
                 },
                 {
                   "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame ve-\nlocityv _ { r f }(not a full space velocity)"
+                  "quote": "(not a full space velocity)"
                 }
               ]
             }
@@ -2337,11 +2243,12 @@
           "value": "SDSS J154556.10+243708.94",
           "evidence": [
             {
-              "location": "I:p6-b0"
-            },
-            {
               "location": "T:p7-b3",
               "quote": "J154556.10+243708.94"
+            },
+            {
+              "location": "T:p6-b0",
+              "quote": "SDSS J154556.10+243708.9"
             }
           ]
         }
@@ -2350,16 +2257,20 @@
         "value": "candidates_found",
         "evidence": [
           {
+            "location": "T:p7-b1",
+            "quote": "4.2. Four Possible HVSs"
+          },
+          {
             "location": "T:p7-b2",
             "quote": "There are four HVS candidates"
           },
           {
             "location": "T:p7-b4",
-            "quote": "the four stars are very possibly unbound"
+            "quote": "Although the four stars are very possibly unbound"
           },
           {
-            "location": "T:p8-b9",
-            "quote": "4 additional unbound HVSs"
+            "location": "T:p6-b0",
+            "quote": "Possible HVSs"
           },
           {
             "location": "I:p4-b0"
@@ -2373,18 +2284,11 @@
             {
               "value": "15:45:56.10",
               "unit": "hourangle",
-              "condition": "J2000 right ascension encoded in the SDSS designation SDSS J154556.10+243708.94 (Table 1 catalog column); the paper gives no separate RA column for HVSs",
+              "condition": "Equatorial right ascension encoded in the SDSS catalog designation; no separate equatorial coordinate column is given for this star.",
               "evidence": [
                 {
-                  "location": "T:p6-b0",
-                  "quote": "<td>+0.6</td><td>20.30</td><td>83</td><td>39.36</td><td>+50.87</td><td>193</td><td>293</td><td>SDSS J154556.10+243708.9</td>"
-                },
-                {
                   "location": "T:p7-b3",
-                  "quote": "J154556.10+243708.94"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "SDSS J154556.10+243708.94"
                 }
               ]
             }
@@ -2396,18 +2300,11 @@
             {
               "value": "+24:37:08.94",
               "unit": "deg",
-              "condition": "J2000 declination encoded in the SDSS designation SDSS J154556.10+243708.94 (Table 1 catalog column)",
+              "condition": "Equatorial declination encoded in the SDSS catalog designation; no separate equatorial coordinate column is given for this star.",
               "evidence": [
                 {
-                  "location": "T:p6-b0",
-                  "quote": "<td>+0.6</td><td>20.30</td><td>83</td><td>39.36</td><td>+50.87</td><td>193</td><td>293</td><td>SDSS J154556.10+243708.9</td>"
-                },
-                {
                   "location": "T:p7-b3",
-                  "quote": "J154556.10+243708.94"
-                },
-                {
-                  "location": "I:p6-b0"
+                  "quote": "SDSS J154556.10+243708.94"
                 }
               ]
             }
@@ -2419,11 +2316,11 @@
             {
               "value": "83",
               "unit": "kpc",
-              "condition": "Galactocentric distance R_GC listed for the possible HVS SDSS J154556.10+243708.9, inferred assuming a main-sequence star",
+              "condition": "Galactocentric distance R_GC listed in Table 1, inferred assuming a main-sequence star.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<td>+0.6</td><td>20.30</td><td>83</td><td>39.36</td><td>+50.87</td><td>193</td><td>293</td><td>SDSS J154556.10+243708.9</td>"
+                  "quote": "<tr><td></td><td>A</td><td>+0.6</td><td>20.30</td><td>83</td><td>39.36</td><td>+50.87</td><td>193</td><td>293</td><td>SDSS J154556.10+243708.9</td></tr>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2438,42 +2335,11 @@
             {
               "value": "193",
               "unit": "km/s",
-              "condition": "heliocentric radial velocity v_⊙ (Table 1); weighted average velocity measurement for this object",
+              "condition": "Heliocentric radial velocity v⊙ listed in Table 1; weighted average velocity measurement.",
               "evidence": [
                 {
                   "location": "T:p6-b0",
-                  "quote": "<td>+0.6</td><td>20.30</td><td>83</td><td>39.36</td><td>+50.87</td><td>193</td><td>293</td><td>SDSS J154556.10+243708.9</td>"
-                },
-                {
-                  "location": "T:p7-b6",
-                  "quote": "Columns include HVS number, stellar type, absolute magnitude $M_V$, apparent $V$ magnitude derived from SDSS photometry, Galactocentric distance $R$, Galactic coordinates (l, b), heliocentric radial velocity $v_{\\odot}$, minimum Galactic rest-frame velocity $v_{rf}$ (not a full space velocity), and catalog identification."
-                },
-                {
-                  "location": "I:p6-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "galactic_rest_frame_velocity",
-          "values": [
-            {
-              "lower_bound": "293",
-              "unit": "km/s",
-              "condition": "minimum Galactic rest-frame velocity v_rf from Table 1; the paper states v_rf is not a full space velocity, so this is the reported lower limit on the star's rest-frame speed (proper motion unmeasured)",
-              "evidence": [
-                {
-                  "location": "T:p6-b0",
-                  "quote": "<td>+0.6</td><td>20.30</td><td>83</td><td>39.36</td><td>+50.87</td><td>193</td><td>293</td><td>SDSS J154556.10+243708.9</td>"
-                },
-                {
-                  "location": "T:p7-b6",
-                  "quote": "minimum Galactic rest-frame velocity $v_{rf}$ (not a full space velocity)"
-                },
-                {
-                  "location": "T:p7-b3",
-                  "quote": "All four stars have minimum rest frame velocities around +290 $\\mathrm{km\\,s}^{-1}$"
+                  "quote": "<tr><td></td><td>A</td><td>+0.6</td><td>20.30</td><td>83</td><td>39.36</td><td>+50.87</td><td>193</td><td>293</td><td>SDSS J154556.10+243708.9</td></tr>"
                 },
                 {
                   "location": "I:p6-b0"
@@ -2501,11 +2367,15 @@
         "evidence": [
           {
             "location": "T:p4-b4",
-            "quote": "the first example of an unbound"
+            "quote": "first example of an unbound"
           },
           {
-            "location": "T:p1-b6",
-            "quote": "hyper-runaway HD 271791"
+            "location": "T:p4-b4",
+            "quote": "Heber et al. 2008a"
+          },
+          {
+            "location": "T:p4-b4",
+            "quote": "Przybilla et al. 2008a"
           }
         ]
       },
@@ -2513,27 +2383,27 @@
     }
   ],
   "notes": [
-    "SDSS J140306.54+145005.0 is included as the third Possible HVS listed in Table 1 (I:p6-b0). The text at T:p7-b3 instead gives SDSS J141342.50+442550.03, but the appendix table (I:p9-b0) classifies SDSS J141342.51+442550.0 as a QSO; I treat that text entry as a printing/coordinate error and do not list the QSO as a star. HVS2 (US 708): the Table 1 entry 'US 7082' (I:p6-b0) carries a trailing reference footnote, not a digit of the name. HVS3 (HE 0437-5439): the Table 1 entry 'HE 0437-54393' (I:p6-b0) likewise has a trailing reference footnote, and T:p1-b12 supports HE 0437-5439. HVS15 was previously called a possibly bound HVS (T:p6-b4), but this paper's final assessment is very likely unbound (T:p6-b5), so it is recorded under candidates_found. HD 271791 is included as a follow_up unbound hyper-runaway, not as one of the survey HVSs. The four Possible HVSs are retained as candidates_found only under the Xue et al. escape-velocity model (T:p7-b2; T:p7-b4). Stars under Table 1's 'Possible Bound HVSs' heading (I:p6-b0) are not listed because the paper does not retain them as Galactic unbound candidates and provides no explicit prior unbound identification.",
-    "HVS1: HVS1 is identified as the first HVS and as SDSS J090744.99+024506.91. Table 1 reports R_GC = 111 kpc, heliocentric radial velocity 840 km/s, and v_rf = 696 km/s; the paper explicitly states that v_rf is a minimum Galactic rest-frame velocity, not a full space velocity (T:p7-b6). The introduction reports the discovery-paper value of at least +700 ± 12 km/s at a distance of 110 kpc (T:p1-b6). The 110 kpc is treated as Galactocentric because it is consistent with the Table 1 R_GC value. No explicit RA/Dec columns or parallax/proper-motion measurements for HVS1 are given in the supplied material; the catalog designation encodes its SDSS position but is not presented as a tabulated equatorial coordinate.",
-    "HVS2: Target HVS2 is also cataloged as US 708, a helium-rich subluminous sdO star (first reported by Hirsch et al. 2005). All values are from Table 1 (image I:p6-b0). Table 1 lists v_rf = 717 km/s while the text (§1.1) states the rest-frame velocity is 'at least +717 km/s'; the paper explicitly defines v_rf as the minimum Galactic rest-frame velocity derived from the line-of-sight velocity and not a full space velocity (T:p7-b6). Therefore it is recorded as a lower limit. The table's R_GC is the Galactocentric distance; no heliocentric distance, parallax, proper motions, or equatorial coordinates are reported for this star in the supplied material. No bound/unbound probabilities are reported for this object.",
-    "HVS3: For HVS3/HE 0437-5439, Table 1 (I:p6-b0; rendered text T:p6-b0) gives R_GC = 62 kpc, which is a Galactocentric radius, not a heliocentric distance. The table's v_rf = 548 km/s is explicitly described as a minimum Galactic rest-frame velocity, not a full space velocity (T:p7-b6), so it is treated as a lower bound on the total Galactic rest-frame speed. The table's catalog entry appears as \"HE 0437-54393,\" presumably a typographical variant of HE 0437-5439.",
-    "HVS4: Target HVS4 = SDSS J091301.01+305119.84. Table 1 (T:p6-b0; I:p6-b0) reports V=18.50 and M_V=-0.9 but no heliocentric distance; its R_GC=82 kpc is recorded as galactocentric_radius, not distance. The catalog name encodes J2000 coordinates, but no separate RA/Dec values are tabulated in the paper, so ra/dec are not extracted. The tabulated v_rf=566 km/s is explicitly the minimum Galactic rest-frame velocity, not a full space velocity.",
-    "HVS5: HVS5 is SDSS J091759.48+672238.34. The paper reports no heliocentric distance, parallax, or proper motions for this star; the tabulated distance is explicitly the Galactocentric distance R_GC. Table 1 gives v_⊙ as the heliocentric radial velocity and v_rf as the minimum Galactic rest-frame velocity (not the full space velocity), so the latter is recorded with that condition. No bound/unbound probability is reported for HVS5.",
-    "HVS6: HVS6 is SDSS J110557.45+093439.55. Its J2000 coordinates are parsed from the SDSS identifier. Table 1 reports R_GC, not heliocentric distance, so no heliocentric distance is entered. The v_rf value of 528 km/s is explicitly a minimum Galactic rest-frame velocity rather than the full space velocity, so it is recorded as a lower bound. No parallax, proper motion, or bound/unbound probability is reported for HVS6.",
-    "HVS7: For HVS7 (SDSS J113312.12+010824.95), Table 1 lists no uncertainties. RA and Dec are not given in separate columns; they are taken directly from the SDSS catalog identifier in the table. The reported v_rf = 416 km/s is a minimum Galactic rest-frame velocity and is explicitly stated not to be the full space velocity, so no total three-dimensional Galactic rest-frame speed is reported.",
-    "HVS8: HVS8 is identified as SDSS J094214.04+200322.16 in Table 1. The RA and Dec are taken from that SDSS designation because Table 1 does not give separate equatorial-coordinate columns. Table 1 reports Galactocentric distance R_GC = 53 kpc, not a heliocentric distance. Its v_rf = 407 km/s is described as a minimum Galactic rest-frame velocity from the line of sight, not the full space velocity. Table 1 does not report uncertainties for these entries, and no bound/unbound probability is reported for HVS8.",
-    "HVS9: For HVS9 (SDSS J102137.08-005234.86), Table 1 also reports v_rf = 485 km/s, but the paper defines this as the minimum Galactic rest-frame velocity and explicitly says it is \"not a full space velocity\" (T:p7-b6); therefore it is not recorded as galactic_rest_frame_velocity, which requires total 3D speed, nor as radial_velocity, which is heliocentric or barycentric. No heliocentric distance, parallax, proper motion, or bound/unbound probability is reported for HVS9. The catalog identifier embeds J2000 coordinates, but no separate RA/Dec values are tabulated.",
-    "HVS10: Table 1 gives R_GC = 87 kpc as a Galactocentric radius, not a heliocentric distance. The v_rf = 432 km/s value is explicitly a minimum Galactic rest-frame velocity rather than a full space velocity, so it is recorded as a lower bound. Right ascension and declination are taken from the SDSS J2000 catalog designation reported for HVS10 in Table 1.",
-    "HVS11: RA and Dec are parsed from the SDSS J2000 designation SDSS J095906.48+000853.40 (T:p5-b12); the paper does not provide separate RA/Dec columns for HVS11. The reported radius is Galactocentric (R_GC), not heliocentric distance. The reported v_rf is explicitly a minimum rest-frame velocity and not a full space velocity (T:p7-b6, T:p7-b7). No parallax, proper motion, heliocentric distance, or bound/unbound probability is reported for HVS11.",
-    "HVS12: Target HVS12 = SDSS J105009.60+031550.67. The RA and Dec are parsed from the SDSS J2000 designation in T:p5-b14; Table 1 has no separate RA/Dec columns. The Table 1 quantity R_GC in T:p6-b0 is the Galactocentric distance, so it is recorded as galactocentric_radius rather than heliocentric distance. The Table 1 v_rf is explicitly a minimum Galactic rest-frame line-of-sight velocity, not a full space velocity (T:p7-b6). No heliocentric distance, parallax, proper motion, or bound/unbound probability is reported for HVS12.",
-    "HVS13: HVS13's R = 125 kpc is a Galactocentric radius (Table 1 column R_GC), not a heliocentric distance; no heliocentric distance is reported. The +443 km/s value is explicitly a minimum Galactic rest-frame velocity rather than a full space velocity, so it is recorded as a lower bound. RA and Dec are parsed from the SDSS J2000 designation; Table 1 truncates the catalog name to -000133.9 while the text gives -000133.94.",
-    "HVS14: HVS14 is SDSS J104401.75+061139.03. The paper reports its minimum Galactic rest-frame velocity as 416 km/s, but explicitly states that v_rf is not a full space velocity, so it is not recorded as galactic_rest_frame_velocity. No explicit RA/Dec columns, heliocentric distance, proper motion, or bound/unbound probability are reported for HVS14. The Galactocentric distance is 112 kpc in Table 1 and approximately 110 kpc in the text.",
-    "HVS15: At T:p6-b4 the paper reports v_rf = 343 km/s as a minimum Galactic rest-frame velocity, not a full space velocity. The R = 85 kpc and R = 37 kpc values are Galactocentric distances, not heliocentric distances; no heliocentric distance is explicitly reported for HVS15. No numerical bound or unbound probability is reported.",
-    "HVS16: The paper reports Galactocentric distances, not a heliocentric distance, and gives no parallax or proper motions. Table 1 defines v_rf as a minimum Galactic rest-frame velocity, not a full space velocity, so it is recorded only as a lower bound on galactic_rest_frame_velocity. The 90 kpc and 44 kpc Galactocentric radii correspond, respectively, to the main-sequence and hot-BHB interpretations. RA/Dec are decoded from the SDSS J designation; Table 1 truncates the designation to ...233.8 while the text gives ...233.85. No numerical bound or unbound probability is reported.",
-    "SDSS J094014.56+530901.74: Target SDSS J094014.56+530901.74 is the first of the four \"Possible HVSs\" in Table 1, not one of the six newly reported unbound HVSs. The table gives R_GC = 65 kpc rather than a heliocentric distance; no parallax or proper motions are reported for this star. Table 1's v_rf column is explicitly a minimum Galactic rest-frame velocity, not full space velocity; I therefore report it as a lower bound on total Galactic rest-frame speed. The §4.2 text gives the four possible HVSs a collective main-sequence/BHB distance range of 55–85 kpc and says their minimum rest-frame velocities are around +290 km/s, while Table 1 gives 279 km/s for this target; the exact Table 1 value is retained. The identifier is printed as J094014.56+530901.7 in Table 1 and J094014.56+530901.74 in §4.2; the full §4.2 identifier is used.",
-    "SDSS J101359.79+563111.66: Target SDSS J101359.79+563111.66 (Table 1 lists it as SDSS J101359.79+563111.7) is one of the four \"Possible HVSs\" (type A) in Table 1 and Section 4.2. Text at T:p7-b3 additionally states the four possible HVSs have minimum rest-frame velocities around +290 km/s, main-sequence and BHB distances of 55-85 kpc, and 2-2.5 Msun masses; these are group statements, not individual values. The paper reports no individual uncertainties in Table 1 (T:p7-b7). No equatorial coordinates, parallax, heliocentric distance, proper motions, or bound/unbound probabilities are reported for this star; the only distance is the Galactocentric R_GC. The v_rf value is a line-of-sight minimum rest-frame velocity explicitly stated not to be a full space velocity (T:p7-b6); it is retained under galactic_rest_frame_velocity with that condition.",
-    "SDSS J140306.54+145005.0: Target SDSS J140306.54+145005.0 is the fourth entry of the \"Possible HVSs\" group in Table 1. Table 1 provides only Galactocentric distance R_GC (59 kpc), not heliocentric distance, so no `distance` value is recorded. Note a discrepancy: text (T:p7-b3) lists the four possible HVSs as SDSS J094014.56+530901.74, SDSS J101359.79+563111.66, SDSS J141342.50+442550.03, and SDSS J154556.10+243708.94, while Table 1 lists SDSS J140306.54+145005.0 instead of SDSS J141342.50+442550.03; Table A2 lists 14:13:42.51 +44:25:50.0 as a QSO, indicating the text list is likely erroneous. The target's values are taken from Table 1 as identified. No RA, Dec, parallax, proper motion, bound/unbound probability, or total space velocity is reported for this star.",
-    "SDSS J154556.10+243708.94: Target SDSS J154556.10+243708.94 (Table 1 identifier SDSS J154556.10+243708.9; also written SDSS J154556.10+243708.94 in §4.2) is one of the four \"Possible HVSs\" of Table 1 / §4.2. Rows in Table 1 are unlabeled for the possible HVSs and possible bound HVSs groups; the identification here is by catalog name. \n\nRA/Dec are not given in a table column for HVSs; they are taken from the standard SDSS J2000 designation (T:p6-b0, T:p7-b3), with the final declination digit as printed in §4.2 (\"+243708.94\" vs \"+243708.9\" in Table 1). This is the only coordinate information the paper supplies, so the sexagesimal forms are retained unconverted.\n\nThe Table 1 column v_⊙ (193 km/s) is the heliocentric radial velocity and is reported as radial_velocity. The column v_rf (293 km/s) is explicitly a minimum Galactic rest-frame velocity, \"not a full space velocity\" (T:p7-b6); it is reported as a lower limit on galactic_rest_frame_velocity, not as a radial velocity, since it is referenced to the Galactic rest frame.\n\n§4.2 additionally states that the four possible HVSs have \"main-sequence star and BHB distances range 55 - 85 kpc\" (T:p7-b3); because this is a group range for the four stars whose reference frame (heliocentric vs Galactocentric) is not specified, it is not entered as an individual distance value for this star. Table 1 gives only the Galactocentric distance R_GC = 83 kpc; no heliocentric distance, parallax, proper motion, or bound/unbound probability for this star is reported.",
-    "HD 271791: The target star HD 271791 is mentioned in the paper only as a comparison example of an unbound hyper-runaway (T:p1-b6, T:p4-b4, T:p8-b7). The paper gives no position, distance, parallax, proper motion, radial velocity, galactocentric radius, Galactic rest-frame speed, or bound/unbound probability for HD 271791; its only numerical association is with a former 55 M_sun binary companion, which is not a quantity for the target star. Therefore no target-star quantities are extracted."
+    "SDSS J140306.54+145005.0: I treat this as the fourth 'possible HVS': T:p6-b0 places it in the four-row 'Possible HVSs' block with the properties described in T:p7-b2, while T:p7-b3 instead prints SDSS J141342.50+442550.03; Table A2 classifies the latter coordinate (14:13:42.51 +44:25:50.0) as a QSO (T:p9-b0), so that printing is inconsistent and the QSO was not rostered. HVS12: retained as a candidate although it may be a BHB; T:p8-b0 states that it is clearly unbound even at the BHB distance. HVS1-HVS10: included as follow_up because they are previously known HVSs listed in Table 1 with their discovery references; HVS2 and HVS3 are included for completeness (T:p7-b6). HD 271791: included as follow_up because T:p4-b4 explicitly calls it an unbound hyper-runaway and cites previous studies.",
+    "HVS1: The introduction quotes the star's distance as 110 kpc, whereas Table 1 lists a Galactocentric distance R_GC = 111 kpc; both are retained as reported. Likewise, the Galactic rest-frame velocity is given as at least +700 ± 12 km/s in the introduction (from Brown et al. 2005) and as v_rf = 696 km/s in Table 1; the latter is explicitly a minimum rest-frame velocity based on radial velocity alone, not a full space velocity, and proper-motion contributions are unconstrained. No right ascension, declination, parallax, proper motion, or bound/unbound probability for HVS1 is tabulated, so those quantities are omitted; the catalog designation SDSS J090744.99+024506.9 encodes J2000 coordinates but no separate coordinate values are reported in the paper.",
+    "HVS2: HVS2 is identified with US 708. The paper does not report equatorial coordinates, parallax, proper motion, heliocentric distance, or bound/unbound probabilities for this star in the supplied material. The listed R_GC is Galactocentric distance, and v_rf is explicitly a minimum line-of-sight Galactic rest-frame velocity rather than the full three-dimensional space velocity (T:p7-b6).",
+    "HVS3: Table 1 (T:p6-b0; I:p6-b0) identifies HVS3 with HE 0437-5439 and reports its Galactocentric radius, heliocentric radial velocity, and minimum Galactic rest-frame velocity, but the paper does not report an individual heliocentric distance, parallax, proper-motion components, or equatorial coordinates for this star. The table omits individual uncertainties; the paper states generally that radial velocity uncertainties are 11-17 km/s (T:p7-b7).",
+    "HVS4: For HVS4 (SDSS J091301.01+305119.8; first reported by Brown et al. 2006a, Table 1 reference 4), the paper reports only the quantities in Table 1 (T:p6-b0) and Figure 3. The tabulated distance R = 82 kpc is a Galactocentric distance, not a heliocentric distance, so no `distance` value is recorded; no parallax, proper motion, right ascension/declination, or bound/unbound probabilities are reported for this star. The value v_rf = 566 km/s is described in T:p7-b6/T:p7-b7 as a minimum Galactic rest-frame velocity (line-of-sight only, with no proper-motion constraint), so it is a lower limit on the total space motion rather than the full three-dimensional speed; it is recorded here with that condition.",
+    "HVS5: Table 1 (T:p6-b0) defines v_rf as a minimum Galactic rest-frame velocity and T:p7-b6 explicitly states it is not a full space velocity, so the 649 km/s value is recorded only as a lower bound on the total Galactic rest-frame speed. The table gives no separate equatorial coordinate columns for HVS5; the RA/Dec values here are taken from its listed J2000 SDSS designation. The tabulated R_GC=45 kpc is Galactocentric, so no heliocentric distance is entered. No parallax, proper motion, or bound/unbound probability is reported for HVS5.",
+    "HVS6: HVS6 is listed in Table 1 (T:p6-b0) under \"HVSs\"; the table reports R_GC, l, b, v_⊙, and v_rf, but no equatorial coordinates, parallax, proper motion, heliocentric distance, or bound/unbound probability. The v_rf column is defined in T:p7-b6 as a minimum Galactic rest-frame velocity, not a full space velocity; I therefore record 528 km/s as a lower bound on total Galactic rest-frame speed. R_GC is Galactocentric, not heliocentric distance.",
+    "HVS7: For HVS7, RA and Dec are taken from the J2000 SDSS designation in the Table 1 row (T:p6-b0); no separate equatorial coordinate columns are given. The Table 1 value R_GC = 60 kpc is Galactocentric, not a heliocentric distance, so no distance is recorded. The table's v_rf = 416 km/s is explicitly a minimum Galactic rest-frame velocity (not a full space velocity) (T:p6-b0, T:p7-b6), so it is entered only as a lower bound. No parallax, proper motion, or bound/unbound probability is reported for HVS7.",
+    "HVS8: Target identified as HVS8 = SDSS J094214.04+200322.1 from Table 1 and the text (§5: \"HVS8 is a rapidly rotating B star\"). Table 1 (T:p6-b0, image I:p6-b0) lists: Type B, M_V = -0.3 mag, V = 18.09 mag, R_GC = 53 kpc, l = 211.70 deg, b = +46.33 deg, v_⊙ = 489 km/s, v_rf = 407 km/s. Per §4.3 (T:p7-b6), v_⊙ is the heliocentric radial velocity, R_GC is the Galactocentric distance, and v_rf is a minimum Galactic rest-frame velocity (not a full space velocity); no errors are quoted in Table 1 because formal uncertainties are misleading compared with systematics (§4.3, T:p7-b7). The RA/Dec are parsed from the SDSS designation in Table 1 (no separate coordinate columns given) and are retained as reported, without conversion. No parallax, proper motion, heliocentric distance, or bound/unbound probability is reported for this star (the paper's \"6 unbound HVSs\" are HVS11-HVS16, not HVS8).",
+    "HVS9: HVS9 is listed in Table 1 under the previously known HVSs (catalog reference 6, Brown et al. 2007b). The paper states that it does not report individual errors in Table 1 because formal uncertainties are misleading compared with systematic errors. The tabulated v_rf is explicitly a minimum Galactic rest-frame velocity, not the full space velocity. No explicit equatorial coordinates, parallax, proper motion, heliocentric distance, or individual bound/unbound probability is reported for HVS9 in the supplied material; I did not treat the SDSS catalog name as an independent RA/Dec measurement.",
+    "HVS10: Target HVS10 (SDSS J120337.85+180250.4) is listed in Table 1 (T:p6-b0, I:p6-b0) as a B-type HVS with M_V = -0.3 mag, V = 19.36 mag, R_GC = 87 kpc, l = 249.93 deg, b = +75.72 deg, v_⊙ = 478 km/s, v_rf = 432 km/s. Per T:p7-b6, magnitudes and radial velocities are observed quantities while luminosities and distances are inferred from spectra and colors; distances listed are Galactocentric, so no heliocentric distance or parallax is reported for this star. Per T:p7-b6 the tabulated v_rf is the minimum Galactic rest-frame velocity (radial component only, 'not a full space velocity'); it is recorded as a lower bound on the total Galactic rest-frame speed. No proper motions, equatorial coordinates in degrees (only the SDSS designation), or bound/unbound probabilities are reported for this star; Table 1 explicitly omits errors (T:p7-b7).",
+    "HVS11: Table 1 gives no individual uncertainties; the radial-velocity uncertainty is from the §4.1 text. The reported v_rf = 336 km/s is a minimum line-of-sight Galactic rest-frame velocity, not a full space velocity (T:p7-b6). RA/Dec are decoded from the SDSS catalog identifier in Table 1; the paper does not give separate coordinate columns for HVS11. No parallax, proper motion, or bound/unbound probability is reported for HVS11.",
+    "HVS12: HVS12 is SDSS J105009.60+031550.67 (T:p5-b14). Its equatorial coordinates are those encoded in the SDSS designation because Table 1 (T:p6-b0/I:p6-b0) reports Galactic l,b rather than separate RA/Dec columns. The paper reports v_rf = +429 km s−1 as a minimum Galactic rest-frame velocity and explicitly says it is not a full space velocity (T:p6-b0, T:p7-b6), so it was not entered under galactic_rest_frame_velocity. Two Galactocentric radii are reported: 70 kpc for the main-sequence interpretation and ~50 kpc if HVS12 is a BHB star (T:p8-b0).",
+    "HVS13: For HVS13, no heliocentric distance, parallax, proper-motion components, or numerical bound/unbound probabilities are reported. The R=125 kpc value is a Galactocentric radius, not a heliocentric distance. The v_rf=443 km/s value is explicitly a minimum rest-frame line-of-sight velocity, not the full 3D space velocity. RA/Dec are taken from the SDSS J designation given in the text (Table 1 lists the same designation with Dec truncated to -000133.9).",
+    "HVS14: HVS14 is SDSS J104401.75+061139.03; Table 1 truncates the catalog designation to SDSS J104401.75+061139.0. Both the Table 1 Galactocentric radius (112 kpc) and the text's approximate value (110 kpc) are retained. The v_rf value is explicitly a minimum Galactic rest-frame line-of-sight velocity rather than a full space velocity. No explicit RA/Dec, parallax, proper-motion, heliocentric-distance, or bound/unbound probability values are reported for HVS14.",
+    "HVS15: The paper reports v_rf = 343 km/s for HVS15 as a minimum Galactic rest-frame velocity and explicitly states in Table 1 that v_rf is not a full space velocity; therefore it is not recorded as the total three-dimensional galactocentric_rest_frame_velocity. The paper gives no numerical RA, Dec, parallax, proper motion, heliocentric distance, or bound/unbound probability for HVS15; its statement that HVS15 is almost certainly unbound is qualitative.",
+    "HVS16: HVS16's RA/Dec are encoded in the SDSS designation; the text gives J122523.40+052233.85, while the Table 1 entry (T:p6-b0/I:p6-b0) truncates Dec to ...33.8. Table 1 gives R_GC = 90 kpc and v_⊙ = 443 km/s; the text (T:p6-b5) gives 443 ± 14 km/s. The reported v_rf = 367 km/s is explicitly a minimum line-of-sight Galactic rest-frame velocity, not a full 3-D space velocity (T:p7-b6), so it is not submitted as galactic_rest_frame_velocity. No heliocentric distance, parallax, proper motion, or numerical bound/unbound probability is reported; HVS16 is described as \"very likely unbound\" without a probability.",
+    "SDSS J094014.56+530901.74: Target: SDSS J094014.56+530901.74, one of the four \"Possible HVSs\" (unbound under the Xue et al. 2008 escape-velocity model, bound under Kenyon et al. 2008). Table 1 (T:p6-b0, I:p6-b0) gives the values; the text (§4.2, T:p7-b3) only states that all four possible HVSs have \"minimum rest frame velocities around +290 km s^-1\" and main-sequence/BHB distances of 55-85 kpc, so the tabulated 279 km s^-1 and 65 kpc are retained as the individual values. The paper's v_rf is explicitly a minimum line-of-sight Galactic rest-frame velocity, not a total three-dimensional speed, and is recorded with that condition. §4.2 also lists the four possible HVSs as including \"SDSSJ141342.50+442550.03\" while Table 1 lists SDSS J140306.54+145005.0 in that category and Table A2 lists SDSS J141342.51+442550.0 as a QSO; this discrepancy does not involve the target star. No equatorial coordinates, parallax, proper motions or bound/unbound probabilities are reported for this object.",
+    "SDSS J101359.79+563111.66: The star SDSS J101359.79+563111.66 is one of the four \"Possible HVSs\" in Table 1 (third row of that group); it has no entry under the HVS-number column. Table 1 reports no formal errors (T:p7-b7: \"We do not report errors in Table 1 because formal uncertainties are misleadingly small compared to the (unknown) systematic errors.\"). The listed minimum Galactic rest-frame velocity v_rf = 289 km/s (Table 1) is explicitly \"not a full space velocity\" (T:p7-b6) and lacks the proper-motion component, so it is not recorded as a total galactic_rest_frame_velocity. The paper notes that these four stars are bound in the Kenyon et al. (2008) escape-velocity model and unbound in the Xue et al. (2008) model (T:p7-b2); no bound/unbound probabilities are reported for individual stars. Equatorial coordinates are taken only from the SDSS J2000 designation in Table 1, since the star's RA/Dec are not tabulated in the text. The 55-85 kpc entry is a group range reported for all four possible HVSs (main-sequence and BHB distance estimates combined).",
+    "SDSS J140306.54+145005.0: The target SDSS J140306.54+145005.0 appears in Table 1 (T:p6-b0) in the \"Possible HVSs\" group (Type A, M_V = +0.6, V = 19.54, R_GC = 59 kpc, l = 0.14 deg, b = +69.28 deg, v_⊙ = 279 km/s, v_rf = 289 km/s). Note a discrepancy: the §4.2 text (T:p7-b3) lists the four possible HVSs as J094014.56+530901.74, J101359.79+563111.66, J141342.50+442550.03, and J154556.10+243708.94, whereas Table 1 lists SDSS J140306.54+145005.0 as the third entry. Table A2 (T:p9-b0) classifies 14:13:42.51, 44:25:50.0 (= J141342.50+442550.03) as a z~2.4 QSO, so the text identifier appears to be a mix-up; we extract the Table 1 entry for the target. The paper reports no parallax, proper motions, heliocentric distance, or bound/unbound probability for this individual star; its distance information is given only as Galactocentric distance. The v_rf value is described as a minimum line-of-sight rest-frame velocity rather than a total 3D speed.",
+    "SDSS J154556.10+243708.94: The target is one of the four \"Possible HVSs\" in Table 1. Its designation is printed as SDSS J154556.10+243708.9 in Table 1 (T:p6-b0) and as SDSS J154556.10+243708.94 in T:p7-b3; the full .94 designation is used for the catalog-encoded coordinates. The paper also lists v_rf = 293 km/s for this star, but explicitly describes v_rf as a minimum Galactic rest-frame line-of-sight velocity and \"not a full space velocity\" (T:p6-b0, T:p7-b6), so it is not recorded as galactic_rest_frame_velocity. No parallax, proper motion, heliocentric distance, or bound/unbound probability is reported for this star.",
+    "HD 271791: HD 271791 is mentioned only qualitatively as an unbound \"hyper-runaway\" ejected from the outer disk by the supernova of its former 55 M⊙ binary companion (T:p1-b6, T:p4-b4). The paper reports no position, distance, parallax, proper motion, radial velocity, Galactocentric radius, rest-frame velocity, or bound/unbound probability values for HD 271791, so no target quantities could be extracted."
   ]
 }

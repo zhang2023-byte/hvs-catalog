@@ -1,0 +1,137 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-2608631816965886720",
+  "display_name": "Gaia DR3 2608631816965886720",
+  "aliases": [],
+  "sources": {
+    "2402.10714v1": {
+      "title": "Hypervelocity star candidates from Gaia DR2 and DR3 proper motions and parallaxes",
+      "authors": [
+        "Ralf-Dieter Scholz"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2402.10714v1",
+      "records": [
+        "/stars/58"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR3 2608631816965886720",
+      "evidence": [
+        {
+          "location": "I:p19-b0"
+        }
+      ],
+      "source": "2402.10714v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p19-b0",
+          "quote": "Basic DR3 data on 72 nearest extreme HVS candidates"
+        }
+      ],
+      "source": "2402.10714v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "parallax",
+      "values": [
+        {
+          "value": "0.500",
+          "unit": "mas",
+          "condition": "Gaia DR3 parallax (Table 2, entry No. 59); RPlx = Plx/e_Plx = 3.10",
+          "evidence": [
+            {
+              "location": "I:p19-b0"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19, Gaia 2608631816965886720, parallax column. Table 2 is headed Basic DR3 data and specifies Gaia astrometric columns and RV.",
+          "standard": {
+            "unit": "mas",
+            "value": "0.500",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_ra",
+      "values": [
+        {
+          "value": "-27.28",
+          "error": "0.21",
+          "unit": "mas/yr",
+          "condition": "Gaia DR3 pmRA (Table 2, entry No. 59)",
+          "evidence": [
+            {
+              "location": "I:p19-b0"
+            }
+          ],
+          "source": "2402.10714v1",
+          "correction": {
+            "decision": "r004-2402.10714v1-stars-58-quantities-1-values-0",
+            "evidence": [
+              {
+                "page": 19,
+                "location": "Table 2, row 59, proper_motion_ra",
+                "quote": "59 2608631816965886720 18.291 15 0.500 3.10 -27.28±0.21 -86.47±0.19 0.99 0.000 0.00 0.312 0.1304 1.05 6.79 0.78 ... 860±278 703"
+              }
+            ]
+          },
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19. Table 2, p. 19, gives the directly used Gaia DR3 astrometry for the corresponding numbered row.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "-27.28",
+            "error": "0.21",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "proper_motion_dec",
+      "values": [
+        {
+          "value": "-86.47",
+          "error": "0.19",
+          "unit": "mas/yr",
+          "condition": "Gaia DR3 pmDE (Table 2, entry No. 59)",
+          "evidence": [
+            {
+              "location": "I:p19-b0"
+            }
+          ],
+          "source": "2402.10714v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 19, Gaia 2608631816965886720, proper_motion_dec column. Table 2 is headed Basic DR3 data and specifies Gaia astrometric columns and RV.",
+          "standard": {
+            "unit": "mas/yr",
+            "value": "-86.47",
+            "error": "0.19",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "last_queried_at": "2026-12-01T04:29:05.046449+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr3-2608631816965886720_provenance.json",
+    "sha256": "1106a343502343ebd7df698d00f040ccef9b646fc7c7907c37c3ac9028a32719"
+  },
+  "warnings": []
+}

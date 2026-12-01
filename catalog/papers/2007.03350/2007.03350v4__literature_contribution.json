@@ -19,8 +19,8 @@
           "value": "SDSS J160429.12+100002.2",
           "evidence": [
             {
-              "location": "T:p1-b11",
-              "quote": "stars: individual: SDSS J160429.12+100002.2"
+              "location": "T:p1-b13",
+              "quote": "The star SDSS J160429.12+100002.2 (J1604+1000 for short)"
             }
           ]
         },
@@ -29,7 +29,7 @@
           "evidence": [
             {
               "location": "T:p1-b13",
-              "quote": "SDSS J160429.12+100002.2 (J1604+1000 for short)"
+              "quote": "The star SDSS J160429.12+100002.2 (J1604+1000 for short)"
             }
           ]
         }
@@ -43,46 +43,31 @@
           },
           {
             "location": "T:p2-b1",
-            "quote": "the star seemed to be a hy-\npervelocity star, that is, an object that is gravitationally unbound\nto our Galaxy."
+            "quote": "that is, an object that is gravitationally unbound"
           },
           {
-            "location": "T:p2-b2",
-            "quote": "In the meantime, high-quality follow-up spectra were taken\nduring the Hyper-MUCHFUSS project."
+            "location": "T:p1-b10",
+            "quote": "Consequently, the object would be considered a hypervelocity"
           },
           {
             "location": "T:p7-b9",
-            "quote": "is well below zero illustrates that\nthe conditionx = 0 . 8is already more than enough to make the\nsystem gravitationally bound to the Milky Way"
+            "quote": "gravitationally bound to the Milky Way"
           }
         ]
       },
       "quantities": [
         {
-          "quantity": "ra",
+          "quantity": "parallax",
           "values": [
             {
-              "value": "16 04 29.12",
-              "unit": "hourangle",
-              "condition": "From the SDSS coordinate designation J160429.12+100002.2",
+              "value": "0.117 - Z",
+              "error": "0.073",
+              "unit": "mas",
+              "condition": "Gaia EDR3 parallax; Z is the parallax bias or zero point. The paper adopts Z = -0.017 mas for this target.",
               "evidence": [
                 {
-                  "location": "T:p1-b11",
-                  "quote": "SDSS J160429.12+100002.2"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "dec",
-          "values": [
-            {
-              "value": "+10 00 02.2",
-              "unit": "deg",
-              "condition": "From the SDSS coordinate designation J160429.12+100002.2",
-              "evidence": [
-                {
-                  "location": "T:p1-b11",
-                  "quote": "SDSS J160429.12+100002.2"
+                  "location": "T:p5-b13",
+                  "quote": "Gaia\nEDR3 parallax( \\varpi = 0 . 1 1 7 - Zmas; Z is the parallax bias or\n“zero point”;\\sigma _ { \\varpi } = 0 . 0 7 3mas)."
                 }
               ]
             }
@@ -95,11 +80,11 @@
               "value": "6.0",
               "error": "0.9",
               "unit": "kpc",
-              "condition": "Spectrophotometric distance from preliminary atmospheric parameters assuming a typical BHB mass of 0.5 ± 0.1 Msun",
+              "condition": "Spectrophotometric distance from preliminary atmospheric parameters, assuming a typical BHB mass of 0.5 ± 0.1 Msun; this BHB interpretation was later revised.",
               "evidence": [
                 {
                   "location": "T:p2-b1",
-                  "quote": "d } = 6 . 0 \\overset { \\_ } { \\pm } 0 . 9kpc"
+                  "quote": "gave a spectrophotometric dis-\ntance\\overset { \\_ } { d } = 6 . 0 \\overset { \\_ } { \\pm } 0 . 9kpc"
                 }
               ]
             },
@@ -108,10 +93,14 @@
               "lower_error": "1.0",
               "upper_error": "0.4",
               "unit": "kpc",
-              "condition": "Bayesian inference, Roche-lobe filling factor x = 1.0",
+              "condition": "Bayesian posterior mode and 68.27% highest-density interval; RL filling factor x = 1.0; d = 2 R1 / Theta.",
               "evidence": [
                 {
                   "location": "I:p7-b0"
+                },
+                {
+                  "location": "T:p7-b0",
+                  "quote": "d = 2 R _ { 1 } / \\Thetais the distance"
                 }
               ]
             },
@@ -120,10 +109,14 @@
               "lower_error": "1.0",
               "upper_error": "0.4",
               "unit": "kpc",
-              "condition": "Bayesian inference, Roche-lobe filling factor x = 0.9",
+              "condition": "Bayesian posterior mode and 68.27% highest-density interval; RL filling factor x = 0.9; d = 2 R1 / Theta.",
               "evidence": [
                 {
                   "location": "I:p7-b0"
+                },
+                {
+                  "location": "T:p7-b0",
+                  "quote": "d = 2 R _ { 1 } / \\Thetais the distance"
                 }
               ]
             },
@@ -132,10 +125,14 @@
               "lower_error": "0.7",
               "upper_error": "0.9",
               "unit": "kpc",
-              "condition": "Bayesian inference, Roche-lobe filling factor x = 0.8",
+              "condition": "Bayesian posterior mode and 68.27% highest-density interval; RL filling factor x = 0.8; d = 2 R1 / Theta.",
               "evidence": [
                 {
                   "location": "I:p7-b0"
+                },
+                {
+                  "location": "T:p7-b0",
+                  "quote": "d = 2 R _ { 1 } / \\Thetais the distance"
                 }
               ]
             },
@@ -144,10 +141,14 @@
               "lower_error": "0.7",
               "upper_error": "0.8",
               "unit": "kpc",
-              "condition": "Bayesian inference, Roche-lobe filling factor x = 0.7",
+              "condition": "Bayesian posterior mode and 68.27% highest-density interval; RL filling factor x = 0.7; d = 2 R1 / Theta.",
               "evidence": [
                 {
                   "location": "I:p7-b0"
+                },
+                {
+                  "location": "T:p7-b0",
+                  "quote": "d = 2 R _ { 1 } / \\Thetais the distance"
                 }
               ]
             },
@@ -156,10 +157,14 @@
               "lower_error": "0.6",
               "upper_error": "0.8",
               "unit": "kpc",
-              "condition": "Bayesian inference, Roche-lobe filling factor x = 0.6",
+              "condition": "Bayesian posterior mode and 68.27% highest-density interval; RL filling factor x = 0.6; d = 2 R1 / Theta.",
               "evidence": [
                 {
                   "location": "I:p7-b0"
+                },
+                {
+                  "location": "T:p7-b0",
+                  "quote": "d = 2 R _ { 1 } / \\Thetais the distance"
                 }
               ]
             },
@@ -168,27 +173,14 @@
               "lower_error": "0.7",
               "upper_error": "0.8",
               "unit": "kpc",
-              "condition": "Bayesian inference, Roche-lobe filling factor x = 0.5",
+              "condition": "Bayesian posterior mode and 68.27% highest-density interval; RL filling factor x = 0.5; d = 2 R1 / Theta.",
               "evidence": [
                 {
                   "location": "I:p7-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "parallax",
-          "values": [
-            {
-              "value": "0.117 - Z",
-              "error": "0.073",
-              "unit": "mas",
-              "condition": "Gaia EDR3 parallax; Z is the parallax bias, with Z = -0.017 mas adopted",
-              "evidence": [
+                },
                 {
-                  "location": "T:p5-b13",
-                  "quote": "Gaia\nEDR3 parallax( \\varpi = 0 . 1 1 7 - Zmas; Z is the parallax bias or\n“zero point”;\\sigma _ { \\varpi } = 0 . 0 7 3mas)."
+                  "location": "T:p7-b0",
+                  "quote": "d = 2 R _ { 1 } / \\Thetais the distance"
                 }
               ]
             }
@@ -198,25 +190,21 @@
           "quantity": "radial_velocity",
           "values": [
             {
-              "value": "-345",
-              "error": "3",
-              "unit": "km/s",
-              "condition": "Previous high negative radial velocity from Geier et al. (2017)",
-              "evidence": [
-                {
-                  "location": "T:p1-b14",
-                  "quote": "high negative radial velocity( - 3 4 5 \\pm 3 \\mathrm { k m s ^ { - 1 } }: Geier et al. 2017)"
-                }
-              ]
-            },
-            {
               "value": "-320.6",
               "error": "4.0",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; BOSS spectrum on HJD 2455706.8079; not corrected for gravitational redshift; not used for the radial-velocity curve because exposure time is about half the orbital period",
+              "condition": "HJD 2455706.8079; BOSS; heliocentric radial velocity; not corrected for gravitational redshift; not used for the radial-velocity curve because exposure time is roughly half the orbital period.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not used for the analysis"
                 }
               ]
             },
@@ -224,10 +212,14 @@
               "value": "-383.8",
               "error": "3.3",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; ESI (5200) on HJD 2457579.8213; not corrected for gravitational redshift",
+              "condition": "HJD 2457579.8213; ESI; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -235,10 +227,14 @@
               "value": "-370.5",
               "error": "4.4",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; ESI (5200) on HJD 2457579.8427; not corrected for gravitational redshift",
+              "condition": "HJD 2457579.8427; ESI; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -246,10 +242,14 @@
               "value": "-343.3",
               "error": "3.2",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; ESI (8000) on HJD 2457579.8654; not corrected for gravitational redshift",
+              "condition": "HJD 2457579.8654; ESI; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -257,10 +257,14 @@
               "value": "-315.2",
               "error": "11.6",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; blue-arm ISIS (2.0 Å) on HJD 2457959.3798; not corrected for gravitational redshift",
+              "condition": "HJD 2457959.3798; blue-arm ISIS; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -268,10 +272,14 @@
               "value": "-308.0",
               "error": "11.5",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; blue-arm ISIS (2.0 Å) on HJD 2457959.3908; not corrected for gravitational redshift",
+              "condition": "HJD 2457959.3908; blue-arm ISIS; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -279,10 +287,14 @@
               "value": "-378.6",
               "error": "11.0",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; blue-arm ISIS (1.2 Å) on HJD 2457961.4907; not corrected for gravitational redshift",
+              "condition": "HJD 2457961.4907; blue-arm ISIS; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -290,10 +302,14 @@
               "value": "-323.5",
               "error": "11.2",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; blue-arm ISIS (1.2 Å) on HJD 2457961.5132; not corrected for gravitational redshift",
+              "condition": "HJD 2457961.5132; blue-arm ISIS; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -301,10 +317,14 @@
               "value": "-343.5",
               "error": "6.8",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; ESI (8000) on HJD 2458255.0640; not corrected for gravitational redshift",
+              "condition": "HJD 2458255.0640; ESI; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -312,10 +332,14 @@
               "value": "-369.0",
               "error": "5.3",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; ESI (8000) on HJD 2458255.0821; not corrected for gravitational redshift",
+              "condition": "HJD 2458255.0821; ESI; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -323,10 +347,14 @@
               "value": "-323.4",
               "error": "4.0",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; X-shooter on HJD 2458564.7278; not corrected for gravitational redshift",
+              "condition": "HJD 2458564.7278; X-shooter; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -334,10 +362,14 @@
               "value": "-337.9",
               "error": "3.2",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; X-shooter on HJD 2458565.7407; not corrected for gravitational redshift",
+              "condition": "HJD 2458565.7407; X-shooter; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -345,10 +377,14 @@
               "value": "-375.8",
               "error": "3.2",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; X-shooter on HJD 2458565.7668; not corrected for gravitational redshift",
+              "condition": "HJD 2458565.7668; X-shooter; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -356,10 +392,14 @@
               "value": "-359.3",
               "error": "4.4",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; X-shooter on HJD 2458565.8164; not corrected for gravitational redshift",
+              "condition": "HJD 2458565.8164; X-shooter; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -367,10 +407,14 @@
               "value": "-317.4",
               "error": "3.4",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; X-shooter on HJD 2458565.8427; not corrected for gravitational redshift",
+              "condition": "HJD 2458565.8427; X-shooter; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -378,10 +422,14 @@
               "value": "-318.5",
               "error": "4.0",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity; X-shooter on HJD 2458565.8693; not corrected for gravitational redshift",
+              "condition": "HJD 2458565.8693; X-shooter; heliocentric radial velocity; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p2-b8"
+                },
+                {
+                  "location": "T:p2-b9",
+                  "quote": "Not corrected for gravitational redshift."
                 }
               ]
             },
@@ -389,10 +437,26 @@
               "value": "-348.3",
               "error": "1.4",
               "unit": "km/s",
-              "condition": "Systemic radial velocity from Keplerian fit; not corrected for gravitational redshift",
+              "condition": "Systemic velocity gamma from the Keplerian radial-velocity fit; not corrected for gravitational redshift.",
               "evidence": [
                 {
                   "location": "I:p5-b0"
+                },
+                {
+                  "location": "T:p5-b0",
+                  "quote": "Not\ncorrected for gravitational redshift."
+                }
+              ]
+            },
+            {
+              "value": "-345",
+              "error": "3",
+              "unit": "km/s",
+              "condition": "Previously reported high negative radial velocity from Geier et al. (2017).",
+              "evidence": [
+                {
+                  "location": "T:p1-b14",
+                  "quote": "high negative radial velocity( - 3 4 5 \\pm 3 \\mathrm { k m s ^ { - 1 } }: Geier et al. 2017)"
                 }
               ]
             }
@@ -405,11 +469,11 @@
               "value": "740",
               "error": "140",
               "unit": "km/s",
-              "condition": "Preliminary BHB interpretation using Gaia EDR3 proper motions and BHB mass/distance",
+              "condition": "Galactic rest-frame velocity under the preliminary BHB interpretation, using the spectrophotometric distance and Gaia EDR3 proper motions; this interpretation was later revised.",
               "evidence": [
                 {
                   "location": "T:p2-b1",
-                  "quote": "v _ { \\mathrm { G r f } } \\ = \\ 7 4 0 \\pm 1 4 0 \\mathrm { k m s ^ { - 1 } }"
+                  "quote": "which yieldedv _ { \\mathrm { G r f } } \\ = \\ 7 4 0 \\pm 1 4 0 \\mathrm { k m s ^ { - 1 } }."
                 }
               ]
             }
@@ -419,7 +483,7 @@
     }
   ],
   "notes": [
-    "SDSS J160429.12+100002.2 (= J1604+1000) is included as follow_up: T:p2-b1 states that it seemed to be a hypervelocity star, defined there as gravitationally unbound, and the title T:p1-b1 calls it a candidate hypervelocity B-type star. This is not candidates_found because the final analysis finds the system bound: T:p7-b9 reports that v_Grf - v_esc is well below zero and states that the system is gravitationally bound to the Milky Way. The unseen companion is a brown-dwarf candidate, not an independently named Galactic-unbound candidate star, so it is not counted separately.",
-    "SDSS J160429.12+100002.2: RA/Dec are not explicitly tabulated; they are parsed from the SDSS coordinate designation and left in sexagesimal notation. No numeric proper motions, galactocentric radius, or bound/unbound probabilities are reported, so those quantities are omitted. Table 5 distances depend on the assumed Roche-lobe filling factor x. The parallax is retained as reported, 0.117 - Z mas, with adopted Z = -0.017 mas; no conversion was applied. The 740 ± 140 km/s rest-frame velocity is for the preliminary BHB interpretation; the revised bound-orbit discussion reports only v_Grf - v_esc = -150^{+120} km/s (lower uncertainty absent in the supplied transcription), not a revised total v_Grf. Table 1 values are heliocentric radial velocities of the visible component; the systemic velocity is not corrected for gravitational redshift."
+    "SDSS J160429.12+100002.2 (J1604+1000): the paper re-examines an earlier hypervelocity/unbound candidacy (T:p1-b10, T:p2-b1) and concludes that the Galactic orbit is bound (T:p7-b9), so this is follow_up rather than candidates_found. No Gaia source ID is supplied. The unseen companion is a BD candidate without a separate stellar identifier and is not independently assessed as a Galactic unbound candidate.",
+    "SDSS J160429.12+100002.2: No explicit numerical equatorial coordinates, proper-motion components, galactocentric radius, or bound/unbound probabilities are reported in the supplied text/images, so those quantities are not entered. Table 1 radial velocities are heliocentric and not corrected for gravitational redshift (T:p2-b8, T:p2-b9). The v_Grf = 740 ± 140 km/s value is conditional on the later-rejected BHB interpretation (T:p2-b1). Table 5 distances are posterior modes/HPD intervals for different assumed RL-filling factors x (T:p7-b0). The parallax is quoted as 0.117 - Z mas with adopted Z = -0.017 mas (T:p5-b13)."
   ]
 }

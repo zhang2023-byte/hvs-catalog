@@ -34,7 +34,7 @@
           "evidence": [
             {
               "location": "T:p3-b8",
-              "quote": "The measured parameters of the hyper-velocity star S5-HVS1."
+              "quote": "Table 1. The measured parameters of the hyper-velocity star S5-HVS1."
             }
           ]
         },
@@ -44,9 +44,6 @@
             {
               "location": "T:p3-b2",
               "quote": "Gaia DR2 source_id 6513109241989477504"
-            },
-            {
-              "location": "I:p3-b8"
             }
           ]
         }
@@ -56,11 +53,11 @@
         "evidence": [
           {
             "location": "T:p3-b2",
-            "quote": "i<sub>s enoug</sub>h t<sub>o ma</sub>k<sub>e</sub> th<sub>e s</sub>t<sub>ar un</sub>b<sub>oun</sub>d t<sub>o</sub> th<sub>e</sub> G<sub>a</sub>l<sub>axy</sub>"
+            "quote": "Th<sub>e r</sub>a<sub>d</sub>i<sub>a</sub>l <sub>ve</sub>l<sub>oc</sub>it<sub>y o</sub>f thi<sub>s s</sub>t<sub>a</sub>r <sub>a</sub>l<sub>o</sub>n<sub>e,</sub> irr<sub>espec</sub>ti<sub>v</sub>e\n<sub>o</sub>f th<sub>e</sub> di<sub>s</sub>t<sub>ance,</sub> i<sub>s enoug</sub>h t<sub>o ma</sub>k<sub>e</sub> th<sub>e s</sub>t<sub>ar un</sub>b<sub>oun</sub>d t<sub>o</sub> th<sub>e</sub> G<sub>a</sub>l<sub>a</sub>xy"
           },
           {
             "location": "T:p14-b11",
-            "quote": "makin<sub>g</sub> it the third fastest h<sub>yp</sub>er-velocit<sub>y</sub> (un-\nbound) star in the Galax<sub>y</sub>"
+            "quote": "the third fastest h<sub>yp</sub>er-velocit<sub>y</sub> (un-\nbound) star in the Galax<sub>y</sub>"
           }
         ]
       },
@@ -71,10 +68,11 @@
             {
               "value": "343.715345",
               "unit": "deg",
-              "condition": "Gaia DR2 right ascension",
+              "condition": "Gaia DR2 right ascension; Table 1 and Section 2.1.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
+                  "location": "T:p3-b8",
+                  "quote": "Gaia RA</td><td>343.715345</td><td>deg"
                 },
                 {
                   "location": "T:p3-b2",
@@ -90,14 +88,104 @@
             {
               "value": "-51.195607",
               "unit": "deg",
-              "condition": "Gaia DR2 declination",
+              "condition": "Gaia DR2 declination; Table 1 and Section 2.1.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
+                  "location": "T:p3-b8",
+                  "quote": "Gaia Dec</td><td>-51.195607</td><td>deg"
                 },
                 {
                   "location": "T:p3-b2",
                   "quote": "( \\alpha , \\delta ) \\ : = \\ : ( 3 4 3 . 7 1 5 3 4 5 ^ { \\circ } , - 5 1 . 1 9 5 6 0 7 ^ { \\circ })"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "∼9",
+              "unit": "kpc",
+              "condition": "Approximate heliocentric distance quoted in the abstract and conclusions.",
+              "evidence": [
+                {
+                  "location": "T:p1-b6",
+                  "quote": "located at a distance of ∼ 9 kpc from the Sun"
+                },
+                {
+                  "location": "T:p14-b10",
+                  "quote": "at a distance of ∼ 9 kpc"
+                }
+              ]
+            },
+            {
+              "value": "0.836",
+              "error": "0.083",
+              "unit": "log10(kpc)",
+              "condition": "Model P photometric-only distance posterior, expressed as log10(Dhel/1 kpc).",
+              "evidence": [
+                {
+                  "location": "T:p5-b11",
+                  "quote": "0 . 8 3 \\bar { 6 } \\pm 0 . 0 8 3"
+                }
+              ]
+            },
+            {
+              "value": "0.936",
+              "error": "0.015",
+              "unit": "log10(kpc)",
+              "condition": "Model SP spectro-photometric distance posterior and adopted Table 1 value, expressed as log10(Dhel/1 kpc).",
+              "evidence": [
+                {
+                  "location": "T:p3-b8",
+                  "quote": "log10 Dhel/1 kpc</td><td>0.936 ± 0.015"
+                },
+                {
+                  "location": "T:p6-b2",
+                  "quote": "distance estimate is log Dhel/1 kpc = 0.936 ± 0.015"
+                }
+              ]
+            },
+            {
+              "value": "8884",
+              "error": "11",
+              "unit": "pc",
+              "condition": "Heliocentric distance under the assumed Galactic Centre origin; Table 1 Dhel,GC.",
+              "evidence": [
+                {
+                  "location": "T:p3-b8",
+                  "quote": "Dhel, GC</td><td>8884 ± 11</td><td>pc"
+                },
+                {
+                  "location": "T:p9-b7",
+                  "quote": "Dhel = 8884 ± 11 pc"
+                }
+              ]
+            },
+            {
+              "value": "14.21",
+              "lower_error": "0.43",
+              "upper_error": "0.37",
+              "unit": "mag",
+              "condition": "Model P photometric-only distance modulus (m-M); Table 2.",
+              "evidence": [
+                {
+                  "location": "T:p5-b6",
+                  "quote": "m-M</td><td><eq>14.21^{+0.37}_{-0.43}</eq>"
+                }
+              ]
+            },
+            {
+              "value": "14.68",
+              "error": "0.07",
+              "unit": "mag",
+              "condition": "Model SP spectro-photometric distance modulus (m-M); Table 2.",
+              "evidence": [
+                {
+                  "location": "T:p5-b6",
+                  "quote": "<eq>14.68^{+0.07}_{-0.07}</eq></td><td>mag"
                 }
               ]
             }
@@ -110,36 +198,33 @@
               "value": "-0.042",
               "error": "0.091",
               "unit": "mas",
-              "condition": "Gaia DR2 measured annual parallax (negative)",
+              "condition": "Gaia DR2 parallax; Table 1.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
-                },
-                {
-                  "location": "T:p5-b11",
-                  "quote": "\\pi _ { G a i a } = - 0 . 0 4 2 \\pm 0 . 0 9 11 <sub>mas</sub>"
+                  "location": "T:p3-b8",
+                  "quote": "Gaia Parallax</td><td>-0.042 ± 0.091</td><td>mas"
                 }
               ]
             },
             {
-              "value": "~0.14",
+              "value": "0.14",
               "unit": "mas",
-              "condition": "parallax implied by photometric-only Model P distance (π_phot)",
+              "condition": "Photometric-only Model P distance corresponds to πphot ∼ 0.14 mas.",
               "evidence": [
                 {
                   "location": "T:p5-b11",
-                  "quote": "\\pi _ { \\mathrm { p h o t } } \\sim 0 . 1 4mas"
+                  "quote": "π _ { \\mathrm { p h o t } } \\sim 0 . 1 4mas"
                 }
               ]
             },
             {
               "value": "0.11",
               "unit": "mas",
-              "condition": "predicted parallax under assumed Galactic Centre origin",
+              "condition": "Predicted parallax under the assumed Galactic Centre origin.",
               "evidence": [
                 {
                   "location": "T:p14-b7",
-                  "quote": "\\varpi = 0 11 mas (corres<sub>p</sub>ondin<sub>g</sub> to a distance of 8 828 k<sub>p</sub>c)"
+                  "quote": "ϖ = 0 11 mas"
                 }
               ]
             }
@@ -152,10 +237,11 @@
               "value": "35.328",
               "error": "0.084",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 μα cos δ",
+              "condition": "Gaia DR2 μα cos δ; Table 1.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
+                  "location": "T:p3-b8",
+                  "quote": "Gaia μα cos δ</td><td>35.328 ± 0.084</td><td>mas yr-1"
                 }
               ]
             },
@@ -163,14 +249,11 @@
               "value": "35.333",
               "error": "0.080",
               "unit": "mas/yr",
-              "condition": "predicted μα cos δ under assumed Galactic Centre origin",
+              "condition": "Predicted μα cos δ under the Galactic Centre origin; Table 1.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
-                },
-                {
-                  "location": "T:p14-b7",
-                  "quote": "\\mu _ { \\alpha }cos\\delta = 35 333 ± 0 080 mas r"
+                  "location": "T:p3-b8",
+                  "quote": "μα, pred cos δ</td><td>35.333 ± 0.080</td><td>mas yr-1"
                 }
               ]
             }
@@ -183,10 +266,11 @@
               "value": "0.587",
               "error": "0.125",
               "unit": "mas/yr",
-              "condition": "Gaia DR2 μδ",
+              "condition": "Gaia DR2 μδ; Table 1.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
+                  "location": "T:p3-b8",
+                  "quote": "Gaia μδ</td><td>0.587 ± 0.125</td><td>mas yr-1"
                 }
               ]
             },
@@ -194,14 +278,11 @@
               "value": "0.617",
               "error": "0.011",
               "unit": "mas/yr",
-              "condition": "predicted μδ under assumed Galactic Centre origin",
+              "condition": "Predicted μδ under the Galactic Centre origin; Table 1.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
-                },
-                {
-                  "location": "T:p14-b7",
-                  "quote": "\\mu _ { \\delta } = 0 . 6 1 7 \\pm 0 . 0 1 1mas"
+                  "location": "T:p3-b8",
+                  "quote": "μδ, pred</td><td>0.617 ± 0.011</td><td>mas yr-1"
                 }
               ]
             }
@@ -214,10 +295,11 @@
               "value": "1017.0",
               "error": "2.7",
               "unit": "km/s",
-              "condition": "heliocentric radial velocity from S5 main catalogue / adopted HRV",
+              "condition": "Adopted S5 catalogue heliocentric radial velocity; Table 1 and Section 3.1.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
+                  "location": "T:p3-b8",
+                  "quote": "HRV</td><td>1017.0 ± 2.7</td><td>km s-1"
                 },
                 {
                   "location": "T:p4-b3",
@@ -226,10 +308,25 @@
               ]
             },
             {
+              "value": "∼1020",
+              "unit": "km/s",
+              "condition": "Initial S5 discovery radial velocity, quoted as ∼1020 km/s; Section 2.1 and conclusions.",
+              "evidence": [
+                {
+                  "location": "T:p3-b2",
+                  "quote": "radial velocit y measurement of \\sim 1 0 2 0 ~ k m s ^ { - 1 }"
+                },
+                {
+                  "location": "T:p14-b9",
+                  "quote": "radial velocit y of ∼ 1020 km s−1"
+                }
+              ]
+            },
+            {
               "value": "1017",
               "error": "23",
               "unit": "km/s",
-              "condition": "independent blue-arm 580V spectral measurement",
+              "condition": "Independent blue-arm velocity measurement from S5 spectroscopy.",
               "evidence": [
                 {
                   "location": "T:p4-b3",
@@ -241,7 +338,7 @@
               "value": "1017",
               "error": "24",
               "unit": "km/s",
-              "condition": "repeat AAT 580V observation on 2019 April 6 (MJD 58579.78)",
+              "condition": "Repeat AAT 580V observation on 2019 April 6.",
               "evidence": [
                 {
                   "location": "T:p4-b5",
@@ -253,76 +350,11 @@
               "value": "1005",
               "error": "15",
               "unit": "km/s",
-              "condition": "WiFeS B3000 observation on 2019 April 26 (MJD 58599.78)",
+              "condition": "WiFeS heliocentric velocity from the 2019 April 26 observation.",
               "evidence": [
                 {
                   "location": "T:p4-b7",
-                  "quote": "heliocentric velocit of 1005±15 k<sub>m</sub>s ^ { - 1 }"
-                }
-              ]
-            },
-            {
-              "value": "~1020",
-              "unit": "km/s",
-              "condition": "initial S5 discovery estimate quoted in Section 2.1 and Conclusions",
-              "evidence": [
-                {
-                  "location": "T:p14-b9",
-                  "quote": "radial velocit<sub>y</sub> of ∼ 1020 km\\mathrm { s } ^ { - 1 }"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "distance",
-          "values": [
-            {
-              "value": "14.21",
-              "lower_error": "0.43",
-              "upper_error": "0.37",
-              "unit": "mag",
-              "condition": "distance modulus m-M for photometric-only Model P",
-              "evidence": [
-                {
-                  "location": "I:p5-b6"
-                }
-              ]
-            },
-            {
-              "value": "14.68",
-              "error": "0.07",
-              "unit": "mag",
-              "condition": "distance modulus m-M for spectro-photometric Model SP",
-              "evidence": [
-                {
-                  "location": "I:p5-b6"
-                }
-              ]
-            },
-            {
-              "value": "8884",
-              "error": "11",
-              "unit": "pc",
-              "condition": "heliocentric distance inferred assuming Galactic Centre origin (D_hel,GC)",
-              "evidence": [
-                {
-                  "location": "I:p3-b8"
-                },
-                {
-                  "location": "T:p9-b7",
-                  "quote": "D _ { \\mathrm { h e l } } = 8 8 8 4 \\pm 1 1"
-                }
-              ]
-            },
-            {
-              "value": "~9",
-              "unit": "kpc",
-              "condition": "approximate heliocentric distance quoted in the abstract and conclusions",
-              "evidence": [
-                {
-                  "location": "T:p14-b10",
-                  "quote": "at a distance of ∼ 9 k<sub>p</sub>c"
+                  "quote": "heliocentric velocit of 1005±15 kms−1"
                 }
               ]
             }
@@ -336,14 +368,11 @@
               "lower_error": "45",
               "upper_error": "55",
               "unit": "km/s",
-              "condition": "V_GSR without Galactocentric-origin assumption (abstract rounds to 1755 ± 50)",
+              "condition": "Galactic standard-of-rest speed without adopting a Galactic Centre origin; Table 1 VGSR.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
-                },
-                {
-                  "location": "T:p1-b6",
-                  "quote": "1755 \\pm 5 0 \\ \\mathrm { k m s ^ { - 1 } }"
+                  "location": "T:p3-b8",
+                  "quote": "VGSR</td><td>1755+55-45</td><td>km s-1"
                 }
               ]
             },
@@ -351,10 +380,24 @@
               "value": "1717.4",
               "error": "3.5",
               "unit": "km/s",
-              "condition": "V_GSR,GC with assumed Galactic Centre origin",
+              "condition": "Galactic standard-of-rest speed with the Galactic Centre origin assumption; Table 1 VGSR,GC.",
               "evidence": [
                 {
-                  "location": "I:p3-b8"
+                  "location": "T:p3-b8",
+                  "quote": "VGSR, GC</td><td>1717.4 ± 3.5</td><td>km s-1"
+                }
+              ]
+            },
+            {
+              "value": "1470",
+              "lower_error": "147",
+              "upper_error": "166",
+              "unit": "km/s",
+              "condition": "Current 3D Galactocentric-frame speed using the conservative photometric-only Model P distance; Section 4.",
+              "evidence": [
+                {
+                  "location": "T:p7-b3",
+                  "quote": "V _ { \\mathrm { 3 D } } \\ = \\ 1 4 7 0 _ { - 1 4 7 } ^ { + 1 6 6 } \\mathrm { k m ~ s ^ { - 1 } }"
                 }
               ]
             },
@@ -363,11 +406,11 @@
               "lower_error": "150",
               "upper_error": "170",
               "unit": "km/s",
-              "condition": "current total Galactocentric-frame speed V_3D,now for photometric-only Model P",
+              "condition": "Current total Galactocentric-frame speed posterior for Model P; Section 4.",
               "evidence": [
                 {
                   "location": "T:p7-b7",
-                  "quote": "V _ { \\mathrm { 3 D , n o w } } = 1 4 7 0 _ { - 1 5 0 } ^ { + 1 7 0 }  { \\mathrm { k m } }  { \\mathrm { s } } ^ { - 1 }"
+                  "quote": "{ V _ { \\mathrm { 3 D , n o w } } } = 1 4 7 0 _ { - 1 5 0 } ^ { + 1 7 0 }  { \\mathrm { k m } }  { \\mathrm { s } } ^ { - 1 }"
                 }
               ]
             },
@@ -376,11 +419,11 @@
               "lower_error": "37",
               "upper_error": "39",
               "unit": "km/s",
-              "condition": "current total Galactocentric-frame speed V_3D,now for spectro-photometric Model SP",
+              "condition": "Current total Galactocentric-frame speed posterior for Model SP; Section 4.",
               "evidence": [
                 {
                   "location": "T:p7-b7",
-                  "quote": "V _ { \\mathrm { 3 D , n o w } } = 1 6 8 7 _ { - 3 7 } ^ { + 3 9 } \\mathrm { k m s ^ { - 1 } }"
+                  "quote": "{ V _ { \\mathrm { 3 D , n o w } } } & { = } & { 1 6 8 7 _ { - 3 7 } ^ { + 3 9 } \\mathrm { k m s ^ { - 1 } } }"
                 }
               ]
             }
@@ -390,7 +433,7 @@
     }
   ],
   "notes": [
-    "S5-HVS1 (Gaia DR2 6513109241989477504) is the only included star: the paper explicitly calls it unbound based on its radial velocity alone (T:p3-b2) and retains the hyper-velocity (unbound) classification in the conclusions (T:p14-b11). Other HVS discussed for comparison (T:p9-b3) are not individually established as Galactic unbound candidates in this paper; J01020100 is described there as a bound disk runaway.",
-    "S5-HVS1: No numerical bound/unbound probability or galactocentric radius is reported for S5-HVS1. Distances are also reported in the paper in logarithmic form (log10 Dhel/1 kpc); those values duplicate the listed m-M distances and are not separately retained. At T:p9-b7 the predicted μα cos δ is given as 35.333 ± 0.081 mas/yr, whereas Table 1 and T:p14-b7 give ±0.080 mas/yr; I retain ±0.080 and treat the former as a likely typo. The Section 4 text at T:p7-b3 quotes Model P V3D,now = 1470^{+166}_{-147} km/s, while T:p7-b7 quotes 1470^{+170}_{-150} km/s; both are reported, and I retain the latter final posterior summary while noting the discrepancy. The predicted distance corresponding to ϖ = 0.11 mas is printed at T:p14-b7 as 8 828 kpc with a missing decimal; I do not retain it as a separate distance because it is a prediction and the formatting is ambiguous."
+    "S5-HVS1: The paper identifies it as present-day Galactic-unbound and retains that conclusion (T:p3-b2; T:p14-b11). Other HVS/comparison objects shown in Figure 5 and Figure 11 are not individually established by the supplied material as present-day Galactic-unbound candidates, so they are not listed separately (T:p9-b3; I:p9-b1; I:p14-b0).",
+    "S5-HVS1: No explicit numerical galactocentric radius or bound/unbound probability is reported for S5-HVS1. Table 1's Dhel,GC (8884 ± 11 pc, T:p3-b8; also T:p9-b7) is a heliocentric distance under the assumed Galactic Centre origin, not a galactocentric radius. The predicted proper-motion RA uncertainty is 0.080 mas/yr in Table 1 (T:p3-b8) and T:p14-b7, but appears as 0.081 mas/yr in T:p9-b7; the Table 1 value is retained and the inconsistency is noted. The predicted distance “8 828 kpc” in T:p14-b7 is evidently garbled and was omitted."
   ]
 }

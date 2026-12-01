@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-5133267224811090048",
+  "associations": [],
+  "review_decisions": [
+    {
+      "id": "r004-2402.10714v1-stars-60-quantities-0-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2402.10714v1",
+      "science_sha256": "770539cb1e64b5513b5a06d58425b5c52ede1a1c5e7ee7f3433e41ade19618d3",
+      "pdf_sha256": "54a154fdfb596155f09b62e437ea3c1ddf54fc0379d1bd4a7729a82bd288cadf",
+      "path": "/stars/60/quantities/0/values/0",
+      "original": {
+        "value": "0.596",
+        "unit": "mas",
+        "condition": "Gaia DR3; target is one of the 72 nearest extreme HVS candidates (high priority, RPlx>5; vtan_g>700 km/s and parallactic distance <4 kpc).",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "0.597",
+        "unit": "mas",
+        "condition": "Gaia DR3; target is one of the 72 nearest extreme HVS candidates (high priority, RPlx>5; vtan_g>700 km/s and parallactic distance <4 kpc).",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 19,
+          "location": "Table 2, row 61, parallax",
+          "quote": "61 5133267224811090048 18.397 17 0.597 3.27 +105.22±0.21 -56.25±0.18 2.41 0.604 2.21 0.303 0.0199 1.10 7.28 0.88 ... 947±290 720"
+        }
+      ],
+      "reason": "The Table 2 row gives the identifier, parallax and both proper-motion components with errors and signs.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia DR3 5133267224811090048"
+        },
+        "response_sha256": "f1eaf6ea2bc3d3f6d00df4066baa02eec0968b6cf4dbb5803cd3016052364210",
+        "queried_at": "2026-12-01T04:29:03.634046+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2402.10714v1#/stars/60",
+            "original_identifier": {
+              "value": "Gaia DR3 5133267224811090048",
+              "evidence": [
+                {
+                  "location": "I:p19-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [],
+    "alternatives": [],
+    "bindings": []
+  }
+}

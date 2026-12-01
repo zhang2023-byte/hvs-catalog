@@ -1,0 +1,245 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr2-2086507417487662976",
+  "display_name": "Gaia DR2 2086507417487662976",
+  "aliases": [],
+  "sources": {
+    "1804.10607v2": {
+      "title": "Gaia DR2 in 6D: Searching for the fastest stars in the Galaxy",
+      "authors": [
+        "T. Marchetti",
+        "E. M. Rossi",
+        "A. G. A. Brown"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1804.10607v2",
+      "records": [
+        "/stars/120"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR2 2086507417487662976",
+      "evidence": [
+        {
+          "location": "T:p15-b0",
+          "quote": "2086507417487662976"
+        }
+      ],
+      "source": "1804.10607v2"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p1-b5",
+          "quote": "with a probability greater than 50% of being unbound from the Milky Way. This cut results\nin a clean sample of 125 sources"
+        }
+      ],
+      "source": "1804.10607v2"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "value": "26304",
+          "lower_error": "4208",
+          "upper_error": "5278",
+          "unit": "pc",
+          "condition": "Derived distance (median of posterior distribution; uncertainties from 16th and 84th percentiles) for the clean high-velocity sample with 0.5 < P_ub <= 0.8, Table C1",
+          "evidence": [
+            {
+              "location": "T:p15-b0",
+              "quote": "<td>2086507417487662976</td><td><eq>26304^{+5278}_{-4208}</eq></td>"
+            },
+            {
+              "location": "I:p15-b0"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "kpc",
+            "value": "26.304",
+            "lower_error": "4.208",
+            "upper_error": "5.278",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactic_rest_frame_velocity",
+      "values": [
+        {
+          "value": "448",
+          "lower_error": "72",
+          "upper_error": "90",
+          "unit": "km s^-1",
+          "condition": "Total velocity in the Galactic rest frame v_GC (median; uncertainties from 16th and 84th percentiles), Table C1",
+          "evidence": [
+            {
+              "location": "T:p15-b0",
+              "quote": "<td><eq>448^{+90}_{-72}</eq></td><td>0.51</td>"
+            },
+            {
+              "location": "I:p15-b0"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "km/s",
+            "value": "448",
+            "lower_error": "72",
+            "upper_error": "90",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "value": "0.51",
+          "unit": "dimensionless",
+          "condition": "Probability of being unbound from the Galaxy P_ub (Table C1, 0.5 < P_ub <= 0.8 subsample)",
+          "evidence": [
+            {
+              "location": "T:p15-b0",
+              "quote": "<td>2086507417487662976</td><td><eq>26304^{+5278}_{-4208}</eq></td><td><eq>448^{+90}_{-72}</eq></td><td>0.51</td>"
+            },
+            {
+              "location": "I:p15-b0"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "1",
+            "value": "0.51",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "Gaia DR3 2086507417487662976",
+      "aliases": [
+        "Gaia DR2 2086507417487662976",
+        "Gaia DR3 2086507417487662976"
+      ],
+      "object_type": "*",
+      "coordinates": {
+        "ra": {
+          "value": 297.8345473529267,
+          "unit": "deg"
+        },
+        "dec": {
+          "value": 47.96397812128444,
+          "unit": "deg"
+        },
+        "frame": "icrs",
+        "error_ellipse": {
+          "major": {
+            "value": 0.009700000286102295,
+            "unit": "mas"
+          },
+          "minor": {
+            "value": 0.010999999940395355,
+            "unit": "mas"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G",
+        "wavelength": "O"
+      },
+      "proper_motion": {
+        "ra_cosdec": {
+          "value": -2.976,
+          "unit": "mas / yr"
+        },
+        "dec": {
+          "value": -2.21,
+          "unit": "mas / yr"
+        },
+        "error_ellipse": {
+          "major": {
+            "value": 0.013000000268220901,
+            "unit": "mas / yr"
+          },
+          "minor": {
+            "value": 0.014000000432133675,
+            "unit": "mas / yr"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "parallax": {
+        "value": 0.0602,
+        "unit": "mas",
+        "error": 0.01119999960064888,
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "velocity": {
+        "radial_velocity": {
+          "value": -129.47,
+          "unit": "km / s"
+        },
+        "redshift": {
+          "value": -0.00043177222043666585
+        },
+        "reported_as": "v",
+        "error": {
+          "value": 0.6899999976158142,
+          "unit": "km / s"
+        },
+        "nature": "s",
+        "quality": "A",
+        "bibcode": "2018yCat.1345....0G",
+        "wavelength": "O"
+      },
+      "photometry": [
+        {
+          "value": 13.764555931091309,
+          "error": 0.0027729999274015427,
+          "quality": "C",
+          "bibcode": "2022yCat.1355....0G",
+          "band": "G",
+          "system": "V"
+        }
+      ]
+    },
+    "match": {
+      "identifiers": [
+        "Gaia DR2 2086507417487662976"
+      ]
+    },
+    "last_queried_at": "2026-12-01T04:32:46.013223+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr2-2086507417487662976_provenance.json",
+    "sha256": "f0ada6496fb7aa68d22428644c9555e0edfe7f8d8aa8912a47f0a099a48e4861"
+  },
+  "warnings": []
+}

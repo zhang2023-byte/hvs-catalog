@@ -18,15 +18,15 @@
           "evidence": [
             {
               "location": "T:p1-b0",
-              "quote": "HE 0437–5439 was Ejected from the LMC"
+              "quote": "HE 0437–5439"
             },
             {
-              "location": "T:p2-b2",
-              "quote": "HE 0437–5439 stands out as the most enigmatic one."
+              "location": "T:p1-b8",
+              "quote": "stars: individual (HE 0437–5439)"
             },
             {
-              "location": "T:p5-b3",
-              "quote": "We measure the chemical abundance of the hypervelocity star HE 0437–5439"
+              "location": "T:p10-b0",
+              "quote": "Table 1. Parameters and Abundances For HE 0437–5439"
             }
           ]
         }
@@ -36,15 +36,37 @@
         "evidence": [
           {
             "location": "T:p2-b2",
-            "quote": "Edelmann et al. (2005) discovered this HVS during a spectroscopic follow-up of their sample of subluminous B-star candidates from the Hamburg/ESO survey"
+            "quote": "Edelmann et al. (2005) discovered this\nHVS during a spectroscopic follow-up of their sample of subluminous B-star candidates from\nthe Hamburg/ESO survey"
           },
           {
             "location": "T:p2-b4",
-            "quote": "Motivated by these intriguing scenarios, we set out to measure the metallicity of HE 0437–5439 and obtained photometry to search for variability."
+            "quote": "Motivated by these intriguing scenarios, we set out to measure the metallicity of HE\n0437–5439 and obtained photometry to search for variability."
+          },
+          {
+            "location": "T:p5-b3",
+            "quote": "We measure the chemical abundance of the hypervelocity star HE 0437–5439 and find\nthat it has half-solar metallicity, thus establishing its origin in the LMC."
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "73",
+              "lower_error": "5",
+              "upper_error": "6",
+              "unit": "kpc",
+              "condition": "Recalculated in this work following Edelmann et al. (2005) using the new magnitude, mass, and surface gravity; described as the distance to HE 0437–5439, with the reference frame not explicitly stated.",
+              "evidence": [
+                {
+                  "location": "T:p5-b1",
+                  "quote": "we obtain a longer distance\nof7 3 _ { - 5 } ^ { + 6 }kpc."
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "galactocentric_radius",
           "values": [
@@ -52,24 +74,11 @@
               "value": "61",
               "error": "12",
               "unit": "kpc",
-              "condition": "Distance from the Galactic center derived by Edelmann et al. (2005), as reported in this paper.",
+              "condition": "Distance from the Galactic center reported by Edelmann et al. (2005).",
               "evidence": [
                 {
                   "location": "T:p2-b2",
                   "quote": "derived a distance ofd = 6 1 \\pm 1 2kpc from the Galatic center"
-                }
-              ]
-            },
-            {
-              "value": "73",
-              "lower_error": "5",
-              "upper_error": "6",
-              "unit": "kpc",
-              "condition": "Recalculated in this paper following Edelmann et al. (2005) using the new magnitude, mass, and surface gravity; interpreted as the same Galactic-center distance.",
-              "evidence": [
-                {
-                  "location": "T:p5-b1",
-                  "quote": "With the new values for the magnitude, mass and surface gravity we obtain a longer distance of7 3 _ { - 5 } ^ { + 6 }kpc."
                 }
               ]
             }
@@ -82,11 +91,11 @@
               "value": "+723",
               "error": "3",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity measured by Edelmann et al. (2005), as reported in this paper.",
+              "condition": "Heliocentric radial velocity measured by Edelmann et al. (2005).",
               "evidence": [
                 {
                   "location": "T:p2-b2",
-                  "quote": "They measured a heliocentric radial velocity of+ 7 2 3 { \\pm } 3 \\mathrm { k m } \\mathrm { s } ^ { - 1 }"
+                  "quote": "measured a heliocentric radial velocity of+ 7 2 3 { \\pm } 3 \\mathrm { k m } \\mathrm { s } ^ { - 1 }"
                 }
               ]
             },
@@ -94,11 +103,11 @@
               "value": "723",
               "error": "2",
               "unit": "km/s",
-              "condition": "Radial velocity confirmed in this paper from the best-fit Tlusty model spectrum using the IRAF rvsao.xcsao task.",
+              "condition": "Radial velocity confirmed in this work from the best-fit Tlusty model spectrum using IRAF rvsao.xcsao.",
               "evidence": [
                 {
                   "location": "T:p5-b1",
-                  "quote": "we confirm the radial velocity of the star to be7 2 3 \\pm 2km\\mathrm { s } ^ { - 1 }with the IRAF rvsao.xcsao task."
+                  "quote": "we confirm the radial velocity of the star to be7 2 3 \\pm 2km\\mathrm { s } ^ { - 1 }"
                 }
               ]
             }
@@ -108,7 +117,7 @@
     }
   ],
   "notes": [
-    "HE 0437–5439 is included as follow_up: it was already identified as an HVS by Edelmann et al. (2005) (T:p2-b2), and this paper analyzes it to measure its metallicity and search for variability (T:p2-b4). The paper's final preference for an LMC origin does not change the follow_up classification. No Gaia identifier is given in the supplied material.",
-    "HE 0437–5439: T:p2-b2 explicitly identifies 61 ± 12 kpc as a distance from the Galactic center, not a heliocentric distance. T:p5-b1 calls 73_{-5}^{+6} kpc the recalculated \"distance ... following Edelmann et al. (2005)\"; because Edelmann et al.'s reported quantity is Galactocentric, this is recorded as galactocentric_radius. T:p5-b1 does not explicitly restate the radial-velocity frame for the 723 ± 2 km/s confirmation. No equatorial coordinates, parallax, proper motions, total Galactic-rest-frame speed, or bound probabilities are reported."
+    "HE 0437–5439 (T:p2-b2, T:p2-b4, T:p5-b3): previously discovered as an HVS and the sole star targeted by this dedicated follow-up; the authors retain the HVS classification in their final assessment. The paper does not perform an independent Galactic escape-velocity calculation, but it explicitly identifies the object as a hypervelocity star. No other individually identified star is studied as a Galactic unbound candidate.",
+    "HE 0437–5439: The 73^{-5}_{+6} kpc value (T:p5-b1) is described only as the \"distance to HE 0437–5439\"; its reference frame is not explicitly stated. Because it is recalculated from apparent magnitude, mass, and surface gravity, it is recorded as a heliocentric distance. The 61±12 kpc value (T:p2-b2) is explicitly \"from the Galactic center\" and is recorded as a galactocentric radius. The paper also reports a projected rotational velocity, which is outside the requested quantities."
   ]
 }

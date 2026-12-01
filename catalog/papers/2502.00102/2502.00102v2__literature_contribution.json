@@ -21,10 +21,6 @@
           "value": "HVS 1",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>1</td><td>577294697514301440</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -33,11 +29,11 @@
           "value": "Gaia DR3 577294697514301440",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>1</td><td>577294697514301440</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -46,20 +42,48 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>1</td><td>577294697514301440</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "102.24",
+              "error": "14.60",
+              "unit": "kpc",
+              "condition": "Heliocentric distance inferred from fitting observed temperature and surface gravity with stellar models (Brown et al. 2014); Gaia parallaxes unconstraining at this distance.",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "d_{\\text{helio}} [kpc]"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "1</td><td>577294697514301440</td><td>831.10 ± 5.70</td><td>-0.60 ± 0.60</td><td>-0.47 ± 0.39</td><td>102.24 ± 14.60"
+                },
+                {
+                  "location": "I:p4-b0"
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "radial_velocity",
           "values": [
@@ -67,11 +91,15 @@
               "value": "831.10",
               "error": "5.70",
               "unit": "km/s",
-              "condition": "Present-day heliocentric radial velocity v_helio from Table 1; velocities are in km s−1.",
+              "condition": "v_helio, heliocentric radial velocity listed in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>1</td><td>577294697514301440</td><td>831.10 ± 5.70</td><td>-0.60 ± 0.60</td><td>-0.47 ± 0.39</td><td>102.24 ± 14.60</td><td>0.72</td><td>0.12</td><td>-0.49</td></tr>"
+                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "577294697514301440</td><td>831.10 ± 5.70"
                 },
                 {
                   "location": "I:p4-b0"
@@ -87,11 +115,15 @@
               "value": "-0.60",
               "error": "0.60",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper-motion component pmra from Table 1; proper motions are in mas yr−1.",
+              "condition": "Gaia DR3 pmra listed in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>1</td><td>577294697514301440</td><td>831.10 ± 5.70</td><td>-0.60 ± 0.60</td><td>-0.47 ± 0.39</td><td>102.24 ± 14.60</td><td>0.72</td><td>0.12</td><td>-0.49</td></tr>"
+                  "quote": "pmra"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "577294697514301440</td><td>831.10 ± 5.70</td><td>-0.60 ± 0.60"
                 },
                 {
                   "location": "I:p4-b0"
@@ -107,35 +139,15 @@
               "value": "-0.47",
               "error": "0.39",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper-motion component pmdec from Table 1; proper motions are in mas yr−1.",
+              "condition": "Gaia DR3 pmdec listed in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>1</td><td>577294697514301440</td><td>831.10 ± 5.70</td><td>-0.60 ± 0.60</td><td>-0.47 ± 0.39</td><td>102.24 ± 14.60</td><td>0.72</td><td>0.12</td><td>-0.49</td></tr>"
+                  "quote": "pmdec"
                 },
-                {
-                  "location": "I:p4-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "distance",
-          "values": [
-            {
-              "value": "102.24",
-              "error": "14.60",
-              "unit": "kpc",
-              "condition": "Heliocentric distance d_helio from Table 1; distances are inferred from fitting observed temperatures and surface gravities with stellar models (Brown et al. 2014).",
-              "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>1</td><td>577294697514301440</td><td>831.10 ± 5.70</td><td>-0.60 ± 0.60</td><td>-0.47 ± 0.39</td><td>102.24 ± 14.60</td><td>0.72</td><td>0.12</td><td>-0.49</td></tr>"
-                },
-                {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014)"
+                  "quote": "-0.60 ± 0.60</td><td>-0.47 ± 0.39</td><td>102.24 ± 14.60"
                 },
                 {
                   "location": "I:p4-b0"
@@ -152,10 +164,6 @@
           "value": "HVS 4",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>4</td><td>699811079173836928</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -164,11 +172,11 @@
           "value": "Gaia DR3 699811079173836928",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>4</td><td>699811079173836928</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -177,36 +185,39 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>4</td><td>699811079173836928</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
         {
-          "quantity": "distance",
+          "quantity": "radial_velocity",
           "values": [
             {
-              "value": "63.80",
-              "error": "9.70",
-              "unit": "kpc",
-              "condition": "Heliocentric distance (d_helio) from the HVS Survey Table 1; distance inferred by fitting observed temperature and surface gravity to stellar models rather than from Gaia parallax.",
+              "value": "600.90",
+              "error": "6.20",
+              "unit": "km/s",
+              "condition": "Heliocentric radial velocity (v_helio) from the HVS Survey table with Gaia DR3 astrometry.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>4</td><td>699811079173836928</td><td>600.90 ± 6.20</td><td>-0.20 ± 0.26</td><td>-0.60 ± 0.19</td><td>63.80 ± 9.70</td><td>0.92</td><td>0.01</td><td>-2.6</td>"
+                  "quote": "4 699811079173836928 600.90 ± 6.20 -0.20 ± 0.26 -0.60 ± 0.19 63.80 ± 9.70 0.92 0.01 -2.6"
                 },
                 {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014)"
+                  "location": "I:p4-b0"
                 }
               ]
             }
@@ -219,15 +230,14 @@
               "value": "-0.20",
               "error": "0.26",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra) from HVS Survey Table 1.",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra), as tabulated.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>4</td><td>699811079173836928</td><td>600.90 ± 6.20</td><td>-0.20 ± 0.26</td><td>-0.60 ± 0.19</td><td>63.80 ± 9.70</td><td>0.92</td><td>0.01</td><td>-2.6</td>"
+                  "quote": "4 699811079173836928 600.90 ± 6.20 -0.20 ± 0.26 -0.60 ± 0.19 63.80 ± 9.70 0.92 0.01 -2.6"
                 },
                 {
-                  "location": "T:p4-b0",
-                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
+                  "location": "I:p4-b0"
                 }
               ]
             }
@@ -240,36 +250,34 @@
               "value": "-0.60",
               "error": "0.19",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec) from HVS Survey Table 1.",
+              "condition": "Gaia DR3 proper motion in declination (pmdec), as tabulated.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>4</td><td>699811079173836928</td><td>600.90 ± 6.20</td><td>-0.20 ± 0.26</td><td>-0.60 ± 0.19</td><td>63.80 ± 9.70</td><td>0.92</td><td>0.01</td><td>-2.6</td>"
+                  "quote": "4 699811079173836928 600.90 ± 6.20 -0.20 ± 0.26 -0.60 ± 0.19 63.80 ± 9.70 0.92 0.01 -2.6"
                 },
                 {
-                  "location": "T:p4-b0",
-                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
+                  "location": "I:p4-b0"
                 }
               ]
             }
           ]
         },
         {
-          "quantity": "radial_velocity",
+          "quantity": "distance",
           "values": [
             {
-              "value": "600.90",
-              "error": "6.20",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity (v_helio) from HVS Survey Table 1 with Gaia DR3 astrometry.",
+              "value": "63.80",
+              "error": "9.70",
+              "unit": "kpc",
+              "condition": "Heliocentric distance d_helio from the HVS Survey table.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>4</td><td>699811079173836928</td><td>600.90 ± 6.20</td><td>-0.20 ± 0.26</td><td>-0.60 ± 0.19</td><td>63.80 ± 9.70</td><td>0.92</td><td>0.01</td><td>-2.6</td>"
+                  "quote": "4 699811079173836928 600.90 ± 6.20 -0.20 ± 0.26 -0.60 ± 0.19 63.80 ± 9.70 0.92 0.01 -2.6"
                 },
                 {
-                  "location": "T:p4-b0",
-                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
+                  "location": "I:p4-b0"
                 }
               ]
             }
@@ -283,10 +291,6 @@
           "value": "HVS 5",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>5</td><td>1069326945513133952</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -295,11 +299,11 @@
           "value": "Gaia DR3 1069326945513133952",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>5</td><td>1069326945513133952</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -308,16 +312,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>5</td><td>1069326945513133952</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -329,11 +337,15 @@
               "value": "44.20",
               "error": "5.09",
               "unit": "kpc",
-              "condition": "Heliocentric distance d_helio from Table 1 for HVS 5",
+              "condition": "Heliocentric distance d_helio from Table 1; distances inferred from fitting observed temperatures and surface gravities with stellar models (Brown et al. 2014).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
                   "quote": "<tr><td>5</td><td>1069326945513133952</td><td>545.50 ± 4.30</td><td>0.00 ± 0.08</td><td>-0.99 ± 0.11</td><td>44.20 ± 5.09</td><td>0.00</td><td>0.00</td><td>nan</td></tr>"
+                },
+                {
+                  "location": "T:p3-b7",
+                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars’ large distances."
                 },
                 {
                   "location": "I:p4-b0"
@@ -349,7 +361,7 @@
               "value": "0.00",
               "error": "0.08",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension from Table 1 for HVS 5",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra) from Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
@@ -369,7 +381,7 @@
               "value": "-0.99",
               "error": "0.11",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination from Table 1 for HVS 5",
+              "condition": "Gaia DR3 proper motion in declination (pmdec) from Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
@@ -389,8 +401,12 @@
               "value": "545.50",
               "error": "4.30",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio from Table 1 for HVS 5",
+              "condition": "Heliocentric radial velocity v_helio from Table 1.",
               "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry. Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
+                },
                 {
                   "location": "T:p4-b0",
                   "quote": "<tr><td>5</td><td>1069326945513133952</td><td>545.50 ± 4.30</td><td>0.00 ± 0.08</td><td>-0.99 ± 0.11</td><td>44.20 ± 5.09</td><td>0.00</td><td>0.00</td><td>nan</td></tr>"
@@ -410,10 +426,6 @@
           "value": "HVS 6",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>6</td><td>3867267443277880320</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -422,11 +434,11 @@
           "value": "Gaia DR3 3867267443277880320",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>6</td><td>3867267443277880320</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -435,20 +447,48 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>6</td><td>3867267443277880320</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "55.36",
+              "error": "6.88",
+              "unit": "kpc",
+              "condition": "Heliocentric distance d_helio from Table 1 for HVS 6; distances are inferred from fitting observed temperatures and surface gravities with stellar models (Section 3).",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>6</td><td>3867267443277880320</td><td>609.40 ± 6.80</td><td>0.12 ± 0.30</td><td>0.12 ± 0.23</td><td>55.36 ± 6.88</td><td>0.00</td><td>0.46</td><td>7.0</td></tr>"
+                },
+                {
+                  "location": "T:p3-b7",
+                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars’ large distances."
+                },
+                {
+                  "location": "I:p4-b0"
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "proper_motion_ra",
           "values": [
@@ -456,11 +496,11 @@
               "value": "0.12",
               "error": "0.30",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra), equatorial component.",
+              "condition": "pmra from Table 1 for HVS 6 (Gaia DR3 astrometry).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "6 3867267443277880320 609.40 ± 6.80 0.12 ± 0.30 0.12 ± 0.23 55.36 ± 6.88 0.00 0.46 7.0"
+                  "quote": "<tr><td>6</td><td>3867267443277880320</td><td>609.40 ± 6.80</td><td>0.12 ± 0.30</td><td>0.12 ± 0.23</td><td>55.36 ± 6.88</td><td>0.00</td><td>0.46</td><td>7.0</td></tr>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -476,35 +516,11 @@
               "value": "0.12",
               "error": "0.23",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec), equatorial component.",
+              "condition": "pmdec from Table 1 for HVS 6 (Gaia DR3 astrometry).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "6 3867267443277880320 609.40 ± 6.80 0.12 ± 0.30 0.12 ± 0.23 55.36 ± 6.88 0.00 0.46 7.0"
-                },
-                {
-                  "location": "I:p4-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "distance",
-          "values": [
-            {
-              "value": "55.36",
-              "error": "6.88",
-              "unit": "kpc",
-              "condition": "Heliocentric distance d_helio, inferred from fitting observed temperature and surface gravity with stellar models.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "6 3867267443277880320 609.40 ± 6.80 0.12 ± 0.30 0.12 ± 0.23 55.36 ± 6.88 0.00 0.46 7.0"
-                },
-                {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014)"
+                  "quote": "<tr><td>6</td><td>3867267443277880320</td><td>609.40 ± 6.80</td><td>0.12 ± 0.30</td><td>0.12 ± 0.23</td><td>55.36 ± 6.88</td><td>0.00</td><td>0.46</td><td>7.0</td></tr>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -520,11 +536,11 @@
               "value": "609.40",
               "error": "6.80",
               "unit": "km/s",
-              "condition": "Heliocentric line-of-sight velocity v_helio from Table 1.",
+              "condition": "Heliocentric radial velocity v_helio from Table 1 for HVS 6 (HVS Survey data with Gaia DR3 astrometry).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "6 3867267443277880320 609.40 ± 6.80 0.12 ± 0.30 0.12 ± 0.23 55.36 ± 6.88 0.00 0.46 7.0"
+                  "quote": "<tr><td>6</td><td>3867267443277880320</td><td>609.40 ± 6.80</td><td>0.12 ± 0.30</td><td>0.12 ± 0.23</td><td>55.36 ± 6.88</td><td>0.00</td><td>0.46</td><td>7.0</td></tr>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -541,10 +557,6 @@
           "value": "HVS 7",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>7</td><td>3799146650623432704</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -553,11 +565,11 @@
           "value": "Gaia DR3 3799146650623432704",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>7</td><td>3799146650623432704</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -566,16 +578,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>7</td><td>3799146650623432704</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -587,57 +603,14 @@
               "value": "526.90",
               "error": "3.00",
               "unit": "km/s",
-              "condition": "Present-day heliocentric radial velocity v_helio from the HVS Survey Table 1.",
+              "condition": "Heliocentric radial velocity (v_helio) from Table 1, compiled with Gaia DR3 proper motions",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>7</td><td>3799146650623432704</td><td>526.90 ± 3.00</td><td>-0.09 ± 0.18</td><td>0.02 ± 0.13</td><td>52.17 ± 6.25</td><td>0.00</td><td>0.49</td><td>27.0</td></tr>"
+                  "quote": "HVS 7 3799146650623432704 526.90 ± 3.00"
                 },
                 {
-                  "location": "T:p4-b0",
-                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry. Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "proper_motion_ra",
-          "values": [
-            {
-              "value": "-0.09",
-              "error": "0.18",
-              "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra) from the HVS Survey Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "<tr><td>7</td><td>3799146650623432704</td><td>526.90 ± 3.00</td><td>-0.09 ± 0.18</td><td>0.02 ± 0.13</td><td>52.17 ± 6.25</td><td>0.00</td><td>0.49</td><td>27.0</td></tr>"
-                },
-                {
-                  "location": "T:p4-b0",
-                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry. Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "proper_motion_dec",
-          "values": [
-            {
-              "value": "0.02",
-              "error": "0.13",
-              "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec) from the HVS Survey Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "<tr><td>7</td><td>3799146650623432704</td><td>526.90 ± 3.00</td><td>-0.09 ± 0.18</td><td>0.02 ± 0.13</td><td>52.17 ± 6.25</td><td>0.00</td><td>0.49</td><td>27.0</td></tr>"
-                },
-                {
-                  "location": "T:p4-b0",
-                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry. Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
+                  "location": "I:p4-b0"
                 }
               ]
             }
@@ -650,15 +623,54 @@
               "value": "52.17",
               "error": "6.25",
               "unit": "kpc",
-              "condition": "Heliocentric distance d_helio from the HVS Survey Table 1; distances are inferred from fitting observed temperatures and surface gravities with stellar models because Gaia parallaxes are unconstraining at these distances.",
+              "condition": "Heliocentric distance inferred from fitting observed temperature and surface gravity with stellar models (Table 1)",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>7</td><td>3799146650623432704</td><td>526.90 ± 3.00</td><td>-0.09 ± 0.18</td><td>0.02 ± 0.13</td><td>52.17 ± 6.25</td><td>0.00</td><td>0.49</td><td>27.0</td></tr>"
+                  "quote": "d_helio [kpc] ... 52.17 ± 6.25"
                 },
                 {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are in-\nferred from fitting the observed temperatures and\nsurface gravities with stellar models (Brown et al. 2014),\nsince Gaia parallaxes are unconstraining at the stars’\nlarge distances."
+                  "location": "I:p4-b0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.09",
+              "error": "0.18",
+              "unit": "mas/yr",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra), Table 1",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "pmra -0.09 ± 0.18"
+                },
+                {
+                  "location": "I:p4-b0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "proper_motion_dec",
+          "values": [
+            {
+              "value": "0.02",
+              "error": "0.13",
+              "unit": "mas/yr",
+              "condition": "Gaia DR3 proper motion in declination (pmdec), Table 1",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "pmdec 0.02 ± 0.13"
+                },
+                {
+                  "location": "I:p4-b0"
                 }
               ]
             }
@@ -672,10 +684,6 @@
           "value": "HVS 8",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>8</td><td>633599760258827776</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -684,11 +692,11 @@
           "value": "Gaia DR3 633599760258827776",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>8</td><td>633599760258827776</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -697,35 +705,36 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>8</td><td>633599760258827776</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
         {
-          "quantity": "distance",
+          "quantity": "radial_velocity",
           "values": [
             {
-              "value": "53.19",
-              "error": "9.80",
-              "unit": "kpc",
-              "condition": "Heliocentric distance d_helio; inferred from stellar-model fits to effective temperature and surface gravity because Gaia parallaxes are unconstraining.",
+              "value": "499.30",
+              "error": "2.90",
+              "unit": "km/s",
+              "condition": "Heliocentric radial velocity (v_helio) from HVS Survey data with Gaia DR3 astrometry (Table 1)",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>8</td><td>633599760258827776</td><td>499.30 ± 2.90</td><td>-0.88 ± 0.16</td><td>-0.28 ± 0.14</td><td>53.19 ± 9.80</td><td>0.00</td><td>0.00</td><td>-53.0</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "8</td><td>633599760258827776</td><td>499.30 ± 2.90</td>"
                 }
               ]
             }
@@ -738,14 +747,11 @@
               "value": "-0.88",
               "error": "0.16",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper-motion component pmra.",
+              "condition": "Gaia DR3 proper motion in RA (pmra), Table 1",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>8</td><td>633599760258827776</td><td>499.30 ± 2.90</td><td>-0.88 ± 0.16</td><td>-0.28 ± 0.14</td><td>53.19 ± 9.80</td><td>0.00</td><td>0.00</td><td>-53.0</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "633599760258827776</td><td>499.30 ± 2.90</td><td>-0.88 ± 0.16</td>"
                 }
               ]
             }
@@ -758,34 +764,28 @@
               "value": "-0.28",
               "error": "0.14",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper-motion component pmdec.",
+              "condition": "Gaia DR3 proper motion in Dec (pmdec), Table 1",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>8</td><td>633599760258827776</td><td>499.30 ± 2.90</td><td>-0.88 ± 0.16</td><td>-0.28 ± 0.14</td><td>53.19 ± 9.80</td><td>0.00</td><td>0.00</td><td>-53.0</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "-0.88 ± 0.16</td><td>-0.28 ± 0.14</td>"
                 }
               ]
             }
           ]
         },
         {
-          "quantity": "radial_velocity",
+          "quantity": "distance",
           "values": [
             {
-              "value": "499.30",
-              "error": "2.90",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio reported in Table 1.",
+              "value": "53.19",
+              "error": "9.80",
+              "unit": "kpc",
+              "condition": "Heliocentric distance inferred from fitting temperature and surface gravity with stellar models (Table 1)",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>8</td><td>633599760258827776</td><td>499.30 ± 2.90</td><td>-0.88 ± 0.16</td><td>-0.28 ± 0.14</td><td>53.19 ± 9.80</td><td>0.00</td><td>0.00</td><td>-53.0</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "-0.28 ± 0.14</td><td>53.19 ± 9.80</td>"
                 }
               ]
             }
@@ -799,10 +799,6 @@
           "value": "HVS 9",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>9</td><td>3830584196322129920</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -811,11 +807,11 @@
           "value": "Gaia DR3 3830584196322129920",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>9</td><td>3830584196322129920</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -824,16 +820,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>9</td><td>3830584196322129920</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -845,11 +845,11 @@
               "value": "74.10",
               "error": "11.60",
               "unit": "kpc",
-              "condition": "Heliocentric distance d_helio from Table 1, inferred from stellar-model fits to temperature and surface gravity (Section 3.7).",
+              "condition": "Heliocentric distance d_helio from the HVS Survey data with Gaia DR3 astrometry.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>9</td><td>3830584196322129920</td><td>616.80 ± 5.10</td><td>0.26 ± 0.43</td><td>-0.81 ± 0.65</td><td>74.10 ± 11.60</td><td>0.44</td><td>0.77</td><td>-0.13</td></tr>"
+                  "quote": "9</td><td>3830584196322129920</td><td>616.80 ± 5.10</td><td>0.26 ± 0.43</td><td>-0.81 ± 0.65</td><td>74.10 ± 11.60</td><td>0.44</td><td>0.77</td><td>-0.13</td>"
                 }
               ]
             }
@@ -862,11 +862,11 @@
               "value": "0.26",
               "error": "0.43",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra) from Table 1.",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra), from the HVS Survey table.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>9</td><td>3830584196322129920</td><td>616.80 ± 5.10</td><td>0.26 ± 0.43</td><td>-0.81 ± 0.65</td><td>74.10 ± 11.60</td><td>0.44</td><td>0.77</td><td>-0.13</td></tr>"
+                  "quote": "9</td><td>3830584196322129920</td><td>616.80 ± 5.10</td><td>0.26 ± 0.43</td><td>-0.81 ± 0.65</td><td>74.10 ± 11.60</td><td>0.44</td><td>0.77</td><td>-0.13</td>"
                 }
               ]
             }
@@ -879,11 +879,11 @@
               "value": "-0.81",
               "error": "0.65",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec) from Table 1.",
+              "condition": "Gaia DR3 proper motion in declination (pmdec), from the HVS Survey table.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>9</td><td>3830584196322129920</td><td>616.80 ± 5.10</td><td>0.26 ± 0.43</td><td>-0.81 ± 0.65</td><td>74.10 ± 11.60</td><td>0.44</td><td>0.77</td><td>-0.13</td></tr>"
+                  "quote": "9</td><td>3830584196322129920</td><td>616.80 ± 5.10</td><td>0.26 ± 0.43</td><td>-0.81 ± 0.65</td><td>74.10 ± 11.60</td><td>0.44</td><td>0.77</td><td>-0.13</td>"
                 }
               ]
             }
@@ -896,11 +896,11 @@
               "value": "616.80",
               "error": "5.10",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio from Table 1.",
+              "condition": "Heliocentric radial velocity v_helio from the HVS Survey data with Gaia DR3 astrometry.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>9</td><td>3830584196322129920</td><td>616.80 ± 5.10</td><td>0.26 ± 0.43</td><td>-0.81 ± 0.65</td><td>74.10 ± 11.60</td><td>0.44</td><td>0.77</td><td>-0.13</td></tr>"
+                  "quote": "9</td><td>3830584196322129920</td><td>616.80 ± 5.10</td><td>0.26 ± 0.43</td><td>-0.81 ± 0.65</td><td>74.10 ± 11.60</td><td>0.44</td><td>0.77</td><td>-0.13</td>"
                 }
               ]
             }
@@ -914,10 +914,6 @@
           "value": "HVS 10",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>10</td><td>3926757653770374272</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -926,11 +922,11 @@
           "value": "Gaia DR3 3926757653770374272",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>10</td><td>3926757653770374272</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -939,35 +935,40 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>10</td><td>3926757653770374272</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
         {
-          "quantity": "distance",
+          "quantity": "radial_velocity",
           "values": [
             {
-              "value": "51.76",
-              "error": "5.72",
-              "unit": "kpc",
-              "condition": "Heliocentric distance from stellar-model fits to effective temperature and surface gravity (Brown et al. 2014), compiled for the HVS Survey sample in Table 1.",
+              "value": "467.90",
+              "error": "5.60",
+              "unit": "km/s",
+              "condition": "Heliocentric radial velocity v_helio for HVS 10, from the HVS Survey data with Gaia DR3 astrometry.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>10</td><td>3926757653770374272</td><td>467.90 ± 5.60</td><td>-1.09 ± 0.45</td><td>-0.99 ± 0.21</td><td>51.76 ± 5.72</td><td>0.57</td><td>0.80</td><td>-0.38</td>"
+                  "quote": "<tr><td>10</td><td>3926757653770374272</td><td>467.90 ± 5.60</td><td>-1.09 ± 0.45</td><td>-0.99 ± 0.21</td><td>51.76 ± 5.72</td><td>0.57</td><td>0.80</td><td>-0.38</td></tr>"
                 },
                 {
-                  "location": "I:p4-b0"
+                  "location": "T:p4-b0",
+                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
                 }
               ]
             }
@@ -980,14 +981,15 @@
               "value": "-1.09",
               "error": "0.45",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension for HVS 10, as listed in Table 1.",
+              "condition": "Gaia DR3 proper-motion component in right ascension (pmra) for HVS 10.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>10</td><td>3926757653770374272</td><td>467.90 ± 5.60</td><td>-1.09 ± 0.45</td><td>-0.99 ± 0.21</td><td>51.76 ± 5.72</td><td>0.57</td><td>0.80</td><td>-0.38</td>"
+                  "quote": "<tr><td>10</td><td>3926757653770374272</td><td>467.90 ± 5.60</td><td>-1.09 ± 0.45</td><td>-0.99 ± 0.21</td><td>51.76 ± 5.72</td><td>0.57</td><td>0.80</td><td>-0.38</td></tr>"
                 },
                 {
-                  "location": "I:p4-b0"
+                  "location": "T:p4-b0",
+                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
                 }
               ]
             }
@@ -1000,140 +1002,15 @@
               "value": "-0.99",
               "error": "0.21",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination for HVS 10, as listed in Table 1.",
+              "condition": "Gaia DR3 proper-motion component in declination (pmdec) for HVS 10.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>10</td><td>3926757653770374272</td><td>467.90 ± 5.60</td><td>-1.09 ± 0.45</td><td>-0.99 ± 0.21</td><td>51.76 ± 5.72</td><td>0.57</td><td>0.80</td><td>-0.38</td>"
+                  "quote": "<tr><td>10</td><td>3926757653770374272</td><td>467.90 ± 5.60</td><td>-1.09 ± 0.45</td><td>-0.99 ± 0.21</td><td>51.76 ± 5.72</td><td>0.57</td><td>0.80</td><td>-0.38</td></tr>"
                 },
                 {
-                  "location": "I:p4-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "radial_velocity",
-          "values": [
-            {
-              "value": "467.90",
-              "error": "5.60",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio for HVS 10, as listed in Table 1.",
-              "evidence": [
-                {
                   "location": "T:p4-b0",
-                  "quote": "<td>10</td><td>3926757653770374272</td><td>467.90 ± 5.60</td><td>-1.09 ± 0.45</td><td>-0.99 ± 0.21</td><td>51.76 ± 5.72</td><td>0.57</td><td>0.80</td><td>-0.38</td>"
-                },
-                {
-                  "location": "I:p4-b0"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "identifiers": [
-        {
-          "value": "HVS 12",
-          "evidence": [
-            {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>12</td><td>3809777626689513216</td>"
-            },
-            {
-              "location": "I:p4-b0"
-            }
-          ]
-        },
-        {
-          "value": "Gaia DR3 3809777626689513216",
-          "evidence": [
-            {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>12</td><td>3809777626689513216</td>"
-            },
-            {
-              "location": "I:p4-b0"
-            }
-          ]
-        }
-      ],
-      "contribution_type": {
-        "value": "follow_up",
-        "evidence": [
-          {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
-          },
-          {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
-          },
-          {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>12</td><td>3809777626689513216</td>"
-          }
-        ]
-      },
-      "quantities": [
-        {
-          "quantity": "radial_velocity",
-          "values": [
-            {
-              "value": "552.20",
-              "error": "6.60",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio at present day, from the HVS Survey/Gaia DR3 compilation in Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "12 3809777626689513216 552.20 ± 6.60 0.93 ± 0.88 -0.19 ± 0.58 64.83 ± 8.36 0.17 0.33 0.18"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "proper_motion_ra",
-          "values": [
-            {
-              "value": "0.93",
-              "error": "0.88",
-              "unit": "mas/yr",
-              "condition": "Gaia DR3 present-day proper motion in right ascension, pmra, from Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "12 3809777626689513216 552.20 ± 6.60 0.93 ± 0.88 -0.19 ± 0.58 64.83 ± 8.36 0.17 0.33 0.18"
-                },
-                {
-                  "location": "T:p3-b2",
-                  "quote": "We supplement these 21 stars with Gaia DR3 proper motions (Gaia Collaboration et al. 2021), and compile the kinematic data in Table 1."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "proper_motion_dec",
-          "values": [
-            {
-              "value": "-0.19",
-              "error": "0.58",
-              "unit": "mas/yr",
-              "condition": "Gaia DR3 present-day proper motion in declination, pmdec, from Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "12 3809777626689513216 552.20 ± 6.60 0.93 ± 0.88 -0.19 ± 0.58 64.83 ± 8.36 0.17 0.33 0.18"
-                },
-                {
-                  "location": "T:p3-b2",
-                  "quote": "We supplement these 21 stars with Gaia DR3 proper motions (Gaia Collaboration et al. 2021), and compile the kinematic data in Table 1."
+                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
                 }
               ]
             }
@@ -1143,14 +1020,14 @@
           "quantity": "distance",
           "values": [
             {
-              "value": "64.83",
-              "error": "8.36",
+              "value": "51.76",
+              "error": "5.72",
               "unit": "kpc",
-              "condition": "Heliocentric distance d_helio from Table 1; distances are inferred from stellar models because Gaia parallaxes are unconstraining at these distances.",
+              "condition": "Heliocentric distance d_helio for HVS 10; distances are inferred by fitting observed temperatures and surface gravities with stellar models, since Gaia parallaxes are unconstraining at these distances.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "12 3809777626689513216 552.20 ± 6.60 0.93 ± 0.88 -0.19 ± 0.58 64.83 ± 8.36 0.17 0.33 0.18"
+                  "quote": "<tr><td>10</td><td>3926757653770374272</td><td>467.90 ± 5.60</td><td>-1.09 ± 0.45</td><td>-0.99 ± 0.21</td><td>51.76 ± 5.72</td><td>0.57</td><td>0.80</td><td>-0.38</td></tr>"
                 },
                 {
                   "location": "T:p3-b7",
@@ -1165,12 +1042,139 @@
     {
       "identifiers": [
         {
-          "value": "HVS 13",
+          "value": "HVS 12",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>13</td><td>3804790100211231104</td>"
+              "location": "I:p4-b0"
+            }
+          ]
+        },
+        {
+          "value": "Gaia DR3 3809777626689513216",
+          "evidence": [
+            {
+              "location": "I:p4-b0"
             },
+            {
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
+            }
+          ]
+        }
+      ],
+      "contribution_type": {
+        "value": "follow_up",
+        "evidence": [
+          {
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
+          },
+          {
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
+          },
+          {
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
+          }
+        ]
+      },
+      "quantities": [
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "64.83",
+              "error": "8.36",
+              "unit": "kpc",
+              "condition": "Heliocentric distance d_helio from the HVS Survey data with Gaia DR3 astrometry.",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>12</td><td>3809777626689513216</td><td>552.20 ± 6.60</td><td>0.93 ± 0.88</td><td>-0.19 ± 0.58</td><td>64.83 ± 8.36</td><td>0.17</td><td>0.33</td><td>0.18</td></tr>"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<eq>d_{\\text{helio}}</eq> [kpc]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "proper_motion_ra",
+          "values": [
+            {
+              "value": "0.93",
+              "error": "0.88",
+              "unit": "mas/yr",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra).",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>12</td><td>3809777626689513216</td><td>552.20 ± 6.60</td><td>0.93 ± 0.88</td><td>-0.19 ± 0.58</td><td>64.83 ± 8.36</td><td>0.17</td><td>0.33</td><td>0.18</td></tr>"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.19",
+              "error": "0.58",
+              "unit": "mas/yr",
+              "condition": "Gaia DR3 proper motion in declination (pmdec).",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>12</td><td>3809777626689513216</td><td>552.20 ± 6.60</td><td>0.93 ± 0.88</td><td>-0.19 ± 0.58</td><td>64.83 ± 8.36</td><td>0.17</td><td>0.33</td><td>0.18</td></tr>"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "radial_velocity",
+          "values": [
+            {
+              "value": "552.20",
+              "error": "6.60",
+              "unit": "km/s",
+              "condition": "Heliocentric radial velocity v_helio.",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>12</td><td>3809777626689513216</td><td>552.20 ± 6.60</td><td>0.93 ± 0.88</td><td>-0.19 ± 0.58</td><td>64.83 ± 8.36</td><td>0.17</td><td>0.33</td><td>0.18</td></tr>"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifiers": [
+        {
+          "value": "HVS 13",
+          "evidence": [
             {
               "location": "I:p4-b0"
             }
@@ -1180,11 +1184,11 @@
           "value": "Gaia DR3 3804790100211231104",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>13</td><td>3804790100211231104</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -1193,35 +1197,36 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>13</td><td>3804790100211231104</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
         {
-          "quantity": "distance",
+          "quantity": "radial_velocity",
           "values": [
             {
-              "value": "105.58",
-              "error": "19.45",
-              "unit": "kpc",
-              "condition": "Heliocentric distance from Table 1, inferred by fitting observed temperature and surface gravity with stellar models (Brown et al. 2014).",
+              "value": "569.30",
+              "error": "6.10",
+              "unit": "km/s",
+              "condition": "Heliocentric radial velocity v_helio from the HVS Survey with Gaia DR3 astrometry (Table 1).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "13</td><td>3804790100211231104</td><td>569.30 ± 6.10</td><td>0.07 ± 0.79</td><td>-0.20 ± 0.63</td><td>105.58 ± 19.45</td>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "<td>13</td><td>3804790100211231104</td><td>569.30 ± 6.10</td><td>0.07 ± 0.79</td><td>-0.20 ± 0.63</td><td>105.58 ± 19.45</td><td>0.54</td><td>0.42</td><td>0.098</td>"
                 }
               ]
             }
@@ -1234,14 +1239,15 @@
               "value": "0.07",
               "error": "0.79",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension from Table 1.",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra), compiled in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "13</td><td>3804790100211231104</td><td>569.30 ± 6.10</td><td>0.07 ± 0.79</td><td>-0.20 ± 0.63</td><td>105.58 ± 19.45</td>"
+                  "quote": "<td>13</td><td>3804790100211231104</td><td>569.30 ± 6.10</td><td>0.07 ± 0.79</td><td>-0.20 ± 0.63</td><td>105.58 ± 19.45</td><td>0.54</td><td>0.42</td><td>0.098</td>"
                 },
                 {
-                  "location": "I:p4-b0"
+                  "location": "T:p3-b2",
+                  "quote": "We supplement these 21 stars with Gaia DR3 proper motions (Gaia Collaboration et al. 2021), and compile the kinematic data in Table 1."
                 }
               ]
             }
@@ -1254,34 +1260,36 @@
               "value": "-0.20",
               "error": "0.63",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination from Table 1.",
+              "condition": "Gaia DR3 proper motion in declination (pmdec), compiled in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "13</td><td>3804790100211231104</td><td>569.30 ± 6.10</td><td>0.07 ± 0.79</td><td>-0.20 ± 0.63</td><td>105.58 ± 19.45</td>"
+                  "quote": "<td>13</td><td>3804790100211231104</td><td>569.30 ± 6.10</td><td>0.07 ± 0.79</td><td>-0.20 ± 0.63</td><td>105.58 ± 19.45</td><td>0.54</td><td>0.42</td><td>0.098</td>"
                 },
                 {
-                  "location": "I:p4-b0"
+                  "location": "T:p3-b2",
+                  "quote": "We supplement these 21 stars with Gaia DR3 proper motions (Gaia Collaboration et al. 2021), and compile the kinematic data in Table 1."
                 }
               ]
             }
           ]
         },
         {
-          "quantity": "radial_velocity",
+          "quantity": "distance",
           "values": [
             {
-              "value": "569.30",
-              "error": "6.10",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio from Table 1.",
+              "value": "105.58",
+              "error": "19.45",
+              "unit": "kpc",
+              "condition": "Heliocentric distance inferred from fitting observed temperature and surface gravity with stellar models (Brown et al. 2014); Gaia parallaxes are unconstraining at these distances.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "13</td><td>3804790100211231104</td><td>569.30 ± 6.10</td><td>0.07 ± 0.79</td><td>-0.20 ± 0.63</td><td>105.58 ± 19.45</td>"
+                  "quote": "<td>13</td><td>3804790100211231104</td><td>569.30 ± 6.10</td><td>0.07 ± 0.79</td><td>-0.20 ± 0.63</td><td>105.58 ± 19.45</td><td>0.54</td><td>0.42</td><td>0.098</td>"
                 },
                 {
-                  "location": "I:p4-b0"
+                  "location": "T:p3-b7",
+                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars’ large distances."
                 }
               ]
             }
@@ -1295,10 +1303,6 @@
           "value": "HVS 14",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>14</td><td>3859275333773935488</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -1307,11 +1311,11 @@
           "value": "Gaia DR3 3859275333773935488",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>14</td><td>3859275333773935488</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -1320,16 +1324,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>14</td><td>3859275333773935488</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -1341,51 +1349,11 @@
               "value": "102.66",
               "error": "16.55",
               "unit": "kpc",
-              "condition": "Heliocentric distance d_helio in Table 1; inferred from stellar-model fits to temperature and surface gravity rather than Gaia parallax.",
+              "condition": "Heliocentric distance inferred by fitting observed temperature and surface gravity with stellar models (Brown et al. 2014); as listed in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>14</td><td>3859275333773935488</td><td>537.30 ± 7.20</td><td>-2.17 ± 1.38</td><td>2.28 ± 1.68</td><td>102.66 ± 16.55</td><td>0.00</td><td>0.00</td><td>0.55</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "proper_motion_ra",
-          "values": [
-            {
-              "value": "-2.17",
-              "error": "1.38",
-              "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra) compiled in Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "<tr><td>14</td><td>3859275333773935488</td><td>537.30 ± 7.20</td><td>-2.17 ± 1.38</td><td>2.28 ± 1.68</td><td>102.66 ± 16.55</td><td>0.00</td><td>0.00</td><td>0.55</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "proper_motion_dec",
-          "values": [
-            {
-              "value": "2.28",
-              "error": "1.68",
-              "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec) compiled in Table 1.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "<tr><td>14</td><td>3859275333773935488</td><td>537.30 ± 7.20</td><td>-2.17 ± 1.38</td><td>2.28 ± 1.68</td><td>102.66 ± 16.55</td><td>0.00</td><td>0.00</td><td>0.55</td></tr>"
+                  "quote": "14</td><td>3859275333773935488</td><td>537.30 ± 7.20</td><td>-2.17 ± 1.38</td><td>2.28 ± 1.68</td><td>102.66 ± 16.55</td>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1401,11 +1369,51 @@
               "value": "537.30",
               "error": "7.20",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio reported in Table 1.",
+              "condition": "Heliocentric radial velocity (v_helio) from Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>14</td><td>3859275333773935488</td><td>537.30 ± 7.20</td><td>-2.17 ± 1.38</td><td>2.28 ± 1.68</td><td>102.66 ± 16.55</td><td>0.00</td><td>0.00</td><td>0.55</td></tr>"
+                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry. Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }."
+                },
+                {
+                  "location": "I:p4-b0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "proper_motion_ra",
+          "values": [
+            {
+              "value": "-2.17",
+              "error": "1.38",
+              "unit": "mas/yr",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra) from Table 1.",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<td>-2.17 ± 1.38</td><td>2.28 ± 1.68</td>"
+                },
+                {
+                  "location": "I:p4-b0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "proper_motion_dec",
+          "values": [
+            {
+              "value": "2.28",
+              "error": "1.68",
+              "unit": "mas/yr",
+              "condition": "Gaia DR3 proper motion in declination (pmdec) from Table 1.",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<td>-2.17 ± 1.38</td><td>2.28 ± 1.68</td>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1422,10 +1430,6 @@
           "value": "HVS 15",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>15</td><td>3794074603484360704</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -1434,11 +1438,11 @@
           "value": "Gaia DR3 3794074603484360704",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>15</td><td>3794074603484360704</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -1447,16 +1451,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>15</td><td>3794074603484360704</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -1468,18 +1476,11 @@
               "value": "66.16",
               "error": "9.75",
               "unit": "kpc",
-              "condition": "Present-day heliocentric distance d_helio from Table 1, inferred from fitting observed temperature and surface gravity with stellar models (Brown et al. 2014); Gaia parallaxes are unconstraining at this distance.",
+              "condition": "Present-day heliocentric distance from HVS Survey data with Gaia DR3 astrometry, Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>15</td><td>3794074603484360704</td><td>461.00 ± 6.30</td><td>-1.30 ± 0.36</td><td>-0.48 ± 0.23</td><td>66.16 ± 9.75</td><td>0.02</td><td>0.45</td><td>0.15</td>"
-                },
-                {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars’ large distances."
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "<td>15</td><td>3794074603484360704</td><td>461.00 ± 6.30</td><td>-1.30 ± 0.36</td><td>-0.48 ± 0.23</td><td>66.16 ± 9.75</td><td>0.02</td><td>0.45</td><td>0.15</td></tr>"
                 }
               ]
             }
@@ -1492,14 +1493,11 @@
               "value": "-1.30",
               "error": "0.36",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 pmra proper-motion component from Table 1; recorded as reported, without applying a cos(dec) conversion.",
+              "condition": "Gaia DR3 proper motion in right ascension, pmra, as listed in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>15</td><td>3794074603484360704</td><td>461.00 ± 6.30</td><td>-1.30 ± 0.36</td><td>-0.48 ± 0.23</td><td>66.16 ± 9.75</td><td>0.02</td><td>0.45</td><td>0.15</td>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "<td>15</td><td>3794074603484360704</td><td>461.00 ± 6.30</td><td>-1.30 ± 0.36</td><td>-0.48 ± 0.23</td><td>66.16 ± 9.75</td><td>0.02</td><td>0.45</td><td>0.15</td></tr>"
                 }
               ]
             }
@@ -1512,14 +1510,11 @@
               "value": "-0.48",
               "error": "0.23",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 pmdec proper-motion component from Table 1.",
+              "condition": "Gaia DR3 proper motion in declination, pmdec, as listed in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>15</td><td>3794074603484360704</td><td>461.00 ± 6.30</td><td>-1.30 ± 0.36</td><td>-0.48 ± 0.23</td><td>66.16 ± 9.75</td><td>0.02</td><td>0.45</td><td>0.15</td>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "<td>15</td><td>3794074603484360704</td><td>461.00 ± 6.30</td><td>-1.30 ± 0.36</td><td>-0.48 ± 0.23</td><td>66.16 ± 9.75</td><td>0.02</td><td>0.45</td><td>0.15</td></tr>"
                 }
               ]
             }
@@ -1532,14 +1527,11 @@
               "value": "461.00",
               "error": "6.30",
               "unit": "km/s",
-              "condition": "Heliocentric line-of-sight velocity v_helio from Table 1.",
+              "condition": "Present-day heliocentric radial velocity, v_helio, from Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>15</td><td>3794074603484360704</td><td>461.00 ± 6.30</td><td>-1.30 ± 0.36</td><td>-0.48 ± 0.23</td><td>66.16 ± 9.75</td><td>0.02</td><td>0.45</td><td>0.15</td>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "<td>15</td><td>3794074603484360704</td><td>461.00 ± 6.30</td><td>-1.30 ± 0.36</td><td>-0.48 ± 0.23</td><td>66.16 ± 9.75</td><td>0.02</td><td>0.45</td><td>0.15</td></tr>"
                 }
               ]
             }
@@ -1553,10 +1545,6 @@
           "value": "HVS 16",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>16</td><td>3708104343359742848</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -1565,11 +1553,11 @@
           "value": "Gaia DR3 3708104343359742848",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>16</td><td>3708104343359742848</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -1578,16 +1566,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>16</td><td>3708104343359742848</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -1599,11 +1591,11 @@
               "value": "70.93",
               "error": "11.43",
               "unit": "kpc",
-              "condition": "Heliocentric distance d_helio from the HVS Survey data with Gaia DR3 astrometry; distances inferred from fitting stellar models to observed temperature and surface gravity.",
+              "condition": "Heliocentric distance inferred from fitting observed temperature and surface gravity with stellar models (Brown et al. 2014).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "16</td><td>3708104343359742848</td><td>429.80 ± 7.00</td><td>-1.29 ± 0.50</td><td>-0.54 ± 0.29</td><td>70.93 ± 11.43</td>"
+                  "quote": "16 3708104343359742848 429.80 ± 7.00 -1.29 ± 0.50 -0.54 ± 0.29 70.93 ± 11.43 0.37 0.73 -0.22"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1619,11 +1611,11 @@
               "value": "-1.29",
               "error": "0.50",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra).",
+              "condition": "Gaia DR3 proper motion in right ascension.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "16</td><td>3708104343359742848</td><td>429.80 ± 7.00</td><td>-1.29 ± 0.50</td><td>-0.54 ± 0.29</td><td>70.93 ± 11.43</td>"
+                  "quote": "16 3708104343359742848 429.80 ± 7.00 -1.29 ± 0.50 -0.54 ± 0.29 70.93 ± 11.43 0.37 0.73 -0.22"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1639,11 +1631,11 @@
               "value": "-0.54",
               "error": "0.29",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec).",
+              "condition": "Gaia DR3 proper motion in declination.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "16</td><td>3708104343359742848</td><td>429.80 ± 7.00</td><td>-1.29 ± 0.50</td><td>-0.54 ± 0.29</td><td>70.93 ± 11.43</td>"
+                  "quote": "16 3708104343359742848 429.80 ± 7.00 -1.29 ± 0.50 -0.54 ± 0.29 70.93 ± 11.43 0.37 0.73 -0.22"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1659,11 +1651,11 @@
               "value": "429.80",
               "error": "7.00",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio listed in the HVS Survey data with Gaia DR3 astrometry.",
+              "condition": "Heliocentric radial velocity (v_helio).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "16</td><td>3708104343359742848</td><td>429.80 ± 7.00</td><td>-1.29 ± 0.50</td><td>-0.54 ± 0.29</td><td>70.93 ± 11.43</td>"
+                  "quote": "16 3708104343359742848 429.80 ± 7.00 -1.29 ± 0.50 -0.54 ± 0.29 70.93 ± 11.43 0.37 0.73 -0.22"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1680,10 +1672,6 @@
           "value": "HVS 17",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>17</td><td>1407293627068696192</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -1692,11 +1680,11 @@
           "value": "Gaia DR3 1407293627068696192",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>17</td><td>1407293627068696192</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -1705,32 +1693,36 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>17</td><td>1407293627068696192</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
         {
-          "quantity": "distance",
+          "quantity": "radial_velocity",
           "values": [
             {
-              "value": "49.82",
-              "error": "3.90",
-              "unit": "kpc",
-              "condition": "Heliocentric distance d_helio from the HVS Survey data with Gaia DR3 astrometry; distances inferred from stellar-model fits to temperature and surface gravity.",
+              "value": "250.20",
+              "error": "2.90",
+              "unit": "km/s",
+              "condition": "Heliocentric line-of-sight velocity (v_helio) in Table 1, using Gaia DR3 astrometry.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "17</td><td>1407293627068696192</td><td>250.20 ± 2.90</td><td>-1.13 ± 0.09</td><td>-0.93 ± 0.10</td><td>49.82 ± 3.90</td>"
+                  "quote": "<tr><td>17</td><td>1407293627068696192</td><td>250.20 ± 2.90</td><td>-1.13 ± 0.09</td><td>-0.93 ± 0.10</td><td>49.82 ± 3.90</td><td>0.00</td><td>0.00</td><td>nan</td></tr>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1750,7 +1742,7 @@
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "17</td><td>1407293627068696192</td><td>250.20 ± 2.90</td><td>-1.13 ± 0.09</td><td>-0.93 ± 0.10</td><td>49.82 ± 3.90</td>"
+                  "quote": "<tr><td>17</td><td>1407293627068696192</td><td>250.20 ± 2.90</td><td>-1.13 ± 0.09</td><td>-0.93 ± 0.10</td><td>49.82 ± 3.90</td><td>0.00</td><td>0.00</td><td>nan</td></tr>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1770,7 +1762,7 @@
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "17</td><td>1407293627068696192</td><td>250.20 ± 2.90</td><td>-1.13 ± 0.09</td><td>-0.93 ± 0.10</td><td>49.82 ± 3.90</td>"
+                  "quote": "<tr><td>17</td><td>1407293627068696192</td><td>250.20 ± 2.90</td><td>-1.13 ± 0.09</td><td>-0.93 ± 0.10</td><td>49.82 ± 3.90</td><td>0.00</td><td>0.00</td><td>nan</td></tr>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1780,17 +1772,21 @@
           ]
         },
         {
-          "quantity": "radial_velocity",
+          "quantity": "distance",
           "values": [
             {
-              "value": "250.20",
-              "error": "2.90",
-              "unit": "km/s",
-              "condition": "Heliocentric velocity v_helio from the HVS Survey data with Gaia DR3 astrometry (Table 1).",
+              "value": "49.82",
+              "error": "3.90",
+              "unit": "kpc",
+              "condition": "Heliocentric distance (d_helio) from Table 1; distances are inferred from fitting observed temperatures and surface gravities with stellar models, since Gaia parallaxes are unconstraining.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "17</td><td>1407293627068696192</td><td>250.20 ± 2.90</td><td>-1.13 ± 0.09</td><td>-0.93 ± 0.10</td><td>49.82 ± 3.90</td>"
+                  "quote": "<tr><td>17</td><td>1407293627068696192</td><td>250.20 ± 2.90</td><td>-1.13 ± 0.09</td><td>-0.93 ± 0.10</td><td>49.82 ± 3.90</td><td>0.00</td><td>0.00</td><td>nan</td></tr>"
+                },
+                {
+                  "location": "T:p3-b7",
+                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars’ large distances."
                 },
                 {
                   "location": "I:p4-b0"
@@ -1807,10 +1803,6 @@
           "value": "HVS 18",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>18</td><td>2872564390598678016</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -1819,11 +1811,11 @@
           "value": "Gaia DR3 2872564390598678016",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>18</td><td>2872564390598678016</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -1832,16 +1824,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>18</td><td>2872564390598678016</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -1853,11 +1849,11 @@
               "value": "77.34",
               "error": "10.68",
               "unit": "kpc",
-              "condition": "Heliocentric distance inferred from fitting observed temperature and surface gravity with stellar models (Brown et al. 2014); listed as d_helio in Table 1",
+              "condition": "Heliocentric distance d_helio for HVS 18 from the HVS Survey/Gaia DR3 compilation (Table 1).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "2872564390598678016</td><td>237.30 ± 6.40</td><td>0.01 ± 0.34</td><td>-0.24 ± 0.32</td><td>77.34 ± 10.68"
+                  "quote": "<td>18</td><td>2872564390598678016</td><td>237.30 ± 6.40</td><td>0.01 ± 0.34</td><td>-0.24 ± 0.32</td><td>77.34 ± 10.68</td>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1873,11 +1869,11 @@
               "value": "0.01",
               "error": "0.34",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra) for HVS 18",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra) for HVS 18 (Table 1).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "2872564390598678016</td><td>237.30 ± 6.40</td><td>0.01 ± 0.34</td><td>-0.24 ± 0.32</td><td>77.34 ± 10.68"
+                  "quote": "<td>18</td><td>2872564390598678016</td><td>237.30 ± 6.40</td><td>0.01 ± 0.34</td><td>-0.24 ± 0.32</td><td>77.34 ± 10.68</td>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1893,11 +1889,11 @@
               "value": "-0.24",
               "error": "0.32",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec) for HVS 18",
+              "condition": "Gaia DR3 proper motion in declination (pmdec) for HVS 18 (Table 1).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "2872564390598678016</td><td>237.30 ± 6.40</td><td>0.01 ± 0.34</td><td>-0.24 ± 0.32</td><td>77.34 ± 10.68"
+                  "quote": "<td>18</td><td>2872564390598678016</td><td>237.30 ± 6.40</td><td>0.01 ± 0.34</td><td>-0.24 ± 0.32</td><td>77.34 ± 10.68</td>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1913,11 +1909,11 @@
               "value": "237.30",
               "error": "6.40",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity (v_helio) for HVS 18",
+              "condition": "Heliocentric radial velocity v_helio for HVS 18 (Table 1).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "2872564390598678016</td><td>237.30 ± 6.40</td><td>0.01 ± 0.34</td><td>-0.24 ± 0.32</td><td>77.34 ± 10.68"
+                  "quote": "<td>18</td><td>2872564390598678016</td><td>237.30 ± 6.40</td><td>0.01 ± 0.34</td><td>-0.24 ± 0.32</td><td>77.34 ± 10.68</td>"
                 },
                 {
                   "location": "I:p4-b0"
@@ -1934,10 +1930,6 @@
           "value": "HVS 19",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>19</td><td>3911105521632982400</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -1946,11 +1938,11 @@
           "value": "Gaia DR3 3911105521632982400",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>19</td><td>3911105521632982400</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -1959,35 +1951,36 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>19</td><td>3911105521632982400</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
         {
-          "quantity": "distance",
+          "quantity": "radial_velocity",
           "values": [
             {
-              "value": "97.32",
-              "error": "15.24",
-              "unit": "kpc",
-              "condition": "Heliocentric distance for HVS 19 from Table 1; distances were inferred from fitting observed temperatures and surface gravities with stellar models because Gaia parallaxes are unconstraining.",
+              "value": "592.80",
+              "error": "11.80",
+              "unit": "km/s",
+              "condition": "Heliocentric radial velocity v_helio from Table 1 (Gaia DR3 astrometry compilation)",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>19</td><td>3911105521632982400</td><td>592.80 ± 11.80</td><td>0.52 ± 1.08</td><td>-0.98 ± 1.14</td><td>97.32 ± 15.24</td><td>0.23</td><td>0.14</td><td>0.29</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "19 3911105521632982400 592.80 ± 11.80 0.52 ± 1.08 -0.98 ± 1.14 97.32 ± 15.24 0.23 0.14 0.29"
                 }
               ]
             }
@@ -2000,14 +1993,11 @@
               "value": "0.52",
               "error": "1.08",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 equatorial proper-motion component pmra reported for HVS 19 in Table 1.",
+              "condition": "Gaia DR3 pmra from Table 1",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>19</td><td>3911105521632982400</td><td>592.80 ± 11.80</td><td>0.52 ± 1.08</td><td>-0.98 ± 1.14</td><td>97.32 ± 15.24</td><td>0.23</td><td>0.14</td><td>0.29</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "19 3911105521632982400 592.80 ± 11.80 0.52 ± 1.08 -0.98 ± 1.14 97.32 ± 15.24 0.23 0.14 0.29"
                 }
               ]
             }
@@ -2020,38 +2010,28 @@
               "value": "-0.98",
               "error": "1.14",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 equatorial proper-motion component pmdec reported for HVS 19 in Table 1.",
+              "condition": "Gaia DR3 pmdec from Table 1",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<tr><td>19</td><td>3911105521632982400</td><td>592.80 ± 11.80</td><td>0.52 ± 1.08</td><td>-0.98 ± 1.14</td><td>97.32 ± 15.24</td><td>0.23</td><td>0.14</td><td>0.29</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "19 3911105521632982400 592.80 ± 11.80 0.52 ± 1.08 -0.98 ± 1.14 97.32 ± 15.24 0.23 0.14 0.29"
                 }
               ]
             }
           ]
         },
         {
-          "quantity": "radial_velocity",
+          "quantity": "distance",
           "values": [
             {
-              "value": "592.80",
-              "error": "11.80",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio reported for HVS 19 in Table 1.",
+              "value": "97.32",
+              "error": "15.24",
+              "unit": "kpc",
+              "condition": "Heliocentric distance inferred from fitting observed temperature and surface gravity with stellar models (Brown et al. 2014), as compiled in Table 1",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry. Velocities are in km s−1 and proper motions are in mas yr−1."
-                },
-                {
-                  "location": "T:p4-b0",
-                  "quote": "<tr><td>19</td><td>3911105521632982400</td><td>592.80 ± 11.80</td><td>0.52 ± 1.08</td><td>-0.98 ± 1.14</td><td>97.32 ± 15.24</td><td>0.23</td><td>0.14</td><td>0.29</td></tr>"
-                },
-                {
-                  "location": "I:p4-b0"
+                  "quote": "19 3911105521632982400 592.80 ± 11.80 0.52 ± 1.08 -0.98 ± 1.14 97.32 ± 15.24 0.23 0.14 0.29"
                 }
               ]
             }
@@ -2065,10 +2045,6 @@
           "value": "HVS 20",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>20</td><td>3800802102817768832</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -2077,11 +2053,11 @@
           "value": "Gaia DR3 3800802102817768832",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>20</td><td>3800802102817768832</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -2090,36 +2066,24 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>20</td><td>3800802102817768832</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
-        {
-          "quantity": "radial_velocity",
-          "values": [
-            {
-              "value": "512.10",
-              "error": "8.50",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity (v_helio) from Table 1, using Gaia DR3 astrometry.",
-              "evidence": [
-                {
-                  "location": "I:p4-b0"
-                }
-              ]
-            }
-          ]
-        },
         {
           "quantity": "distance",
           "values": [
@@ -2127,14 +2091,11 @@
               "value": "75.40",
               "error": "10.76",
               "unit": "kpc",
-              "condition": "Heliocentric distance (d_helio) from Table 1; distances inferred from stellar-model fits to temperature and surface gravity.",
+              "condition": "Heliocentric distance d_helio from Table 1, inferred by fitting observed temperature and surface gravity with stellar models.",
               "evidence": [
                 {
-                  "location": "I:p4-b0"
-                },
-                {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models"
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>20</td><td>3800802102817768832</td><td>512.10 ± 8.50</td><td>-0.18 ± 0.66</td><td>-0.99 ± 0.56</td><td>75.40 ± 10.76</td><td>0.60</td><td>0.71</td><td>0.14</td></tr>"
                 }
               ]
             }
@@ -2147,10 +2108,11 @@
               "value": "-0.18",
               "error": "0.66",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra) from Table 1.",
+              "condition": "Gaia DR3 proper-motion component pmra from Table 1.",
               "evidence": [
                 {
-                  "location": "I:p4-b0"
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>20</td><td>3800802102817768832</td><td>512.10 ± 8.50</td><td>-0.18 ± 0.66</td><td>-0.99 ± 0.56</td><td>75.40 ± 10.76</td><td>0.60</td><td>0.71</td><td>0.14</td></tr>"
                 }
               ]
             }
@@ -2163,10 +2125,28 @@
               "value": "-0.99",
               "error": "0.56",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec) from Table 1.",
+              "condition": "Gaia DR3 proper-motion component pmdec from Table 1.",
               "evidence": [
                 {
-                  "location": "I:p4-b0"
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>20</td><td>3800802102817768832</td><td>512.10 ± 8.50</td><td>-0.18 ± 0.66</td><td>-0.99 ± 0.56</td><td>75.40 ± 10.76</td><td>0.60</td><td>0.71</td><td>0.14</td></tr>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "radial_velocity",
+          "values": [
+            {
+              "value": "512.10",
+              "error": "8.50",
+              "unit": "km/s",
+              "condition": "Heliocentric line-of-sight velocity v_helio from Table 1.",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<tr><td>20</td><td>3800802102817768832</td><td>512.10 ± 8.50</td><td>-0.18 ± 0.66</td><td>-0.99 ± 0.56</td><td>75.40 ± 10.76</td><td>0.60</td><td>0.71</td><td>0.14</td></tr>"
                 }
               ]
             }
@@ -2180,10 +2160,6 @@
           "value": "HVS 21",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>21</td><td>834069905715968640</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -2192,11 +2168,11 @@
           "value": "Gaia DR3 834069905715968640",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>21</td><td>834069905715968640</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -2205,16 +2181,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>21</td><td>834069905715968640</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -2226,7 +2206,7 @@
               "value": "72.11",
               "error": "13.95",
               "unit": "kpc",
-              "condition": "Heliocentric distance d_helio, inferred by fitting observed temperature and surface gravity with stellar models (Brown et al. 2014).",
+              "condition": "Heliocentric distance for HVS 21 from the HVS Survey data with Gaia DR3 astrometry; distances inferred from stellar models.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
@@ -2243,7 +2223,7 @@
               "value": "-0.20",
               "error": "0.41",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 present-day equatorial proper-motion component pmra.",
+              "condition": "Gaia DR3 proper motion in right ascension for HVS 21.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
@@ -2260,7 +2240,7 @@
               "value": "-0.65",
               "error": "0.65",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 present-day equatorial proper-motion component pmdec.",
+              "condition": "Gaia DR3 proper motion in declination for HVS 21.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
@@ -2277,7 +2257,7 @@
               "value": "356.80",
               "error": "7.50",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio.",
+              "condition": "Heliocentric radial velocity v_helio for HVS 21.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
@@ -2295,10 +2275,6 @@
           "value": "HVS 22",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>22</td><td>3897063727354575488</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -2307,11 +2283,11 @@
           "value": "Gaia DR3 3897063727354575488",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>22</td><td>3897063727354575488</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -2320,16 +2296,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>22</td><td>3897063727354575488</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -2341,36 +2321,11 @@
               "value": "597.80",
               "error": "13.40",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity (v_helio) listed in Table 1 for HVS 22",
+              "condition": "Heliocentric radial velocity v_helio from Table 1 (Gaia DR3 astrometry compilation)",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "22</td><td>3897063727354575488</td><td>597.80 ± 13.40</td><td>0.07 ± 0.87</td><td>-0.59 ± 0.67</td><td>83.98 ± 13.15"
-                },
-                {
-                  "location": "T:p4-b0",
-                  "quote": "Velocities are in km\\mathrm { s } ^ { - 1 }and proper motions are in mas\\mathrm { y r } ^ { - 1 }"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "distance",
-          "values": [
-            {
-              "value": "83.98",
-              "error": "13.15",
-              "unit": "kpc",
-              "condition": "Heliocentric distance (d_helio) from Table 1, inferred from fitting observed temperatures and surface gravities with stellar models (Brown et al. 2014)",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "83.98 ± 13.15"
-                },
-                {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars’ large distances."
+                  "quote": "22 3897063727354575488 597.80 ± 13.40 0.07 ± 0.87 -0.59 ± 0.67 83.98 ± 13.15 0.62 0.65 0.17"
                 }
               ]
             }
@@ -2383,15 +2338,11 @@
               "value": "0.07",
               "error": "0.87",
               "unit": "mas/yr",
-              "condition": "pmra from Gaia DR3 for HVS 22 (Table 1)",
+              "condition": "Gaia DR3 pmra (Table 1)",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "0.07 ± 0.87"
-                },
-                {
-                  "location": "T:p3-b2",
-                  "quote": "We supplement these 21 stars with Gaia DR3 proper mo- tions (Gaia Collaboration et al. 2021), and compile the kinematic data in Table 1."
+                  "quote": "22 3897063727354575488 597.80 ± 13.40 0.07 ± 0.87 -0.59 ± 0.67 83.98 ± 13.15 0.62 0.65 0.17"
                 }
               ]
             }
@@ -2404,15 +2355,28 @@
               "value": "-0.59",
               "error": "0.67",
               "unit": "mas/yr",
-              "condition": "pmdec from Gaia DR3 for HVS 22 (Table 1)",
+              "condition": "Gaia DR3 pmdec (Table 1)",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "-0.59 ± 0.67"
-                },
+                  "quote": "22 3897063727354575488 597.80 ± 13.40 0.07 ± 0.87 -0.59 ± 0.67 83.98 ± 13.15 0.62 0.65 0.17"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "83.98",
+              "error": "13.15",
+              "unit": "kpc",
+              "condition": "Heliocentric distance d_helio inferred from fitting temperature and surface gravity with stellar models (Table 1)",
+              "evidence": [
                 {
-                  "location": "T:p3-b2",
-                  "quote": "We supplement these 21 stars with Gaia DR3 proper mo- tions (Gaia Collaboration et al. 2021), and compile the kinematic data in Table 1."
+                  "location": "T:p4-b0",
+                  "quote": "22 3897063727354575488 597.80 ± 13.40 0.07 ± 0.87 -0.59 ± 0.67 83.98 ± 13.15 0.62 0.65 0.17"
                 }
               ]
             }
@@ -2426,10 +2390,6 @@
           "value": "HVS 23",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>23</td><td>2681450921590663296</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -2438,11 +2398,11 @@
           "value": "Gaia DR3 2681450921590663296",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>23</td><td>2681450921590663296</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -2451,16 +2411,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>23</td><td>2681450921590663296</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
@@ -2472,15 +2436,11 @@
               "value": "114.87",
               "error": "20.10",
               "unit": "kpc",
-              "condition": "Heliocentric distance d_helio from the HVS Survey data with Gaia DR3 astrometry; distances are inferred from stellar-model fits to temperature and surface gravity rather than parallax.",
+              "condition": "Heliocentric distance inferred from fitting observed temperature and surface gravity to stellar models (Brown et al. 2014), as compiled in Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "23</td><td>2681450921590663296</td><td>259.30 ± 9.80</td><td>-1.21 ± 1.29</td><td>-2.46 ± 1.50</td><td>114.87 ± 20.10</td><td>0.00</td><td>0.00</td><td>-0.26</td>"
-                },
-                {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars’ large distances."
+                  "quote": "23</td><td>2681450921590663296</td><td>259.30 ± 9.80</td><td>-1.21 ± 1.29</td><td>-2.46 ± 1.50</td><td>114.87 ± 20.10</td>"
                 }
               ]
             }
@@ -2493,11 +2453,15 @@
               "value": "-1.21",
               "error": "1.29",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension (pmra), as reported for HVS 23 in Table 1.",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra), from Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "23</td><td>2681450921590663296</td><td>259.30 ± 9.80</td><td>-1.21 ± 1.29</td><td>-2.46 ± 1.50</td><td>114.87 ± 20.10</td><td>0.00</td><td>0.00</td><td>-0.26</td>"
+                  "quote": "<td>pmra</td><td>pmdec</td>"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "23</td><td>2681450921590663296</td><td>259.30 ± 9.80</td><td>-1.21 ± 1.29</td><td>-2.46 ± 1.50</td>"
                 }
               ]
             }
@@ -2510,11 +2474,15 @@
               "value": "-2.46",
               "error": "1.50",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination (pmdec), as reported for HVS 23 in Table 1.",
+              "condition": "Gaia DR3 proper motion in declination (pmdec), from Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "23</td><td>2681450921590663296</td><td>259.30 ± 9.80</td><td>-1.21 ± 1.29</td><td>-2.46 ± 1.50</td><td>114.87 ± 20.10</td><td>0.00</td><td>0.00</td><td>-0.26</td>"
+                  "quote": "<td>pmra</td><td>pmdec</td>"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "23</td><td>2681450921590663296</td><td>259.30 ± 9.80</td><td>-1.21 ± 1.29</td><td>-2.46 ± 1.50</td>"
                 }
               ]
             }
@@ -2527,11 +2495,15 @@
               "value": "259.30",
               "error": "9.80",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio from Table 1.",
+              "condition": "Heliocentric radial velocity (v_helio) from Table 1.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "23</td><td>2681450921590663296</td><td>259.30 ± 9.80</td><td>-1.21 ± 1.29</td><td>-2.46 ± 1.50</td><td>114.87 ± 20.10</td><td>0.00</td><td>0.00</td><td>-0.26</td>"
+                  "quote": "Velocities are in km s−1 and proper motions are in mas yr−1."
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "23</td><td>2681450921590663296</td><td>259.30 ± 9.80</td>"
                 }
               ]
             }
@@ -2545,10 +2517,6 @@
           "value": "HVS 24",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>24</td><td>3810351984075984768</td>"
-            },
-            {
               "location": "I:p4-b0"
             }
           ]
@@ -2557,11 +2525,11 @@
           "value": "Gaia DR3 3810351984075984768",
           "evidence": [
             {
-              "location": "T:p4-b0",
-              "quote": "<tr><td>24</td><td>3810351984075984768</td>"
+              "location": "I:p4-b0"
             },
             {
-              "location": "I:p4-b0"
+              "location": "T:p4-b0",
+              "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry."
             }
           ]
         }
@@ -2570,20 +2538,45 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b9",
-            "quote": "The HVS Survey detected 21 unbound B-type main-sequence"
+            "location": "T:p1-b12",
+            "quote": "leading to the discovery of 21 main-sequence B stars"
           },
           {
-            "location": "T:p4-b2",
-            "quote": "We perform this analysis for all 21 HVS Survey stars"
+            "location": "T:p1-b12",
+            "quote": "suspected to be unbound (Brown et al. 2014)."
           },
           {
-            "location": "T:p4-b0",
-            "quote": "<tr><td>24</td><td>3810351984075984768</td>"
+            "location": "T:p3-b2",
+            "quote": "We analyze the complete HVS Survey data"
+          },
+          {
+            "location": "T:p13-b2",
+            "quote": "We have investigated the origin of 21 unbound B-type"
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "distance",
+          "values": [
+            {
+              "value": "54.08",
+              "error": "7.47",
+              "unit": "kpc",
+              "condition": "Heliocentric distance inferred from fitting observed temperature and surface gravity with stellar models (Brown et al. 2014); Gaia parallaxes unconstraining.",
+              "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "24 3810351984075984768 492.50 ± 5.30 0.10 ± 0.31 -0.40 ± 0.26 54.08 ± 7.47 0.05 0.69 0.45"
+                },
+                {
+                  "location": "T:p3-b7",
+                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars' large distances."
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "proper_motion_ra",
           "values": [
@@ -2591,11 +2584,11 @@
               "value": "0.10",
               "error": "0.31",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in right ascension from Table 1.",
+              "condition": "Gaia DR3 proper motion in right ascension (pmra).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>24</td><td>3810351984075984768</td><td>492.50 ± 5.30</td><td>0.10 ± 0.31</td><td>-0.40 ± 0.26</td><td>54.08 ± 7.47</td><td>0.05</td><td>0.69</td><td>0.45</td>"
+                  "quote": "24 3810351984075984768 492.50 ± 5.30 0.10 ± 0.31 -0.40 ± 0.26 54.08 ± 7.47 0.05 0.69 0.45"
                 }
               ]
             }
@@ -2608,11 +2601,11 @@
               "value": "-0.40",
               "error": "0.26",
               "unit": "mas/yr",
-              "condition": "Gaia DR3 proper motion in declination from Table 1.",
+              "condition": "Gaia DR3 proper motion in declination (pmdec).",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>24</td><td>3810351984075984768</td><td>492.50 ± 5.30</td><td>0.10 ± 0.31</td><td>-0.40 ± 0.26</td><td>54.08 ± 7.47</td><td>0.05</td><td>0.69</td><td>0.45</td>"
+                  "quote": "24 3810351984075984768 492.50 ± 5.30 0.10 ± 0.31 -0.40 ± 0.26 54.08 ± 7.47 0.05 0.69 0.45"
                 }
               ]
             }
@@ -2625,32 +2618,15 @@
               "value": "492.50",
               "error": "5.30",
               "unit": "km/s",
-              "condition": "Heliocentric radial velocity v_helio from Table 1.",
+              "condition": "Heliocentric radial velocity (v_helio) from the HVS Survey.",
               "evidence": [
                 {
                   "location": "T:p4-b0",
-                  "quote": "<td>24</td><td>3810351984075984768</td><td>492.50 ± 5.30</td><td>0.10 ± 0.31</td><td>-0.40 ± 0.26</td><td>54.08 ± 7.47</td><td>0.05</td><td>0.69</td><td>0.45</td>"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "quantity": "distance",
-          "values": [
-            {
-              "value": "54.08",
-              "error": "7.47",
-              "unit": "kpc",
-              "condition": "Heliocentric distance from Table 1; distances are inferred by fitting observed temperature and surface gravity with stellar models.",
-              "evidence": [
-                {
-                  "location": "T:p4-b0",
-                  "quote": "<td>24</td><td>3810351984075984768</td><td>492.50 ± 5.30</td><td>0.10 ± 0.31</td><td>-0.40 ± 0.26</td><td>54.08 ± 7.47</td><td>0.05</td><td>0.69</td><td>0.45</td>"
+                  "quote": "Table 1. HVS Survey Data with Gaia DR3 astrometry. Velocities are in km s−1 and proper motions are in mas yr−1."
                 },
                 {
-                  "location": "T:p3-b7",
-                  "quote": "The distances are inferred from fitting the observed temperatures and surface gravities with stellar models (Brown et al. 2014), since Gaia parallaxes are unconstraining at the stars’ large distances."
+                  "location": "T:p4-b0",
+                  "quote": "24 3810351984075984768 492.50 ± 5.30 0.10 ± 0.31 -0.40 ± 0.26 54.08 ± 7.47 0.05 0.69 0.45"
                 }
               ]
             }
@@ -2665,11 +2641,7 @@
           "evidence": [
             {
               "location": "T:p2-b4",
-              "quote": "HE 0437-5439, also known\nas HVS 3 (Edelmann et al. 2005)."
-            },
-            {
-              "location": "T:p11-b5",
-              "quote": "HVS HE 0437-5439 (which is not in our sample)"
+              "quote": "the star HE 0437-5439"
             }
           ]
         },
@@ -2678,11 +2650,7 @@
           "evidence": [
             {
               "location": "T:p2-b4",
-              "quote": "HE 0437-5439, also known\nas HVS 3 (Edelmann et al. 2005)."
-            },
-            {
-              "location": "T:p11-b5",
-              "quote": "HVS HE 0437-5439 (which is not in our sample)"
+              "quote": "as HVS 3 (Edelmann et al. 2005)."
             }
           ]
         }
@@ -2692,15 +2660,19 @@
         "evidence": [
           {
             "location": "T:p2-b4",
-            "quote": "HE 0437-5439, also known\nas HVS 3 (Edelmann et al. 2005)."
+            "quote": "as HVS 3 (Edelmann et al. 2005)."
+          },
+          {
+            "location": "T:p1-b11",
+            "quote": "that are traveling faster than the local escape velocity"
           },
           {
             "location": "T:p11-b4",
-            "quote": "Further evidence of LMC* from HE 0437-5439"
+            "quote": "4.3. Further evidence of LMC* from HE 0437-5439"
           },
           {
             "location": "T:p11-b5",
-            "quote": "HVS HE 0437-5439 (which is not in our sample)"
+            "quote": "HVS HE 0437-5439 (which is not in our sample) traces"
           }
         ]
       },
@@ -2711,11 +2683,11 @@
             {
               "value": "60",
               "unit": "kpc",
-              "condition": "Approximate present-day distance of HE 0437-5439 from the Galactic Center, quoted in the introduction as ∼60 kpc",
+              "condition": "Approximate three-dimensional distance from the Galactic Center; reported as ∼60 kpc. The star is also described as only ∼15 kpc from the LMC.",
               "evidence": [
                 {
                   "location": "T:p2-b4",
-                  "quote": "This object is a9 M _ { \\odot } main-sequence star that is ∼ 60 kpc from the Galactic Center, but only ∼ 15 kpc from the Large Magellanic Cloud (LMC)."
+                  "quote": "main-sequence star that is ∼ 60 kpc from the Galactic Center, but only ∼ 15 kpc from the Large Magellanic Cloud"
                 }
               ]
             }
@@ -2725,28 +2697,28 @@
     }
   ],
   "notes": [
-    "All 21 Table 1 stars (HVS 1, HVS 4, HVS 5, HVS 6, HVS 7, HVS 8, HVS 9, HVS 10, HVS 12, HVS 13, HVS 14, HVS 15, HVS 16, HVS 17, HVS 18, HVS 19, HVS 20, HVS 21, HVS 22, HVS 23, HVS 24) are treated as follow_up: the paper explicitly revisits the 21 unbound stars detected by the HVS Survey (T:p1-b9, T:p1-b12) and analyzes all of them (T:p4-b2); their Gaia DR3 source IDs are from Table 1 (T:p4-b0; I:p4-b0). Five of these, HVS 5, HVS 8, HVS 14, HVS 17, and HVS 23, have p_MW < 0.05 and p_LMC < 0.05 in Table 1 and are called ambiguous/inconsistent with either center (T:p4-b2); this affects their origin interpretation, not the paper's retained unbound status. HVS 3 = HE 0437-5439 is a separate, previously known southern HVS (T:p2-b4) that the paper studies although it is explicitly not in the 21-star sample (T:p11-b5); it is included as follow_up despite the paper's LMC/Hills-origin conclusion, and no Gaia source ID for it is supplied. US 708 (HVS 2) is only mentioned as background (T:p2-b0) and is not analyzed, so it is not included.",
-    "HVS 1: Target identified as HVS 1 (Gaia DR3 source_id 577294697514301440) in Table 1 (T:p4-b0; I:p4-b0). The table's p_MW = 0.72 and p_LMC = 0.12 are p-values for Galactic Center versus LMC origin hypotheses, not probabilities of being bound/unbound, so they were not extracted as bound or unbound probabilities.",
-    "HVS 4: HVS 4 is the target (Gaia DR3 699811079173836928). In its Table 1 row (T:p4-b0), p_MW = 0.92 and p_LMC = 0.01 are p-values for Galactic-center and LMC-center origin hypotheses (see also Section 3, T:p3-b8), not bound or unbound probabilities, so they are not extracted as such. No individual right ascension, declination, or parallax is reported for HVS 4 in the supplied material.",
-    "HVS 5: Table 1 (T:p4-b0/I:p4-b0) identifies Gaia DR3 source_id 1069326945513133952 as HVS 5 and reports v_helio = 545.50 ± 4.30 km/s, pmra = 0.00 ± 0.08 mas/yr, pmdec = -0.99 ± 0.11 mas/yr, and d_helio = 44.20 ± 5.09 kpc. The table's p_MW and p_LMC columns are p-values for Galactic Center versus LMC origin hypotheses, not bound/unbound probabilities, so they are not recorded. No right ascension or declination is reported for this star in the supplied material. v_helio is interpreted as the heliocentric radial velocity, consistent with Section 3 stating that radial velocity, distance, and proper-motion uncertainties are sampled.",
-    "HVS 6: For HVS 6 (Gaia DR3 3867267443277880320), Table 1 reports v_helio, pmra, pmdec, and d_helio. The table's pMW and pLMC columns are p-values for Galactic Center versus LMC Center origin hypotheses, not bound/unbound probabilities, so they are not included here. No individual right ascension, declination, or parallax is reported for this star in the supplied material. The text's Galactocentric radius range 40–120 kpc refers to the sample rather than an individual measurement for HVS 6.",
-    "HVS 7: HVS 7 is identified by Gaia DR3 source_id 3799146650623432704 in Table 1. The table's p_MW and p_LMC values are p-values for Galactic Center versus LMC Center origin hypotheses, not bound/unbound probabilities, and are therefore not recorded as probability quantities. No right ascension, declination, parallax, per-star galactocentric radius, or Galactic rest-frame speed is reported for HVS 7 in the supplied material.",
-    "HVS 8: T:p4-b0 (Table 1, HVS 8) reports p_MW = 0.00 and p_LMC = 0.00, but Section 3 (T:p3-b8) defines these as p-values for the Galactic Center versus LMC Center origin hypotheses, not bound or unbound probabilities; they are therefore not recorded. No right ascension or declination is reported for HVS 8.",
-    "HVS 9: For HVS 9, Table 1 also lists p_MW = 0.44 and p_LMC = 0.77 with log(L_LMC/L_MW) = -0.13 (T:p4-b0), but these are p-values for the Galactic Center versus LMC origin hypotheses, not bound/unbound probabilities, so they are not recorded as bound_probability or unbound_probability. The paper does not report individual RA, Dec, parallax, galactocentric radius, or Galactic rest-frame total speed for HVS 9.",
-    "HVS 10: Target matched to HVS 10, Gaia DR3 source_id 3926757653770374272, in Table 1. The table's p_MW = 0.57 and p_LMC = 0.80 are p-values for the Galactic Center and LMC origin hypotheses, respectively, not bound/unbound probabilities, so they are not recorded as bound_probability or unbound_probability. The paper does not report right ascension, declination, or parallax for this star in the supplied material.",
-    "HVS 12: For HVS 12, Table 1 lists p_MW = 0.17 and p_LMC = 0.33; these are p-values for the Galactic Center and LMC origin hypotheses (T:p4-b0), not bound or unbound probabilities, so they were not extracted as bound_probability/unbound_probability. No individual right ascension, declination, parallax, galactocentric radius, or Galactic rest-frame speed is reported for HVS 12.",
-    "HVS 13: Target identified as HVS 13 (Gaia DR3 3804790100211231104). The table's p_MW and p_LMC columns are p-values for the Galactic Center and LMC origin hypotheses, not bound/unbound probabilities, so they are not reported as such. No equatorial right ascension or declination for this star is reported in the supplied material.",
-    "HVS 14: Table 1 (T:p4-b0; I:p4-b0) identifies HVS 14 as Gaia DR3 source_id 3859275333773935488 and reports p_MW = 0.00 and p_LMC = 0.00; these are p-values for Galactic Center versus LMC origin hypotheses, not bound/unbound probabilities, so they are not recorded as probability quantities. The paper does not report individual right ascension, declination, or parallax for HVS 14.",
-    "HVS 16: Table 1 reports p_MW=0.37 and p_LMC=0.73 for HVS 16, but Section 3 defines these as p-values for the Galactic Center and LMC origin hypotheses, not bound/unbound probabilities, so they are not recorded as bound_probability or unbound_probability. No right ascension, declination, parallax, galactocentric radius, or Galactic rest-frame speed is reported for this star.",
-    "HVS 17: Table 1 lists p_MW = 0.00 and p_LMC = 0.00 for HVS 17 (T:p4-b0). Section 3 defines these as p-values for the Galactic Center and LMC-center origin hypotheses, not probabilities that the star is bound or unbound, so they were not recorded as bound/unbound probabilities. The paper notes that HVS 17 remains ambiguous in origin (T:p4-b2). No right ascension, declination, or parallax is reported for HVS 17 in Table 1.",
-    "HVS 18: Table 1 lists p_MW = 0.71 and p_LMC = 0.00 for HVS 18 (log L_LMC/L_MW = -1.0), but these are p-values of the Galactic Center/LMC origin hypotheses (Section 3), not probabilities of being bound/unbound, so no bound or unbound probability is recorded. No right ascension or declination values for HVS 18 are reported in the paper; only its Gaia DR3 source_id (2872564390598678016) is provided. The v_helio value is a heliocentric line-of-sight velocity and is recorded as radial_velocity.",
-    "HVS 19: Table 1 (T:p4-b0) reports p_MW and p_LMC as p-values for the Galactic Center and LMC origin hypotheses, not as bound/unbound probabilities, so they are not extracted as bound_probability or unbound_probability. The paper does not report individual right ascension, declination, or parallax values for HVS 19; the table gives its Gaia DR3 source_id and astrometric proper motions only.",
-    "HVS 20: Target identified as HVS 20 (Gaia DR3 3800802102817768832) in Table 1. The Table 1 p_MW = 0.60 and p_LMC = 0.71 values are p-values for the Galactic Center and LMC origin hypotheses, not bound/unbound probabilities, so they are not recorded. No individual right ascension, declination, parallax, galactocentric radius, or Galactic rest-frame total speed is reported for this star.",
-    "HVS 21: Table 1 (T:p4-b0) lists p_MW = 0.85 and p_LMC = 0.66 for HVS 21; Section 3 (T:p4-b2) defines these as p-values for the Galactic Center and LMC-center origin hypotheses, not probabilities that the star is bound or unbound, so they are not recorded as bound_probability/unbound_probability. The paper does not report individual right ascension, declination, parallax, galactocentric radius, or total Galactic-rest-frame speed for HVS 21. The quoted 40–120 kpc Galactocentric-radius range is a sample range, not an individual value.",
-    "HVS 22: Table 1 (T:p4-b0, also imaged at I:p4-b0) lists HVS 22 / Gaia DR3 3897063727354575488 with v_helio = 597.80 ± 13.40 km/s, pmra = 0.07 ± 0.87 mas/yr, pmdec = -0.59 ± 0.67 mas/yr, d_helio = 83.98 ± 13.15 kpc. No right ascension, declination, parallax, Galactocentric radius, or total Galactic-rest-frame speed is reported for individual stars. The table's p_MW = 0.62 and p_LMC = 0.65 are p-values of the Galactic-Center and LMC-center origin hypotheses (not binding probabilities), and log(L_LMC/L_MW) = 0.17 is a likelihood ratio; these are origin-classification statistics rather than the bound/unbound probabilities defined here, so they are not extracted.",
-    "HVS 23: For HVS 23 (Gaia DR3 2681450921590663296), Table 1 also lists p_MW = 0.00, p_LMC = 0.00, and log(L_LMC/L_MW) = -0.26 (T:p4-b0). The p-values are hypothesis-test probabilities for Galactic Center or LMC origin, not bound or unbound probabilities, so they were not extracted as `bound_probability` or `unbound_probability`. No individual right ascension, declination, parallax, Galactocentric radius, or Galactic-rest-frame speed is reported for this star in the supplied material.",
-    "HVS 24: For HVS 24 (Gaia DR3 3810351984075984768), Table 1 (T:p4-b0) reports pMW = 0.05 and pLMC = 0.69, but Section 3 (T:p4-b2) defines these as p-values for the Galactic Center and LMC origin hypotheses, not bound or unbound probabilities. No right ascension, declination, or parallax for this star is reported in the supplied material.",
-    "HE 0437-5439: HE 0437-5439 (HVS 3) is not one of the 21 HVS Survey stars tabulated in Table 1, and the paper does not report its right ascension, declination, parallax, proper-motion components, or heliocentric radial velocity. The quoted \\u223c15 kpc is its separation from the LMC, not a heliocentric distance, so it is not recorded as `distance`. The ejection velocity 870^{+69}_{-66} km/s is relative to the LMC (from Erkal et al. 2019) and is not the star's heliocentric/barycentric radial velocity or Galactic rest-frame speed, so it is not recorded.",
-    "HVS 15: For HVS 15 (Gaia DR3 3794074603484360704), Table 1 reports v_helio, pmra, pmdec, and d_helio, mapped here to radial_velocity, proper_motion_ra, proper_motion_dec, and distance. The tabulated p_MW = 0.02 and p_LMC = 0.45 are p-values for the Galactic Center and LMC origin hypotheses, not bound or unbound probabilities, so they are not mapped to bound_probability or unbound_probability. No right ascension, declination, parallax, galactocentric radius, Galactic rest-frame speed, or bound/unbound probability is reported specifically for this star."
+    "All 21 HVS Survey table entries (HVS 1, HVS 4, HVS 5, HVS 6, HVS 7, HVS 8, HVS 9, HVS 10, HVS 12, HVS 13, HVS 14, HVS 15, HVS 16, HVS 17, HVS 18, HVS 19, HVS 20, HVS 21, HVS 22, HVS 23, HVS 24) were previously discovered as unbound B-star candidates (T:p1-b12) and are reanalyzed here (T:p3-b2), so they are categorized as follow_up. HVS 3 = HE 0437-5439 is outside that sample but is explicitly analyzed in Section 4.3 (T:p11-b4, T:p11-b5), so it is included as follow_up. US 708 = HVS 2 is only mentioned as a background example (T:p2-b0) and is not included.",
+    "HVS 1: Target is HVS 1 (Gaia DR3 577294697514301440), the first row of Table 1 (T:p4-b0, image I:p4-b0). The table reports no right ascension or declination for individual stars, so ra/dec are not recorded. The columns p_MW = 0.72 and p_LMC = 0.12 in Table 1 are p-values from the Mahalanobis-distance hypothesis test for a Galactic Center or LMC-center origin (Section 3, T:p3-b8, T:p4-b2), not probabilities of being bound/unbound, so they are not recorded as bound_probability/unbound_probability. The Galactocentric radius range 40-120 kpc quoted in the text (T:p3-b2) is a sample-wide statistic, not an individual value for HVS 1, and no per-star Galactocentric radius or Galactic rest-frame speed is reported.",
+    "HVS 4: HVS 4 is matched to Gaia DR3 source_id 699811079173836928. The table's p_MW = 0.92 and p_LMC = 0.01 are p-values for Galactic Center versus LMC-center origin hypotheses, not bound/unbound probabilities. No individual right ascension, declination, parallax, galactocentric radius, Galactic-rest-frame speed, or bound probability is reported for HVS 4.",
+    "HVS 5: Table 1 labels p_MW and p_LMC as p-values for the Galactic Center and LMC origin hypotheses, respectively, not bound/unbound probabilities (Section 3); for HVS 5 both are 0.00 and the likelihood ratio is nan. No individual right ascension, declination, parallax, Galactocentric radius, or total Galactic-rest-frame speed is reported for HVS 5 in the supplied material.",
+    "HVS 6: For HVS 6, Table 1 lists p_MW = 0.00 and p_LMC = 0.46; Section 3 and Table 1 describe these as p-values for the Galactic Center versus LMC origin hypotheses, not bound/unbound probabilities, so they are not extracted as `bound_probability` or `unbound_probability` (T:p4-b0, T:p4-b2).",
+    "HVS 7: Table 1 also reports p_MW = 0.00 and p_LMC = 0.49 for HVS 7 and log(L_LMC/L_MW) = 27.0; these are p-values for the hypothesis that the star's past trajectory passes through the Galactic Center or LMC center (Section 3, T:p3-b8), not probabilities of being bound/unbound to the Milky Way, so they are not recorded as bound_probability/unbound_probability. The paper states HVS 7 is inconsistent with a Galactic Center origin and consistent with an LMC center origin (T:p3-b9, T:p5-b11). No equatorial coordinates, parallax, galactocentric radius, or Galactic rest-frame velocity are reported for this star.",
+    "HVS 8: HVS 8 is identified via Gaia DR3 source_id 633599760258827776 in Table 1. Table 1 lists p_MW = 0.00 and p_LMC = 0.00; these are p-values for the Galactic Center and LMC center origin hypotheses (Section 3), not bound/unbound probabilities of the Milky Way, so they are not recorded as bound_probability/unbound_probability. No per-star RA, Dec, parallax, Galactocentric radius, or Galactic rest-frame total speed is reported for HVS 8. The paper does not report individual errors on p-values.",
+    "HVS 9: The table entries p_MW = 0.44 and p_LMC = 0.77 are p-values for the Galactic Center and LMC origin hypotheses, not bound or unbound probabilities, so they are not extracted as bound_probability or unbound_probability. No individual RA, Dec, parallax, Galactocentric radius, or Galactic-rest-frame speed is reported for HVS 9.",
+    "HVS 10: The Table 1 p_MW and p_LMC values are p-values for the Galactic Center and LMC origin hypotheses, respectively; they are not bound or unbound probabilities and are therefore not extracted as such. The supplied material does not report individual RA, Dec, parallax, Galactocentric radius, or Galactic rest-frame speed for HVS 10.",
+    "HVS 12: In T:p4-b0, HVS 12 has p_MW = 0.17 and p_LMC = 0.33, but these are p-values for the Galactic Center versus LMC origin hypotheses, not bound/unbound probabilities, so they are not mapped to bound_probability or unbound_probability. The supplied material does not give per-star RA, Dec, parallax, galactocentric radius, or Galactic-rest-frame speed for HVS 12.",
+    "HVS 13: Table 1’s p_MW and p_LMC columns are p-values for Galactic Center versus LMC origin hypotheses from Section 3, not bound/unbound probabilities, so they are not mapped to bound_probability or unbound_probability. No right ascension, declination, parallax, Galactocentric radius, or total Galactic-rest-frame speed for HVS 13 is reported.",
+    "HVS 14: HVS 14 is identified as the star with Gaia DR3 source_id 3859275333773935488. The p_MW = 0.00 and p_LMC = 0.00 values in Table 1 are p-values of the Galactic Center and LMC-center origin hypotheses (HVS 14 is consistent with neither center and is classified as ambiguous/grey), not bound or unbound probabilities, so they were not recorded. No right ascension or declination is reported in the paper for this star, and no individual Galactic rest-frame velocity or Galactocentric radius is given. The log-likelihood ratio log(L_LMC/L_MW) = 0.55 in Table 1 is an origin-diagnostic statistic rather than one of the requested quantities, and its relation to a positive preference for an LMC origin contrasts with the zero p-values, so it was not recorded.",
+    "HVS 15: Table 1 provides HVS 15's Gaia DR3 position/velocity data but does not list RA, declination, parallax, a per-star Galactocentric radius, a total Galactic-rest-frame speed, or bound/unbound probabilities. The listed p_MW and p_LMC values are p-values for Galactic Center versus LMC origin hypotheses, not bound probabilities, so they are not extracted here.",
+    "HVS 16: Table 1 provides no right ascension or declination for HVS 16. The tabulated p_MW = 0.37 and p_LMC = 0.73 are p-values for Galactic Center vs LMC origin hypotheses (Section 3), not bound/unbound probabilities, so they are not recorded as bound_probability or unbound_probability. No individual galactocentric radius or Galactic rest-frame speed is reported for this star.",
+    "HVS 17: Table 1 lists HVS 17 with p_MW = 0.00, p_LMC = 0.00, and log(L_LMC/L_MW) = nan; the text states HVS 17 remains ambiguous in its origin. These are origin-hypothesis p-values, not bound/unbound probabilities, so they were not mapped to bound_probability or unbound_probability. Locations: T:p4-b0 and T:p4-b2.",
+    "HVS 18: At T:p4-b0, Table 1 lists p_MW = 0.71 and p_LMC = 0.00 for HVS 18; these are p-values for the Galactic Center and LMC origin hypotheses, not bound/unbound probabilities, so they are not recorded as such. No individual right ascension, declination, or parallax is reported for HVS 18 in the supplied material.",
+    "HVS 19: The Table 1 p_MW (0.23) and p_LMC (0.14) entries for HVS 19 are p-values for the Galactic Center vs. LMC origin hypotheses (Section 3), not bound/unbound probabilities, so they are not reported as bound_probability/unbound_probability. Table 1 does not provide RA/Dec for individual stars.",
+    "HVS 20: For HVS 20, Table 1 gives p_MW=0.60 and p_LMC=0.71, but these are p-values for Galactic Center versus LMC origin hypotheses (T:p4-b2), not bound or unbound probabilities, so they are omitted. No individual right ascension, declination, parallax, galactocentric radius, or Galactic rest-frame total speed is reported for this star; the 40–120 kpc Galactocentric radius range in T:p3-b2 is a sample-wide statistic. Gaia parallaxes are described as unconstraining at these distances (T:p3-b7).",
+    "HVS 21: Table 1 reports p_MW = 0.85 and p_LMC = 0.66 for HVS 21, but these are p-values for Galactic Center versus LMC origin hypotheses, not bound/unbound probabilities, so they are not extracted. The table does not report individual right ascension or declination values for HVS 21.",
+    "HVS 22: Table 1 lists p_MW = 0.62 and p_LMC = 0.65 for HVS 22, but these are p-values for the Galactic Center and LMC origin hypotheses (Section 3), not bound/unbound probabilities, so they are not extracted. No individual right ascension or declination is reported for HVS 22. The table gives log(L_LMC/L_MW) = 0.17, which is not an extractable quantity. No galactocentric radius or Galactic rest-frame speed is reported individually for this star.",
+    "HVS 23: The target HVS 23 (Gaia DR3 2681450921590663296) is listed in Table 1. Its origin p-values are p_MW = 0.00 and p_LMC = 0.00 with log(L_LMC/L_MW) = -0.26; per the paper these p-values test consistency with Galactic Center/LMC center origin hypotheses, not bound/unbound probabilities, so no bound_probability was recorded. No individual RA/Dec, parallax, Galactocentric radius, or Galactic rest-frame velocity is reported for this star (the text only gives sample-wide ranges such as Galactocentric radii of 40-120 kpc).",
+    "HVS 24: Target HVS 24 = Gaia DR3 3810351984075984768. Table 1 lists for this star: v_helio = 492.50 ± 5.30 km/s, pmra = 0.10 ± 0.31 mas/yr, pmdec = -0.40 ± 0.26 mas/yr, d_helio = 54.08 ± 7.47 kpc, p_MW = 0.05, p_LMC = 0.69, log(L_LMC/L_MW) = 0.45 (T:p4-b0). The p_MW and p_LMC columns are p-values for the hypothesis that the star's past trajectory passes through the Galactic Center or LMC center respectively (Section 3; T:p3-b8, T:p4-b2), not bound/unbound probabilities, so they are not recorded as bound_probability/unbound_probability. No right ascension, declination, or parallax values are reported for this star in the paper.",
+    "HE 0437-5439: HE 0437-5439 (HVS 3) is not part of the 21-star HVS Survey sample in Table 1, so no right ascension, declination, parallax, proper motion, radial velocity, or heliocentric distance is reported for it in the supplied material. The paper cites Erkal et al. (2019) for an ejection velocity from the LMC of 870^{+69}_{-66} km/s, which is not one of the requested quantities. The Galactocentric distance is explicitly approximate (∼60 kpc)."
   ]
 }

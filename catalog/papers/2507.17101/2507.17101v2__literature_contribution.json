@@ -40,44 +40,20 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b7",
-            "quote": "J1903-0023, one of the brightest targets, stands out as high priority candidate for follow-up spectroscopy using the X-shooter instrument at ESO-VLT."
+            "location": "T:p1-b11",
+            "quote": "In this letter, we report the identification of the candidate HVS Gaia DR3 4265540383431508736 (J1903-0023 from here on), as a tidally synchronised binary in the halo."
           },
           {
             "location": "T:p1-b15",
-            "quote": "making it one of the closest known HVS candidate."
+            "quote": "J1903-0023 passed all checks except for the nearest-neighbour criterion because it is located in a crowded field in the Galactic plane, where parallax uncertainty might be up to 4 times larger(Scholz 2024). J1903-0023 is in the top 10 highest priority extreme velocity stars and among the brightest (G=16.5 mag)."
+          },
+          {
+            "location": "T:p1-b7",
+            "quote": "The spectroscopic distance of J1903-0023 is lower than that based on the parallax, indicating that the star is not a hypervelocity binary star but bound to the Galaxy."
           }
         ]
       },
       "quantities": [
-        {
-          "quantity": "parallax",
-          "values": [
-            {
-              "value": "0.40",
-              "error": "0.06",
-              "unit": "mas",
-              "condition": "Gaia DR3 parallax reported for J1903-0023; the authors later argue it is likely underestimated because of binarity and crowding.",
-              "evidence": [
-                {
-                  "location": "T:p1-b15",
-                  "quote": "parallax of  0.40 \\pm 0.06  mas"
-                }
-              ]
-            },
-            {
-              "value": "0.19",
-              "unit": "mas",
-              "condition": "Earlier Gaia DR2 parallax quoted for comparison with the DR3 value.",
-              "evidence": [
-                {
-                  "location": "T:p3-b11",
-                  "quote": "from DR2 (0.19 mas) to DR3 (0.4 mas)"
-                }
-              ]
-            }
-          ]
-        },
         {
           "quantity": "distance",
           "values": [
@@ -89,7 +65,7 @@
               "evidence": [
                 {
                   "location": "T:p3-b9",
-                  "quote": "<tr><td>Distance dspectro [kpc]</td><td>1.46 ± 0.1</td><td>0.250 ± 0.03</td></tr>"
+                  "quote": "<td>Distance dspectro [kpc]</td><td>1.46 ± 0.1</td>"
                 }
               ]
             },
@@ -97,11 +73,11 @@
               "value": "1.45",
               "error": "0.1",
               "unit": "kpc",
-              "condition": "Spectroscopic distance stated in Sect. 6; numerically slightly different from the Table 3 value.",
+              "condition": "Spectroscopic distance d_spectro quoted in the text; Table 3 lists 1.46 ± 0.1 kpc for the same quantity.",
               "evidence": [
                 {
                   "location": "T:p3-b11",
-                  "quote": "\\left(\\mathrm{d}_{\\mathrm{spectro}} = 1.45 \\pm 0.1 \\mathrm{kpc}\\right)"
+                  "quote": "for J1903-0023 the former  \\left(\\mathrm{d}_{\\mathrm{spectro}} = 1.45 \\pm 0.1 \\mathrm{kpc}\\right)  is significantly smaller than the latter  \\left(\\mathrm{d}_{\\varpi} = 2.22_{-0.29}^{+0.37} \\mathrm{kpc}\\right)"
                 }
               ]
             },
@@ -110,11 +86,39 @@
               "lower_error": "0.29",
               "upper_error": "0.37",
               "unit": "kpc",
-              "condition": "Distance d_varpi inferred from the Gaia parallax; the authors consider it unreliable for this star.",
+              "condition": "Distance d_varpi inferred from the Gaia parallax; the authors consider the Gaia parallax likely underestimated.",
               "evidence": [
                 {
                   "location": "T:p3-b11",
                   "quote": "\\left(\\mathrm{d}_{\\varpi} = 2.22_{-0.29}^{+0.37} \\mathrm{kpc}\\right)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "parallax",
+          "values": [
+            {
+              "value": "0.40",
+              "error": "0.06",
+              "unit": "mas",
+              "condition": "Gaia DR3 parallax used in the target selection/initial analysis.",
+              "evidence": [
+                {
+                  "location": "T:p1-b15",
+                  "quote": "The star has a parallax of  0.40 \\pm 0.06  mas"
+                }
+              ]
+            },
+            {
+              "value": "0.19",
+              "unit": "mas",
+              "condition": "Gaia DR2 parallax, reported for comparison with DR3; no uncertainty is quoted.",
+              "evidence": [
+                {
+                  "location": "T:p3-b11",
+                  "quote": "This discrepancy is further evident in the difference in parallax from DR2 (0.19 mas) to DR3 (0.4 mas)."
                 }
               ]
             }
@@ -127,11 +131,11 @@
               "value": "-120",
               "error": "2",
               "unit": "km/s",
-              "condition": "Best-fit X-shooter radial velocity from the global spectral fit (Table 1; statistical uncertainty).",
+              "condition": "X-shooter spectral fit value vr; statistical uncertainty (Table 1).",
               "evidence": [
                 {
                   "location": "T:p2-b9",
-                  "quote": "<tr><td>vr[km s<eq>^{-1}</eq>]</td><td>-120 ± 2</td><td>240 ± 2</td></tr>"
+                  "quote": "<td>vr[km s<eq>^{-1}</eq>]</td><td>-120 ± 2</td>"
                 }
               ]
             },
@@ -139,7 +143,7 @@
               "value": "-120",
               "error": "3",
               "unit": "km/s",
-              "condition": "X-shooter radial-velocity measurement at MJD 60401.37822708035 (Table A.1; systematic uncertainty).",
+              "condition": "X-shooter measurement at MJD 60401.37822708035; systematic uncertainty (Table A.1).",
               "evidence": [
                 {
                   "location": "T:p6-b2",
@@ -151,7 +155,7 @@
               "value": "-196",
               "error": "20",
               "unit": "km/s",
-              "condition": "NOT/ALFOSC radial-velocity measurement at MJD 60787.2301286805 (Table A.1; systematic uncertainty; an orbital-phase measurement of the binary).",
+              "condition": "NOT/ALFOSC measurement at MJD 60787.2301286805; systematic uncertainty (Table A.1).",
               "evidence": [
                 {
                   "location": "T:p6-b2",
@@ -163,7 +167,7 @@
               "value": "-203",
               "error": "20",
               "unit": "km/s",
-              "condition": "SOAR/Goodman radial-velocity measurement at MJD 60820.29014157407 (Table A.1; systematic uncertainty; an orbital-phase measurement of the binary).",
+              "condition": "SOAR/Goodman measurement at MJD 60820.29014157407; systematic uncertainty (Table A.1).",
               "evidence": [
                 {
                   "location": "T:p6-b2",
@@ -175,11 +179,11 @@
               "value": "-130",
               "error": "40",
               "unit": "km/s",
-              "condition": "Systemic radial velocity gamma of the binary from the light-curve ephemeris and period, with inflated uncertainty.",
+              "condition": "Systemic velocity gamma from the light-curve ephemeris and period; uncertainty slightly inflated for ephemeris and RV uncertainties.",
               "evidence": [
                 {
                   "location": "T:p4-b2",
-                  "quote": "we get a \\gamma = -130 \\pm 40 km s^{-1} with a slightly inflated uncertainty"
+                  "quote": "we get a  \\gamma = -130 \\pm 40 km s^{-1}"
                 }
               ]
             }
@@ -189,7 +193,7 @@
     }
   ],
   "notes": [
-    "J1903-0023: selected as a known high-priority HVS candidate (T:p1-b15) and followed up spectroscopically (T:p1-b7); although the authors explicitly conclude it is bound to the Galaxy (T:p4-b2, T:p5-b2), the follow_up category applies regardless of the current boundness conclusion, so it is not treated as candidates_found. J0725-2351: analysed as the extreme-velocity sdF comparison star (T:p1-b13), not identified as a Galactic unbound candidate; its rest-frame velocity is revised downward to 240 km s^{-1} (T:p4-b3), so no eligible contribution category applies.",
-    "Gaia DR3 4265540383431508736: No right ascension, declination, or proper-motion components are explicitly reported for J1903-0023, and no numerical bound/unbound probability or total Galactic-rest-frame speed is given for it; the Toomre-diagram U, V, W components are not converted to a total speed here. The paper reports two slightly different spectroscopic distances for J1903-0023: 1.46 ± 0.1 kpc in Table 3 (T:p3-b9) and 1.45 ± 0.1 kpc in the text (T:p3-b11); both are retained. The Gaia DR3 parallax is 0.40 ± 0.06 mas (T:p1-b15), while the earlier DR2 value is 0.19 mas (T:p3-b11). The X-shooter, NOT, and SOAR RVs are individual measurements of the radial-velocity-variable binary, whereas gamma = -130 ± 40 km/s is the systemic value."
+    "J1903-0023 (Gaia DR3 4265540383431508736) was selected as a high-priority HVS/extreme-velocity candidate, but the final kinematic assessment explicitly finds it bound (T:p1-b7, T:p4-b2, T:p4-b3, T:p5-b2); it is therefore recorded as follow_up rather than candidates_found. J0725-2351 (WISE J072543.88-235119.7) was excluded: the paper treats it only as an extreme-/high-velocity sdF comparison star and halo member (T:p1-b13, T:p4-b3, T:p5-b1) and never explicitly identifies it as a Galactic unbound candidate.",
+    "Gaia DR3 4265540383431508736: No equatorial coordinates, proper-motion components, galactocentric radius, total Galactic rest-frame speed, or bound/unbound probability are reported for J1903-0023; the paper states the star is bound but gives no probability. The text at T:p3-b11 quotes d_spectro = 1.45 ± 0.1 kpc, while Table 3 at T:p3-b9 lists 1.46 ± 0.1 kpc; both are retained. Table 1 (T:p2-b9) and Table A.1 (T:p6-b2) both give an X-shooter RV of -120 km/s but with statistical (±2) and systematic (±3) uncertainties, respectively; the -80 km/s value at T:p2-b8 is a relative RV shift between spectra, not an absolute velocity, so it is not recorded."
   ]
 }

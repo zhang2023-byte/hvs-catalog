@@ -15,11 +15,11 @@
           "evidence": [
             {
               "location": "T:p1-b5",
-              "quote": "However, HE0437-5439, a  9 M_{\\odot}  B-type main-sequence star moving with a heliocentric radial velocity of about  720 km s^{-1}  at a distance of  \\sim 60 kpc"
+              "quote": "However, HE0437-5439"
             },
             {
               "location": "T:p1-b10",
-              "quote": "as HE0437-5439, a  9 M_{\\odot}  B-type main-sequence whose travel time is longer than its main sequence lifetime (Edelmann et al. 2005)."
+              "quote": "a few HVSs are outliers in the overall standard Hills picture, as HE0437-5439"
             }
           ]
         }
@@ -28,57 +28,84 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p1-b5",
-            "quote": "HE0437-5439, a  9 M_{\\odot}  B-type main-sequence star moving with a heliocentric radial velocity of about  720 km s^{-1}  at a distance of  \\sim 60 kpc"
-          },
-          {
             "location": "T:p1-b10",
-            "quote": "Moreover, a few HVSs are outliers in the overall standard Hills picture, as HE0437-5439, a  9 M_{\\odot}  B-type main-sequence whose travel time is longer than its main sequence lifetime (Edelmann et al. 2005)."
+            "quote": "a few HVSs are outliers in the overall standard Hills picture, as HE0437-5439, a  9 M_{\\odot}  B-type main-sequence whose travel time is longer than its main sequence lifetime (Edelmann et al. 2005)."
           },
           {
-            "location": "T:p7-b8",
-            "quote": "Most of the observed HVSSs support the standard Hills scenario, but the  \\sim9M_{\\odot}  main-sequence HVS HE0437-543 and the candidate HVB require different production mechanisms than the standard binary disruption."
+            "location": "T:p1-b5",
+            "quote": "HE0437-5439, a  9 M_{\\odot}  B-type main-sequence star moving with a heliocentric radial velocity of about  720 km s^{-1}"
           }
         ]
       },
       "quantities": [
-        {
-          "quantity": "radial_velocity",
-          "values": [
-            {
-              "value": "720",
-              "unit": "km/s",
-              "condition": "Heliocentric radial velocity; approximate value quoted for HE0437-5439.",
-              "evidence": [
-                {
-                  "location": "T:p1-b5",
-                  "quote": "HE0437-5439, a  9 M_{\\odot}  B-type main-sequence star moving with a heliocentric radial velocity of about  720 km s^{-1}  at a distance of  \\sim 60 kpc"
-                }
-              ]
-            }
-          ]
-        },
         {
           "quantity": "distance",
           "values": [
             {
               "value": "60",
               "unit": "kpc",
-              "condition": "Heliocentric distance; approximate value quoted for HE0437-5439.",
+              "condition": "Heliocentric distance; reported as ∼60 kpc.",
               "evidence": [
                 {
                   "location": "T:p1-b5",
-                  "quote": "HE0437-5439, a  9 M_{\\odot}  B-type main-sequence star moving with a heliocentric radial velocity of about  720 km s^{-1}  at a distance of  \\sim 60 kpc"
+                  "quote": "at a distance of  \\sim 60 kpc"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "radial_velocity",
+          "values": [
+            {
+              "value": "720",
+              "unit": "km s^{-1}",
+              "condition": "Heliocentric radial velocity; reported as about 720 km s−1.",
+              "evidence": [
+                {
+                  "location": "T:p1-b5",
+                  "quote": "heliocentric radial velocity of about  720 km s^{-1}"
                 }
               ]
             }
           ]
         }
       ]
+    },
+    {
+      "identifiers": [
+        {
+          "value": "candidate HVB (Németh et al. 2016)",
+          "evidence": [
+            {
+              "location": "T:p1-b10",
+              "quote": "The recent discovery of a candidate HVB by Németh et al. (2016) put attention back on all these alternative scenarios."
+            },
+            {
+              "location": "T:p1-b5",
+              "quote": "the recent discovered hypervelocity binary candidate (HVB), traveling at  \\sim 570 km s^{-1}"
+            }
+          ]
+        }
+      ],
+      "contribution_type": {
+        "value": "follow_up",
+        "evidence": [
+          {
+            "location": "T:p1-b10",
+            "quote": "The recent discovery of a candidate HVB by Németh et al. (2016) put attention back on all these alternative scenarios."
+          },
+          {
+            "location": "T:p1-b5",
+            "quote": "the recent discovered hypervelocity binary candidate (HVB), traveling at  \\sim 570 km s^{-1}"
+          }
+        ]
+      },
+      "quantities": []
     }
   ],
   "notes": [
-    "HE0437-5439: At T:p7-b8 the identifier is printed as HE0437-543 (missing the final 9); the matching description identifies it as the same star, not an additional object. The paper's final assessment favors an LMC origin but continues to describe it as an observed HVS. The unnamed candidate HVB from Németh et al. (2016) mentioned at T:p1-b5 and T:p1-b10 is a binary system with no individual stellar identifier in the supplied text, so no separate entry is made.",
-    "HE0437-5439: The paper discusses HE0437-5439 only as a literature example, not as one of its simulated quadruple systems. The reported values are approximate. No right ascension, declination, parallax, proper motion, galactocentric radius, Galactic-rest-frame speed, or bound/unbound probability is reported for this star. Relevant passage: T:p1-b5."
+    "HE0437-5439: at T:p7-b8 the identifier is printed as “HE0437-543” in the same context; this is treated as a truncation/typographical error for HE0437-5439, not a separate star. candidate HVB (Németh et al. 2016): the paper supplies no catalog name or numeric identifier beyond this citation-based descriptive designation. Both are previously identified hypervelocity objects discussed here as benchmarks, so they are recorded as follow_up rather than candidates_found.",
+    "candidate HVB (Németh et al. 2016): The target, the candidate HVB from Németh et al. (2016), is discussed only qualitatively. T:p1-b5 states it is \"traveling at ∼570 km s−1\", and T:p1-b10 refers to its discovery without repeating any value. The paper does not specify this speed as a heliocentric/barycentric line-of-sight velocity, nor as a total speed in the Galactic rest frame, so it cannot be assigned to `radial_velocity` or `galactic_rest_frame_velocity` without adding an unsupported interpretation. No other quantities (coordinates, distance, parallax, proper motion, etc.) are reported for this object."
   ]
 }

@@ -1,0 +1,712 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "j124020-02-453259-6",
+  "associations": [],
+  "review_decisions": [
+    {
+      "id": "r003-edit-2",
+      "type": "correct",
+      "action": "edit",
+      "paper": "1405.7760v1",
+      "science_sha256": "c9a318bf26e9237a64f9d2e65a846a963fbf436281f2bcddbb15a48a49849ae8",
+      "pdf_sha256": "8520a3817439f49929879128086a9ee21b76ccca4e376d848d6266a038277eab",
+      "path": "/stars/11/quantities/3/values/0",
+      "original": {
+        "value": "-22.6",
+        "error": "2.6",
+        "unit": "mas/yr",
+        "condition": "mu_alpha cos(delta) from UCAC4 (Table 1)",
+        "evidence": [
+          {
+            "location": "T:p5-b0",
+            "quote": "190.08345</td><td>45.549896</td><td>26.2 ± 2.6</td><td>-52.8 ± 2.6"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "26.2",
+        "error": "2.6",
+        "unit": "mas/yr",
+        "condition": "mu_alpha cos(delta) from UCAC4 (Table 1)",
+        "evidence": [
+          {
+            "location": "T:p5-b0",
+            "quote": "190.08345</td><td>45.549896</td><td>26.2 ± 2.6</td><td>-52.8 ± 2.6"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 5,
+          "location": "Table 1, J124020.02+453259.6, column μα cos δ; Table 2 identifies LMST HVS12",
+          "quote": "J124020.02+453259.6"
+        }
+      ],
+      "reason": "The paper gives positive 26.2 ± 2.6 mas/yr. The extract changes the sign and swaps digits.",
+      "approved_by": "Project maintainer (round 003)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r006-zhong-table3-12-1",
+      "type": "correct",
+      "action": "edit",
+      "paper": "1405.7760v1",
+      "science_sha256": "c9a318bf26e9237a64f9d2e65a846a963fbf436281f2bcddbb15a48a49849ae8",
+      "pdf_sha256": "8520a3817439f49929879128086a9ee21b76ccca4e376d848d6266a038277eab",
+      "path": "/stars/11/quantities/2/values/1",
+      "original": {
+        "value": "2468",
+        "unit": "kpc",
+        "condition": "Heliocentric distance taken from the literature (Pickles & Depagne 2010, Ref. 1) and used to recompute the total velocity (Table 3); column unit printed as kpc",
+        "evidence": [
+          {
+            "location": "T:p6-b0",
+            "quote": "LMST_HVS12</td><td>190.08345</td><td>45.549896</td><td>2468</td>"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "2468",
+        "unit": "pc",
+        "condition": "Literature heliocentric photometric distance adopted from Pickles & Depagne (2010) (Table 3, Ref. 1) for the velocity recalculation. Table 3 prints kpc in the column heading. The approved unit is pc; the tabulated number is retained.",
+        "evidence": [
+          {
+            "location": "T:p6-b0",
+            "quote": "LMST_HVS12</td><td>190.08345</td><td>45.549896</td><td>2468</td>"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 6,
+          "location": "Table 3, LMST HVS12, distance column, Ref. 1.",
+          "quote": "2468"
+        }
+      ],
+      "reason": "Table 3 prints kpc in error. Both cited photometric distance catalogs use pc. The 22 distances read as pc reproduce the tabulated transverse speeds to within 2.8 percent using Table 1 proper motions and the velocity conventions stated in the paper.",
+      "approved_by": "Project maintainer (round 006)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "coordinates",
+    "selected": {
+      "main_id": "LAMOST J124020.02+453259.6",
+      "aliases": [
+        "2MASS J12402002+4532599",
+        "Gaia DR2 1541244689140706304",
+        "Gaia DR3 1541244689140706304",
+        "LAMOST J124020.02+453259.6",
+        "TIC 115909503"
+      ],
+      "position": {
+        "ra_deg": 190.08343263032998,
+        "dec_deg": 45.54994408635999,
+        "frame": "icrs"
+      },
+      "fields": {
+        "main_id": {
+          "value": "LAMOST J124020.02+453259.6"
+        },
+        "nbref": {
+          "value": 2
+        },
+        "otype": {
+          "value": "HV*"
+        },
+        "ra": {
+          "value": 190.08343263032998,
+          "unit": "deg"
+        },
+        "ra_prec": {
+          "value": 14
+        },
+        "dec": {
+          "value": 45.54994408635999,
+          "unit": "deg"
+        },
+        "dec_prec": {
+          "value": 14
+        },
+        "coo_err_maj": {
+          "value": 0.012600000016391277,
+          "unit": "mas"
+        },
+        "coo_err_maj_prec": {
+          "value": 4
+        },
+        "coo_err_min": {
+          "value": 0.016499999910593033,
+          "unit": "mas"
+        },
+        "coo_err_min_prec": {
+          "value": 4
+        },
+        "coo_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "coo_qual": {
+          "value": "A"
+        },
+        "coo_wavelength": {
+          "value": "O"
+        },
+        "coo_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "hpx": {
+          "value": 2803507
+        },
+        "pmra": {
+          "value": 23.08,
+          "unit": "mas / yr"
+        },
+        "pmra_prec": {
+          "value": 3
+        },
+        "pmdec": {
+          "value": -56.282,
+          "unit": "mas / yr"
+        },
+        "pmdec_prec": {
+          "value": 3
+        },
+        "pm_err_maj": {
+          "value": 0.014999999664723873,
+          "unit": "mas / yr"
+        },
+        "pm_err_maj_prec": {
+          "value": 3
+        },
+        "pm_err_min": {
+          "value": 0.020999999716877937,
+          "unit": "mas / yr"
+        },
+        "pm_err_min_prec": {
+          "value": 3
+        },
+        "pm_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "pm_qual": {
+          "value": "A"
+        },
+        "pm_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "plx_value": {
+          "value": 0.6653,
+          "unit": "mas"
+        },
+        "plx_prec": {
+          "value": 4
+        },
+        "plx_err": {
+          "value": 0.028200000524520874,
+          "unit": "mas"
+        },
+        "plx_err_prec": {
+          "value": 4
+        },
+        "plx_qual": {
+          "value": "A"
+        },
+        "plx_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "rvz_type": {
+          "value": "v"
+        },
+        "rvz_radvel": {
+          "value": -21.0,
+          "unit": "km / s"
+        },
+        "rvz_radvel_prec": {
+          "value": 0
+        },
+        "rvz_redshift": {
+          "value": -7.004600677007478e-05
+        },
+        "rvz_nature": {
+          "value": ""
+        },
+        "rvz_qual": {
+          "value": "D"
+        },
+        "rvz_bibcode": {
+          "value": "2014ApJ...789L...2Z"
+        },
+        "vlsr_wavelength": {
+          "value": ""
+        },
+        "vlsr_bibcode": {
+          "value": ""
+        },
+        "sp_type": {
+          "value": "A0"
+        },
+        "sp_qual": {
+          "value": "D"
+        },
+        "sp_bibcode": {
+          "value": "2014ApJ...789L...2Z"
+        },
+        "morph_type": {
+          "value": ""
+        },
+        "morph_qual": {
+          "value": ""
+        },
+        "morph_bibcode": {
+          "value": ""
+        },
+        "galdim_qual": {
+          "value": ""
+        },
+        "galdim_wavelength": {
+          "value": ""
+        },
+        "galdim_bibcode": {
+          "value": ""
+        },
+        "update_date": {
+          "value": "2022-01-30"
+        },
+        "otype_txt": {
+          "value": "HV*"
+        },
+        "rvz_wavelength": {
+          "value": "O"
+        }
+      },
+      "photometry": [
+        {
+          "band": "J",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "J"
+            },
+            "flux": {
+              "value": 14.343000411987305
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.02800000086426735
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "H",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "H"
+            },
+            "flux": {
+              "value": 14.015999794006348
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.039000000804662704
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "K",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "K"
+            },
+            "flux": {
+              "value": 14.022000312805176
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.06300000101327896
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "u",
+          "fields": {
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "u"
+            },
+            "flux": {
+              "value": 16.31999969482422
+            },
+            "system": {
+              "value": "V"
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2014ApJ...789L...2Z"
+            }
+          }
+        },
+        {
+          "band": "g",
+          "fields": {
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "g"
+            },
+            "flux": {
+              "value": 15.420000076293945
+            },
+            "system": {
+              "value": "V"
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2014ApJ...789L...2Z"
+            }
+          }
+        },
+        {
+          "band": "r",
+          "fields": {
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "r"
+            },
+            "flux": {
+              "value": 15.149999618530273
+            },
+            "system": {
+              "value": "V"
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2014ApJ...789L...2Z"
+            }
+          }
+        },
+        {
+          "band": "i",
+          "fields": {
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "i"
+            },
+            "flux": {
+              "value": 15.050000190734863
+            },
+            "system": {
+              "value": "V"
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2014ApJ...789L...2Z"
+            }
+          }
+        },
+        {
+          "band": "z",
+          "fields": {
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "z"
+            },
+            "flux": {
+              "value": 15.0600004196167
+            },
+            "system": {
+              "value": "V"
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2014ApJ...789L...2Z"
+            }
+          }
+        },
+        {
+          "band": "G",
+          "fields": {
+            "flux_err_prec": {
+              "value": 6
+            },
+            "flux_prec": {
+              "value": 6
+            },
+            "oidref": {
+              "value": 12827029
+            },
+            "filter": {
+              "value": "G"
+            },
+            "flux": {
+              "value": 15.152255058288574
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.0027660001069307327
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2020yCat.1350....0G"
+            }
+          }
+        }
+      ]
+    },
+    "queries": [
+      {
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 190.08345,
+            "dec_deg": 45.549896,
+            "frame": "fk5",
+            "equinox": "J2000"
+          },
+          "radius_arcsec": 5.0
+        },
+        "response_sha256": "ff1568809166eed2ee72a459800bebe5ea26d808319ba82d49238a3833bfbd78",
+        "queried_at": "2026-12-01T04:29:23.415078+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "coordinate_inputs": [
+          {
+            "node": "1405.7760v1#/stars/11",
+            "position": {
+              "ra_deg": 190.08345,
+              "dec_deg": 45.549896,
+              "frame": "fk5",
+              "equinox": "J2000",
+              "evidence": [
+                {
+                  "value": "190.08345",
+                  "unit": "deg",
+                  "condition": "Equatorial right ascension (J2000) from Table 1 (identical value repeated in Table 2 and Table 3)",
+                  "evidence": [
+                    {
+                      "location": "T:p5-b0",
+                      "quote": "J124020.02+453259.6</td><td>190.08345"
+                    },
+                    {
+                      "location": "T:p5-b1",
+                      "quote": "LMST_HVS12</td><td>J124020.02+453259.6</td><td>190.08345"
+                    }
+                  ]
+                },
+                {
+                  "value": "45.549896",
+                  "unit": "deg",
+                  "condition": "Equatorial declination (J2000) from Table 1 (identical value repeated in Table 2 and Table 3)",
+                  "evidence": [
+                    {
+                      "location": "T:p5-b0",
+                      "quote": "190.08345</td><td>45.549896"
+                    },
+                    {
+                      "location": "T:p5-b1",
+                      "quote": "190.08345</td><td>45.549896</td><td>0.042"
+                    }
+                  ]
+                }
+              ]
+            },
+            "interpretation": {
+              "frame": "fk5",
+              "equinox": "J2000",
+              "frame_basis": "coordinate_conditions",
+              "frame_assumed": false,
+              "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+              "epoch_propagation": false
+            }
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "LAMOST J124020.02+453259.6",
+        "method": "coordinates",
+        "separation_arcsec": 0.17303209470435657,
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        },
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 190.08345,
+            "dec_deg": 45.549896,
+            "frame": "fk5",
+            "equinox": "J2000"
+          },
+          "radius_arcsec": 5.0
+        }
+      }
+    ],
+    "alternatives": [],
+    "bindings": [
+      {
+        "method": "coordinates",
+        "left": "1405.7760v1#/stars/11",
+        "right": "simbad:LAMOST J124020.02+453259.6",
+        "accepted": true,
+        "details": {
+          "left_position": {
+            "ra_deg": 190.08345,
+            "dec_deg": 45.549896,
+            "frame": "fk5",
+            "equinox": "J2000",
+            "evidence": [
+              {
+                "value": "190.08345",
+                "unit": "deg",
+                "condition": "Equatorial right ascension (J2000) from Table 1 (identical value repeated in Table 2 and Table 3)",
+                "evidence": [
+                  {
+                    "location": "T:p5-b0",
+                    "quote": "J124020.02+453259.6</td><td>190.08345"
+                  },
+                  {
+                    "location": "T:p5-b1",
+                    "quote": "LMST_HVS12</td><td>J124020.02+453259.6</td><td>190.08345"
+                  }
+                ]
+              },
+              {
+                "value": "45.549896",
+                "unit": "deg",
+                "condition": "Equatorial declination (J2000) from Table 1 (identical value repeated in Table 2 and Table 3)",
+                "evidence": [
+                  {
+                    "location": "T:p5-b0",
+                    "quote": "190.08345</td><td>45.549896"
+                  },
+                  {
+                    "location": "T:p5-b1",
+                    "quote": "190.08345</td><td>45.549896</td><td>0.042"
+                  }
+                ]
+              }
+            ]
+          },
+          "coordinate_interpretation": {
+            "frame": "fk5",
+            "equinox": "J2000",
+            "frame_basis": "coordinate_conditions",
+            "frame_assumed": false,
+            "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+            "epoch_propagation": false
+          },
+          "right_position": {
+            "ra_deg": 190.08343263032998,
+            "dec_deg": 45.54994408635999,
+            "frame": "icrs"
+          },
+          "separation_arcsec": 0.17303209470435657,
+          "threshold_arcsec": 5.0,
+          "epoch_propagation": false,
+          "selection": "nearest",
+          "query": {
+            "$ref": "#/simbad/queries/0"
+          },
+          "candidates": [
+            {
+              "$ref": "#/simbad/matches/0"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -16,20 +16,24 @@
     {
       "identifiers": [
         {
-          "value": "SDSS J113312.12+010824.9",
-          "evidence": [
-            {
-              "location": "T:p1-b7",
-              "quote": "SDSS J113312.12+010824.9 (aka HVS 7)"
-            }
-          ]
-        },
-        {
           "value": "HVS 7",
           "evidence": [
             {
               "location": "T:p1-b0",
               "quote": "HVS 7: a chemically peculiar hyper-velocity star"
+            },
+            {
+              "location": "T:p1-b15",
+              "quote": "HVS 7 with UVES on the VLT"
+            }
+          ]
+        },
+        {
+          "value": "SDSS J113312.12+010824.9",
+          "evidence": [
+            {
+              "location": "T:p1-b7",
+              "quote": "the hyper-velocity star SDSS J113312.12+010824.9 (aka HVS 7)"
             }
           ]
         }
@@ -44,10 +48,46 @@
           {
             "location": "T:p1-b7",
             "quote": "The evolutionary status and GC origin of the hyper-velocity star SDSS J113312.12+010824.9 (aka HVS 7) is constrained from\na detailed study of its stellar parameters and chemical composition."
+          },
+          {
+            "location": "T:p1-b10",
+            "quote": "Hills (1988) predicted that the tidal disruption of a binary by\na supermassive black hole (SMBH) could lead to the ejection of\nstars with velocities exceeding the escape velocity of our Galaxy."
           }
         ]
       },
       "quantities": [
+        {
+          "quantity": "ra",
+          "values": [
+            {
+              "value": "11:33:12.12",
+              "unit": "hourangle",
+              "condition": "Equatorial coordinates encoded in the SDSS object designation.",
+              "evidence": [
+                {
+                  "location": "T:p1-b7",
+                  "quote": "SDSS J113312.12+010824.9 (aka HVS 7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "dec",
+          "values": [
+            {
+              "value": "+01:08:24.9",
+              "unit": "deg",
+              "condition": "Equatorial coordinates encoded in the SDSS object designation.",
+              "evidence": [
+                {
+                  "location": "T:p1-b7",
+                  "quote": "SDSS J113312.12+010824.9 (aka HVS 7"
+                }
+              ]
+            }
+          ]
+        },
         {
           "quantity": "distance",
           "values": [
@@ -55,11 +95,11 @@
               "value": "59",
               "error": "6",
               "unit": "kpc",
-              "condition": "spectroscopic distance",
+              "condition": "Spectroscopic distance derived from the stellar parameters and evolutionary tracks; in agreement with the Brown et al. (2006) estimate.",
               "evidence": [
                 {
                   "location": "T:p4-b2",
-                  "quote": "The spectroscopic distance is then 59±6 kpc, in excellent agreement with the distance estimate of Brown et al. (2006)."
+                  "quote": "The spectroscopic distance is then 59±6 kpc"
                 }
               ]
             }
@@ -71,11 +111,11 @@
             {
               "value": "-0.53",
               "unit": "mas/yr",
-              "condition": "predicted present-day proper-motion component assuming origin in the Galactic centre; not a direct measurement",
+              "condition": "Predicted proper-motion component assuming HVS 7 originated in the Galactic centre; not an observed measurement.",
               "evidence": [
                 {
                   "location": "T:p4-b7",
-                  "quote": "Assuming that HVS 7 originated in the GC, we can calculate the corresponding proper motion components as described by Edelmann et al. (2005), resulting in \\mu _ { \\alpha } = - 0 . 5 3 \\mathrm { m a s y r } ^ { - 1 } , \\mu _ { \\delta } = - 0 . 5 1 \\mathrm { m a s y r } ^ { - 1 }and a space velocity of { \\sim } 8 3 0 \\mathrm { k m s ^ { - 1 } }."
+                  "quote": "Assuming that HVS 7 originated in the GC, we can calculate the corresponding proper motion components as described by Edelmann et al. (2005), resulting in\n\\mu _ { \\alpha } = - 0.53 \\mathrm { m a s y r } ^ { - 1 } , \\mu _ { \\delta } = - 0.51 \\mathrm { m a s y r } ^ { - 1 }and a space velocity of\n{ \\sim } 8 3 0 \\mathrm { k m s } ^ { - 1 }."
                 }
               ]
             }
@@ -87,11 +127,11 @@
             {
               "value": "-0.51",
               "unit": "mas/yr",
-              "condition": "predicted present-day proper-motion component assuming origin in the Galactic centre; not a direct measurement",
+              "condition": "Predicted proper-motion component assuming HVS 7 originated in the Galactic centre; not an observed measurement.",
               "evidence": [
                 {
                   "location": "T:p4-b7",
-                  "quote": "Assuming that HVS 7 originated in the GC, we can calculate the corresponding proper motion components as described by Edelmann et al. (2005), resulting in \\mu _ { \\alpha } = - 0 . 5 3 \\mathrm { m a s y r } ^ { - 1 } , \\mu _ { \\delta } = - 0 . 5 1 \\mathrm { m a s y r } ^ { - 1 }and a space velocity of { \\sim } 8 3 0 \\mathrm { k m s ^ { - 1 } }."
+                  "quote": "Assuming that HVS 7 originated in the GC, we can calculate the corresponding proper motion components as described by Edelmann et al. (2005), resulting in\n\\mu _ { \\alpha } = - 0.53 \\mathrm { m a s y r } ^ { - 1 } , \\mu _ { \\delta } = - 0.51 \\mathrm { m a s y r } ^ { - 1 }and a space velocity of\n{ \\sim } 8 3 0 \\mathrm { k m s } ^ { - 1 }."
                 }
               ]
             }
@@ -101,13 +141,13 @@
           "quantity": "galactic_rest_frame_velocity",
           "values": [
             {
-              "value": "∼830",
+              "value": "~830",
               "unit": "km/s",
-              "condition": "total space velocity predicted assuming origin in the Galactic centre; not a direct measurement",
+              "condition": "Space velocity predicted assuming a Galactic-centre origin; derived together with the corresponding predicted proper motion. The paper calls this a space velocity without explicitly naming the reference frame.",
               "evidence": [
                 {
                   "location": "T:p4-b7",
-                  "quote": "Assuming that HVS 7 originated in the GC, we can calculate the corresponding proper motion components as described by Edelmann et al. (2005), resulting in \\mu _ { \\alpha } = - 0 . 5 3 \\mathrm { m a s y r } ^ { - 1 } , \\mu _ { \\delta } = - 0 . 5 1 \\mathrm { m a s y r } ^ { - 1 }and a space velocity of { \\sim } 8 3 0 \\mathrm { k m s ^ { - 1 } }."
+                  "quote": "Assuming that HVS 7 originated in the GC, we can calculate the corresponding proper motion components as described by Edelmann et al. (2005), resulting in\n\\mu _ { \\alpha } = - 0.53 \\mathrm { m a s y r } ^ { - 1 } , \\mu _ { \\delta } = - 0.51 \\mathrm { m a s y r } ^ { - 1 }and a space velocity of\n{ \\sim } 8 3 0 \\mathrm { k m s } ^ { - 1 }."
                 }
               ]
             }
@@ -117,7 +157,7 @@
     }
   ],
   "notes": [
-    "HVS 7 (= SDSS J113312.12+010824.9) is included as a follow-up target: T:p1-b15 calls it the already-known \"4th-brightest HVS candidate known\" from Brown et al. (2006), while the paper's quantitative study does not establish a GC origin and defers that test to Gaia (T:p4-b7).",
-    "SDSS J113312.12+010824.9: The paper reports no explicit RA, Dec, parallax, radial-velocity value, galactocentric radius, or bound/unbound probability. The proper-motion components and ∼830 km/s space velocity in T:p4-b7 are predictions for an assumed Galactic-centre origin, not measured astrometry. The object designation contains coordinate-like text, but it is not treated as an explicit reported position."
+    "HVS 7 (SDSS J113312.12+010824.9): treated as follow_up because the paper attributes its prior identification as the 4th-brightest known HVS candidate to Brown et al. (2006) (T:p1-b15) and presents a new spectroscopic study of it (T:p1-b7). The paper continues to discuss a possible Galactic-centre origin but states that verification must await precise astrometry (T:p4-b7).",
+    "HVS 7: The paper does not tabulate RA/Dec; these are read from the SDSS designation SDSS J113312.12+010824.9. The proper motions and the ~830 km/s space velocity are model-dependent predictions for a Galactic-centre origin, not measured present-day values. The text does not explicitly name the reference frame of the ~830 km/s space velocity."
   ]
 }

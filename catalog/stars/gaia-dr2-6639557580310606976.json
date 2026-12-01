@@ -1,0 +1,498 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr2-6639557580310606976",
+  "display_name": "Gaia DR2 6639557580310606976",
+  "aliases": [],
+  "sources": {
+    "1804.10607v2": {
+      "title": "Gaia DR2 in 6D: Searching for the fastest stars in the Galaxy",
+      "authors": [
+        "T. Marchetti",
+        "E. M. Rossi",
+        "A. G. A. Brown"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1804.10607v2",
+      "records": [
+        "/stars/116"
+      ]
+    },
+    "1806.07907v2": {
+      "title": "The Fastest Travel Together: Chemical Tagging of the Fastest Stars in Gaia DR2 to the Stellar Halo",
+      "authors": [
+        "Keith Hawkins",
+        "Rosemary F. G. Wyse"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1806.07907v2",
+      "records": [
+        "/stars/6"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR2 6639557580310606976",
+      "evidence": [
+        {
+          "location": "T:p15-b0",
+          "quote": "6639557580310606976"
+        }
+      ],
+      "source": "1804.10607v2"
+    },
+    {
+      "value": "Gaia DR2 6639557580310606976",
+      "evidence": [
+        {
+          "location": "T:p3-b7",
+          "quote": "Gaia DR2 6639557580310606976"
+        }
+      ],
+      "source": "1806.07907v2"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p1-b5",
+          "quote": "with a probability greater than 50% of being unbound from the Milky Way. This cut results\nin a clean sample of 125 sources"
+        }
+      ],
+      "source": "1804.10607v2"
+    },
+    {
+      "value": "follow_up",
+      "evidence": [
+        {
+          "location": "T:p2-b7",
+          "quote": "greater than 50% probability of being on unbound"
+        },
+        {
+          "location": "T:p3-b7",
+          "quote": "Table 1 of Marchetti et al. (2018)"
+        },
+        {
+          "location": "I:p4-b1"
+        }
+      ],
+      "source": "1806.07907v2"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "value": "11135",
+          "lower_error": "2226",
+          "upper_error": "3975",
+          "unit": "pc",
+          "condition": "Table C1; clean high-velocity star candidate with 0.5 < P_ub ≤ 0.8",
+          "evidence": [
+            {
+              "location": "T:p15-b0",
+              "quote": "<tr><td>6639557580310606976</td><td><eq>11135^{+3975}_{-2226}</eq></td><td><eq>579^{+108}_{-55}</eq></td><td>0.53</td></tr>"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "kpc",
+            "value": "11.135",
+            "lower_error": "2.226",
+            "upper_error": "3.975",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactic_rest_frame_velocity",
+      "values": [
+        {
+          "value": "579",
+          "lower_error": "55",
+          "upper_error": "108",
+          "unit": "km/s",
+          "condition": "Table C1; total velocity in the Galactic rest frame for a clean high-velocity star candidate with 0.5 < P_ub ≤ 0.8",
+          "evidence": [
+            {
+              "location": "T:p15-b0",
+              "quote": "<tr><td>6639557580310606976</td><td><eq>11135^{+3975}_{-2226}</eq></td><td><eq>579^{+108}_{-55}</eq></td><td>0.53</td></tr>"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "km/s",
+            "value": "579",
+            "lower_error": "55",
+            "upper_error": "108",
+            "approximate": false
+          }
+        },
+        {
+          "value": "581",
+          "unit": "km/s",
+          "condition": "Total three-dimensional Galactic rest-frame speed V_tot from Marchetti et al. (2018), tabulated in Table 2.",
+          "evidence": [
+            {
+              "location": "T:p4-b1",
+              "quote": "<tr><td>6639557580310606976</td><td>287.9278</td><td>-57.80599</td><td>12.26</td><td>-257.08±1.19</td><td>-255.59±0.75</td><td>581</td><td>0.38</td><td>0.62</td><td>63</td><td>R</td></tr>"
+            }
+          ],
+          "source": "1806.07907v2",
+          "attribution": "cited",
+          "attribution_reason": "Fixed PDF p. 4. Fixed PDF pp. 1 and 3–4 identifies the derived speed as part of the Marchetti et al. (2018) parent sample. The new numerical spectra measurements are separate radial velocities.",
+          "standard": {
+            "unit": "km/s",
+            "value": "581",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "value": "0.53",
+          "unit": "dimensionless",
+          "condition": "Table C1; probability of being unbound from the Galaxy for a clean high-velocity star candidate with 0.5 < P_ub ≤ 0.8",
+          "evidence": [
+            {
+              "location": "T:p15-b0",
+              "quote": "<tr><td>6639557580310606976</td><td><eq>11135^{+3975}_{-2226}</eq></td><td><eq>579^{+108}_{-55}</eq></td><td>0.53</td></tr>"
+            }
+          ],
+          "source": "1804.10607v2",
+          "attribution": "own",
+          "standard": {
+            "unit": "1",
+            "value": "0.53",
+            "approximate": false
+          }
+        },
+        {
+          "value": "0.62",
+          "unit": "dimensionless",
+          "condition": "Probability of being unbound from the Milky Way, P_ub, taken from Marchetti et al. (2018); Table 2.",
+          "evidence": [
+            {
+              "location": "T:p4-b1",
+              "quote": "<tr><td>6639557580310606976</td><td>287.9278</td><td>-57.80599</td><td>12.26</td><td>-257.08±1.19</td><td>-255.59±0.75</td><td>581</td><td>0.38</td><td>0.62</td><td>63</td><td>R</td></tr>"
+            }
+          ],
+          "source": "1806.07907v2",
+          "attribution": "cited",
+          "attribution_reason": "Fixed PDF p. 4. Tables 1–2 give direct Gaia/survey positions and Gaia, APO or survey radial velocities. Their notes attribute the unbound probabilities to Marchetti et al., with a separate Hattori et al. comparison.",
+          "standard": {
+            "unit": "1",
+            "value": "0.62",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "ra",
+      "values": [
+        {
+          "value": "287.9278",
+          "unit": "deg",
+          "condition": "Gaia DR2 source 6639557580310606976; coordinates reported in Table 2.",
+          "evidence": [
+            {
+              "location": "T:p4-b1",
+              "quote": "<tr><td>6639557580310606976</td><td>287.9278</td><td>-57.80599</td><td>12.26</td><td>-257.08±1.19</td><td>-255.59±0.75</td><td>581</td><td>0.38</td><td>0.62</td><td>63</td><td>R</td></tr>"
+            }
+          ],
+          "source": "1806.07907v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 4. Tables 1–2 give direct Gaia/survey positions and Gaia, APO or survey radial velocities. Their notes attribute the unbound probabilities to Marchetti et al., with a separate Hattori et al. comparison.",
+          "standard": {
+            "unit": "deg",
+            "value": "287.9278",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "dec",
+      "values": [
+        {
+          "value": "-57.80599",
+          "unit": "deg",
+          "condition": "Gaia DR2 source 6639557580310606976; coordinates reported in Table 2.",
+          "evidence": [
+            {
+              "location": "T:p4-b1",
+              "quote": "<tr><td>6639557580310606976</td><td>287.9278</td><td>-57.80599</td><td>12.26</td><td>-257.08±1.19</td><td>-255.59±0.75</td><td>581</td><td>0.38</td><td>0.62</td><td>63</td><td>R</td></tr>"
+            }
+          ],
+          "source": "1806.07907v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 4. Tables 1–2 give direct Gaia/survey positions and Gaia, APO or survey radial velocities. Their notes attribute the unbound probabilities to Marchetti et al., with a separate Hattori et al. comparison.",
+          "standard": {
+            "unit": "deg",
+            "value": "-57.80599",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "radial_velocity",
+      "values": [
+        {
+          "value": "-257.08",
+          "error": "1.19",
+          "unit": "km/s",
+          "condition": "Gaia DR2 radial velocity (RV_Gaia) reported in Table 2.",
+          "evidence": [
+            {
+              "location": "T:p4-b1",
+              "quote": "<tr><td>6639557580310606976</td><td>287.9278</td><td>-57.80599</td><td>12.26</td><td>-257.08±1.19</td><td>-255.59±0.75</td><td>581</td><td>0.38</td><td>0.62</td><td>63</td><td>R</td></tr>"
+            }
+          ],
+          "source": "1806.07907v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 4. Tables 1–2 give direct Gaia/survey positions and Gaia, APO or survey radial velocities. Their notes attribute the unbound probabilities to Marchetti et al., with a separate Hattori et al. comparison.",
+          "standard": {
+            "unit": "km/s",
+            "value": "-257.08",
+            "error": "1.19",
+            "approximate": false
+          }
+        },
+        {
+          "value": "-255.59",
+          "error": "0.75",
+          "unit": "km/s",
+          "condition": "RAVE survey radial velocity (RV_survey) reported in Table 2.",
+          "evidence": [
+            {
+              "location": "T:p4-b1",
+              "quote": "<tr><td>6639557580310606976</td><td>287.9278</td><td>-57.80599</td><td>12.26</td><td>-257.08±1.19</td><td>-255.59±0.75</td><td>581</td><td>0.38</td><td>0.62</td><td>63</td><td>R</td></tr>"
+            }
+          ],
+          "source": "1806.07907v2",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 4. Tables 1–2 give direct Gaia/survey positions and Gaia, APO or survey radial velocities. Their notes attribute the unbound probabilities to Marchetti et al., with a separate Hattori et al. comparison.",
+          "standard": {
+            "unit": "km/s",
+            "value": "-255.59",
+            "error": "0.75",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "UCAC2   6701138",
+      "aliases": [
+        "2MASS J19114268-5748216",
+        "DENIS J191142.7-574821",
+        "Gaia DR2 6639557580310606976",
+        "Gaia DR3 6639557580310606976",
+        "PPMX J191142.6-574821",
+        "RAVE J191142.7-574822",
+        "TIC 230969274",
+        "UCAC2   6701138",
+        "UCAC3 65-459492",
+        "UCAC4 161-212816",
+        "USNO-B1.0 0321-01066330",
+        "WISE J191142.67-574821.5",
+        "WISEA J191142.67-574821.6"
+      ],
+      "object_type": "*",
+      "coordinates": {
+        "ra": {
+          "value": 287.92785731072,
+          "unit": "deg"
+        },
+        "dec": {
+          "value": -57.80600337268001,
+          "unit": "deg"
+        },
+        "frame": "icrs",
+        "error_ellipse": {
+          "major": {
+            "value": 0.012600000016391277,
+            "unit": "mas"
+          },
+          "minor": {
+            "value": 0.010999999940395355,
+            "unit": "mas"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G",
+        "wavelength": "O"
+      },
+      "proper_motion": {
+        "ra_cosdec": {
+          "value": -7.429,
+          "unit": "mas / yr"
+        },
+        "dec": {
+          "value": 2.466,
+          "unit": "mas / yr"
+        },
+        "error_ellipse": {
+          "major": {
+            "value": 0.014999999664723873,
+            "unit": "mas / yr"
+          },
+          "minor": {
+            "value": 0.013000000268220901,
+            "unit": "mas / yr"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "parallax": {
+        "value": 0.1384,
+        "unit": "mas",
+        "error": 0.0142000000923872,
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "velocity": {
+        "radial_velocity": {
+          "value": -255.72,
+          "unit": "km / s"
+        },
+        "redshift": {
+          "value": -0.0008526266182977693
+        },
+        "reported_as": "v",
+        "error": {
+          "value": 0.7400000095367432,
+          "unit": "km / s"
+        },
+        "nature": "s",
+        "quality": "A",
+        "bibcode": "2020AJ....160...83S",
+        "wavelength": "O"
+      },
+      "photometry": [
+        {
+          "value": 10.243000030517578,
+          "error": 0.026000000536441803,
+          "quality": "C",
+          "bibcode": "2003yCat.2246....0C",
+          "band": "J",
+          "system": "V"
+        },
+        {
+          "value": 9.472999572753906,
+          "error": 0.02199999988079071,
+          "quality": "C",
+          "bibcode": "2003yCat.2246....0C",
+          "band": "H",
+          "system": "V"
+        },
+        {
+          "value": 9.315999984741211,
+          "error": 0.020999999716877937,
+          "quality": "C",
+          "bibcode": "2003yCat.2246....0C",
+          "band": "K",
+          "system": "V"
+        },
+        {
+          "value": 12.34000015258789,
+          "error": 0.05000000074505806,
+          "quality": "E",
+          "bibcode": "2012yCat.1322....0Z",
+          "band": "R",
+          "system": "V"
+        },
+        {
+          "value": 13.390000343322754,
+          "error": 0.0,
+          "quality": "D",
+          "bibcode": "2012yCat.1322....0Z",
+          "band": "g",
+          "system": "V"
+        },
+        {
+          "value": 14.151000022888184,
+          "error": 0.013000000268220901,
+          "quality": "C",
+          "bibcode": "2014AJ....148...81M",
+          "band": "B",
+          "system": "V"
+        },
+        {
+          "value": 12.739999771118164,
+          "error": 0.010999999940395355,
+          "quality": "C",
+          "bibcode": "2014AJ....148...81M",
+          "band": "V",
+          "system": "V"
+        },
+        {
+          "value": 12.277999877929688,
+          "error": 0.010999999940395355,
+          "quality": "C",
+          "bibcode": "2014AJ....148...81M",
+          "band": "r",
+          "system": "V"
+        },
+        {
+          "value": 11.848999977111816,
+          "error": 0.006000000052154064,
+          "quality": "B",
+          "bibcode": "2014AJ....148...81M",
+          "band": "i",
+          "system": "V"
+        },
+        {
+          "value": 11.390000343322754,
+          "error": 0.029999999329447746,
+          "quality": "C",
+          "bibcode": "2005yCat.2263....0D",
+          "band": "I",
+          "system": "V"
+        },
+        {
+          "value": 12.256099700927734,
+          "error": 0.0005000000237487257,
+          "quality": "C",
+          "bibcode": "2018yCat.1345....0G",
+          "band": "G",
+          "system": "V"
+        }
+      ]
+    },
+    "match": {
+      "identifiers": [
+        "Gaia DR2 6639557580310606976"
+      ]
+    },
+    "last_queried_at": "2026-12-01T04:32:34.368982+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr2-6639557580310606976_provenance.json",
+    "sha256": "d10e8f0b95587249b9cb0cb7c1d8c2a7f7128d21a25a4280bb1ba52d1c1a237d"
+  },
+  "warnings": []
+}

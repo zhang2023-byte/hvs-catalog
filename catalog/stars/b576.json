@@ -1,0 +1,128 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "b576",
+  "display_name": "B576",
+  "aliases": [],
+  "sources": {
+    "2411.09278v2": {
+      "title": "A Recent Supermassive Black Hole Binary in the Galactic Center Unveiled by the Hypervelocity Stars",
+      "authors": [
+        "Chunyang Cao",
+        "Fukun Liu",
+        "Shuo Li",
+        "Xian Chen",
+        "Ke Wang"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2411.09278v2",
+      "records": [
+        "/stars/24"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "B576",
+      "evidence": [
+        {
+          "location": "I:p14-b0"
+        }
+      ],
+      "source": "2411.09278v2"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "follow_up",
+      "evidence": [
+        {
+          "location": "T:p1-b6",
+          "quote": "Dozens of B-type HVSs moving faster than the Galactic escape speed"
+        },
+        {
+          "location": "T:p14-b0",
+          "quote": "Table A1. The Observational Sample of HVSs."
+        },
+        {
+          "location": "I:p14-b0"
+        }
+      ],
+      "source": "2411.09278v2"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "galactocentric_radius",
+      "values": [
+        {
+          "value": "51",
+          "unit": "kpc",
+          "condition": "Gaia proper-motion-corrected Galactocentric distance R^G from Kreuzer et al. (2020); B576 has no listed MMT value",
+          "evidence": [
+            {
+              "location": "T:p14-b0",
+              "quote": "<td>B576</td><td></td><td></td><td>680</td><td>51</td><td>(b)</td>"
+            },
+            {
+              "location": "T:p14-b0",
+              "quote": "v ^ { \\mathrm { M } }andR ^ { \\mathrm { M } }are the original data of velocities and Galactocentric distances\nfrom Table 2 in Brown et al. (2018).v ^ { \\mathrm { G } }andR ^ { \\mathrm { G } }are the data after the Gaia proper\nmotion corrections from Table A.1 in Kreuzer et al. (2020)."
+            },
+            {
+              "location": "I:p14-b0"
+            }
+          ],
+          "source": "2411.09278v2",
+          "attribution": "cited",
+          "attribution_reason": "Fixed PDF p. 14, Table A1 and table note, B576, galactocentric_radius. Table A1 explicitly credits columns vM/RM to Brown et al. (2018) and vG/RG to Kreuzer et al. (2020).",
+          "standard": {
+            "unit": "kpc",
+            "value": "51",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactic_rest_frame_velocity",
+      "values": [
+        {
+          "value": "680",
+          "unit": "km/s",
+          "condition": "Gaia proper-motion-corrected velocity v^G from Kreuzer et al. (2020), interpreted as a Galactic-rest-frame HVS velocity; no MMT velocity is listed for B576",
+          "evidence": [
+            {
+              "location": "T:p14-b0",
+              "quote": "<td>B576</td><td></td><td></td><td>680</td><td>51</td><td>(b)</td>"
+            },
+            {
+              "location": "T:p1-b10",
+              "quote": "About 20 late B-type HVSs have been identified in the Galactic halo <sup>2</sup> with velocities of3 0 0 { - } 7 0 0 \\mathrm { k m s ^ { - 1 }}in the Galactic rest\nframe"
+            },
+            {
+              "location": "I:p14-b0"
+            }
+          ],
+          "source": "2411.09278v2",
+          "attribution": "cited",
+          "attribution_reason": "Fixed PDF p. 14, Table A1 and table note, B576, galactic_rest_frame_velocity. Table A1 explicitly credits columns vM/RM to Brown et al. (2018) and vG/RG to Kreuzer et al. (2020).",
+          "standard": {
+            "unit": "km/s",
+            "value": "680",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "not_queried",
+    "reason": "No usable query or a required cached response is missing."
+  },
+  "provenance": {
+    "path": "provenance/b576_provenance.json",
+    "sha256": "d274868498842c1b13b701201e720fa63ddb73e6e8e1ced02a031e6a0437f59c"
+  },
+  "warnings": [
+    "2411.09278v2#/stars/24/quantities/1/values/0/evidence/1: quote audit unknown at T:p1-b10; check the paper evidence."
+  ]
+}

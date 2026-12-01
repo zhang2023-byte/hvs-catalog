@@ -1,0 +1,273 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-4060857768397863040",
+  "display_name": "Gaia DR3 4060857768397863040",
+  "aliases": [],
+  "sources": {
+    "2401.05630v1": {
+      "title": "New candidate hypervelocity red clump stars in the inner Galactic bulge",
+      "authors": [
+        "A. Luna",
+        "T. Marchetti",
+        "M. Rejkuba",
+        "N. W. C. Leigh",
+        "J. Alonso-García",
+        "A. Valenzuela Navarro",
+        "D. Minniti",
+        "L. C. Smith"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2401.05630v1",
+      "records": [
+        "/stars/0"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "Gaia DR3 4060857768397863040",
+      "evidence": [
+        {
+          "location": "T:p9-b3",
+          "quote": "<td>4060857768397863040</td><td>17h39m53.68s</td><td>-27d42m35.30s</td>"
+        }
+      ],
+      "source": "2401.05630v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p9-b10",
+          "quote": "We have identified 69 HVS candidates in the MW bulge that appear to be ejected from the GC. From those, 4 have a Gaia DR3 counterpart, but with Gaia proper motions that are not reliable and 65 were detected only in the VIRAC2 sample."
+        }
+      ],
+      "source": "2401.05630v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "ra",
+      "values": [
+        {
+          "value": "17h39m53.68s",
+          "unit": "hourangle",
+          "condition": "Equatorial right ascension for Gaia DR3 source 4060857768397863040 in Table 2.",
+          "evidence": [
+            {
+              "location": "T:p9-b3",
+              "quote": "<tr><td>4060857768397863040</td><td>17h39m53.68s</td><td>-27d42m35.30s</td>"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, printed row 4060857768397863040, ra column. Survey position in the Gaia/VIRAC2 sample or VIRAC2-only position table (Tables 2 and B1).",
+          "standard": {
+            "unit": "deg",
+            "value": "264.9736666666666666666666666",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "dec",
+      "values": [
+        {
+          "value": "-27d42m35.30s",
+          "unit": "deg",
+          "condition": "Equatorial declination for Gaia DR3 source 4060857768397863040 in Table 2.",
+          "evidence": [
+            {
+              "location": "T:p9-b3",
+              "quote": "<tr><td>4060857768397863040</td><td>17h39m53.68s</td><td>-27d42m35.30s</td>"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, printed row 4060857768397863040, dec column. Survey position in the Gaia/VIRAC2 sample or VIRAC2-only position table (Tables 2 and B1).",
+          "standard": {
+            "unit": "deg",
+            "value": "-27.70980555555555555555555556",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "distance",
+      "values": [
+        {
+          "value": "10.46",
+          "unit": "kpc",
+          "condition": "Heliocentric distance derived from the red clump calibration, as listed in Table 3.",
+          "evidence": [
+            {
+              "location": "T:p9-b4",
+              "quote": "<tr><td>4060857768397863040</td><td>17.77</td><td>10.46</td><td>2.36</td><td>885.15</td><td>1501668</td><td>0.379</td><td>1</td></tr>"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, printed row 4060857768397863040, distance column. The authors calculate red-clump distances and the resulting Galactocentric radii for these samples.",
+          "standard": {
+            "unit": "kpc",
+            "value": "10.46",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactocentric_radius",
+      "values": [
+        {
+          "value": "2.36",
+          "unit": "kpc",
+          "condition": "Galactocentric distance r_GC derived using Astropy with the adopted GC coordinates and Solar parameters; listed in Table 3.",
+          "evidence": [
+            {
+              "location": "T:p9-b4",
+              "quote": "<tr><td>4060857768397863040</td><td>17.77</td><td>10.46</td><td>2.36</td><td>885.15</td><td>1501668</td><td>0.379</td><td>1</td></tr>"
+            },
+            {
+              "location": "T:p6-b4",
+              "quote": "we derive the distance with respect to the\\mathrm { G C } \\ ( r _ { G C } )using\nAstropy"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, printed row 4060857768397863040, galactocentric_radius column. The authors calculate red-clump distances and the resulting Galactocentric radii for these samples.",
+          "standard": {
+            "unit": "kpc",
+            "value": "2.36",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "value": "1",
+          "unit": "dimensionless",
+          "condition": "P is the probability of exceeding the escape velocity, computed as V_tan,16th(r_GC)/V_esc(r_GC) using the Irrgang13III potential; it is not a full orbital bound/unbound probability.",
+          "evidence": [
+            {
+              "location": "T:p9-b4",
+              "quote": "<tr><td>4060857768397863040</td><td>17.77</td><td>10.46</td><td>2.36</td><td>885.15</td><td>1501668</td><td>0.379</td><td>1</td></tr>"
+            },
+            {
+              "location": "T:p8-b2",
+              "quote": "the probability (�) of exceeding the escape velocity"
+            }
+          ],
+          "source": "2401.05630v1",
+          "attribution": "mismatch",
+          "attribution_reason": "PDF p. 8, Section 4: P is the capped ratio of the 16th percentile of tangential speed to escape speed in the Irrgang13III potential. Preserve the reported statistic under mismatch.",
+          "standard": {
+            "unit": "1",
+            "value": "1",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "Gaia DR3 4060857768397863040",
+      "aliases": [
+        "Gaia DR3 4060857768397863040"
+      ],
+      "object_type": "*",
+      "coordinates": {
+        "ra": {
+          "value": 264.97354314515536,
+          "unit": "deg"
+        },
+        "dec": {
+          "value": -27.709611743799723,
+          "unit": "deg"
+        },
+        "frame": "icrs",
+        "error_ellipse": {
+          "major": {
+            "value": 0.24150000512599945,
+            "unit": "mas"
+          },
+          "minor": {
+            "value": 0.18230000138282776,
+            "unit": "mas"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G",
+        "wavelength": "O"
+      },
+      "proper_motion": {
+        "ra_cosdec": {
+          "value": 0.085,
+          "unit": "mas / yr"
+        },
+        "dec": {
+          "value": 1.263,
+          "unit": "mas / yr"
+        },
+        "error_ellipse": {
+          "major": {
+            "value": 0.3089999854564667,
+            "unit": "mas / yr"
+          },
+          "minor": {
+            "value": 0.17399999499320984,
+            "unit": "mas / yr"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "parallax": {
+        "value": 0.4867,
+        "unit": "mas",
+        "error": 0.2599000036716461,
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "photometry": [
+        {
+          "value": 18.60415267944336,
+          "error": 0.0037239999510347843,
+          "quality": "C",
+          "bibcode": "2022yCat.1355....0G",
+          "band": "G",
+          "system": "V"
+        }
+      ]
+    },
+    "match": {
+      "identifiers": [
+        "Gaia DR3 4060857768397863040"
+      ]
+    },
+    "last_queried_at": "2026-12-01T04:30:48.722588+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr3-4060857768397863040_provenance.json",
+    "sha256": "617c5eabd80b31dd05ae58ea08067a9df8a5a63257cf4370b80c12c91b1be58d"
+  },
+  "warnings": []
+}

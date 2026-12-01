@@ -1,0 +1,462 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-dr3-6407392126691609600",
+  "display_name": "Gaia DR3 6407392126691609600",
+  "aliases": [],
+  "sources": {
+    "2507.00150v1": {
+      "title": "Searching for new Hypervelocity Stars with Gaia DR3 and VLT/FORS2 Spectroscopy",
+      "authors": [
+        "Julio A. Carballo-Bello",
+        "Pau Ramos",
+        "Jesús M. Corral-Santana",
+        "Camila Navarrete",
+        "Teresa Antoja",
+        "Felipe Gran",
+        "Matías Blaña",
+        "Marcelo D. Mora"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2507.00150v1",
+      "records": [
+        "/stars/10"
+      ]
+    }
+  },
+  "identifiers": [
+    {
+      "value": "HVS11",
+      "evidence": [
+        {
+          "location": "T:p4-b0",
+          "quote": "HVS11</td><td>G</td><td>6407392126691609600"
+        },
+        {
+          "location": "I:p4-b0"
+        }
+      ],
+      "source": "2507.00150v1"
+    },
+    {
+      "value": "Gaia DR3 6407392126691609600",
+      "evidence": [
+        {
+          "location": "T:p4-b0",
+          "quote": "HVS11</td><td>G</td><td>6407392126691609600"
+        },
+        {
+          "location": "I:p4-b0"
+        }
+      ],
+      "source": "2507.00150v1"
+    }
+  ],
+  "contribution_types": [
+    {
+      "value": "candidates_found",
+      "evidence": [
+        {
+          "location": "T:p1-b15",
+          "quote": "we identified 149 hypervelocity star candidates"
+        },
+        {
+          "location": "T:p4-b0",
+          "quote": "HVS11</td><td>G</td><td>6407392126691609600</td><td>22:39:31.11</td><td>-59:58:10.7</td><td>62.5"
+        },
+        {
+          "location": "T:p5-b2",
+          "quote": "our HVS candidates retain this classification"
+        },
+        {
+          "location": "I:p6-b0"
+        }
+      ],
+      "source": "2507.00150v1"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "ra",
+      "values": [
+        {
+          "value": "22:39:31.11",
+          "unit": "hourangle",
+          "condition": "J2000.0 equatorial right ascension (sexagesimal)",
+          "evidence": [
+            {
+              "location": "T:p4-b0",
+              "quote": "<tr><td>HVS11</td><td>G</td><td>6407392126691609600</td><td>22:39:31.11</td><td>-59:58:10.7</td><td>62.5</td><td>1800</td><td>16.6</td></tr>"
+            },
+            {
+              "location": "I:p4-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 4, HVS11 row, ra. Table 1 gives direct Gaia coordinates and the paper’s initial candidate-selection probability.",
+          "standard": {
+            "unit": "deg",
+            "value": "339.8796250000000000000000000",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "dec",
+      "values": [
+        {
+          "value": "-59:58:10.7",
+          "unit": "deg",
+          "condition": "J2000.0 equatorial declination (sexagesimal)",
+          "evidence": [
+            {
+              "location": "T:p4-b0",
+              "quote": "<tr><td>HVS11</td><td>G</td><td>6407392126691609600</td><td>22:39:31.11</td><td>-59:58:10.7</td><td>62.5</td><td>1800</td><td>16.6</td></tr>"
+            },
+            {
+              "location": "I:p4-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 4, HVS11 row, dec. Table 1 gives direct Gaia coordinates and the paper’s initial candidate-selection probability.",
+          "standard": {
+            "unit": "deg",
+            "value": "-59.96963888888888888888888889",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "radial_velocity",
+      "values": [
+        {
+          "value": "-96.4",
+          "error": "7.2",
+          "unit": "km/s",
+          "condition": "Heliocentric radial velocity from FORS2 spectroscopy",
+          "evidence": [
+            {
+              "location": "T:p6-b0",
+              "quote": "<tr><td>HVS11</td><td>77.5</td><td>-96.4 ± 7.2</td><td>581.6 ± 80.2</td><td>-1.7 ± 0.2</td><td>7.2 ± 0.3</td><td>-0.5 ± 0.2</td><td>-</td><td>Extra-Galactic</td></tr>"
+            },
+            {
+              "location": "I:p6-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 6, HVS11 row, radial_velocity. Table 2 gives FORS2 follow-up radial velocity and the paper’s derived full kinematics and escape probability.",
+          "standard": {
+            "unit": "km/s",
+            "value": "-96.4",
+            "error": "7.2",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "galactic_rest_frame_velocity",
+      "values": [
+        {
+          "value": "581.6",
+          "error": "80.2",
+          "unit": "km/s",
+          "condition": "Total Galactocentric/rest-frame velocity v_T from Gaia DR3 astrometry plus FORS2 radial velocity",
+          "evidence": [
+            {
+              "location": "T:p6-b0",
+              "quote": "<tr><td>HVS11</td><td>77.5</td><td>-96.4 ± 7.2</td><td>581.6 ± 80.2</td><td>-1.7 ± 0.2</td><td>7.2 ± 0.3</td><td>-0.5 ± 0.2</td><td>-</td><td>Extra-Galactic</td></tr>"
+            },
+            {
+              "location": "I:p6-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 6, HVS11 row, galactic_rest_frame_velocity. Table 2 gives FORS2 follow-up radial velocity and the paper’s derived full kinematics and escape probability.",
+          "standard": {
+            "unit": "km/s",
+            "value": "581.6",
+            "error": "80.2",
+            "approximate": false
+          }
+        }
+      ]
+    },
+    {
+      "quantity": "unbound_probability",
+      "values": [
+        {
+          "value": "62.5",
+          "unit": "%",
+          "condition": "Initial escape probability P_esc,0 from Gaia DR3 without a measured radial velocity; fraction of 1000 realizations with v_T > v_esc using minimum total velocities",
+          "evidence": [
+            {
+              "location": "T:p4-b0",
+              "quote": "<tr><td>HVS11</td><td>G</td><td>6407392126691609600</td><td>22:39:31.11</td><td>-59:58:10.7</td><td>62.5</td><td>1800</td><td>16.6</td></tr>"
+            },
+            {
+              "location": "I:p4-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 4, HVS11 row, unbound_probability. Table 1 gives direct Gaia coordinates and the paper’s initial candidate-selection probability.",
+          "standard": {
+            "unit": "1",
+            "value": "0.625",
+            "approximate": false
+          }
+        },
+        {
+          "value": "77.5",
+          "unit": "%",
+          "condition": "Escape/unbound probability P_esc computed using the FORS2 radial velocity; default MWPotential2014 analysis",
+          "evidence": [
+            {
+              "location": "T:p6-b0",
+              "quote": "<tr><td>HVS11</td><td>77.5</td><td>-96.4 ± 7.2</td><td>581.6 ± 80.2</td><td>-1.7 ± 0.2</td><td>7.2 ± 0.3</td><td>-0.5 ± 0.2</td><td>-</td><td>Extra-Galactic</td></tr>"
+            },
+            {
+              "location": "I:p6-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 6, HVS11 row, unbound_probability. Table 2 gives FORS2 follow-up radial velocity and the paper’s derived full kinematics and escape probability.",
+          "standard": {
+            "unit": "1",
+            "value": "0.775",
+            "approximate": false
+          }
+        },
+        {
+          "value": "54.0",
+          "unit": "%",
+          "condition": "P_esc,PW using the Price-Whelan (2017) Galactic potential",
+          "evidence": [
+            {
+              "location": "T:p9-b0",
+              "quote": "<tr><td>HVS11</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>54.0</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>31.5</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>34.4</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>62.6</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>63.1</td></tr>"
+            },
+            {
+              "location": "I:p9-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, HVS11 row, unbound_probability. Table 3 reports the authors’ orbit-derived escape probabilities for each named potential.",
+          "standard": {
+            "unit": "1",
+            "value": "0.540",
+            "approximate": false
+          }
+        },
+        {
+          "value": "31.5",
+          "unit": "%",
+          "condition": "P_esc,MM using the McMillan (2017) Galactic potential",
+          "evidence": [
+            {
+              "location": "T:p9-b0",
+              "quote": "<tr><td>HVS11</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>54.0</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>31.5</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>34.4</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>62.6</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>63.1</td></tr>"
+            },
+            {
+              "location": "I:p9-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, HVS11 row, unbound_probability. Table 3 reports the authors’ orbit-derived escape probabilities for each named potential.",
+          "standard": {
+            "unit": "1",
+            "value": "0.315",
+            "approximate": false
+          }
+        },
+        {
+          "value": "34.4",
+          "unit": "%",
+          "condition": "P_esc,MM55 using the McMillan (2017) plus bar (Pichardo et al. 2004; Table 3 MM+bar) potential",
+          "evidence": [
+            {
+              "location": "T:p9-b0",
+              "quote": "<tr><td>HVS11</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>54.0</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>31.5</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>34.4</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>62.6</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>63.1</td></tr>"
+            },
+            {
+              "location": "I:p9-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, HVS11 row, unbound_probability. Table 3 reports the authors’ orbit-derived escape probabilities for each named potential.",
+          "standard": {
+            "unit": "1",
+            "value": "0.344",
+            "approximate": false
+          }
+        },
+        {
+          "value": "62.6",
+          "unit": "%",
+          "condition": "P_esc,LMCf using the frozen LMC model",
+          "evidence": [
+            {
+              "location": "T:p9-b0",
+              "quote": "<tr><td>HVS11</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>54.0</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>31.5</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>34.4</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>62.6</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>63.1</td></tr>"
+            },
+            {
+              "location": "I:p9-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, HVS11 row, unbound_probability. Table 3 reports the authors’ orbit-derived escape probabilities for each named potential.",
+          "standard": {
+            "unit": "1",
+            "value": "0.626",
+            "approximate": false
+          }
+        },
+        {
+          "value": "63.1",
+          "unit": "%",
+          "condition": "P_esc,LMCl using the live LMC model",
+          "evidence": [
+            {
+              "location": "T:p9-b0",
+              "quote": "<tr><td>HVS11</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>54.0</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>31.5</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>34.4</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>62.6</td><td><eq>7.3^{0.1}_{-0.1}</eq></td><td>63.1</td></tr>"
+            },
+            {
+              "location": "I:p9-b0"
+            }
+          ],
+          "source": "2507.00150v1",
+          "attribution": "own",
+          "attribution_reason": "Fixed PDF p. 9, HVS11 row, unbound_probability. Table 3 reports the authors’ orbit-derived escape probabilities for each named potential.",
+          "standard": {
+            "unit": "1",
+            "value": "0.631",
+            "approximate": false
+          }
+        }
+      ]
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "GES J22393110-5958103",
+      "aliases": [
+        "GES J22393110-5958103",
+        "Gaia DR3 6407392126691609600"
+      ],
+      "object_type": "HV*",
+      "coordinates": {
+        "ra": {
+          "value": 339.8795620526225,
+          "unit": "deg"
+        },
+        "dec": {
+          "value": -59.96929563670584,
+          "unit": "deg"
+        },
+        "frame": "icrs",
+        "error_ellipse": {
+          "major": {
+            "value": 0.03099999949336052,
+            "unit": "mas"
+          },
+          "minor": {
+            "value": 0.03530000150203705,
+            "unit": "mas"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G",
+        "wavelength": "O"
+      },
+      "proper_motion": {
+        "ra_cosdec": {
+          "value": 5.744,
+          "unit": "mas / yr"
+        },
+        "dec": {
+          "value": -74.557,
+          "unit": "mas / yr"
+        },
+        "error_ellipse": {
+          "major": {
+            "value": 0.041999999433755875,
+            "unit": "mas / yr"
+          },
+          "minor": {
+            "value": 0.04800000041723251,
+            "unit": "mas / yr"
+          },
+          "angle": {
+            "value": 90,
+            "unit": "deg"
+          }
+        },
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "parallax": {
+        "value": 0.4248,
+        "unit": "mas",
+        "error": 0.05130000039935112,
+        "quality": "A",
+        "bibcode": "2020yCat.1350....0G"
+      },
+      "velocity": {
+        "radial_velocity": {
+          "value": -92.29,
+          "unit": "km / s"
+        },
+        "redshift": {
+          "value": -0.00030779893336896347
+        },
+        "reported_as": "v",
+        "error": {
+          "value": 0.5699999928474426,
+          "unit": "km / s"
+        },
+        "nature": "s",
+        "quality": "A",
+        "bibcode": "2023A&A...676A.129H",
+        "wavelength": "O"
+      },
+      "photometry": [
+        {
+          "value": 16.648555755615234,
+          "error": 0.0028019999153912067,
+          "quality": "C",
+          "bibcode": "2022yCat.1355....0G",
+          "band": "G",
+          "system": "V"
+        }
+      ]
+    },
+    "match": {
+      "identifiers": [
+        "Gaia DR3 6407392126691609600"
+      ]
+    },
+    "last_queried_at": "2026-12-01T04:28:07.325018+00:00"
+  },
+  "provenance": {
+    "path": "provenance/gaia-dr3-6407392126691609600_provenance.json",
+    "sha256": "e5ed69ed0cf087f272f90fff048bb22dc89e3f299825efbd14836d912ec73007"
+  },
+  "warnings": []
+}

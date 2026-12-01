@@ -1,0 +1,692 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "lamost-hvs3",
+  "associations": [
+    {
+      "method": "identifier",
+      "identifier": "Gaia EDR3 56282900715073664",
+      "nodes": [
+        "2101.10878v1#/stars/11",
+        "2207.04406v2#/stars/53"
+      ],
+      "accepted": true
+    },
+    {
+      "method": "identifier",
+      "identifier": "LAMOST -HVS3",
+      "nodes": [
+        "1708.08602v1#/stars/2",
+        "1804.10179v3#/stars/27",
+        "1804.10197v1#/stars/23",
+        "2207.04406v2#/stars/53",
+        "2504.14836v1#/stars/12"
+      ],
+      "accepted": true
+    }
+  ],
+  "review_decisions": [
+    {
+      "id": "r001-2207.04406v2-stars-53-quantities-1-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2207.04406v2",
+      "science_sha256": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9",
+      "pdf_sha256": "457f47491be4e2c1c983e5d1c04de1eb2f4345c356e3bc2aaa2578b0b5b80765",
+      "path": "/stars/53/quantities/1/values/0",
+      "original": {
+        "value": "1.146",
+        "unit": "deg",
+        "condition": "Equatorial declination from the Table A1 entry for LAMOST-HVS3 (Gaia ID 56282900715073664); literature reference Huang et al. (2017).",
+        "evidence": [
+          {
+            "location": "T:p18-b1",
+            "quote": "<td>54</td><td>LAMOST-HVS3</td><td>50.321157</td><td>1.146</td><td>-0.549</td><td>361.00</td><td>22.32</td><td>14000</td><td>-</td><td>-</td><td>-</td><td>407.96</td><td>428.93</td><td>Huang et al. (2017)</td></tr><tr><td>56282900715073664</td><td>19.126719</td><td>0.082</td><td>0.067</td><td>12.52</td><td>2.50</td><td>-</td><td>-</td><td>-</td><td>-</td><td>12.52</td><td>12.23</td>"
+          },
+          {
+            "location": "I:p18-b1"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "19.126719",
+        "unit": "deg",
+        "condition": "Equatorial declination from the Table A1 entry for LAMOST-HVS3 (Gaia ID 56282900715073664); literature reference Huang et al. (2017).",
+        "evidence": [
+          {
+            "location": "T:p18-b1",
+            "quote": "<td>54</td><td>LAMOST-HVS3</td><td>50.321157</td><td>1.146</td><td>-0.549</td><td>361.00</td><td>22.32</td><td>14000</td><td>-</td><td>-</td><td>-</td><td>407.96</td><td>428.93</td><td>Huang et al. (2017)</td></tr><tr><td>56282900715073664</td><td>19.126719</td><td>0.082</td><td>0.067</td><td>12.52</td><td>2.50</td><td>-</td><td>-</td><td>-</td><td>-</td><td>12.52</td><td>12.23</td>"
+          },
+          {
+            "location": "I:p18-b1"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 18,
+          "location": "PDF p. 18, Table A1 row 54, LAMOST-HVS3, reference Huang et al. (2017).",
+          "quote": "54 LAMOST-HVS3 50.321157 1.146 -0.549 361.00 22.32 14000 – – – 407.96 428.93 Huang et al. (2017)\n56282900715073664 19.126719 0.082 0.067 12.52 2.50 – – – – 12.52 12.23"
+        },
+        {
+          "page": 18,
+          "location": "Table A1. Gaia 56282900715073664, declination on the Gaia-ID row.",
+          "quote": "54 LAMOST-HVS3 50.321157 1.146 −0.549 361.00 22.32 14000 – – – 407.96 428.93 Huang et al. (2017)\n56282900715073664 19.126719 0.082 0.067 12.52 2.50 – – – – 12.52 12.23"
+        }
+      ],
+      "reason": "The fixed PDF uses a designation line and a Gaia-ID line per source. The recorded fields must match the appropriate column on the named object’s row.",
+      "approved_by": "Project maintainer (round 001)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r001-2207.04406v2-stars-53-quantities-2-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2207.04406v2",
+      "science_sha256": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9",
+      "pdf_sha256": "457f47491be4e2c1c983e5d1c04de1eb2f4345c356e3bc2aaa2578b0b5b80765",
+      "path": "/stars/53/quantities/2/values/0",
+      "original": {
+        "value": "-0.549",
+        "error": "0.082",
+        "unit": "mas/yr",
+        "condition": "Gaia EDR3 proper motion in right ascension times cos(dec), μ_α cosδ, as listed in Table A1.",
+        "evidence": [
+          {
+            "location": "T:p18-b1",
+            "quote": "<td>54</td><td>LAMOST-HVS3</td><td>50.321157</td><td>1.146</td><td>-0.549</td><td>361.00</td><td>22.32</td><td>14000</td><td>-</td><td>-</td><td>-</td><td>407.96</td><td>428.93</td><td>Huang et al. (2017)</td></tr><tr><td>56282900715073664</td><td>19.126719</td><td>0.082</td><td>0.067</td><td>12.52</td><td>2.50</td><td>-</td><td>-</td><td>-</td><td>-</td><td>12.52</td><td>12.23</td>"
+          },
+          {
+            "location": "I:p18-b1"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "1.146",
+        "error": "0.082",
+        "unit": "mas/yr",
+        "condition": "Gaia EDR3 proper motion in right ascension times cos(dec), μ_α cosδ, as listed in Table A1.",
+        "evidence": [
+          {
+            "location": "T:p18-b1",
+            "quote": "<td>54</td><td>LAMOST-HVS3</td><td>50.321157</td><td>1.146</td><td>-0.549</td><td>361.00</td><td>22.32</td><td>14000</td><td>-</td><td>-</td><td>-</td><td>407.96</td><td>428.93</td><td>Huang et al. (2017)</td></tr><tr><td>56282900715073664</td><td>19.126719</td><td>0.082</td><td>0.067</td><td>12.52</td><td>2.50</td><td>-</td><td>-</td><td>-</td><td>-</td><td>12.52</td><td>12.23</td>"
+          },
+          {
+            "location": "I:p18-b1"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 18,
+          "location": "PDF p. 18, Table A1 row 54, LAMOST-HVS3, reference Huang et al. (2017).",
+          "quote": "54 LAMOST-HVS3 50.321157 1.146 -0.549 361.00 22.32 14000 – – – 407.96 428.93 Huang et al. (2017)\n56282900715073664 19.126719 0.082 0.067 12.52 2.50 – – – – 12.52 12.23"
+        }
+      ],
+      "reason": "The fixed PDF uses a designation line and a Gaia-ID line per source. The recorded fields must match the appropriate column on the named object’s row.",
+      "approved_by": "Project maintainer (round 001)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r001-2207.04406v2-stars-53-quantities-3-values-0",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2207.04406v2",
+      "science_sha256": "1cb856e488b843e4ec2541190f9fa6fc656a18004c9dc5053a25789ef9c6f3a9",
+      "pdf_sha256": "457f47491be4e2c1c983e5d1c04de1eb2f4345c356e3bc2aaa2578b0b5b80765",
+      "path": "/stars/53/quantities/3/values/0",
+      "original": {
+        "value": "19.126719",
+        "error": "0.067",
+        "unit": "mas/yr",
+        "condition": "Gaia EDR3 proper motion in declination, μδ, as listed on the second line of the Table A1 entry.",
+        "evidence": [
+          {
+            "location": "T:p18-b1",
+            "quote": "<td>54</td><td>LAMOST-HVS3</td><td>50.321157</td><td>1.146</td><td>-0.549</td><td>361.00</td><td>22.32</td><td>14000</td><td>-</td><td>-</td><td>-</td><td>407.96</td><td>428.93</td><td>Huang et al. (2017)</td></tr><tr><td>56282900715073664</td><td>19.126719</td><td>0.082</td><td>0.067</td><td>12.52</td><td>2.50</td><td>-</td><td>-</td><td>-</td><td>-</td><td>12.52</td><td>12.23</td>"
+          },
+          {
+            "location": "I:p18-b1"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "-0.549",
+        "error": "0.067",
+        "unit": "mas/yr",
+        "condition": "Gaia EDR3 proper motion in declination for LAMOST-HVS3 in Table A1. The central value is on the designation line and the uncertainty is on the continuation line.",
+        "evidence": [
+          {
+            "location": "T:p18-b1",
+            "quote": "<td>54</td><td>LAMOST-HVS3</td><td>50.321157</td><td>1.146</td><td>-0.549</td><td>361.00</td><td>22.32</td><td>14000</td><td>-</td><td>-</td><td>-</td><td>407.96</td><td>428.93</td><td>Huang et al. (2017)</td></tr><tr><td>56282900715073664</td><td>19.126719</td><td>0.082</td><td>0.067</td><td>12.52</td><td>2.50</td><td>-</td><td>-</td><td>-</td><td>-</td><td>12.52</td><td>12.23</td>"
+          },
+          {
+            "location": "I:p18-b1"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 18,
+          "location": "PDF p. 18, Table A1 row 54, LAMOST-HVS3, reference Huang et al. (2017).",
+          "quote": "54 LAMOST-HVS3 50.321157 1.146 -0.549 361.00 22.32 14000 – – – 407.96 428.93 Huang et al. (2017)\n56282900715073664 19.126719 0.082 0.067 12.52 2.50 – – – – 12.52 12.23"
+        },
+        {
+          "page": 18,
+          "location": "Table A1, paired object and Gaia-ID rows.",
+          "quote": "54 LAMOST-HVS3 50.321157 1.146 −0.549 361.00 22.32 14000 – – – 407.96 428.93 Huang et al. (2017)\n56282900715073664 19.126719 0.082 0.067 12.52 2.50 – – – – 12.52 12.23"
+        }
+      ],
+      "reason": "The fixed PDF uses a designation line and a Gaia-ID line per source. The recorded fields must match the appropriate column on the named object’s row.",
+      "approved_by": "Project maintainer (round 001)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "LAMOST-HVS3",
+      "aliases": [
+        "2MASS J03211707+1907363",
+        "Gaia DR2 56282900715073664",
+        "Gaia DR3 56282900715073664",
+        "LAMOST-HVS3",
+        "TIC 5579879"
+      ],
+      "position": {
+        "ra_deg": 50.32114268468,
+        "dec_deg": 19.126730339990004,
+        "frame": "icrs"
+      },
+      "fields": {
+        "main_id": {
+          "value": "LAMOST-HVS3"
+        },
+        "nbref": {
+          "value": 6
+        },
+        "otype": {
+          "value": "HV*"
+        },
+        "ra": {
+          "value": 50.32114268468,
+          "unit": "deg"
+        },
+        "ra_prec": {
+          "value": 14
+        },
+        "dec": {
+          "value": 19.126730339990004,
+          "unit": "deg"
+        },
+        "dec_prec": {
+          "value": 14
+        },
+        "coo_err_maj": {
+          "value": 0.0689999982714653,
+          "unit": "mas"
+        },
+        "coo_err_maj_prec": {
+          "value": 4
+        },
+        "coo_err_min": {
+          "value": 0.052400000393390656,
+          "unit": "mas"
+        },
+        "coo_err_min_prec": {
+          "value": 4
+        },
+        "coo_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "coo_qual": {
+          "value": "A"
+        },
+        "coo_wavelength": {
+          "value": "O"
+        },
+        "coo_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "hpx": {
+          "value": 102378
+        },
+        "pmra": {
+          "value": 1.146,
+          "unit": "mas / yr"
+        },
+        "pmra_prec": {
+          "value": 3
+        },
+        "pmdec": {
+          "value": -0.549,
+          "unit": "mas / yr"
+        },
+        "pmdec_prec": {
+          "value": 3
+        },
+        "pm_err_maj": {
+          "value": 0.0820000022649765,
+          "unit": "mas / yr"
+        },
+        "pm_err_maj_prec": {
+          "value": 3
+        },
+        "pm_err_min": {
+          "value": 0.06700000166893005,
+          "unit": "mas / yr"
+        },
+        "pm_err_min_prec": {
+          "value": 3
+        },
+        "pm_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "pm_qual": {
+          "value": "A"
+        },
+        "pm_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "plx_value": {
+          "value": 0.0195,
+          "unit": "mas"
+        },
+        "plx_prec": {
+          "value": 4
+        },
+        "plx_err": {
+          "value": 0.0820000022649765,
+          "unit": "mas"
+        },
+        "plx_err_prec": {
+          "value": 3
+        },
+        "plx_qual": {
+          "value": "A"
+        },
+        "plx_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "rvz_type": {
+          "value": "v"
+        },
+        "rvz_radvel": {
+          "value": 361.38,
+          "unit": "km / s"
+        },
+        "rvz_radvel_prec": {
+          "value": 2
+        },
+        "rvz_redshift": {
+          "value": 0.0012061613392868598
+        },
+        "rvz_err": {
+          "value": 12.520000457763672,
+          "unit": "km / s"
+        },
+        "rvz_err_prec": {
+          "value": 2
+        },
+        "rvz_nature": {
+          "value": ""
+        },
+        "rvz_qual": {
+          "value": "D"
+        },
+        "rvz_bibcode": {
+          "value": "2017ApJ...847L...9H"
+        },
+        "vlsr_wavelength": {
+          "value": ""
+        },
+        "vlsr_bibcode": {
+          "value": ""
+        },
+        "sp_type": {
+          "value": "B7V"
+        },
+        "sp_qual": {
+          "value": "C"
+        },
+        "sp_bibcode": {
+          "value": "2017ApJ...847L...9H"
+        },
+        "morph_type": {
+          "value": ""
+        },
+        "morph_qual": {
+          "value": ""
+        },
+        "morph_bibcode": {
+          "value": ""
+        },
+        "galdim_qual": {
+          "value": ""
+        },
+        "galdim_wavelength": {
+          "value": ""
+        },
+        "galdim_bibcode": {
+          "value": ""
+        },
+        "update_date": {
+          "value": "2025-07-31"
+        },
+        "otype_txt": {
+          "value": "HV*"
+        },
+        "rvz_wavelength": {
+          "value": ""
+        }
+      },
+      "photometry": [
+        {
+          "band": "B",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 12559671
+            },
+            "filter": {
+              "value": "B"
+            },
+            "flux": {
+              "value": 16.6299991607666
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.019999999552965164
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2017ApJ...847L...9H"
+            }
+          }
+        },
+        {
+          "band": "V",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 12559671
+            },
+            "filter": {
+              "value": "V"
+            },
+            "flux": {
+              "value": 16.690000534057617
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.019999999552965164
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2017ApJ...847L...9H"
+            }
+          }
+        },
+        {
+          "band": "J",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 12559671
+            },
+            "filter": {
+              "value": "J"
+            },
+            "flux": {
+              "value": 16.694000244140625
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.13600000739097595
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "H",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 12559671
+            },
+            "filter": {
+              "value": "H"
+            },
+            "flux": {
+              "value": 16.61199951171875
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.2939999997615814
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2003yCat.2246....0C"
+            }
+          }
+        },
+        {
+          "band": "G",
+          "fields": {
+            "flux_err_prec": {
+              "value": 6
+            },
+            "flux_prec": {
+              "value": 6
+            },
+            "oidref": {
+              "value": 12559671
+            },
+            "filter": {
+              "value": "G"
+            },
+            "flux": {
+              "value": 16.64376449584961
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.0029869999270886183
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2020yCat.1350....0G"
+            }
+          }
+        }
+      ]
+    },
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia EDR3 56282900715073664"
+        },
+        "response_sha256": "334162bd3f3d7d495b1573811facc7b152fe126a035ed8f7633e9a4f9073b1f1",
+        "queried_at": "2026-12-01T04:31:32.465705+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2101.10878v1#/stars/11",
+            "original_identifier": {
+              "value": "Gaia EDR3 56282900715073664",
+              "evidence": [
+                {
+                  "location": "I:p8-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          },
+          {
+            "source_record": "2207.04406v2#/stars/53",
+            "original_identifier": {
+              "value": "Gaia EDR3 56282900715073664",
+              "evidence": [
+                {
+                  "location": "T:p18-b1",
+                  "quote": "56282900715073664"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "LAMOST -HVS3"
+        },
+        "response_sha256": "4e198b53eb6520c27b1c047f577092308ecfe99a31689258d44a8363a75d5240",
+        "queried_at": "2026-12-01T04:31:33.954218+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "1708.08602v1#/stars/2",
+            "original_identifier": {
+              "value": "LAMOST-HVS3",
+              "evidence": [
+                {
+                  "location": "T:p3-b9",
+                  "quote": "LAMOST-HVS1, LAMOST-HVS2 and LAMOST-\nHVS3, respectively."
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          },
+          {
+            "source_record": "1804.10179v3#/stars/27",
+            "original_identifier": {
+              "value": "LAMOST-HVS3",
+              "evidence": [
+                {
+                  "location": "T:p4-b6",
+                  "quote": "LAMOST-HVS1-3"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          },
+          {
+            "source_record": "1804.10197v1#/stars/23",
+            "original_identifier": {
+              "value": "LAMOST-HVS3",
+              "evidence": [
+                {
+                  "location": "T:p7-b0",
+                  "quote": "LAMOST-HVS3"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          },
+          {
+            "source_record": "2207.04406v2#/stars/53",
+            "original_identifier": {
+              "value": "LAMOST-HVS3",
+              "evidence": [
+                {
+                  "location": "T:p18-b1",
+                  "quote": "LAMOST-HVS3"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          },
+          {
+            "source_record": "2504.14836v1#/stars/12",
+            "original_identifier": {
+              "value": "LAMOST-HVS3",
+              "evidence": [
+                {
+                  "location": "T:p2-b3",
+                  "quote": "early-type HVSs (LAMOST HVS 1-4, all B-type stars)"
+                },
+                {
+                  "location": "T:p4-b1",
+                  "quote": "HVSs, LAMOST-HVS1, 3 and 4"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "LAMOST-HVS3",
+        "method": "identifier",
+        "identifier": "Gaia EDR3 56282900715073664",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      },
+      {
+        "main_id": "LAMOST-HVS3",
+        "method": "identifier",
+        "identifier": "LAMOST -HVS3",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      }
+    ],
+    "alternatives": [],
+    "bindings": []
+  }
+}

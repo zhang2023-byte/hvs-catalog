@@ -1,0 +1,714 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "b481",
+  "associations": [
+    {
+      "method": "review",
+      "left": "2003.12766v1#/stars/26",
+      "right": "2101.10878v1#/stars/3",
+      "accepted": true,
+      "details": {
+        "decision_id": "r3-merge-mmt-b481-sdss-and-gaia",
+        "reason": "Cao et al. cite Irrgang et al. (2021) for B481. Irrgang et al. identify B481 as object 7 in their Table 1, and their Table A.1 gives its Gaia EDR3 identifier 2660715403600483584. Their table reproduces the Kreuzer et al. parameters for the same target (mass 3.35 with asymmetric errors +0.21 and -0.12 solar masses), linking the Kreuzer et al. SDSS row to the Gaia source."
+      }
+    },
+    {
+      "method": "review",
+      "left": "2101.10878v1#/stars/3",
+      "right": "2411.09278v2#/stars/23",
+      "accepted": true,
+      "details": {
+        "decision_id": "r3-merge-mmt-b481-sdss-and-gaia",
+        "reason": "Cao et al. cite Irrgang et al. (2021) for B481. Irrgang et al. identify B481 as object 7 in their Table 1, and their Table A.1 gives its Gaia EDR3 identifier 2660715403600483584. Their table reproduces the Kreuzer et al. parameters for the same target (mass 3.35 with asymmetric errors +0.21 and -0.12 solar masses), linking the Kreuzer et al. SDSS row to the Gaia source."
+      }
+    }
+  ],
+  "review_decisions": [
+    {
+      "id": "correct-2003-12766v1-b481-bound-probability-18",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2003.12766v1",
+      "science_sha256": "f68376148ac61fdbc62f0978c0806a7448f41b400ea836078d2b7310125b7689",
+      "pdf_sha256": "e7cae30e6c42a83152d1ed6138e7dbf7521869f8b74fe81c1a297853c56b48ea",
+      "path": "/stars/26/quantities/5/values/0",
+      "original": {
+        "value": "10",
+        "unit": "%",
+        "condition": "Model I Galactic potential; bound probability assuming a main-sequence nature.",
+        "evidence": [
+          {
+            "location": "I:p18-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "45",
+        "unit": "%",
+        "condition": "Model I Galactic potential; bound probability assuming a main-sequence nature.",
+        "evidence": [
+          {
+            "location": "I:p18-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 18,
+          "location": "Table A.1, B481 row, present-day v_Grf and P_b columns",
+          "quote": "B481 −6.1 28 .7 −36.4 −220 −30 −400 460 10 45 12 .5 27 .5 0 .0 30 .6 −210 60 −450 500 630 82"
+        }
+      ],
+      "reason": "Table A.1 lists 45 in the named P_b column. The extracted central value disagrees with that column.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "correct-2003-12766v1-b481-bound-probability-19",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2003.12766v1",
+      "science_sha256": "f68376148ac61fdbc62f0978c0806a7448f41b400ea836078d2b7310125b7689",
+      "pdf_sha256": "e7cae30e6c42a83152d1ed6138e7dbf7521869f8b74fe81c1a297853c56b48ea",
+      "path": "/stars/26/quantities/5/values/1",
+      "original": {
+        "value": "12",
+        "unit": "%",
+        "condition": "Model II Galactic potential; bound probability assuming a main-sequence nature.",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "21",
+        "unit": "%",
+        "condition": "Model II Galactic potential; bound probability assuming a main-sequence nature.",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 19,
+          "location": "Table A.2, B481 row, present-day v_Grf and P_b columns",
+          "quote": "B481 −6.1 28 .7 −36.4 −220 −30 −400 460 60 21 12 .7 27 .9 0 .0 31 .1 −210 60 −440 500 620 83"
+        }
+      ],
+      "reason": "Table A.2 lists 21 in the named P_b column. The extracted central value disagrees with that column.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "correct-2003-12766v1-b481-galactic-rest-frame-velocity-18",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2003.12766v1",
+      "science_sha256": "f68376148ac61fdbc62f0978c0806a7448f41b400ea836078d2b7310125b7689",
+      "pdf_sha256": "e7cae30e6c42a83152d1ed6138e7dbf7521869f8b74fe81c1a297853c56b48ea",
+      "path": "/stars/26/quantities/4/values/0",
+      "original": {
+        "value": "460",
+        "error": "50",
+        "unit": "km/s",
+        "condition": "Present-day Galactic rest-frame velocity, Model I Galactic potential (Table A.1); median value.",
+        "evidence": [
+          {
+            "location": "I:p18-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "460",
+        "unit": "km/s",
+        "condition": "Present-day Galactic rest-frame velocity, Model I Galactic potential (Table A.1); median value.",
+        "evidence": [
+          {
+            "location": "I:p18-b0"
+          }
+        ],
+        "upper_error": "80",
+        "lower_error": "70"
+      },
+      "evidence": [
+        {
+          "page": 18,
+          "location": "Table A.1, B481 row, present-day v_Grf and P_b columns",
+          "quote": "B481 −6.1 28 .7 −36.4 −220 −30 −400 460 10 45 12 .5 27 .5 0 .0 30 .6 −210 60 −450 500 630 82"
+        },
+        {
+          "page": 18,
+          "location": "Table A.1, B481 Stat. row; seventh pair is the present-day v_Grf uncertainty",
+          "quote": "Stat. +0.3 −0.3 +3.0 −3.1 +3.9 −3.7 +70 −80 +60 −60 +50 −50 +80 −70"
+        }
+      ],
+      "reason": "The present-day speed uncertainty in the Stat. row is +80/−70 km/s, as printed.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "correct-2003-12766v1-b481-galactic-rest-frame-velocity-19",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2003.12766v1",
+      "science_sha256": "f68376148ac61fdbc62f0978c0806a7448f41b400ea836078d2b7310125b7689",
+      "pdf_sha256": "e7cae30e6c42a83152d1ed6138e7dbf7521869f8b74fe81c1a297853c56b48ea",
+      "path": "/stars/26/quantities/4/values/1",
+      "original": {
+        "value": "460",
+        "error": "50",
+        "unit": "km/s",
+        "condition": "Present-day Galactic rest-frame velocity, Model II Galactic potential (Table A.2); median value.",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ]
+      },
+      "replacement": {
+        "value": "460",
+        "unit": "km/s",
+        "condition": "Present-day Galactic rest-frame velocity, Model II Galactic potential (Table A.2); median value.",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          }
+        ],
+        "upper_error": "80",
+        "lower_error": "70"
+      },
+      "evidence": [
+        {
+          "page": 19,
+          "location": "Table A.2, B481 row, present-day v_Grf and P_b columns",
+          "quote": "B481 −6.1 28 .7 −36.4 −220 −30 −400 460 60 21 12 .7 27 .9 0 .0 31 .1 −210 60 −440 500 620 83"
+        },
+        {
+          "page": 19,
+          "location": "Table A.2, B481 Stat. row; seventh pair is the present-day v_Grf uncertainty",
+          "quote": "Stat. +0.3 −0.3 +3.0 −3.1 +3.9 −3.7 +70 −80 +60 −60 +50 −50 +80 −70"
+        }
+      ],
+      "reason": "The present-day speed uncertainty in the Stat. row is +80/−70 km/s, as printed.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r3-merge-mmt-b481-sdss-and-gaia",
+      "type": "merge",
+      "groups": [
+        [
+          "2411.09278v2#/stars/23"
+        ],
+        [
+          "2101.10878v1#/stars/3"
+        ],
+        [
+          "2003.12766v1#/stars/26"
+        ]
+      ],
+      "papers": {
+        "2003.12766v1": "f68376148ac61fdbc62f0978c0806a7448f41b400ea836078d2b7310125b7689",
+        "2101.10878v1": "ef480714571495b060ff56ea78b72eaff8f54458b39da9cfea8d0dd80996aad6",
+        "2411.09278v2": "d064ba8933e948c72872f922de72243f4603d72f537b49f0e4697c42ea1f86c3"
+      },
+      "responses": {},
+      "aliases": [],
+      "unresolved": false,
+      "reason": "Cao et al. cite Irrgang et al. (2021) for B481. Irrgang et al. identify B481 as object 7 in their Table 1, and their Table A.1 gives its Gaia EDR3 identifier 2660715403600483584. Their table reproduces the Kreuzer et al. parameters for the same target (mass 3.35 with asymmetric errors +0.21 and -0.12 solar masses), linking the Kreuzer et al. SDSS row to the Gaia source.",
+      "evidence": [
+        {
+          "paper": "2411.09278v2",
+          "location": "PDF page 14, Table A1, the B481 row and reference",
+          "quote": "B481 460 47 (c)"
+        },
+        {
+          "paper": "2411.09278v2",
+          "location": "PDF page 14, Table A1, reference key",
+          "quote": "(c) Irrgang et al. (2021)"
+        },
+        {
+          "paper": "2101.10878v1",
+          "location": "PDF page 2, Table 1, object 7",
+          "quote": "B481 7 612"
+        },
+        {
+          "paper": "2101.10878v1",
+          "location": "PDF page 8, Table A.1, object 7",
+          "quote": "7 Gaia EDR3 2660715403600483584"
+        },
+        {
+          "paper": "2003.12766v1",
+          "location": "PDF page 7, Table 1, B481 cross-identification",
+          "quote": "B481 (SDSSJ232229.47+043651.4)"
+        }
+      ],
+      "approved_by": "Project maintainer (round 003)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "SDSS J232229.47+043651.4",
+      "aliases": [
+        "Gaia DR2 2660715403600483584",
+        "Gaia DR3 2660715403600483584",
+        "SDSS J232229.47+043651.4"
+      ],
+      "position": {
+        "ra_deg": 350.62282129078994,
+        "dec_deg": 4.61430650612,
+        "frame": "icrs"
+      },
+      "fields": {
+        "main_id": {
+          "value": "SDSS J232229.47+043651.4"
+        },
+        "nbref": {
+          "value": 6
+        },
+        "otype": {
+          "value": "HV*"
+        },
+        "ra": {
+          "value": 350.62282129078994,
+          "unit": "deg"
+        },
+        "ra_prec": {
+          "value": 14
+        },
+        "dec": {
+          "value": 4.61430650612,
+          "unit": "deg"
+        },
+        "dec_prec": {
+          "value": 14
+        },
+        "coo_err_maj": {
+          "value": 0.10170000046491623,
+          "unit": "mas"
+        },
+        "coo_err_maj_prec": {
+          "value": 4
+        },
+        "coo_err_min": {
+          "value": 0.0860000029206276,
+          "unit": "mas"
+        },
+        "coo_err_min_prec": {
+          "value": 4
+        },
+        "coo_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "coo_qual": {
+          "value": "A"
+        },
+        "coo_wavelength": {
+          "value": "O"
+        },
+        "coo_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "hpx": {
+          "value": 4839813
+        },
+        "pmra": {
+          "value": 1.898,
+          "unit": "mas / yr"
+        },
+        "pmra_prec": {
+          "value": 3
+        },
+        "pmdec": {
+          "value": -1.234,
+          "unit": "mas / yr"
+        },
+        "pmdec_prec": {
+          "value": 3
+        },
+        "pm_err_maj": {
+          "value": 0.13899999856948853,
+          "unit": "mas / yr"
+        },
+        "pm_err_maj_prec": {
+          "value": 3
+        },
+        "pm_err_min": {
+          "value": 0.10100000351667404,
+          "unit": "mas / yr"
+        },
+        "pm_err_min_prec": {
+          "value": 3
+        },
+        "pm_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "pm_qual": {
+          "value": "A"
+        },
+        "pm_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "plx_value": {
+          "value": 0.0595,
+          "unit": "mas"
+        },
+        "plx_prec": {
+          "value": 4
+        },
+        "plx_err": {
+          "value": 0.19050000607967377,
+          "unit": "mas"
+        },
+        "plx_err_prec": {
+          "value": 4
+        },
+        "plx_qual": {
+          "value": "A"
+        },
+        "plx_bibcode": {
+          "value": "2018yCat.1345....0G"
+        },
+        "rvz_type": {
+          "value": "v"
+        },
+        "rvz_radvel": {
+          "value": 133.0,
+          "unit": "km / s"
+        },
+        "rvz_radvel_prec": {
+          "value": 0
+        },
+        "rvz_redshift": {
+          "value": 0.000443738698620022
+        },
+        "rvz_nature": {
+          "value": ""
+        },
+        "rvz_qual": {
+          "value": "D"
+        },
+        "rvz_bibcode": {
+          "value": "2012ApJ...751...55B"
+        },
+        "vlsr_wavelength": {
+          "value": ""
+        },
+        "vlsr_bibcode": {
+          "value": ""
+        },
+        "sp_type": {
+          "value": "B"
+        },
+        "sp_qual": {
+          "value": "E"
+        },
+        "sp_bibcode": {
+          "value": "2012ApJ...751...55B"
+        },
+        "morph_type": {
+          "value": ""
+        },
+        "morph_qual": {
+          "value": ""
+        },
+        "morph_bibcode": {
+          "value": ""
+        },
+        "galdim_qual": {
+          "value": ""
+        },
+        "galdim_wavelength": {
+          "value": ""
+        },
+        "galdim_bibcode": {
+          "value": ""
+        },
+        "update_date": {
+          "value": "2025-05-12"
+        },
+        "otype_txt": {
+          "value": "HV*"
+        },
+        "rvz_wavelength": {
+          "value": "O"
+        }
+      },
+      "photometry": [
+        {
+          "band": "u",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 8267853
+            },
+            "filter": {
+              "value": "u"
+            },
+            "flux": {
+              "value": 18.520999908447266
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.017000000923871994
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "g",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 8267853
+            },
+            "filter": {
+              "value": "g"
+            },
+            "flux": {
+              "value": 17.604000091552734
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.004999999888241291
+            },
+            "qual": {
+              "value": "B"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "r",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 8267853
+            },
+            "filter": {
+              "value": "r"
+            },
+            "flux": {
+              "value": 17.797000885009766
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.006000000052154064
+            },
+            "qual": {
+              "value": "B"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "i",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 8267853
+            },
+            "filter": {
+              "value": "i"
+            },
+            "flux": {
+              "value": 17.989999771118164
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.00800000037997961
+            },
+            "qual": {
+              "value": "B"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "z",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 8267853
+            },
+            "filter": {
+              "value": "z"
+            },
+            "flux": {
+              "value": 18.111000061035156
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.023000000044703484
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "G",
+          "fields": {
+            "flux_err_prec": {
+              "value": 6
+            },
+            "flux_prec": {
+              "value": 6
+            },
+            "oidref": {
+              "value": 8267853
+            },
+            "filter": {
+              "value": "G"
+            },
+            "flux": {
+              "value": 17.701963424682617
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.0032220000866800547
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2020yCat.1350....0G"
+            }
+          }
+        }
+      ]
+    },
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia EDR3 2660715403600483584"
+        },
+        "response_sha256": "5d015fc9e16ecea7656a88dadc21d0cecd9e90b15ed4902e5b5e81e9b746bb18",
+        "queried_at": "2026-12-01T04:33:32.131453+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2101.10878v1#/stars/3",
+            "original_identifier": {
+              "value": "Gaia EDR3 2660715403600483584",
+              "evidence": [
+                {
+                  "location": "I:p8-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "SDSS J232229.47+043651.4"
+        },
+        "response_sha256": "b68c27f4075deeddca0b3fca03059214b9409d1596f404ed980caa4c52dc530d",
+        "queried_at": "2026-12-01T04:33:30.419720+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2003.12766v1#/stars/26",
+            "original_identifier": {
+              "value": "SDSSJ232229.47+043651.4",
+              "evidence": [
+                {
+                  "location": "I:p7-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "SDSS J232229.47+043651.4",
+        "method": "identifier",
+        "identifier": "Gaia EDR3 2660715403600483584",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      },
+      {
+        "main_id": "SDSS J232229.47+043651.4",
+        "method": "identifier",
+        "identifier": "SDSS J232229.47+043651.4",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      }
+    ],
+    "alternatives": [],
+    "bindings": []
+  }
+}

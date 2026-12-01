@@ -1,0 +1,617 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "b458",
+  "associations": [
+    {
+      "method": "review",
+      "left": "2003.12766v1#/stars/25",
+      "right": "2411.09278v2#/stars/22",
+      "accepted": true,
+      "details": {
+        "decision_id": "r3-merge-mmt-b458-published-sample",
+        "reason": "Cao et al. identify B458 in the observational table drawn from the published Kreuzer et al. sample. The cited paper uses the identical survey label and supplies its unique SDSS identifier."
+      }
+    }
+  ],
+  "review_decisions": [
+    {
+      "id": "correct-2003-12766v1-b458-galactic-rest-frame-velocity-18",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2003.12766v1",
+      "science_sha256": "f68376148ac61fdbc62f0978c0806a7448f41b400ea836078d2b7310125b7689",
+      "pdf_sha256": "e7cae30e6c42a83152d1ed6138e7dbf7521869f8b74fe81c1a297853c56b48ea",
+      "path": "/stars/25/quantities/4/values/0",
+      "original": {
+        "value": "570",
+        "lower_error": "-270",
+        "upper_error": "+270",
+        "unit": "km/s",
+        "condition": "Model I Galactic potential; current Galactocentric rest-frame velocity, median with 1σ confidence limits",
+        "evidence": [
+          {
+            "location": "I:p18-b0"
+          },
+          {
+            "location": "T:p18-b0",
+            "quote": "Results and statistical uncertainties (“Stat.” row) are given as median values and 1 confidence limits."
+          }
+        ]
+      },
+      "replacement": {
+        "value": "570",
+        "lower_error": "-190",
+        "upper_error": "+270",
+        "unit": "km/s",
+        "condition": "Model I Galactic potential; current Galactocentric rest-frame velocity, median with 1σ confidence limits",
+        "evidence": [
+          {
+            "location": "I:p18-b0"
+          },
+          {
+            "location": "T:p18-b0",
+            "quote": "Results and statistical uncertainties (“Stat.” row) are given as median values and 1 confidence limits."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 18,
+          "location": "Table A.1, B458 row, present-day v_Grf and P_b columns",
+          "quote": "B458 −26.8 −52.5 61 .5 170 −20 430 570 180 17 −45.1 −44.8 0 .0 79 .8 110 −80 460 570 640 132"
+        },
+        {
+          "page": 18,
+          "location": "Table A.1, B458 Stat. row; seventh pair is the present-day v_Grf uncertainty",
+          "quote": "Stat. +2.0 −2.3 +5.7 −6.4 +7.5 −6.7 +360 −350 +220 −220 +210 −200 +270 −190"
+        }
+      ],
+      "reason": "The present-day speed uncertainty in the Stat. row is +270/−190 km/s, as printed.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "correct-2003-12766v1-b458-galactic-rest-frame-velocity-19",
+      "type": "correct",
+      "action": "edit",
+      "paper": "2003.12766v1",
+      "science_sha256": "f68376148ac61fdbc62f0978c0806a7448f41b400ea836078d2b7310125b7689",
+      "pdf_sha256": "e7cae30e6c42a83152d1ed6138e7dbf7521869f8b74fe81c1a297853c56b48ea",
+      "path": "/stars/25/quantities/4/values/1",
+      "original": {
+        "value": "570",
+        "lower_error": "-270",
+        "upper_error": "+270",
+        "unit": "km/s",
+        "condition": "Model II Galactic potential; current Galactocentric rest-frame velocity, median with 1σ confidence limits",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          },
+          {
+            "location": "T:p19-b0",
+            "quote": "Same as Table A.1."
+          }
+        ]
+      },
+      "replacement": {
+        "value": "570",
+        "lower_error": "-190",
+        "upper_error": "+270",
+        "unit": "km/s",
+        "condition": "Model II Galactic potential; current Galactocentric rest-frame velocity, median with 1σ confidence limits",
+        "evidence": [
+          {
+            "location": "I:p19-b0"
+          },
+          {
+            "location": "T:p19-b0",
+            "quote": "Same as Table A.1."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "page": 19,
+          "location": "Table A.2, B458 row, present-day v_Grf and P_b columns",
+          "quote": "B458 −26.7 −52.5 61 .5 170 −20 430 570 230 8 −45.5 −45.1 0 .0 80 .4 120 −70 460 570 630 133"
+        },
+        {
+          "page": 19,
+          "location": "Table A.2, B458 Stat. row; seventh pair is the present-day v_Grf uncertainty",
+          "quote": "Stat. +2.0 −2.3 +5.7 −6.4 +7.5 −6.7 +360 −350 +220 −220 +210 −200 +270 −190"
+        }
+      ],
+      "reason": "The present-day speed uncertainty in the Stat. row is +270/−190 km/s, as printed.",
+      "approved_by": "Project maintainer (round 004)",
+      "approved_on": "2026-12-01"
+    },
+    {
+      "id": "r3-merge-mmt-b458-published-sample",
+      "type": "merge",
+      "groups": [
+        [
+          "2411.09278v2#/stars/22"
+        ],
+        [
+          "2003.12766v1#/stars/25"
+        ]
+      ],
+      "papers": {
+        "2003.12766v1": "f68376148ac61fdbc62f0978c0806a7448f41b400ea836078d2b7310125b7689",
+        "2411.09278v2": "d064ba8933e948c72872f922de72243f4603d72f537b49f0e4697c42ea1f86c3"
+      },
+      "responses": {},
+      "aliases": [],
+      "unresolved": false,
+      "reason": "Cao et al. identify B458 in the observational table drawn from the published Kreuzer et al. sample. The cited paper uses the identical survey label and supplies its unique SDSS identifier.",
+      "evidence": [
+        {
+          "paper": "2411.09278v2",
+          "location": "PDF page 13, Appendix C, MMT+Gaia sample selection",
+          "quote": "The MMT+Gaia sample is compiled in the same way based on Table A.1 in Kreuzer et al. (2020)"
+        },
+        {
+          "paper": "2411.09278v2",
+          "location": "PDF page 14, Table A1, the matching object row",
+          "quote": "B458G 570 85"
+        },
+        {
+          "paper": "2003.12766v1",
+          "location": "PDF page 7, Table 1, the SDSS cross-identification",
+          "quote": "B458 (SDSSJ104318.29-013502.5)"
+        }
+      ],
+      "approved_by": "Project maintainer (round 003)",
+      "approved_on": "2026-12-01"
+    }
+  ],
+  "simbad": {
+    "status": "matched",
+    "method": "identifier",
+    "selected": {
+      "main_id": "2QZ J104318.2-013503",
+      "aliases": [
+        "2QZ J104318.2-013503",
+        "Gaia DR2 3805700495839529088",
+        "Gaia DR3 3805700495839529088",
+        "SDSS J104318.29-013502.5"
+      ],
+      "position": {
+        "ra_deg": 160.82621644484,
+        "dec_deg": -1.5840385873500002,
+        "frame": "icrs"
+      },
+      "fields": {
+        "main_id": {
+          "value": "2QZ J104318.2-013503"
+        },
+        "nbref": {
+          "value": 8
+        },
+        "otype": {
+          "value": "HV*"
+        },
+        "ra": {
+          "value": 160.82621644484,
+          "unit": "deg"
+        },
+        "ra_prec": {
+          "value": 14
+        },
+        "dec": {
+          "value": -1.5840385873500002,
+          "unit": "deg"
+        },
+        "dec_prec": {
+          "value": 14
+        },
+        "coo_err_maj": {
+          "value": 0.32109999656677246,
+          "unit": "mas"
+        },
+        "coo_err_maj_prec": {
+          "value": 4
+        },
+        "coo_err_min": {
+          "value": 0.27399998903274536,
+          "unit": "mas"
+        },
+        "coo_err_min_prec": {
+          "value": 4
+        },
+        "coo_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "coo_qual": {
+          "value": "A"
+        },
+        "coo_wavelength": {
+          "value": "O"
+        },
+        "coo_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "hpx": {
+          "value": 6922528
+        },
+        "pmra": {
+          "value": -0.551,
+          "unit": "mas / yr"
+        },
+        "pmra_prec": {
+          "value": 3
+        },
+        "pmdec": {
+          "value": -0.486,
+          "unit": "mas / yr"
+        },
+        "pmdec_prec": {
+          "value": 3
+        },
+        "pm_err_maj": {
+          "value": 0.3880000114440918,
+          "unit": "mas / yr"
+        },
+        "pm_err_maj_prec": {
+          "value": 3
+        },
+        "pm_err_min": {
+          "value": 0.33899998664855957,
+          "unit": "mas / yr"
+        },
+        "pm_err_min_prec": {
+          "value": 3
+        },
+        "pm_err_angle": {
+          "value": 90,
+          "unit": "deg"
+        },
+        "pm_qual": {
+          "value": "A"
+        },
+        "pm_bibcode": {
+          "value": "2020yCat.1350....0G"
+        },
+        "plx_qual": {
+          "value": ""
+        },
+        "plx_bibcode": {
+          "value": ""
+        },
+        "rvz_type": {
+          "value": "v"
+        },
+        "rvz_radvel": {
+          "value": 448.0,
+          "unit": "km / s"
+        },
+        "rvz_radvel_prec": {
+          "value": 1
+        },
+        "rvz_redshift": {
+          "value": 0.0014954853835051907
+        },
+        "rvz_err": {
+          "value": 13.300000190734863,
+          "unit": "km / s"
+        },
+        "rvz_err_prec": {
+          "value": 1
+        },
+        "rvz_nature": {
+          "value": "s"
+        },
+        "rvz_qual": {
+          "value": "D"
+        },
+        "rvz_bibcode": {
+          "value": "2010AJ....139...59B"
+        },
+        "vlsr_wavelength": {
+          "value": ""
+        },
+        "vlsr_bibcode": {
+          "value": ""
+        },
+        "sp_type": {
+          "value": "B"
+        },
+        "sp_qual": {
+          "value": "E"
+        },
+        "sp_bibcode": {
+          "value": "2012ApJ...751...55B"
+        },
+        "morph_type": {
+          "value": ""
+        },
+        "morph_qual": {
+          "value": ""
+        },
+        "morph_bibcode": {
+          "value": ""
+        },
+        "galdim_qual": {
+          "value": ""
+        },
+        "galdim_wavelength": {
+          "value": ""
+        },
+        "galdim_bibcode": {
+          "value": ""
+        },
+        "update_date": {
+          "value": "2025-05-12"
+        },
+        "otype_txt": {
+          "value": "HV*"
+        },
+        "rvz_wavelength": {
+          "value": ""
+        }
+      },
+      "photometry": [
+        {
+          "band": "u",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 1754644
+            },
+            "filter": {
+              "value": "u"
+            },
+            "flux": {
+              "value": 20.579999923706055
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.05999999865889549
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "g",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 1754644
+            },
+            "filter": {
+              "value": "g"
+            },
+            "flux": {
+              "value": 19.448999404907227
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.012000000104308128
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "r",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 1754644
+            },
+            "filter": {
+              "value": "r"
+            },
+            "flux": {
+              "value": 19.70599937438965
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.017000000923871994
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "i",
+          "fields": {
+            "flux_err_prec": {
+              "value": 3
+            },
+            "flux_prec": {
+              "value": 3
+            },
+            "oidref": {
+              "value": 1754644
+            },
+            "filter": {
+              "value": "i"
+            },
+            "flux": {
+              "value": 19.857999801635742
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.027000000700354576
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "z",
+          "fields": {
+            "flux_err_prec": {
+              "value": 2
+            },
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 1754644
+            },
+            "filter": {
+              "value": "z"
+            },
+            "flux": {
+              "value": 19.979999542236328
+            },
+            "system": {
+              "value": "A"
+            },
+            "flux_err": {
+              "value": 0.10999999940395355
+            },
+            "qual": {
+              "value": "D"
+            },
+            "bibcode": {
+              "value": "2011yCat.2306....0A"
+            }
+          }
+        },
+        {
+          "band": "G",
+          "fields": {
+            "flux_err_prec": {
+              "value": 6
+            },
+            "flux_prec": {
+              "value": 6
+            },
+            "oidref": {
+              "value": 1754644
+            },
+            "filter": {
+              "value": "G"
+            },
+            "flux": {
+              "value": 19.60993003845215
+            },
+            "system": {
+              "value": "V"
+            },
+            "flux_err": {
+              "value": 0.005237999837845564
+            },
+            "qual": {
+              "value": "C"
+            },
+            "bibcode": {
+              "value": "2020yCat.1350....0G"
+            }
+          }
+        },
+        {
+          "band": "B",
+          "fields": {
+            "flux_prec": {
+              "value": 2
+            },
+            "oidref": {
+              "value": 1754644
+            },
+            "filter": {
+              "value": "B"
+            },
+            "flux": {
+              "value": 19.530000686645508
+            },
+            "system": {
+              "value": ""
+            },
+            "qual": {
+              "value": "E"
+            },
+            "bibcode": {
+              "value": ""
+            }
+          }
+        }
+      ]
+    },
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "SDSS J104318.29-013502.5"
+        },
+        "response_sha256": "fcb5bce1976df6d6fed1893240b67df964e4f45bd59bfe0acaf0e05f667dc59e",
+        "queried_at": "2026-12-01T04:33:32.977205+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2003.12766v1#/stars/25",
+            "original_identifier": {
+              "value": "SDSSJ104318.29-013502.5",
+              "evidence": [
+                {
+                  "location": "I:p7-b0"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "main_id": "2QZ J104318.2-013503",
+        "method": "identifier",
+        "identifier": "SDSS J104318.29-013502.5",
+        "candidate": {
+          "$ref": "#/simbad/selected"
+        }
+      }
+    ],
+    "alternatives": [],
+    "bindings": []
+  }
+}

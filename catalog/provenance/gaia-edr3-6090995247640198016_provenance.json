@@ -1,0 +1,100 @@
+{
+  "format_version": 1,
+  "data_version": "2026-12-01",
+  "slug": "gaia-edr3-6090995247640198016",
+  "associations": [],
+  "review_decisions": [],
+  "simbad": {
+    "status": "not_found",
+    "reason": "No candidate matched the requested identifiers or radius.",
+    "queries": [
+      {
+        "query": {
+          "method": "identifier",
+          "identifier": "Gaia EDR3 6090995247640198016"
+        },
+        "response_sha256": "e5d9e93c6bf9f3dbbcc3688cea10d27f925635c2a0184c8247c2fb249feaa09a",
+        "queried_at": "2026-12-01T04:32:31.768558+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "identifier_inputs": [
+          {
+            "source_record": "2012.02123v2#/stars/7",
+            "original_identifier": {
+              "value": "Gaia EDR3 6090995247640198016",
+              "evidence": [
+                {
+                  "location": "T:p8-b0",
+                  "quote": "6090995247640198016"
+                }
+              ]
+            },
+            "derivation": "reported_identifier"
+          }
+        ]
+      },
+      {
+        "query": {
+          "method": "coordinates",
+          "position": {
+            "ra_deg": 212.05,
+            "dec_deg": -49.143,
+            "frame": "icrs"
+          },
+          "radius_arcsec": 5.0
+        },
+        "response_sha256": "2e0d157c527ee407ddf29dfa4ea890cd3e714391491c21e57a54ddf0edb38e6d",
+        "queried_at": "2026-12-01T04:37:57.303237+00:00",
+        "client_version": "0.4.11",
+        "service_version": null,
+        "error": null,
+        "coordinate_inputs": [
+          {
+            "node": "2012.02123v2#/stars/7",
+            "position": {
+              "ra_deg": 212.05,
+              "dec_deg": -49.143,
+              "frame": "icrs",
+              "evidence": [
+                {
+                  "value": "212.05",
+                  "unit": "deg",
+                  "condition": "Gaia EDR3 right ascension (Table 3; also listed in Table 5).",
+                  "evidence": [
+                    {
+                      "location": "T:p8-b0",
+                      "quote": "<td>6090995247640198016</td><td>(212.05, -49.143)</td><td>(315.62, 11.83)</td><td>0.117 ± 0.018</td><td>-16.81 ± 0.02</td><td>8.515 ± 0.02</td><td>21.091 ± 0.523</td><td>12.4</td><td>8502<eq>^{+1509}_{-1125}</eq></td><td>6452<eq>^{+788}_{-406}</eq></td><td>689<eq>^{+129}_{-95}</eq></td><td>1.0</td><td>0.87</td>"
+                    }
+                  ]
+                },
+                {
+                  "value": "-49.143",
+                  "unit": "deg",
+                  "condition": "Gaia EDR3 declination (Table 3; also listed in Table 5).",
+                  "evidence": [
+                    {
+                      "location": "T:p8-b0",
+                      "quote": "<td>6090995247640198016</td><td>(212.05, -49.143)</td><td>(315.62, 11.83)</td><td>0.117 ± 0.018</td><td>-16.81 ± 0.02</td><td>8.515 ± 0.02</td><td>21.091 ± 0.523</td><td>12.4</td><td>8502<eq>^{+1509}_{-1125}</eq></td><td>6452<eq>^{+788}_{-406}</eq></td><td>689<eq>^{+129}_{-95}</eq></td><td>1.0</td><td>0.87</td>"
+                    }
+                  ]
+                }
+              ]
+            },
+            "interpretation": {
+              "frame": "icrs",
+              "equinox": null,
+              "frame_basis": "gaia_coordinate_source",
+              "frame_assumed": false,
+              "pairing": "Shared evidence location or identical nonempty condition within one source record; all reported RA/Dec values participate and resolve to one position.",
+              "epoch_propagation": false
+            }
+          }
+        ]
+      }
+    ],
+    "matches": [],
+    "alternatives": [],
+    "bindings": []
+  }
+}

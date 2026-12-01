@@ -18,10 +18,6 @@
             {
               "location": "T:p4-b0",
               "quote": "Table 1. Basic properties of LAMOST-HVS1"
-            },
-            {
-              "location": "T:p4-b11",
-              "quote": "The nearby HVS candidate, LAMOST-HVS1"
             }
           ]
         }
@@ -30,16 +26,12 @@
         "value": "follow_up",
         "evidence": [
           {
-            "location": "T:p4-b7",
-            "quote": "recently discovered nearby HVS candidate, LAMOST-\nHVS1 (Zheng et al. 2014), is a good test case to examine\nthe accuracy of our method"
-          },
-          {
             "location": "T:p4-b11",
-            "quote": "The nearby HVS candidate, LAMOST-HVS1, was dis-\ncovered by Zheng et al. (2014) through the LAMOST\nsurvey"
+            "quote": "The nearby HVS candidate, LAMOST-HVS1, was dis-\ncovered by Zheng et al. (2014) through the LAMOST\nsurvey (Cui et al. 2012; Zhao et al. 2012); and this star\nis also discussed in Huang et al. (2017)."
           },
           {
             "location": "T:p11-b5",
-            "quote": "Gaia\nData Release 2 (DR2) revealed that LAMOST-HVS1\nis not a HVS ejected from the Galactic Center, but a\nhyper-runaway star ejected from the stellar disk of the\nMilky Way"
+            "quote": "After this paper first appeared on April 23, 2018, Gaia\nData Release 2 (DR2) revealed that LAMOST-HVS1\nis not a HVS ejected from the Galactic Center, but a\nhyper-runaway star ejected from the stellar disk of the\nMilky Way (Hattori et al. 2018)."
           }
         ]
       },
@@ -50,8 +42,12 @@
             {
               "value": "138.033",
               "unit": "deg",
-              "condition": "observed equatorial right ascension listed in Table 1",
+              "condition": "Equatorial right ascension from Table 1; coordinate epoch/frame not specified in the table.",
               "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<eq>(\\alpha,\\delta)</eq></td><td><eq>(138.033^{\\circ},9.280^{\\circ})</eq>"
+                },
                 {
                   "location": "I:p4-b0"
                 }
@@ -65,8 +61,12 @@
             {
               "value": "9.280",
               "unit": "deg",
-              "condition": "observed equatorial declination listed in Table 1",
+              "condition": "Equatorial declination from Table 1; coordinate epoch/frame not specified in the table.",
               "evidence": [
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<eq>(\\alpha,\\delta)</eq></td><td><eq>(138.033^{\\circ},9.280^{\\circ})</eq>"
+                },
                 {
                   "location": "I:p4-b0"
                 }
@@ -78,33 +78,42 @@
           "quantity": "distance",
           "values": [
             {
-              "value": "16.276",
-              "error": "0.569",
-              "unit": "mag",
-              "condition": "distance modulus inferred from stellar properties and photometry (Table 1)",
-              "evidence": [
-                {
-                  "location": "I:p4-b0"
-                }
-              ]
-            },
-            {
               "value": "18.00",
               "lower_error": "4.03",
               "upper_error": "5.59",
               "unit": "kpc",
-              "condition": "heliocentric distance from spectroscopic/photometric analysis; fractional distance error ≈27%",
+              "condition": "Heliocentric distance estimated from stellar properties and photometry.",
               "evidence": [
                 {
                   "location": "T:p5-b0",
-                  "quote": "d = 1 8 . 0 0 _ { - 4 . 0 3 } ^ { + 5 . 5 9 }kpc (fractional distance error of\\simeq 2 7 \\% )"
+                  "quote": "d = 1 8 . 0 0 _ { - 4 . 0 3 } ^ { + 5 . 5 9 }kpc"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<eq>(Heliocentric distance) <eq>d</eq></td><td><eq>18.00^{+5.59}_{-4.03}\\ kpc</eq>"
                 }
               ]
             },
             {
-              "value": "≃13",
+              "value": "16.276",
+              "error": "0.569",
+              "unit": "mag",
+              "condition": "Distance modulus DM estimated from stellar properties and photometry.",
+              "evidence": [
+                {
+                  "location": "T:p4-b12",
+                  "quote": "We estimated a distance modulus ofD M = 1 6 . 2 7 6with an uncertainty of\\sigma _ { D M } ~ = ~ 0 . 5 6 9"
+                },
+                {
+                  "location": "T:p4-b0",
+                  "quote": "<eq>(Distance modulus) <eq>DM \\pm \\sigma_{DM}</eq></td><td><eq>16.276 \\pm 0.569</eq>"
+                }
+              ]
+            },
+            {
+              "value": "13",
               "unit": "kpc",
-              "condition": "previous distance estimate from Zheng et al. (2014), quoted as a possible closer distance",
+              "condition": "Approximate heliocentric distance from Zheng et al. (2014), reported as a comparison ('as close as d ≃ 13 kpc').",
               "evidence": [
                 {
                   "location": "T:p4-b11",
@@ -121,14 +130,15 @@
               "value": "611.65",
               "error": "4.63",
               "unit": "km/s",
-              "condition": "heliocentric line-of-sight velocity adopted from Huang et al. (2017)",
+              "condition": "Heliocentric line-of-sight velocity, adopted from Huang et al. (2017).",
               "evidence": [
                 {
-                  "location": "I:p4-b0"
+                  "location": "T:p4-b0",
+                  "quote": "<eq>(Line-of-sight velocity)^{\\dagger}\\ v_{los} \\pm \\sigma_{v}</eq></td><td><eq>611.65 \\pm 4.63\\ km\\ s^{-1}</eq>"
                 },
                 {
                   "location": "T:p5-b0",
-                  "quote": "The heliocentric line-of-sight velocityv _ { \\mathrm { l o s } }is adopted\nfrom Huang et al. (2017)."
+                  "quote": "The heliocentric line-of-sight velocityv_{\\mathrm{los}}is adopted from Huang et al. (2017)."
                 }
               ]
             }
@@ -138,13 +148,13 @@
           "quantity": "galactocentric_radius",
           "values": [
             {
-              "value": "≃24",
+              "value": "24",
               "unit": "kpc",
-              "condition": "approximate current Galactocentric radius of LAMOST-HVS1 used in the triaxial-halo test",
+              "condition": "Approximate current Galactocentric radius r ≃ 24 kpc quoted in the triaxial-halo discussion.",
               "evidence": [
                 {
                   "location": "T:p8-b10",
-                  "quote": "within the current location of LAMOST-HVS1 (at the Galactocentric radius ofr \\simeq 2 4 \\mathrm { k p c } )"
+                  "quote": "at the Galactocentric radius ofr \\simeq 2 4 \\mathrm { k p c }"
                 }
               ]
             }
@@ -154,7 +164,7 @@
     }
   ],
   "notes": [
-    "LAMOST-HVS1: Included as a follow-up of the previously discovered nearby HVS candidate that this paper analyzes. The paper's adopted HVS definition at T:p2-b2 is ejection from the Galactic Center rather than an explicit present-day Galactic-boundness criterion; eligibility here rests on the prior HVS-candidate identification (T:p4-b7, T:p4-b11). The note at T:p11-b5 reports that Gaia DR2 instead favored a disk hyper-runaway origin, which under follow_up does not remove eligibility. The paper provides no Gaia source ID.",
-    "LAMOST-HVS1: Table 1 reports expected Gaia errors rather than a measured parallax or measured proper-motion components, so no parallax or proper-motion values are extracted. The distance modulus and heliocentric distance are alternative reported distance measures. Section 5.5 (T:p11-b5) later states that LAMOST-HVS1 is a hyper-runaway star rather than a Galactic Center HVS; this does not change the tabulated observed/estimated quantities, but it affects the interpretation of the Galactic-origin mock predictions. Relevant locations: T:p4-b11, T:p5-b0, T:p8-b10, T:p11-b5."
+    "LAMOST-HVS1: included as follow_up because it is a previously discovered nearby HVS candidate (T:p4-b11). The paper later notes that Gaia DR2 reclassified it as a disk hyper-runaway rather than a Galactic-Center HVS (T:p11-b5); this does not remove it from follow_up under the stated rule. The paper's own HVS definition is origin-based (ejection from the Galactic Center) rather than an explicit present-day Galactic-unbound criterion (T:p2-b2).",
+    "LAMOST-HVS1: Section 5.5 (T:p11-b5) states that after publication Gaia DR2 showed LAMOST-HVS1 is not a Galactic-center HVS but a hyper-runaway star ejected from the stellar disk; this does not change the observed values extracted here. Table 1 (T:p4-b0) does not specify the equatorial coordinate epoch/frame. The distance modulus and heliocentric distance are alternative reported distance measures, not independent measurements."
   ]
 }
