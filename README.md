@@ -6,9 +6,10 @@ literature with the quoted text and PDF page behind every value.
 This repository holds the catalog, the review inputs it is built from, the extraction and
 build software, and the generator for the static website. The website lets you search and
 filter the catalog by name, Gaia DR3 ID and archived SIMBAD spectral class, inspect each
-star's archived SIMBAD summary, survey finding chart and measurements by paper, and open
-the source PDF page; its About page explains what the data are and how to read them. Visit
-the [website](https://zhang2023-byte.github.io/hvs-catalog/); see
+star's archived SIMBAD summary, survey finding chart and measurements by paper, browse the
+contributing papers with BibTeX entries, and open the source PDF page; its About page
+explains what the data are and how to read them. Visit the
+[website](https://zhang2023-byte.github.io/hvs-catalog/); see
 [Maintenance](docs/maintenance.md#website) to build it locally (including optional finding
 charts archived on GitHub Releases).
 

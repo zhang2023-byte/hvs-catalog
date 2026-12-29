@@ -181,7 +181,9 @@ def about_view(index, search_terms, search_period, simbad_date):
                     "Catalog citation and license: pending.",
                     (
                         "Stars are identified by display name and URL slug. Cite the "
-                        "original papers, star name, and data_version for each value."
+                        "original papers, star name, and data_version for each value; "
+                        "the Papers page lists all contributing papers with arXiv "
+                        "links, fixed PDFs, and BibTeX entries."
                     ),
                 ],
             },

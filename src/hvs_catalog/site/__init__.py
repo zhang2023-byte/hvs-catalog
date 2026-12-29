@@ -21,6 +21,7 @@ from ._views import (
     QUANTITIES,
     SPECTRAL_CLASS_ORDER,
     filter_options,
+    papers_view,
     rank_home_values,
     star_view,
 )
@@ -158,7 +159,7 @@ def build_site(
             raise ValueError("Fixed PDF links must use HTTPS")
     views, rows, records = [], [], []
     cutout_files = []
-    sources = set()
+    contributing = {}
     query_dates = []
     for entry in _catalog_json(catalog / manifest.stars.path)["stars"]:
         star = _catalog_json(catalog / entry["file"]["path"])
@@ -184,12 +185,16 @@ def build_site(
                 .date()
                 .isoformat()
             )
-        sources.update(star["sources"])
+        for source_id, source_meta in star["sources"].items():
+            paper = contributing.setdefault(
+                source_id, {"source": source_meta, "stars": []}
+            )
+            paper["stars"].append({"name": star["display_name"], "slug": star["slug"]})
     rank_home_values(rows)
     index = {
         "data_version": manifest.data_version,
         "paper_count": manifest.counts.papers,
-        "contributing_papers": len(sources),
+        "contributing_papers": len(contributing),
         "star_count": len(rows),
         "columns": [
             {"key": key, "label": label, "unit": unit}
@@ -202,6 +207,7 @@ def build_site(
         "rows": rows,
         "repository": repository,
     }
+    papers = papers_view(manifest.counts.papers, len(rows), contributing)
     about = about_view(
         index,
         search_terms,
@@ -214,6 +220,7 @@ def build_site(
         downloads.mkdir()
         (output / "views").mkdir()
         _write_json(output / "index.json", index)
+        _write_json(output / "papers.json", papers)
         _write_json(output / "about.json", about)
         assets = files(__package__).joinpath("assets")
         script = assets.joinpath("app.js").read_bytes()

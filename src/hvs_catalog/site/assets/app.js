@@ -5,6 +5,7 @@ const body = document.querySelector("#dialog-body");
 let index;
 let navigation = 0;
 const state = { search: "", spectralClass: "", velocity: false, multiple: false, sort: "galactic_rest_frame_velocity", ascending: false };
+const papersState = { search: "", sort: "order", ascending: false };
 const cache = new Map();
 document.querySelector(".skip").onclick = event => { event.preventDefault(); main.focus(); };
 function el(tag, text, className) {
@@ -345,6 +346,90 @@ function star(view) {
   const footer = el("div", undefined, "page-footer"); const download = link("Download JSON", view.download); download.download = "";
   footer.append(download, link("Report an error", view.issue_url)); main.append(footer);
 }
+function paperStarsDialog(paper) {
+  openDialog(`${paper.label} · ${paper.star_count} ${paper.star_count === 1 ? "star" : "stars"}`);
+  body.append(el("p", paper.title, "muted"));
+  const list = el("ul", undefined, "paper-stars-list");
+  for (const item of paper.stars) {
+    const li = el("li");
+    li.append(link(item.name, `#/star/${item.slug}`));
+    list.append(li);
+  }
+  body.append(list);
+}
+function papers(view) {
+  document.title = `${view.title} · HVS Catalog`;
+  const heading = el("h1", view.title);
+  const intro = el("p", `${view.contributing_papers} contributing papers out of ${view.paper_count} reviewed papers. Years come from arXiv identifiers.`, "muted");
+  main.replaceChildren(link("All stars", "#/"), heading, intro);
+  const controls = el("div", undefined, "controls");
+  const search = el("input"); search.type = "search"; search.placeholder = "Search author, title, year or arXiv ID";
+  search.setAttribute("aria-label", search.placeholder); search.value = papersState.search;
+  search.addEventListener("input", () => { papersState.search = search.value; renderPapers(); });
+  const count = el("span"); count.id = "papers-count"; count.className = "count"; count.setAttribute("aria-live", "polite");
+  controls.append(search, count);
+  main.append(controls);
+  const table = el("table", undefined, "papers"); table.setAttribute("aria-label", "Contributing papers");
+  const head = el("thead"); const hr = el("tr"); const rows = el("tbody");
+  const columns = [
+    { key: "order", label: "Year", className: "papers-year" },
+    { key: "title", label: "Paper", className: "papers-paper" },
+    { key: "star_count", label: "Stars", className: "papers-stars" },
+  ];
+  const headings = [];
+  for (const column of columns) {
+    const th = el("th", undefined, column.className); th.scope = "col";
+    const b = button(column.label, () => {
+      papersState.ascending = papersState.sort === column.key ? !papersState.ascending : column.key === "title";
+      papersState.sort = column.key; renderPapers();
+    });
+    th.append(b); headings.push([th, b, column]); hr.append(th);
+  }
+  head.append(hr); table.append(head, rows); main.append(tableWrapper(table));
+  function renderPapers() {
+    const query = papersState.search.toLowerCase().replace(/[\s−–-]+/g, "");
+    const shown = view.papers.filter(item => item.search.includes(query));
+    shown.sort((a, b) => {
+      const av = a[papersState.sort], bv = b[papersState.sort];
+      const cmp = typeof av === "string" ? av.localeCompare(bv) : av - bv;
+      return (papersState.ascending ? cmp : -cmp) || (b.order - a.order);
+    });
+    for (const [th, b, column] of headings) {
+      th.setAttribute("aria-sort", papersState.sort === column.key ? (papersState.ascending ? "ascending" : "descending") : "none");
+      b.textContent = column.label + (papersState.sort === column.key ? (papersState.ascending ? " ↑" : " ↓") : "");
+    }
+    count.textContent = `${shown.length} ${shown.length === 1 ? "paper" : "papers"}`;
+    rows.replaceChildren();
+    for (const item of shown) {
+      const tr = el("tr");
+      tr.append(el("td", item.year, "papers-year num"));
+      const paperCell = el("td", undefined, "papers-paper");
+      const titleDiv = el("div", undefined, "paper-title");
+      titleDiv.append(link(item.title, item.url));
+      const meta = el("div", undefined, "paper-meta muted");
+      meta.append(
+        document.createTextNode(`${item.authors} · arXiv:${item.id} · `),
+        link("PDF", item.pdf_url),
+        copyButton(item.bibtex, "Copy BibTeX", `Copy BibTeX for ${item.label}`)
+      );
+      paperCell.append(titleDiv, meta);
+      const starsCell = el("td", undefined, "papers-stars num");
+      const starsBtn = button(String(item.star_count), () => paperStarsDialog(item), "value num");
+      starsBtn.setAttribute("aria-label", `${item.star_count} ${item.star_count === 1 ? "star" : "stars"} in ${item.label}; open star list`);
+      starsCell.append(starsBtn);
+      tr.append(paperCell, starsCell);
+      rows.append(tr);
+    }
+    if (!shown.length) {
+      const tr = el("tr");
+      const td = el("td", "No papers match your search.");
+      td.colSpan = columns.length;
+      tr.append(td);
+      rows.append(tr);
+    }
+  }
+  renderPapers();
+}
 function about(view) {
   document.title = `${view.title} · HVS Catalog`;
   const article = el("article", undefined, "about");
@@ -371,7 +456,12 @@ async function route() {
   try {
     const hash = location.hash || "#/";
     if (hash === "#/" || hash === "#main") home();
-    else if (hash === "#/about") {
+    else if (hash === "#/papers") {
+      main.replaceChildren(el("p", "Loading papers…"));
+      if (!cache.has("#/papers")) { const response = await fetch("papers.json"); if (!response.ok) throw new Error("Could not load Papers."); cache.set("#/papers", await response.json()); }
+      if (token !== navigation) return;
+      papers(cache.get("#/papers"));
+    } else if (hash === "#/about") {
       main.replaceChildren(el("p", "Loading about…"));
       if (!cache.has("#/about")) { const response = await fetch("about.json"); if (!response.ok) throw new Error("Could not load About."); cache.set("#/about", await response.json()); }
       if (token !== navigation) return;

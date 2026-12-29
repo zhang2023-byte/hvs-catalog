@@ -61,6 +61,7 @@ def test_portable_reproducible_downloads_and_about(tmp_path):
     assert snapshot(catalog) == original
     assert set(files) == {
         "index.json",
+        "papers.json",
         "index.html",
         "style.css",
         "app.js",

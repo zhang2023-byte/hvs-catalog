@@ -379,3 +379,72 @@ def test_index_sort_keys_preserve_decimal_order_and_finite_json(tmp_path):
             reverse=True,
         )
     ] == ["Big", "Z", "A"]
+
+
+def test_papers_view_and_bibtex_formatting(tmp_path):
+    from hvs_catalog.site._views import bibtex_entry
+
+    results = tmp_path / "results"
+    _write_paper(
+        results,
+        "astro-ph/0501177",
+        "v1",
+        [_star(["HVS1", "Gaia DR3 577294697514301440"])],
+        title="Discovery of an Unbound Star & Halo",
+        authors=[
+            "Warren R. Brown",
+            "Margaret J. Geller",
+            "Scott J. Kenyon",
+            "M. Kurtz",
+        ],
+    )
+    _write_paper(
+        results,
+        "2001.00002",
+        "v2",
+        [_star(["HVS1", "Gaia DR3 577294697514301440"]), _star(["US 708"])],
+        title="100% Fast Stars",
+        authors=["Alice Smith"],
+    )
+    catalog = tmp_path / "catalog"
+    build_catalog(
+        select_papers(results, tmp_path / "selection.json"),
+        catalog,
+        data_version="test",
+    )
+    output = tmp_path / "site"
+    build_site(catalog, output, REPOSITORY)
+    papers = json.loads((output / "papers.json").read_bytes())
+    assert papers["paper_count"] == 2
+    assert papers["contributing_papers"] == 2
+    assert papers["star_count"] == 2
+    assert [p["id"] for p in papers["papers"]] == ["2001.00002v2", "astro-ph/0501177v1"]
+    newer, older = papers["papers"]
+    assert newer["year"] == 2020
+    assert newer["star_count"] == 2
+    assert [s["name"] for s in newer["stars"]] == [
+        "Gaia DR3 577294697514301440",
+        "US 708",
+    ]
+    assert newer["authors"] == "Alice Smith"
+    assert older["year"] == 2005
+    assert (
+        older["authors"]
+        == "Warren R. Brown, Margaret J. Geller, Scott J. Kenyon et al."
+    )
+    assert r"title = {{Discovery of an Unbound Star \& Halo}}" in older["bibtex"]
+    assert "eprint = {astro-ph/0501177}" in older["bibtex"]
+    assert "url = {https://arxiv.org/abs/astro-ph/0501177v1}" in older["bibtex"]
+    assert r"title = {{100\% Fast Stars}}" in newer["bibtex"]
+    assert "@article{Brown2005_0501177," in older["bibtex"]
+    assert "@article{Smith2020_2001_00002," in newer["bibtex"]
+
+    entry = bibtex_entry(
+        "1204.4755v1",
+        {
+            "authors": ["José de Vries"],
+            "title": r"CD-62\degree1346 & 100%",
+        },
+    )
+    assert "@article{Vries2012_1204_4755," in entry
+    assert r"CD-62\degree1346 \& 100\%" in entry

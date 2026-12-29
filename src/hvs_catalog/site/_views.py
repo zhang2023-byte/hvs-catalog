@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import defaultdict
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
@@ -714,6 +715,103 @@ def star_view(star, provenance, repository, *, cutout=None):
             )
         csv[f"{stem}_source"] = value["source"] if value else ""
     return view, row, csv
+
+
+def _escape_bibtex(text):
+    clean = " ".join(text.split())
+    return re.sub(r"(?<!\\)([&%#])", r"\\\1", clean)
+
+
+def _bibtex_key(key, source):
+    author = source["authors"][0] if source.get("authors") else "Unknown"
+    parts = author.split()
+    surname = author.split(",", 1)[0] if "," in author else parts[-1]
+    ascii_surname = (
+        unicodedata.normalize("NFKD", surname).encode("ascii", "ignore").decode("ascii")
+    )
+    surname_token = re.sub(r"[^A-Za-z0-9]+", "", ascii_surname) or "Paper"
+    year = arxiv_order(key)[0]
+    bare = re.sub(r"v\d+$", "", key).rsplit("/", 1)[-1]
+    id_token = re.sub(r"[^A-Za-z0-9]+", "_", bare).strip("_")
+    return f"{surname_token}{year}_{id_token}"
+
+
+def bibtex_entry(key, source):
+    """Render a deterministic arXiv BibTeX entry for a catalog paper."""
+    authors = " and ".join(_escape_bibtex(a) for a in source.get("authors") or [])
+    if not authors:
+        authors = "Unknown author"
+    title = _escape_bibtex(source["title"])
+    year = arxiv_order(key)[0]
+    eprint = re.sub(r"v\d+$", "", key)
+    url = "https://arxiv.org/abs/" + key
+    cite_key = _bibtex_key(key, source)
+    return (
+        f"@article{{{cite_key},\n"
+        f"  author = {{{authors}}},\n"
+        f"  title = {{{{{title}}}}},\n"
+        f"  year = {{{year}}},\n"
+        f"  eprint = {{{eprint}}},\n"
+        "  archivePrefix = {arXiv},\n"
+        f"  url = {{{url}}}\n"
+        "}"
+    )
+
+
+def _authors_display(authors):
+    if not authors:
+        return "Unknown author"
+    cleaned = [" ".join(a.split()) for a in authors]
+    if len(cleaned) <= 3:
+        return ", ".join(cleaned)
+    return ", ".join(cleaned[:3]) + " et al."
+
+
+def papers_view(paper_count, star_count, contributing):
+    """Build the public Papers page view from contributing star sources."""
+    ordered = sorted(contributing, key=arxiv_order, reverse=True)
+    papers = []
+    for rank, key in enumerate(ordered):
+        entry = contributing[key]
+        source = entry["source"]
+        info = source_view(key, source)
+        stars = sorted(
+            entry["stars"], key=lambda item: (item["name"].casefold(), item["name"])
+        )
+        bare_id = re.sub(r"v\d+$", "", key)
+        authors_list = source.get("authors") or []
+        search_terms = [
+            key,
+            bare_id,
+            str(info["year"]),
+            info["short"],
+            info["title"],
+            *authors_list,
+        ]
+        papers.append(
+            {
+                "id": key,
+                "year": info["year"],
+                "order": len(ordered) - rank,
+                "short": info["short"],
+                "label": info["label"],
+                "authors": _authors_display(authors_list),
+                "title": info["title"],
+                "url": info["url"],
+                "pdf_url": source["pdf_url"],
+                "star_count": len(stars),
+                "stars": stars,
+                "bibtex": bibtex_entry(key, source),
+                "search": " ".join(search_key(term) for term in search_terms),
+            }
+        )
+    return {
+        "title": "Papers",
+        "paper_count": paper_count,
+        "contributing_papers": len(papers),
+        "star_count": star_count,
+        "papers": papers,
+    }
 
 
 def rank_home_values(rows):

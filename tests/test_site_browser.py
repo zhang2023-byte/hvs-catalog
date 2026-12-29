@@ -202,6 +202,30 @@ def test_browser(tmp_path, viewport):
         expect(heading).to_be_visible()
         page.go_forward()
         expect(page.locator(".about")).to_be_visible()
+        page.get_by_role("link", name="Papers", exact=True).click()
+        expect(page.get_by_role("heading", name="Papers", exact=True)).to_be_visible()
+        paper_rows = page.locator(".papers tbody tr")
+        expect(paper_rows).to_have_count(3)
+        expect(page.locator("#papers-count")).to_have_text("3 papers")
+        page.get_by_role("button", name="Stars", exact=True).click()
+        expect(paper_rows.first).to_contain_text("2001.00001v1")
+        paper_search = page.get_by_role("searchbox")
+        paper_search.fill("2001.00001")
+        expect(paper_rows).to_have_count(1)
+        copy_bib = page.get_by_role(
+            "button", name="Copy BibTeX for de Vries et al. 2020", exact=True
+        )
+        copy_bib.click()
+        expect(copy_bib).to_have_text("Copied")
+        assert "@article{" in page.evaluate("navigator.clipboard.readText()")
+        assert "eprint = {2001.00001}" in page.evaluate(
+            "navigator.clipboard.readText()"
+        )
+        paper_rows.first.locator(".papers-stars button").click()
+        expect(modal).to_contain_text("Example")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        modal.get_by_role("link", name="Example", exact=True).click()
+        expect(heading).to_be_visible()
         for entry in json.loads((catalog / "stars/index.json").read_text())["stars"]:
             page.goto(url + "#/star/" + entry["slug"])
             expect(

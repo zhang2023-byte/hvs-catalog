@@ -121,9 +121,10 @@ files under `catalog-review/` (`bindings.json`, `attributions.json`, `identity.j
 The website answers three questions: which star this is; how fast, how far and whether bound
 the literature finds it; and which paper and page each number comes from. Everything else
 stays in the downloads. The model is the Open Exoplanet Catalogue: one table, one page per
-object, compact parameter tables. There are three page types: the catalog table, star pages
-and About. Exact behavior is fixed by [src/hvs_catalog/site](../src/hvs_catalog/site) and
-the `tests/test_site_*.py` tests.
+object, compact parameter tables. There are four page types: the catalog table, star pages,
+the contributing Papers list (with arXiv/PDF links, star lists and BibTeX) and About. Exact
+behavior is fixed by [src/hvs_catalog/site](../src/hvs_catalog/site) and the
+`tests/test_site_*.py` tests.
 
 - The generator reads an approved catalog and never changes it. Python computes every
   scientific and display decision into view JSON; the plain HTML/CSS/JavaScript only renders
