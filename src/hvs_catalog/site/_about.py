@@ -8,7 +8,7 @@ SEARCH_TERMS = (
     "high velocity star",
     "unbound star",
 )
-SEARCH_PERIOD = ("2005-01-01", "2026-10-23")
+SEARCH_PERIOD = ("January 2005", "November 2026")
 
 
 def about_view(index, search_terms, search_period, simbad_date):
@@ -57,8 +57,9 @@ def about_view(index, search_terms, search_period, simbad_date):
                         "page follow a fixed display rule (most recent paper's own "
                         "measurement, preferring values with uncertainties) for quick "
                         "browsing—they are not scientific best estimates. Click any "
-                        "value to inspect its reporting condition, quoted excerpt, and "
-                        "fixed PDF page."
+                        "value to inspect its reporting condition, PDF evidence "
+                        "location (and text excerpt where available), and fixed PDF "
+                        "link."
                     ),
                     (
                         "Units: v_GRF and RV in km/s; d and r_GC in kpc; parallax in "
@@ -75,7 +76,7 @@ def about_view(index, search_terms, search_period, simbad_date):
                     (
                         "Download catalog.zip for the full catalog: one JSON file per "
                         "star containing every reported measurement, condition, and "
-                        "supporting quote, with no selected default values. Individual "
+                        "supporting PDF evidence, with no selected default values. Individual "
                         "JSON files are also linked from each star page. See the "
                         "GitHub README for the JSON schema and a Python reading "
                         "example."
