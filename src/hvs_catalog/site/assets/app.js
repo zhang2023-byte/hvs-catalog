@@ -4,7 +4,7 @@ const dialog = document.querySelector("dialog");
 const body = document.querySelector("#dialog-body");
 let index;
 let navigation = 0;
-const state = { search: "", objectType: "", spectralClass: "", velocity: false, multiple: false, sort: "galactic_rest_frame_velocity", ascending: false };
+const state = { search: "", spectralClass: "", velocity: false, multiple: false, sort: "galactic_rest_frame_velocity", ascending: false };
 const cache = new Map();
 document.querySelector(".skip").onclick = event => { event.preventDefault(); main.focus(); };
 function el(tag, text, className) {
@@ -174,9 +174,7 @@ function home() {
   const intro = el("div", undefined, "intro");
   intro.append(el("p", `Published measurements of hypervelocity star candidates from ${index.contributing_papers} papers.`), el("p", "Values were extracted automatically; check the original paper before use.", "notice"));
   main.replaceChildren(intro);
-  const typeOptions = index.object_types || [];
   const spectralOptions = index.spectral_classes || [];
-  const hasTypes = typeOptions.some(item => item !== "Unclassified");
   const hasSpectral = spectralOptions.some(item => item !== "Unclassified");
   const controls = el("div", undefined, "controls");
   const search = el("input"); search.type = "search"; search.placeholder = "Search name, alias or Gaia DR3 ID";
@@ -184,24 +182,20 @@ function home() {
   search.addEventListener("input", () => { state.search = search.value; renderRows(); });
   const count = el("span"); count.id = "count"; count.setAttribute("aria-live", "polite");
   controls.append(search);
-  if (hasTypes) controls.append(selectControl("Object type", "All types", typeOptions, state.objectType, x => { state.objectType = x; renderRows(); }));
   if (hasSpectral) controls.append(selectControl("Spectral class", "All spectral classes", spectralOptions, state.spectralClass, x => { state.spectralClass = x; renderRows(); }));
   controls.append(checkbox("Has v_GRF", state.velocity, x => { state.velocity = x; renderRows(); }), checkbox("Studied in ≥2 papers", state.multiple, x => { state.multiple = x; renderRows(); }), count);
   main.append(controls);
   const table = el("table", undefined, "catalog"); table.setAttribute("aria-label", "Stellar catalog");
   const head = el("thead"); const hr = el("tr"); const rows = el("tbody");
-  const extraColumns = [
-    ...(hasTypes ? [{ key: "object_type", label: "Type" }] : []),
-    ...(hasSpectral ? [{ key: "spectral_type", label: "SpT" }] : []),
-  ];
+  const extraColumns = hasSpectral ? [{ key: "spectral_type", label: "SpT" }] : [];
   const columns = [{ key: "name", label: "Name" }, ...index.columns, ...extraColumns, { key: "papers", label: "Papers" }, { key: "first", label: "First" }];
   const headings = [];
   for (const column of columns) {
     const th = el("th"); th.scope = "col";
     if (column.key === "name") th.className = "catalog-name";
-    else if (column.key === "object_type" || column.key === "spectral_type") th.className = "catalog-text";
+    else if (column.key === "spectral_type") th.className = "catalog-text";
     const b = button(column.label, () => {
-      state.ascending = state.sort === column.key ? !state.ascending : (column.key === "name" || column.key === "object_type" || column.key === "spectral_type");
+      state.ascending = state.sort === column.key ? !state.ascending : (column.key === "name" || column.key === "spectral_type");
       state.sort = column.key; renderRows();
     });
     th.append(b); if (column.unit) th.append(el("span", `[${column.unit}]`, "unit"));
@@ -210,7 +204,7 @@ function home() {
   head.append(hr); table.append(head, rows); main.append(tableWrapper(table));
   function renderRows() {
     const query = state.search.toLowerCase().replace(/[\s−–-]+/g, "");
-    const shown = index.rows.filter(row => row.search.includes(query) && matchesCategory(row.object_type, state.objectType) && matchesCategory(row.spectral_class, state.spectralClass) && (!state.velocity || row.values.galactic_rest_frame_velocity) && (!state.multiple || row.papers >= 2));
+    const shown = index.rows.filter(row => row.search.includes(query) && matchesCategory(row.spectral_class, state.spectralClass) && (!state.velocity || row.values.galactic_rest_frame_velocity) && (!state.multiple || row.papers >= 2));
     shown.sort((a, b) => {
       let av = a[state.sort], bv = b[state.sort];
       if (state.sort in a.values) {
@@ -218,7 +212,7 @@ function home() {
         const group = (aa?.sort_group ?? 2) - (bb?.sort_group ?? 2);
         if (group) return group;
         av = aa?.sort_value ?? 0; bv = bb?.sort_value ?? 0;
-      } else if (state.sort === "object_type" || state.sort === "spectral_type") {
+      } else if (state.sort === "spectral_type") {
         const missing = (av ? 0 : 1) - (bv ? 0 : 1);
         if (missing) return missing;
       }
@@ -237,11 +231,6 @@ function home() {
       for (const column of index.columns) {
         const value = row.values[column.key]; const td = el("td", value?.display ?? "—");
         if (value) td.title = value.tooltip; tr.append(td);
-      }
-      if (hasTypes) {
-        const td = el("td", row.object_type || "—", "catalog-text");
-        if (row.object_type_code) td.title = `SIMBAD: ${row.object_type_code}`;
-        tr.append(td);
       }
       if (hasSpectral) tr.append(el("td", row.spectral_type || "—", "catalog-text"));
       tr.append(el("td", row.papers), el("td", row.first)); rows.append(tr);

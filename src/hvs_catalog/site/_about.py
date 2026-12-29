@@ -111,11 +111,9 @@ def about_view(index, search_terms, search_period, simbad_date):
                         "CDS HiPS2FITS."
                     ),
                     (
-                        "In the homepage table, Type and SpT come from the same "
-                        "archived SIMBAD snapshot: Type maps raw SIMBAD codes to "
-                        "unified categories (hover a cell for the raw code), SpT shows "
-                        "the archived spectral type, and the dropdowns filter by "
-                        "unified object type and broad spectral class. Papers counts "
+                        "In the homepage table, SpT shows the archived SIMBAD "
+                        "spectral type when available, and the spectral class "
+                        "dropdown filters by broad spectral class. Papers counts "
                         "all papers linked to an object and First is the earliest year "
                         "among them. All years come from arXiv identifiers, not "
                         "journal publication dates."

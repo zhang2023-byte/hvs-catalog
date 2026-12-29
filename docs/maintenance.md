@@ -136,13 +136,12 @@ the `tests/test_site_*.py` tests.
 - Pages identify stars by `display_name` and deterministic `slug` (no sequential catalog
   numbers, position codes, hashes, warnings lists, full SIMBAD tables or internal fields).
   When matched in SIMBAD, star pages show a compact archived summary (identifier, object
-  type, spectral type and magnitudes), and the homepage derives unified object-type and
-  spectral-class filters plus `Type`/`SpT` columns from the same frozen snapshot (with raw
-  SIMBAD codes on hover). Star pages with coordinates can also include offline 2′ × 2′
-  survey finding charts (Pan-STARRS DR1 in the north, SkyMapper DR4 in the south, DSS2
-  color fallback), fetched via `hvs-catalog site fetch-cutouts` from CDS HiPS2FITS and
-  passed to `site build --cutouts`. Binary cutout archives stay out of Git and are hosted on
-  GitHub Releases with SHA-256 verification.
+  type, spectral type and magnitudes), and the homepage derives a unified spectral-class
+  filter plus an `SpT` column from the same frozen snapshot. Star pages with coordinates can
+  also include offline 2′ × 2′ survey finding charts (Pan-STARRS DR1 in the north, SkyMapper
+  DR4 in the south, DSS2 color fallback), fetched via `hvs-catalog site fetch-cutouts` from
+  CDS HiPS2FITS and passed to `site build --cutouts`. Binary cutout archives stay out of Git
+  and are hosted on GitHub Releases with SHA-256 verification.
 - Not included unless approved: column pickers, role filters, pagination,
   statistics cards, a hero image, logos, extra download formats, identity registries and
   "first candidate" labels.

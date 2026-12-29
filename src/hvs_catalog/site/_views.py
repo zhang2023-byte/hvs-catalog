@@ -15,68 +15,6 @@ BAND_ORDER = ("U", "u", "B", "g", "V", "G", "r", "R", "i", "I", "z", "J", "H", "
 BAND_ORDER_INDEX = {band: i for i, band in enumerate(BAND_ORDER)}
 
 UNCLASSIFIED = "Unclassified"
-OBJECT_TYPE_ORDER = (
-    "High-velocity",
-    "Star",
-    "Chemically peculiar",
-    "RR Lyrae",
-    "High proper motion",
-    "Hot subdwarf",
-    "Variable",
-    "Binary",
-    "Giant / HB",
-    "White dwarf",
-    "Other",
-)
-_OBJECT_TYPE_MAP = {
-    "HV*": "High-velocity",
-    "HV?": "High-velocity",
-    "*": "Star",
-    "MS*": "Star",
-    "blu": "Star",
-    "Pe*": "Chemically peculiar",
-    "Pe?": "Chemically peculiar",
-    "C*": "Chemically peculiar",
-    "C*?": "Chemically peculiar",
-    "S*": "Chemically peculiar",
-    "S*?": "Chemically peculiar",
-    "RR*": "RR Lyrae",
-    "RR?": "RR Lyrae",
-    "PM*": "High proper motion",
-    "PM?": "High proper motion",
-    "HS*": "Hot subdwarf",
-    "HS?": "Hot subdwarf",
-    "LP*": "Variable",
-    "LP?": "Variable",
-    "Mi*": "Variable",
-    "Mi?": "Variable",
-    "V*": "Variable",
-    "V*?": "Variable",
-    "dS*": "Variable",
-    "dS?": "Variable",
-    "Ce*": "Variable",
-    "Pu*": "Variable",
-    "SB*": "Binary",
-    "SB?": "Binary",
-    "EB*": "Binary",
-    "EB?": "Binary",
-    "RS*": "Binary",
-    "RS?": "Binary",
-    "**": "Binary",
-    "BY*": "Binary",
-    "El*": "Binary",
-    "CV*": "Binary",
-    "RG*": "Giant / HB",
-    "RG?": "Giant / HB",
-    "HB*": "Giant / HB",
-    "HB?": "Giant / HB",
-    "AB*": "Giant / HB",
-    "AB?": "Giant / HB",
-    "SG*": "Giant / HB",
-    "pA*": "Giant / HB",
-    "WD*": "White dwarf",
-    "WD?": "White dwarf",
-}
 SPECTRAL_CLASS_ORDER = (
     "O",
     "B",
@@ -538,14 +476,6 @@ def simbad_summary(star, provenance):
     }
 
 
-def object_type_group(code):
-    """Map a raw SIMBAD object_type code to a unified display group."""
-    cleaned = (code or "").strip()
-    if not cleaned:
-        return ""
-    return _OBJECT_TYPE_MAP.get(cleaned, "Other")
-
-
 def spectral_class(raw):
     """Map a raw SIMBAD spectral type string to a standard broad class."""
     cleaned = (raw or "").strip()
@@ -682,7 +612,6 @@ def star_view(star, provenance, repository, *, cutout=None):
     header_names, more_names = header_aliases(visible_aliases(names, gaia))
     coords = coordinates(star, defaults)
     simbad = simbad_summary(star, provenance)
-    raw_otype = simbad["object_type"] if simbad else ""
     raw_spt = simbad["spectral_type"] if simbad else ""
     view = {
         "name": star["display_name"],
@@ -747,8 +676,6 @@ def star_view(star, provenance, repository, *, cutout=None):
         "name": star["display_name"],
         "slug": slug,
         "search": " ".join(search_key(name) for name in search_names),
-        "object_type": object_type_group(raw_otype),
-        "object_type_code": raw_otype,
         "spectral_type": raw_spt,
         "spectral_class": spectral_class(raw_spt),
         "papers": len(star["sources"]),
