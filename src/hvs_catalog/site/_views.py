@@ -683,38 +683,7 @@ def star_view(star, provenance, repository, *, cutout=None):
         "first": min(arxiv_order(s)[0] for s in star["sources"]),
         "values": home_values,
     }
-    csv = {
-        "slug": slug,
-        "name": star["display_name"],
-        "aliases": "; ".join(names),
-        "gaia_dr3_id": gaia,
-        "ra_deg": coords["ra"] if coords else "",
-        "dec_deg": coords["dec"] if coords else "",
-        "papers": row["papers"],
-        "first": row["first"],
-    }
-    for key, _, _, stem in QUANTITIES:
-        value = defaults.get(key)
-        standard = value["standard"] if value else {}
-        for field in NUMERIC_FIELDS:
-            csv[stem if field == "value" else f"{stem}_{field}"] = standard.get(
-                field, ""
-            )
-        csv[f"{stem}_limit"] = (
-            "range"
-            if "lower_bound" in standard and "upper_bound" in standard
-            else ">"
-            if "lower_bound" in standard
-            else "<"
-            if "upper_bound" in standard
-            else ""
-        )
-        for field in ("lower_inclusive", "upper_inclusive", "approximate"):
-            csv[f"{stem}_{field}"] = (
-                str(standard[field]).lower() if field in standard else ""
-            )
-        csv[f"{stem}_source"] = value["source"] if value else ""
-    return view, row, csv
+    return view, row
 
 
 def _escape_bibtex(text):

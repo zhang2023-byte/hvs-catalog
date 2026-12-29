@@ -41,8 +41,6 @@ this document keeps the decisions they cannot show.
 - Sub-agents may be used as needed for scoped codebase exploration or independent code
   review. Review findings need a current requirement and actual evidence and do not widen
   the scope. If repeated fixes still miss the goal, return to the requirement.
-- The old repositories `stella_hvs` and `stella-hvs-gold` (same parent directory) are
-  read-only references when authorized. The program installs and runs without them.
 
 ## Data versions
 
@@ -133,7 +131,7 @@ behavior is fixed by [src/hvs_catalog/site](../src/hvs_catalog/site) and the
   with errors beat point estimates without errors, which beat bounds; within the highest
   tier the most recent paper by arXiv identifier wins, and the first value in that paper's
   JSON. No fallback to `cited` or `mismatch`; P_unbound is never derived from P_bound. The
-  table, star pages and CSV share one computation.
+  table and star pages share one computation.
 - Pages identify stars by `display_name` and deterministic `slug` (no sequential catalog
   numbers, position codes, hashes, warnings lists, full SIMBAD tables or internal fields).
   When matched in SIMBAD, star pages show a compact archived summary (identifier, object
@@ -148,7 +146,7 @@ behavior is fixed by [src/hvs_catalog/site](../src/hvs_catalog/site) and the
   "first candidate" labels.
 - Visual style: system fonts, light background, one accent color, tabular right-aligned
   numbers, no shadows, gradients, cards or decorative icons.
-- Downloads are a deterministic `catalog.zip`, `stars.csv` and each star's original JSON.
+- Downloads are a deterministic `catalog.zip` and each star's original JSON.
 - [_about.py](../src/hvs_catalog/site/_about.py) derives the SIMBAD date from the catalog's
   `queried_at` timestamps (overridable via `--simbad-date`) and holds the literature search
   scope text; update the scope text if the search scope changes.

@@ -187,12 +187,10 @@ def test_browser(tmp_path, viewport):
 
         download("Download JSON", catalog / "stars/example.json")
         page.get_by_role("button", name="Download", exact=True).click()
-        download("stars.csv", site / "downloads/stars.csv")
         download("Complete catalog ZIP", site / "downloads/catalog.zip")
         page.keyboard.press("Escape")
         page.get_by_role("link", name="About", exact=True).click()
-        expect(page.locator(".about")).to_contain_text("3 papers read")
-        expect(page.locator(".about pre")).to_contain_text("pd.read_csv")
+        expect(page.locator(".about")).to_contain_text("3 arXiv papers")
         expect(page.get_by_role("link", name="Known issues")).to_have_attribute(
             "href", REPOSITORY + "/issues?q=is%3Aissue+label%3Adata-defect"
         )

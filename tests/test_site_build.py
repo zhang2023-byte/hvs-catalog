@@ -1,4 +1,3 @@
-import csv
 import hashlib
 import json
 import zipfile
@@ -18,19 +17,8 @@ def test_empty_release(tmp_path):
     index = json.loads((output / "index.json").read_text())
     assert index["rows"] == []
     assert "No SIMBAD queries were recorded." in (output / "about.json").read_text()
-    with (output / "downloads/stars.csv").open() as stream:
-        (header,) = csv.reader(stream)
-    assert len(header) == 107
-    assert header[:8] == [
-        "slug",
-        "name",
-        "aliases",
-        "gaia_dr3_id",
-        "ra_deg",
-        "dec_deg",
-        "papers",
-        "first",
-    ]
+    assert not (output / "downloads/stars.csv").exists()
+    assert (output / "downloads/catalog.zip").exists()
 
 
 def snapshot(root):
@@ -68,7 +56,6 @@ def test_portable_reproducible_downloads_and_about(tmp_path):
         "about.json",
         "views/hd-7.json",
         "downloads/hd-7.json",
-        "downloads/stars.csv",
         "downloads/catalog.zip",
     }
     assert files["downloads/hd-7.json"] == original["stars/hd-7.json"]
@@ -89,7 +76,6 @@ def test_portable_reproducible_downloads_and_about(tmp_path):
         "2020",
         "≤ 1″",
         "1″–5″",
-        "slug",
         "data_version",
     ]:
         assert term in about

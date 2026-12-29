@@ -1,100 +1,88 @@
-# hvs-catalog
+# HVS-Catalog
 
-A catalog of published measurements of hypervelocity star candidates, extracted from the
-literature with the quoted text and PDF page behind every value.
+An open catalog of published hypervelocity star (HVS) candidates, extracted from arXiv literature with the quoted text and PDF page behind every measurement.
 
-This repository holds the catalog, the review inputs it is built from, the extraction and
-build software, and the generator for the static website. The website lets you search and
-filter the catalog by name, Gaia DR3 ID and archived SIMBAD spectral class, inspect each
-star's archived SIMBAD summary, survey finding chart and measurements by paper, browse the
-contributing papers with BibTeX entries, and open the source PDF page; its About page
-explains what the data are and how to read them. Visit the
-[website](https://zhang2023-byte.github.io/hvs-catalog/); see
-[Maintenance](docs/maintenance.md#website) to build it locally (including optional finding
-charts archived on GitHub Releases).
+- **Website**: https://zhang2023-byte.github.io/hvs-catalog/
+- **Current release**: software `1.0.0`, catalog data `2026-12-01` (**841** stars, **8,264** measurements from **161** contributing papers out of **415** reviewed; exact counts in [catalog/manifest.json](catalog/manifest.json))
+- **Known issues**: open [`data-defect`](https://github.com/zhang2023-byte/hvs-catalog/issues?q=is%3Aissue+label%3Adata-defect) issues
 
-The current data version is `2026-12-01`. Of the 415 papers reviewed, 161 contribute
-records for 841 objects. Exact counts are in [manifest.json](catalog/manifest.json). Known problems are the open
-issues labelled
-[`data-defect`](https://github.com/zhang2023-byte/hvs-catalog/issues?q=is%3Aissue+label%3Adata-defect).
+Every reported measurement is kept as published—the catalog does not select a single "best" value. Check the original paper before using a value in scientific analysis.
 
-## Repository
+## Quick start (Python)
 
-| Path | Contents |
-|---|---|
-| [catalog/](catalog/manifest.json) | The released catalog: one JSON file per star, paper index and provenance. |
-| [catalog-review/](catalog-review) | Approved review inputs (bindings, attributions, identity and corrections). |
-| [src/hvs_catalog/](src/hvs_catalog) | Literature preparation, extraction, catalog build, static site generator, Gold/scoring and CLI. |
-| [tools/](tools) | Science-rules renderer and out-of-repository wheel distribution checks. |
-| [docs/](docs) | Maintenance rules, pipeline usage, architecture decisions and the science rules. |
-
-## Using the catalog
-
-The website offers `catalog.zip`, which unpacks to the same `catalog/` directory, and
-`stars.csv` with one row per star. The CSV is described on the website's About page. The
-JSON keeps every reported value with its source and evidence; it stores no website defaults.
-
-Read one star and its radial velocities with the Python standard library:
+Clone the repository or download `catalog.zip` from the website. Reading the catalog requires only the Python standard library:
 
 ```python
 import json
 from pathlib import Path
 
-root = Path("catalog")  # Repository catalog or the extracted ZIP directory.
+root = Path("catalog")  # Repository catalog/ or extracted catalog.zip
 manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-entries = json.loads((root / manifest["stars"]["path"]).read_text(encoding="utf-8"))[
-    "stars"
-]
-entry = next(item for item in entries if item["display_name"] == "US 708")
+index = json.loads((root / manifest["stars"]["path"]).read_text(encoding="utf-8"))
+
+# Look up one star (e.g. S5-HVS1) and print all reported Galactic rest-frame speeds
+entry = next(s for s in index["stars"] if s["display_name"] == "S5-HVS1")
 star = json.loads((root / entry["file"]["path"]).read_text(encoding="utf-8"))
-print(manifest["data_version"], star["display_name"])
-for quantity in star["quantities"]:
-    if quantity["quantity"] == "radial_velocity":
-        for value in quantity["values"]:
-            print(value["source"], value["attribution"], value.get("standard"))
+
+for q in star["quantities"]:
+    if q["quantity"] == "galactic_rest_frame_velocity":
+        for v in q["values"]:
+            print(
+                v["source"],
+                v["attribution"],
+                v["value"],
+                v["unit"],
+                "|",
+                v.get("condition", ""),
+            )
 ```
 
-| Field | Meaning |
-|---|---|
-| `sources` | Paper metadata keyed by the exact versioned arXiv identifier. |
-| `quantities[].values` | Reported measurements, conditions and evidence. |
-| `attribution` | `own`: measured or derived by this paper, or a direct survey measurement; `cited`: another paper's result; `mismatch`: not this quantity's definition. |
-| `standard` | Optional standard-unit derivation; decimal strings keep the reported precision. |
-| `evidence`, `correction` | Original extraction evidence and, when present, the reviewed fixed-PDF correction. |
+## Data format
 
-All record schemas are defined directly in `src/hvs_catalog/` (`science`, `storage`,
-`catalog`, `evaluate`); architectural contracts are recorded in [docs/adr/](docs/adr) and
-[GLOSSARY.md](GLOSSARY.md).
+Each star is stored as one JSON file under `catalog/stars/<slug>.json`. Top-level fields:
 
-## Installation
+| Field | Description |
+| --- | --- |
+| `display_name`, `aliases`, `identifiers` | Primary display name, alternative names, and catalog IDs (including Gaia source IDs). |
+| `sources` | Contributing papers keyed by versioned arXiv ID (title, authors, fixed PDF URL). |
+| `contribution_types` | Whether each paper identifies the star as a candidate (`candidates_found`) or studies a prior candidate (`follow_up`), with supporting quotes. |
+| `quantities` | Reported measurements grouped by quantity name. Each value keeps the original `value`, `unit`, `condition`, `source`, `attribution` (`own`, `cited`, or `mismatch`), `evidence` (PDF location and quote), and optional `standard` (standardized unit) or `correction`. |
+| `simbad` | Archived SIMBAD match (identifiers, coordinates, object type, spectral type, photometry) when available. |
 
-Requires Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Install the locked
-development environment:
+Tracked quantities: `ra`, `dec` (deg), `distance` (kpc), `parallax` (mas), `proper_motion_ra`, `proper_motion_dec` (mas/yr), `radial_velocity` (km/s), `galactocentric_radius` (kpc), `galactic_rest_frame_velocity` (km/s), `bound_probability`, `unbound_probability` (0–1).
+
+## Running locally & documentation
+
+The extraction, catalog-build, and static-site tools require Python ≥ 3.11 and [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync --frozen --python 3.12
-uv run python -m hvs_catalog --help
+uv run hvs-catalog --help
 ```
 
-Recreate the environment after moving the repository; its launch scripts contain absolute
-paths. To install the program on its own, build a wheel and run it outside the repository
-without `PYTHONPATH`:
+- [Pipeline](docs/pipeline.md): paper preparation, extraction, catalog build, and scoring commands.
+- [Maintenance](docs/maintenance.md): data release workflow, website build, and verification rules.
+- [Science rules](docs/science-rules.md): extraction criteria and quantity definitions.
+- [Architecture decisions](docs/adr) and [Glossary](GLOSSARY.md): design notes and terminology.
 
-```bash
-uv build
-uv venv /path/to/env --python 3.12
-uv pip install --python /path/to/env/bin/python dist/hvs_catalog-*.whl
-/path/to/env/bin/hvs-catalog --help
+## Citation
+
+If you use measurements found through HVS-Catalog, **please cite the original papers** recorded with each value (the website's Papers page provides BibTeX for all contributing papers).
+
+If you use the compiled catalog or software, please cite the release version you used (see [CITATION.cff](CITATION.cff)):
+
+```bibtex
+@dataset{zhang2026hvscatalog,
+  author  = {Zhang, Jian and Du, Cuihua and Deng, Shunhong},
+  title   = {{HVS-Catalog: An AI-assisted open catalog of hypervelocity stars}},
+  year    = {2026},
+  version = {1.0.0 (data version 2026-12-01)},
+  url     = {https://github.com/zhang2023-byte/hvs-catalog}
+}
 ```
 
-The wheel contains only the program; the catalog is distributed separately.
+## License and credits
 
-## Documentation
-
-- [Maintenance](docs/maintenance.md): roles, data versions, website release, verification and Git.
-- [Pipeline](docs/pipeline.md): literature preparation, extraction, catalog builds, Gold and scoring.
-- [Science rules](docs/science-rules.md): the approved extraction rules, generated from source.
-- [Architecture decisions](docs/adr) and [Glossary](GLOSSARY.md): storage formats, module boundaries and terms.
-- [AGENTS](AGENTS.md): entry point for coding agents.
-
-Catalog citation and license are pending.
+- **Software**: [MIT License](LICENSE).
+- **Compiled catalog data (`catalog/`)**: [CC BY 4.0](LICENSE-DATA). This covers the catalog compilation; credit for individual measurements belongs to the authors of the original papers.
+- **Third-party services**: archived metadata from SIMBAD (CDS, Strasbourg, France), preprints from arXiv, and offline finding charts from CDS HiPS2FITS (Pan-STARRS DR1, SkyMapper DR4, and DSS2).

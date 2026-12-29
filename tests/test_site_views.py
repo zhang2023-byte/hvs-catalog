@@ -1,4 +1,3 @@
-import csv
 import json
 import re
 
@@ -49,9 +48,6 @@ def test_scientific_projections_share_one_default(tmp_path):
         view["literature"][0]["cells"]["distance"]["main"]["table_display"]
         == "12 +unclear −unknown mag"
     )
-    with (output / "downloads/stars.csv").open() as stream:
-        (record,) = csv.DictReader(stream)
-    assert record["rv_km_s"] == "-3.00"
 
 
 def test_reviewed_identity_evidence_and_coordinates(tmp_path):

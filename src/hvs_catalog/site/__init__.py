@@ -1,6 +1,5 @@
 """Build a portable static site from a verified Released Catalog."""
 
-import csv
 import hashlib
 import json
 import shutil
@@ -17,7 +16,6 @@ from hvs_catalog.catalog import verify_catalog
 from ._about import SEARCH_PERIOD, SEARCH_TERMS, about_view
 from ._views import (
     HOME_KEYS,
-    NUMERIC_FIELDS,
     QUANTITIES,
     SPECTRAL_CLASS_ORDER,
     filter_options,
@@ -157,7 +155,7 @@ def build_site(
         pdf = urlsplit(paper["pdf_url"])
         if pdf.scheme != "https" or not pdf.hostname:
             raise ValueError("Fixed PDF links must use HTTPS")
-    views, rows, records = [], [], []
+    views, rows = [], []
     cutout_files = []
     contributing = {}
     query_dates = []
@@ -172,10 +170,9 @@ def build_site(
                     (star["slug"], _verified_cutout_file(cutouts_root, candidate))
                 )
                 cutout_entry = candidate
-        view, row, record = star_view(star, provenance, repository, cutout=cutout_entry)
+        view, row = star_view(star, provenance, repository, cutout=cutout_entry)
         views.append(view)
         rows.append(row)
-        records.append(record)
         queried = star.get("simbad", {}).get("last_queried_at")
         if queried and simbad_date is None:
             stamp = datetime.fromisoformat(queried)
@@ -253,34 +250,6 @@ def build_site(
             cutouts_out.mkdir()
             for slug, source_image in cutout_files:
                 shutil.copyfile(source_image, cutouts_out / f"{slug}.jpg")
-        fields = [
-            "slug",
-            "name",
-            "aliases",
-            "gaia_dr3_id",
-            "ra_deg",
-            "dec_deg",
-            "papers",
-            "first",
-        ]
-        for _, _, _, stem in QUANTITIES:
-            fields.extend(
-                stem if f == "value" else f"{stem}_{f}"
-                for f in (
-                    *NUMERIC_FIELDS,
-                    "limit",
-                    "lower_inclusive",
-                    "upper_inclusive",
-                    "approximate",
-                    "source",
-                )
-            )
-        with (downloads / "stars.csv").open(
-            "w", newline="", encoding="utf-8"
-        ) as stream:
-            writer = csv.DictWriter(stream, fields)
-            writer.writeheader()
-            writer.writerows(records)
     except BaseException:
         shutil.rmtree(output)
         raise

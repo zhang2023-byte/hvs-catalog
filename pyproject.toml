@@ -3,6 +3,20 @@ name = "hvs-catalog"
 version = "1.0.0"
 description = "Extract hypervelocity star measurements from literature into a verifiable, evidence-backed catalog."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-DATA"]
+authors = [
+    { name = "Jian Zhang", email = "zhangjian191@mails.ucas.ac.cn" },
+    { name = "Cuihua Du", email = "ducuihua@ucas.ac.cn" },
+    { name = "Shunhong Deng" },
+]
+keywords = [
+    "astronomy",
+    "astrophysics",
+    "hypervelocity-stars",
+    "catalog",
+    "information-extraction",
+]
 requires-python = ">=3.11"
 dependencies = [
     "astropy>=6.1",
@@ -13,6 +27,11 @@ dependencies = [
     "requests>=2.32",
     "urllib3>=2.0",
 ]
+
+[project.urls]
+Homepage = "https://zhang2023-byte.github.io/hvs-catalog/"
+Repository = "https://github.com/zhang2023-byte/hvs-catalog"
+Issues = "https://github.com/zhang2023-byte/hvs-catalog/issues"
 
 [project.scripts]
 hvs-catalog = "hvs_catalog.cli:main"
@@ -36,6 +55,9 @@ include = [
     "/src/hvs_catalog",
     "/pyproject.toml",
     "/README.md",
+    "/LICENSE",
+    "/LICENSE-DATA",
+    "/CITATION.cff",
 ]
 
 [tool.pytest.ini_options]

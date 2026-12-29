@@ -105,10 +105,15 @@ function openDialog(title) {
 document.querySelector("#close-dialog").onclick = () => dialog.close();
 document.querySelector("#downloads").onclick = () => {
   openDialog("Download catalog");
-  body.append(el("p", `Data version ${index.data_version}`, "muted"));
-  for (const [name, url] of [["Complete catalog ZIP", "downloads/catalog.zip"], ["stars.csv", "downloads/stars.csv"]]) {
-    const p = el("p"); const a = link(name, url); a.download = ""; p.append(a); body.append(p);
-  }
+  body.append(
+    el("p", `Data version ${index.data_version}`, "muted"),
+    el("p", "Complete catalog as one JSON file per star, with all reported values and evidence."),
+  );
+  const p = el("p");
+  const a = link("Complete catalog ZIP", "downloads/catalog.zip");
+  a.download = "";
+  p.append(a);
+  body.append(p);
 };
 function evidence(value) {
   openDialog("Measurement evidence");
