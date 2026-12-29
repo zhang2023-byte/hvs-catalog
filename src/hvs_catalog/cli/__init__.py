@@ -11,6 +11,7 @@ from hvs_catalog.prepare import (
     RateLimitError,
     RateLimitStateError,
 )
+from hvs_catalog.site import CutoutError
 
 from . import _catalog, _evaluate, _extract, _prepare
 from ._arguments import UsageError
@@ -75,6 +76,7 @@ def main(argv=None):
         return 130
     except (
         ArxivError,
+        CutoutError,
         ExtractError,
         LlmRateLimitError,
         PrepareError,

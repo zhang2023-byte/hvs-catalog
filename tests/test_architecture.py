@@ -84,12 +84,18 @@ def test_module_obeys_acyclic_dependency_graph(
 
 
 def test_site_stays_stdlib_only_and_offline() -> None:
+    """Keep site build strictly stdlib-only and offline; only _cutouts.py may fetch."""
     for path in (SRC_ROOT / "site").rglob("*.py"):
+        if path.name == "_cutouts.py":
+            continue
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
             if isinstance(node, ast.Import):
                 names = [a.name for a in node.names]
             elif isinstance(node, ast.ImportFrom) and not node.level and node.module:
                 names = [node.module, *(f"{node.module}.{a.name}" for a in node.names)]
+            elif isinstance(node, ast.ImportFrom) and node.level == 1:
+                assert node.module != "_cutouts", f"{path} must not import _cutouts"
+                continue
             else:
                 continue
             for name in names:

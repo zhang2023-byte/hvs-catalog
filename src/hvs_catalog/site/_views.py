@@ -477,7 +477,41 @@ def linked_by_position(star, provenance):
     )
 
 
-def star_view(star, provenance, repository):
+def cutout_view(slug, entry):
+    if not entry:
+        return None
+    fov = float(entry["fov_arcmin"])
+    fov_text = f"{int(fov)}" if fov.is_integer() else f"{fov:g}"
+    fov_label = f"{fov_text}′ × {fov_text}′"
+    scale_arcsec = fov * 60.0 / 4.0
+    scale_text = (
+        f"{int(scale_arcsec)}" if scale_arcsec.is_integer() else f"{scale_arcsec:g}"
+    )
+    survey = str(entry.get("survey_label") or entry.get("hips") or "Survey cutout")
+    fetched_date = ""
+    if entry.get("fetched_at"):
+        stamp = datetime.fromisoformat(entry["fetched_at"])
+        fetched_date = (
+            stamp.replace(tzinfo=stamp.tzinfo or UTC).astimezone(UTC).date().isoformat()
+        )
+    meta_parts = ["N up, E left"]
+    if entry.get("coord_source"):
+        meta_parts.append(str(entry["coord_source"]))
+    if fetched_date:
+        meta_parts.append(fetched_date)
+    return {
+        "src": f"cutouts/{slug}.jpg",
+        "survey": survey,
+        "fov_arcmin": fov,
+        "fov_label": fov_label,
+        "scale_label": f"{scale_text}″",
+        "scale_fraction": 0.25,
+        "caption": f"{survey} · {fov_label}",
+        "meta": " · ".join(meta_parts),
+    }
+
+
+def star_view(star, provenance, repository, *, cutout=None):
     slug = star["slug"]
     quantities = {q["quantity"]: q["values"] for q in star["quantities"]}
     defaults = {key: choose(values) for key, values in quantities.items()}
@@ -552,6 +586,7 @@ def star_view(star, provenance, repository):
         "coordinates": coords,
         "position_note": linked_by_position(star, provenance),
         "simbad": simbad_summary(star, provenance),
+        "cutout": cutout_view(slug, cutout),
         "latest": latest,
         "columns": columns,
         "literature": literature,

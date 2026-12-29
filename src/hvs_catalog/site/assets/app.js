@@ -49,6 +49,53 @@ function copyButton(text, label, ariaLabel) {
   node.setAttribute("aria-label", ariaLabel);
   return node;
 }
+function svgEl(tag, attrs = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function findingChart(cutout, starName) {
+  const section = el("section", undefined, "finding-chart-section");
+  section.append(el("h2", "Finding chart"));
+  const figure = el("figure", undefined, "finding-chart");
+  const frame = el("div", undefined, "cutout-frame");
+  const img = el("img");
+  img.src = cutout.src;
+  img.alt = `Finding chart for ${starName} (${cutout.caption})`;
+  img.width = 240;
+  img.height = 240;
+  const svg = svgEl("svg", { class: "cutout-overlay", viewBox: "0 0 240 240", "aria-hidden": "true" });
+  const barWidth = Math.round(240 * cutout.scale_fraction);
+  const reticle = [
+    [120, 96, 120, 108], [120, 132, 120, 144],
+    [96, 120, 108, 120], [132, 120, 144, 120],
+  ];
+  for (const [x1, y1, x2, y2] of reticle) {
+    svg.append(svgEl("line", { x1, y1, x2, y2, class: "reticle-halo" }));
+    svg.append(svgEl("line", { x1, y1, x2, y2, class: "reticle-line" }));
+  }
+  const compass = [
+    [214, 34, 214, 16], [214, 34, 196, 34],
+  ];
+  for (const [x1, y1, x2, y2] of compass) {
+    svg.append(svgEl("line", { x1, y1, x2, y2, class: "reticle-halo" }));
+    svg.append(svgEl("line", { x1, y1, x2, y2, class: "reticle-line" }));
+  }
+  svg.append(
+    svgEl("text", { x: 214, y: 12, "text-anchor": "middle", class: "overlay-text" }, "N"),
+    svgEl("text", { x: 188, y: 38, "text-anchor": "end", class: "overlay-text" }, "E"),
+    svgEl("line", { x1: 14, y1: 224, x2: 14 + barWidth, y2: 224, class: "reticle-halo" }),
+    svgEl("line", { x1: 14, y1: 224, x2: 14 + barWidth, y2: 224, class: "reticle-line" }),
+    svgEl("text", { x: 14 + barWidth / 2, y: 217, "text-anchor": "middle", class: "overlay-text" }, cutout.scale_label),
+  );
+  frame.append(img, svg);
+  const caption = el("figcaption");
+  caption.append(el("div", cutout.caption), el("div", cutout.meta, "muted"));
+  figure.append(frame, caption);
+  section.append(figure);
+  return section;
+}
 function openDialog(title) {
   document.querySelector("#dialog-title").textContent = title;
   body.replaceChildren();
@@ -225,7 +272,13 @@ function star(view) {
   if (latestBody.children.length) {
     latestTable.append(latestBody); const wrap = tableWrapper(latestTable); wrap.classList.add("latest"); latest.append(wrap);
   } else latest.append(el("p", "No default values are available.", "muted"));
-  main.append(latest);
+  if (view.cutout) {
+    const overview = el("div", undefined, "star-overview");
+    overview.append(latest, findingChart(view.cutout, view.name));
+    main.append(overview);
+  } else {
+    main.append(latest);
+  }
   const literature = el("section"); const heading = el("div", undefined, "section-heading");
   let showExtra = view.literature_defaults.show_quoted, showEmpty = view.literature_defaults.show_empty;
   const filters = el("div", undefined, "literature-filters");

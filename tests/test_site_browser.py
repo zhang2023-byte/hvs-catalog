@@ -329,3 +329,93 @@ def test_browser_archived_simbad_and_gaia_named_copy(tmp_path, viewport):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors and not external
         browser.close()
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "viewport", [{"width": 1440, "height": 900}, {"width": 390, "height": 844}]
+)
+def test_browser_finding_chart_cutout(tmp_path, viewport):
+    import hashlib
+
+    from _site_catalog import release
+    from test_catalog_inputs_units_identity import _qty, _star
+    from test_site_cutouts import TINY_JPEG
+
+    catalog = release(
+        tmp_path,
+        [
+            _star(
+                ["ChartStar"],
+                [
+                    _qty("ra", value="136.9375", unit="deg", condition="ICRS"),
+                    _qty("dec", value="2.7519", unit="deg", condition="ICRS"),
+                    _qty(
+                        "galactic_rest_frame_velocity",
+                        value="730",
+                        error="50",
+                        unit="km/s",
+                    ),
+                ],
+            )
+        ],
+    )
+    cutouts = tmp_path / "cutouts"
+    (cutouts / "images").mkdir(parents=True)
+    (cutouts / "images/chartstar.jpg").write_bytes(TINY_JPEG)
+    (cutouts / "index.json").write_text(
+        json.dumps(
+            {
+                "format_version": 1,
+                "catalog_data_version": "synthetic",
+                "fov_arcmin": 2.0,
+                "size_px": 300,
+                "stars": {
+                    "chartstar": {
+                        "status": "ok",
+                        "ra_deg": "136.9375",
+                        "dec_deg": "2.7519",
+                        "coord_source": "paper",
+                        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+                        "survey_label": "Pan-STARRS DR1 (i/r/g)",
+                        "fov_arcmin": 2.0,
+                        "size_px": 300,
+                        "file": "images/chartstar.jpg",
+                        "sha256": hashlib.sha256(TINY_JPEG).hexdigest(),
+                        "bytes": len(TINY_JPEG),
+                        "fetched_at": "2026-12-29T03:30:00+00:00",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    site = tmp_path / "site"
+    build_site(catalog, site, REPOSITORY, cutouts=cutouts)
+    with serve(tmp_path) as base, sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chromium")
+        page = browser.new_page(viewport=viewport)
+        errors, external = [], []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.context.route(
+            "**/*",
+            lambda route: (
+                route.continue_()
+                if route.request.url.startswith(base + "/")
+                else (external.append(route.request.url), route.abort())
+            ),
+        )
+        page.goto(base + "/site/#/star/chartstar")
+        expect(
+            page.get_by_role("heading", name="Finding chart", exact=True)
+        ).to_be_visible()
+        img = page.locator(".finding-chart img")
+        expect(img).to_be_visible()
+        assert img.evaluate("el => el.complete && el.naturalWidth > 0")
+        expect(page.locator(".finding-chart figcaption")).to_contain_text(
+            "Pan-STARRS DR1 (i/r/g) · 2′ × 2′"
+        )
+        expect(page.locator(".finding-chart svg")).to_contain_text("30″")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errors and not external
+        browser.close()

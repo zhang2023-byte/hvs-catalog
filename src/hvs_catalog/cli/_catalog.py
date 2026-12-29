@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import hvs_catalog.catalog
-from hvs_catalog.site import build_site
+from hvs_catalog.site import build_site, fetch_cutouts
 
 from ._arguments import calendar_date
 from ._output import Unsuccessful
@@ -77,6 +77,16 @@ def register(actions):
 
 
 def register_site(actions):
+    cutouts = actions.add_parser(
+        "fetch-cutouts", help="Fetch or preview survey finding charts."
+    )
+    cutouts.add_argument("--catalog", type=Path, required=True)
+    cutouts.add_argument("--output", type=Path, required=True)
+    cutouts.add_argument("--slug", action="append", dest="slugs")
+    cutouts.add_argument("--dry-run", action="store_true")
+    cutouts.add_argument("--retry-failed", action="store_true")
+    cutouts.set_defaults(handler=_fetch_cutouts)
+
     build = actions.add_parser(
         "build", help="Generate a static site and its downloads."
     )
@@ -84,6 +94,7 @@ def register_site(actions):
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--repository", required=True, metavar="HTTPS_URL")
     build.add_argument("--simbad-date", type=calendar_date, metavar="YYYY-MM-DD")
+    build.add_argument("--cutouts", type=Path)
     build.set_defaults(handler=_build_site)
 
 
@@ -126,6 +137,19 @@ def _bind_review(args):
     )
 
 
+def _fetch_cutouts(args):
+    summary = fetch_cutouts(
+        args.catalog,
+        args.output,
+        slugs=args.slugs,
+        dry_run=args.dry_run,
+        retry_failed=args.retry_failed,
+    )
+    if not args.dry_run and summary["failed"] > 0:
+        return Unsuccessful(summary, 1, "Some cutout downloads failed.")
+    return summary
+
+
 def _build_site(args):
     build_site(
         args.catalog,
@@ -134,6 +158,7 @@ def _build_site(args):
         simbad_date=args.simbad_date.isoformat()
         if args.simbad_date is not None
         else None,
+        cutouts=args.cutouts,
     )
     index = json.loads((args.output / "index.json").read_bytes())
     return {

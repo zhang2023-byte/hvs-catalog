@@ -21,7 +21,7 @@ from hvs_catalog.cli import main
             "catalog",
             "check-inputs select fetch-simbad build bind-review verify compare",
         ),
-        ("site", "build"),
+        ("site", "fetch-cutouts build"),
         ("gold", "check compare inspect-save save read"),
         ("score", "run replay compare"),
     ],

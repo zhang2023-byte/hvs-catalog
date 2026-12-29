@@ -6,6 +6,7 @@ import json
 import shutil
 import zipfile
 from datetime import UTC, datetime
+from importlib import import_module
 from importlib.resources import files
 from pathlib import Path
 from string import Template
@@ -16,7 +17,41 @@ from hvs_catalog.catalog import verify_catalog
 from ._about import SEARCH_PERIOD, SEARCH_TERMS, about_view
 from ._views import HOME_KEYS, NUMERIC_FIELDS, QUANTITIES, rank_home_values, star_view
 
-__all__ = ["build_site"]
+_CUTOUT_EXPORTS = frozenset(
+    {
+        "CUTOUTS_FORMAT_VERSION",
+        "DEFAULT_FOV_ARCMIN",
+        "DEFAULT_SIZE_PX",
+        "DSS2_HIPS",
+        "HIPS2FITS_URL",
+        "PANSTARRS_HIPS",
+        "SKYMAPPER_HIPS",
+        "SURVEY_LABELS",
+        "CutoutError",
+        "fetch_cutouts",
+    }
+)
+
+__all__ = [
+    "CUTOUTS_FORMAT_VERSION",
+    "DEFAULT_FOV_ARCMIN",
+    "DEFAULT_SIZE_PX",
+    "DSS2_HIPS",
+    "HIPS2FITS_URL",
+    "PANSTARRS_HIPS",
+    "SKYMAPPER_HIPS",
+    "SURVEY_LABELS",
+    "CutoutError",
+    "build_site",
+    "fetch_cutouts",
+]
+
+
+def __getattr__(name: str):
+    if name in _CUTOUT_EXPORTS:
+        module = import_module("._cutouts", __package__)
+        return getattr(module, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def _catalog_json(path):
@@ -34,6 +69,43 @@ def _write_json(path, data):
     )
 
 
+def _load_cutouts(cutouts: Path | None):
+    if cutouts is None:
+        return None, {}
+    raw = Path(cutouts).absolute()
+    if raw.is_symlink():
+        raise ValueError("Cutouts directory must not be a symbolic link")
+    root = raw.resolve()
+    index_path = root / "index.json"
+    if index_path.is_symlink() or not index_path.is_file():
+        raise ValueError("Cutouts directory must contain index.json")
+    data = json.loads(index_path.read_bytes())
+    if (
+        not isinstance(data, dict)
+        or type(data.get("format_version")) is not int
+        or data["format_version"] != 1
+        or not isinstance(data.get("stars"), dict)
+    ):
+        raise ValueError("Expected format_version 1 in cutouts index.json")
+    return root, data["stars"]
+
+
+def _verified_cutout_file(cutouts_root: Path, entry: dict) -> Path:
+    rel = entry.get("file")
+    digest = entry.get("sha256")
+    if not isinstance(rel, str) or not isinstance(digest, str):
+        raise TypeError("Cutout entry missing string file or sha256")
+    candidate = cutouts_root / rel
+    if candidate.is_symlink():
+        raise ValueError("Cutout image must not be a symbolic link")
+    resolved = candidate.resolve()
+    if cutouts_root not in resolved.parents or not resolved.is_file():
+        raise ValueError(f"Cutout image missing or outside archive: {rel}")
+    if hashlib.sha256(resolved.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"Cutout image checksum mismatch: {rel}")
+    return resolved
+
+
 def build_site(
     catalog: Path,
     output: Path,
@@ -42,6 +114,7 @@ def build_site(
     search_terms: tuple[str, ...] = SEARCH_TERMS,
     search_period: tuple[str, str] = SEARCH_PERIOD,
     simbad_date: str | None = None,
+    cutouts: Path | None = None,
 ) -> None:
     """Verify the catalog and publish a complete site into a new, separate directory."""
     output = Path(output).absolute()
@@ -53,6 +126,13 @@ def build_site(
         or catalog in destination.parents
     ):
         raise ValueError("Output must be separate from the read-only catalog")
+    cutouts_root, cutouts_stars = _load_cutouts(cutouts)
+    if cutouts_root is not None and (
+        destination == cutouts_root
+        or destination in cutouts_root.parents
+        or cutouts_root in destination.parents
+    ):
+        raise ValueError("Output must be separate from the cutouts archive")
     if destination.exists() or output.is_symlink():
         raise ValueError("Output already exists")
     output = destination
@@ -69,12 +149,21 @@ def build_site(
         if pdf.scheme != "https" or not pdf.hostname:
             raise ValueError("Fixed PDF links must use HTTPS")
     views, rows, records = [], [], []
+    cutout_files = []
     sources = set()
     query_dates = []
     for entry in _catalog_json(catalog / manifest.stars.path)["stars"]:
         star = _catalog_json(catalog / entry["file"]["path"])
         provenance = _catalog_json(catalog / star["provenance"]["path"])
-        view, row, record = star_view(star, provenance, repository)
+        cutout_entry = None
+        if cutouts_root is not None:
+            candidate = cutouts_stars.get(star["slug"])
+            if isinstance(candidate, dict) and candidate.get("status") == "ok":
+                cutout_files.append(
+                    (star["slug"], _verified_cutout_file(cutouts_root, candidate))
+                )
+                cutout_entry = candidate
+        view, row, record = star_view(star, provenance, repository, cutout=cutout_entry)
         views.append(view)
         rows.append(row)
         records.append(record)
@@ -141,6 +230,11 @@ def build_site(
             name = view["slug"] + ".json"
             _write_json(output / "views" / name, view)
             shutil.copyfile(catalog / "stars" / name, downloads / name)
+        if cutout_files:
+            cutouts_out = output / "cutouts"
+            cutouts_out.mkdir()
+            for slug, source_image in cutout_files:
+                shutil.copyfile(source_image, cutouts_out / f"{slug}.jpg")
         fields = [
             "slug",
             "name",
