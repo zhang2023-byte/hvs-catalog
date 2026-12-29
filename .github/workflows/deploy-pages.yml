@@ -35,12 +35,24 @@ jobs:
       - name: Verify catalog
         run: uv run --no-sync hvs-catalog catalog verify catalog
 
+      - name: Fetch archived finding charts
+        env:
+          CUTOUTS_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download/site-assets-2026-12-01/cutouts-2026-12-01.tar.gz
+          CUTOUTS_SHA256: 00f13c5bcc4c1fa8d3e16aa3ebd5513a64f6fe89fd2e6bf26b987fd174d162a4
+        run: |
+          mkdir -p .work/cutouts
+          curl -fsSL "$CUTOUTS_URL" -o .work/cutouts.tar.gz
+          echo "$CUTOUTS_SHA256  .work/cutouts.tar.gz" | sha256sum -c -
+          tar -xzf .work/cutouts.tar.gz -C .work/cutouts
+          rm -f .work/cutouts.tar.gz
+
       - name: Build static site
         env:
           PAGES_REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
         run: >-
           uv run --no-sync hvs-catalog site build
           --catalog catalog --output .work/pages
+          --cutouts .work/cutouts
           --repository "$PAGES_REPOSITORY"
 
       - name: Configure Pages

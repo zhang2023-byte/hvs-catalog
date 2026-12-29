@@ -121,7 +121,9 @@ def test_fetch_cutouts_fallback_caching_retry_and_site_build(tmp_path):
         return 200, "image/jpeg", TINY_JPEG
 
     with fake_hips_server(respond) as (base_url, calls):
-        first = fetch_cutouts(catalog, out, base_url=base_url, delay_seconds=0.0)
+        first = fetch_cutouts(
+            catalog, out, base_url=base_url, delay_seconds=0.0, min_primary_bytes=0
+        )
         assert first["fetched"] == 1
         assert first["failed"] == 1
         assert first["skipped_no_coordinates"] == 1
@@ -138,7 +140,9 @@ def test_fetch_cutouts_fallback_caching_retry_and_site_build(tmp_path):
 
         # Second run without retry-failed makes zero HTTP calls.
         calls.clear()
-        second = fetch_cutouts(catalog, out, base_url=base_url, delay_seconds=0.0)
+        second = fetch_cutouts(
+            catalog, out, base_url=base_url, delay_seconds=0.0, min_primary_bytes=0
+        )
         assert second["cached"] == 1
         assert second["skipped_failed"] == 1
         assert second["fetched"] == 0
@@ -152,6 +156,7 @@ def test_fetch_cutouts_fallback_caching_retry_and_site_build(tmp_path):
             base_url=base_url,
             delay_seconds=0.0,
             retry_failed=True,
+            min_primary_bytes=0,
         )
         assert third["cached"] == 1
         assert third["fetched"] == 1
@@ -185,3 +190,29 @@ def test_fetch_cutouts_fallback_caching_retry_and_site_build(tmp_path):
     with pytest.raises(ValueError, match="checksum mismatch"):
         build_site(catalog, tmp_path / "site3", REPOSITORY, cutouts=out)
     assert not (tmp_path / "site3").exists()
+
+
+@pytest.mark.integration
+def test_blank_primary_tile_falls_back_to_dss2(tmp_path):
+    catalog = _sample_coord_catalog(tmp_path)
+    out = tmp_path / "cutouts"
+
+    def respond(params):
+        if params["hips"] == PANSTARRS_HIPS:
+            # Tiny blank white JPEG below the primary-tile threshold.
+            return 200, "image/jpeg", TINY_JPEG
+        return 200, "image/jpeg", TINY_JPEG
+
+    with fake_hips_server(respond) as (base_url, calls):
+        result = fetch_cutouts(
+            catalog,
+            out,
+            slugs=["northstar"],
+            base_url=base_url,
+            delay_seconds=0.0,
+            min_primary_bytes=6000,
+        )
+    assert result["fetched"] == 1
+    assert [c["hips"] for c in calls] == [PANSTARRS_HIPS, DSS2_HIPS]
+    index = json.loads((out / "index.json").read_bytes())
+    assert index["stars"]["northstar"]["hips"] == DSS2_HIPS

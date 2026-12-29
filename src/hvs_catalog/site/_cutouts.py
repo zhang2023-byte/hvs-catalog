@@ -31,6 +31,7 @@ SURVEY_LABELS = {
 }
 DEFAULT_FOV_ARCMIN = 2.0
 DEFAULT_SIZE_PX = 300
+DEFAULT_MIN_PRIMARY_BYTES = 6000
 PANSTARRS_MIN_DEC = -30.0
 _JPEG_MAGIC = b"\xff\xd8\xff"
 
@@ -157,6 +158,7 @@ def fetch_cutouts(
     base_url: str = HIPS2FITS_URL,
     delay_seconds: float = 0.25,
     timeout_seconds: float = 30.0,
+    min_primary_bytes: int = DEFAULT_MIN_PRIMARY_BYTES,
     session: requests.Session | None = None,
 ) -> dict[str, Any]:
     """Fetch or preview survey finding charts for stars in a verified catalog."""
@@ -295,6 +297,11 @@ def fetch_cutouts(
                 content = response.content
                 if not content.startswith(_JPEG_MAGIC):
                     last_error = "Response was not a JPEG image"
+                    continue
+                if hips != DSS2_HIPS and len(content) < min_primary_bytes:
+                    last_error = (
+                        f"Primary survey tile looked blank ({len(content)} bytes)"
+                    )
                     continue
                 rel_path = f"images/{slug}.jpg"
                 _atomic_write(output_root / rel_path, content)
