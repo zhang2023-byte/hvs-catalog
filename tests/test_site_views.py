@@ -69,6 +69,9 @@ def test_reviewed_identity_evidence_and_coordinates(tmp_path):
         view["coordinates"]["text"]
         == "RA 00:00:00.00  Dec −10:00:00.0 (de Vries et al. 2020)"
     )
+    assert view["coordinates"]["copy"] == "00:00:00.00 -10:00:00.0"
+    assert view["simbad"] is None
+    assert "simbad_url" not in view and "gaia_url" not in view
     assert view["aliases"] == ["Alias–A", "Alias C", "SDSS J1234+1234"]
     assert view["more_aliases"] == ["SDSS J4321+4321", "Reviewed Alias"]
     corrected = view["latest"]["bound_probability"]
@@ -169,9 +172,121 @@ def test_coordinate_matched_simbad_takes_precedence(tmp_path):
     assert (
         view["coordinates"]["ra"] == "200.0001"
         and "(SIMBAD)" in view["coordinates"]["text"]
+        and view["coordinates"]["copy"] == "13:20:00.02 +10:00:00.0"
     )
-    assert view["simbad_position"] and not view["position_note"]
-    assert view["gaia"] == "9876" and view["simbad_url"].endswith("Ident=HD+7")
+    assert not view["position_note"]
+    assert view["gaia"] == "9876"
+    assert "simbad_url" not in view and "gaia_url" not in view
+    assert view["simbad"] == {
+        "label": "SIMBAD (2026-11-28)",
+        "main_id": "HD 7",
+        "object_type": "HV*",
+        "spectral_type": "",
+        "photometry": [],
+        "matched_by_position": True,
+        "archived_date": "2026-11-28",
+        "summary": "HD 7 · Type HV* · matched by position",
+        "photometry_text": "",
+    }
+
+
+def test_archived_simbad_summary_formats_type_spectral_and_photometry(tmp_path):
+    from hvs_catalog.catalog import SimbadCandidate, SkyPosition
+
+    results = tmp_path / "results"
+    _write_paper(
+        results,
+        "2001.00001",
+        "v1",
+        [
+            _star(["HD 10"]),
+            _star(["HD 20"]),
+        ],
+    )
+    sel = select_papers(results, tmp_path / "selection.json")
+    cache = tmp_path / "cache"
+    fetch_simbad(
+        sel,
+        cache,
+        client=_FakeSimbadClient(
+            {
+                "id:HD 10": (
+                    [
+                        SimbadCandidate(
+                            main_id="NGC  5904   191",
+                            aliases=["HD 10", "NGC  5904   191"],
+                            position=SkyPosition(
+                                ra_deg=15.0, dec_deg=-5.0, frame="icrs"
+                            ),
+                            fields={
+                                "main_id": {"value": "NGC  5904   191"},
+                                "otype": {"value": "HV*"},
+                                "sp_type": {"value": "B3-6Ve"},
+                                "ra": {"value": 15.0, "unit": "deg"},
+                                "dec": {"value": -5.0, "unit": "deg"},
+                            },
+                            photometry=[
+                                {
+                                    "band": "K",
+                                    "fields": {"flux": {"value": 10.8800001}},
+                                },
+                                {
+                                    "band": "G",
+                                    "fields": {"flux": {"value": 15.3087997}},
+                                },
+                                {"band": "V", "fields": {"flux": {"value": -0.044}}},
+                                {"band": "u", "fields": {"flux": {"value": 19.654}}},
+                                {
+                                    "band": "J",
+                                    "fields": {"flux": {"value": 12.0950003}},
+                                },
+                            ],
+                        )
+                    ],
+                    None,
+                ),
+                "id:HD 20": (
+                    [
+                        SimbadCandidate(
+                            main_id="HD  20",
+                            aliases=["HD 20"],
+                            position=SkyPosition(
+                                ra_deg=20.0, dec_deg=5.0, frame="icrs"
+                            ),
+                            fields={
+                                "main_id": {"value": "HD  20"},
+                                "otype": {"value": "*"},
+                                "ra": {"value": 20.0, "unit": "deg"},
+                                "dec": {"value": 5.0, "unit": "deg"},
+                            },
+                            photometry=[],
+                        )
+                    ],
+                    None,
+                ),
+            }
+        ),
+    )
+    catalog = tmp_path / "catalog"
+    build_catalog(sel, catalog, data_version="test", simbad_cache=cache)
+    output = tmp_path / "site"
+    build_site(catalog, output, REPOSITORY)
+    view_10 = json.loads((output / "views/hd-10.json").read_bytes())
+    assert view_10["simbad"] == {
+        "label": "SIMBAD (2026-11-28)",
+        "main_id": "NGC 5904 191",
+        "object_type": "HV*",
+        "spectral_type": "B3-6Ve",
+        "photometry": ["u 19.65", "V −0.04", "G 15.31", "J 12.10", "K 10.88"],
+        "matched_by_position": False,
+        "archived_date": "2026-11-28",
+        "summary": "NGC 5904 191 · Type HV* · SpT B3-6Ve",
+        "photometry_text": "u 19.65 · V −0.04 · G 15.31 · J 12.10 · K 10.88",
+    }
+    view_20 = json.loads((output / "views/hd-20.json").read_bytes())
+    assert view_20["simbad"]["main_id"] == ""
+    assert view_20["simbad"]["summary"] == "Type *"
+    assert view_20["simbad"]["photometry_text"] == ""
 
 
 def test_compact_latex_and_absolute_values_survive_html_cleanup(tmp_path):

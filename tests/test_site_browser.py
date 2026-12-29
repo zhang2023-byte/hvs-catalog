@@ -127,6 +127,19 @@ def test_browser(tmp_path, viewport):
         heading = page.get_by_role("heading", name="Example", exact=True)
         expect(heading).to_be_visible()
         assert not page.locator(".catalog-label").count()
+        assert page.locator('a[href*="simbad.cds.unistra.fr"]').count() == 0
+        assert page.locator('a[href*="vizier.cds.unistra.fr"]').count() == 0
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        copy_gaia = page.get_by_role("button", name="Copy Gaia DR3 ID", exact=True)
+        copy_gaia.click()
+        expect(copy_gaia).to_have_text("Copied")
+        assert page.evaluate("navigator.clipboard.readText()") == "1234567890123456789"
+        copy_coords = page.get_by_role("button", name="Copy coordinates", exact=True)
+        copy_coords.click()
+        expect(copy_coords).to_have_text("Copied")
+        assert (
+            page.evaluate("navigator.clipboard.readText()") == "00:00:00.00 -10:00:00.0"
+        )
         more = page.locator(".aliases button")
         more.press("Enter")
         expect(more).to_have_attribute("aria-expanded", "true")
@@ -202,5 +215,117 @@ def test_browser(tmp_path, viewport):
                     page.get_by_label("Show papers without visible values")
                 ).to_be_checked(checked=entry["slug"] == "empty")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errors and not external
+        browser.close()
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "viewport", [{"width": 1440, "height": 900}, {"width": 390, "height": 844}]
+)
+def test_browser_archived_simbad_and_gaia_named_copy(tmp_path, viewport):
+    from test_catalog_build_verify_compare import _FakeSimbadClient
+    from test_catalog_inputs_units_identity import _star, _write_paper
+
+    from hvs_catalog.catalog import (
+        SimbadCandidate,
+        SkyPosition,
+        build_catalog,
+        fetch_simbad,
+        select_papers,
+    )
+
+    results = tmp_path / "results"
+    _write_paper(
+        results,
+        "2001.00001",
+        "v1",
+        [
+            _star(["HD 10"]),
+            _star(["Gaia DR3 999888777666555444"]),
+        ],
+    )
+    sel = select_papers(results, tmp_path / "selection.json")
+    cache = tmp_path / "cache"
+    fetch_simbad(
+        sel,
+        cache,
+        client=_FakeSimbadClient(
+            {
+                "id:HD 10": (
+                    [
+                        SimbadCandidate(
+                            main_id="[BGK2006] HV 1",
+                            aliases=["HD 10", "Gaia DR3 577294697514301440"],
+                            position=SkyPosition(
+                                ra_deg=136.9375, dec_deg=2.7519, frame="icrs"
+                            ),
+                            fields={
+                                "main_id": {"value": "[BGK2006] HV 1"},
+                                "otype": {"value": "HV*"},
+                                "sp_type": {"value": "B9V"},
+                                "ra": {"value": 136.9375, "unit": "deg"},
+                                "dec": {"value": 2.7519, "unit": "deg"},
+                            },
+                            photometry=[
+                                {
+                                    "band": "K",
+                                    "fields": {"flux": {"value": 10.8800001}},
+                                },
+                                {
+                                    "band": "G",
+                                    "fields": {"flux": {"value": 15.3087997}},
+                                },
+                                {
+                                    "band": "V",
+                                    "fields": {"flux": {"value": 16.4099998}},
+                                },
+                            ],
+                        )
+                    ],
+                    None,
+                ),
+            }
+        ),
+    )
+    catalog = tmp_path / "catalog"
+    build_catalog(sel, catalog, data_version="synthetic", simbad_cache=cache)
+    site = tmp_path / "site"
+    build_site(catalog, site, REPOSITORY)
+    with serve(tmp_path) as base, sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chromium")
+        page = browser.new_page(viewport=viewport)
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        errors, external = [], []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.context.route(
+            "**/*",
+            lambda route: (
+                route.continue_()
+                if route.request.url.startswith(base + "/")
+                else (external.append(route.request.url), route.abort())
+            ),
+        )
+        page.goto(base + "/site/#/star/hd-10")
+        expect(page.get_by_role("heading", name="HD 10", exact=True)).to_be_visible()
+        summary = page.locator(".simbad-summary")
+        expect(summary).to_contain_text(
+            "SIMBAD (2026-11-28): [BGK2006] HV 1 · Type HV* · SpT B9V"
+        )
+        expect(summary).to_contain_text("Photometry (mag): V 16.41 · G 15.31 · K 10.88")
+        assert page.locator('a[href*="simbad.cds.unistra.fr"]').count() == 0
+        assert page.locator('a[href*="vizier.cds.unistra.fr"]').count() == 0
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        page.goto(base + "/site/#/star/gaia-dr3-999888777666555444")
+        expect(
+            page.get_by_role("heading", name="Gaia DR3 999888777666555444", exact=True)
+        ).to_be_visible()
+        copy_id = page.get_by_role("button", name="Copy Gaia DR3 ID", exact=True)
+        expect(copy_id).to_have_text("Copy ID")
+        copy_id.click()
+        expect(copy_id).to_have_text("Copied")
+        assert page.evaluate("navigator.clipboard.readText()") == "999888777666555444"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors and not external
         browser.close()

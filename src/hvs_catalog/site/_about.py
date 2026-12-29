@@ -101,7 +101,9 @@ def about_view(index, search_terms, search_period, simbad_date):
                         "correction and its page. “Linked by position only” means at "
                         "least one paper was joined to this star by coordinates rather "
                         "than a shared identifier; “matched by position” means the same "
-                        "for SIMBAD."
+                        "for SIMBAD. When matched, star pages show a compact archived "
+                        "SIMBAD summary (identifier, object type, spectral type, and "
+                        "magnitudes) from the frozen snapshot."
                     ),
                     (
                         "In the table, Papers counts all papers linked to an object and "

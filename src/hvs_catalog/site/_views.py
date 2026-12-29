@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from html import unescape
 from urllib.parse import urlencode
 
 from hvs_catalog.science import normalize_catalog_identifier
+
+BAND_ORDER = ("U", "u", "B", "g", "V", "G", "r", "R", "i", "I", "z", "J", "H", "K")
+BAND_ORDER_INDEX = {band: i for i, band in enumerate(BAND_ORDER)}
 
 # Order, public label, standard unit, and machine-readable CSV column stem.
 QUANTITIES = (
@@ -380,10 +384,80 @@ def coordinates(star, defaults):
         )
     else:
         return None
+    ra_text = sexagesimal(ra, True)
+    dec_text = sexagesimal(dec)
     return {
         "ra": str(ra),
         "dec": str(dec),
-        "text": f"RA {sexagesimal(ra, True)}  Dec {sexagesimal(dec)} ({source})",
+        "text": f"RA {ra_text}  Dec {dec_text} ({source})",
+        "copy": f"{ra_text} {dec_text.replace('−', '-')}",
+    }
+
+
+def simbad_summary(star, provenance):
+    simbad = star.get("simbad", {})
+    if simbad.get("status") != "matched":
+        return None
+    selected = simbad.get("selected") or {}
+    clean_main_id = " ".join((selected.get("main_id") or "").split())
+    main_id = (
+        clean_main_id
+        if clean_main_id and name_key(clean_main_id) != name_key(star["display_name"])
+        else ""
+    )
+    object_type = (selected.get("object_type") or "").strip()
+    spectral_type = ((selected.get("spectral_type") or {}).get("value") or "").strip()
+    photometry = []
+    for item in sorted(
+        (
+            p
+            for p in selected.get("photometry") or []
+            if p.get("band") and p.get("value") is not None
+        ),
+        key=lambda p: (BAND_ORDER_INDEX.get(p["band"], len(BAND_ORDER)), p["band"]),
+    ):
+        try:
+            mag = Decimal(str(item["value"]))
+        except InvalidOperation:
+            continue
+        if not mag.is_finite():
+            continue
+        mag = mag.quantize(Decimal("0.01"))
+        if mag == 0:
+            mag = Decimal("0.00")
+        photometry.append(f"{item['band']} {str(mag).replace('-', '−')}")
+    queried = simbad.get("last_queried_at")
+    archived_date = ""
+    if queried:
+        stamp = datetime.fromisoformat(queried)
+        archived_date = (
+            stamp.replace(tzinfo=stamp.tzinfo or UTC).astimezone(UTC).date().isoformat()
+        )
+    matched_by_position = (
+        provenance.get("simbad", {}).get("status") == "matched"
+        and provenance["simbad"].get("method") == "coordinates"
+    )
+    if not any((main_id, object_type, spectral_type, photometry, matched_by_position)):
+        return None
+    parts = []
+    if main_id:
+        parts.append(main_id)
+    if object_type:
+        parts.append(f"Type {object_type}")
+    if spectral_type:
+        parts.append(f"SpT {spectral_type}")
+    if matched_by_position:
+        parts.append("matched by position")
+    return {
+        "label": f"SIMBAD ({archived_date})" if archived_date else "SIMBAD archive",
+        "main_id": main_id,
+        "object_type": object_type,
+        "spectral_type": spectral_type,
+        "photometry": photometry,
+        "matched_by_position": matched_by_position,
+        "archived_date": archived_date,
+        "summary": " · ".join(parts),
+        "photometry_text": " · ".join(photometry),
     }
 
 
@@ -460,7 +534,6 @@ def star_view(star, provenance, repository):
     gaia = gaia_id(star, names)
     header_names, more_names = header_aliases(visible_aliases(names, gaia))
     coords = coordinates(star, defaults)
-    simbad = star.get("simbad", {})
     view = {
         "name": star["display_name"],
         "slug": slug,
@@ -478,16 +551,7 @@ def star_view(star, provenance, repository):
         else "",
         "coordinates": coords,
         "position_note": linked_by_position(star, provenance),
-        "simbad_url": "https://simbad.cds.unistra.fr/simbad/sim-id?"
-        + urlencode({"Ident": simbad["selected"]["main_id"]})
-        if simbad.get("status") == "matched"
-        else None,
-        "simbad_position": provenance.get("simbad", {}).get("status") == "matched"
-        and provenance["simbad"].get("method") == "coordinates",
-        "gaia_url": "https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=I/355/gaiadr3&Source="
-        + gaia
-        if gaia
-        else None,
+        "simbad": simbad_summary(star, provenance),
         "latest": latest,
         "columns": columns,
         "literature": literature,

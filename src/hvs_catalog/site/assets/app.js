@@ -22,6 +22,33 @@ function button(text, action, className) {
   const node = el("button", text, className); node.type = "button";
   node.addEventListener("click", action); return node;
 }
+function copyButton(text, label, ariaLabel) {
+  let timer = null;
+  const node = button(label, async () => {
+    let ok = false;
+    if (navigator.clipboard?.writeText) {
+      try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+    }
+    if (!ok) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      try { ok = document.execCommand("copy"); } catch {}
+      area.remove();
+    }
+    if (ok) {
+      node.textContent = "Copied";
+      clearTimeout(timer);
+      timer = setTimeout(() => { node.textContent = label; }, 1500);
+    }
+  }, "copy");
+  node.setAttribute("aria-label", ariaLabel);
+  return node;
+}
 function openDialog(title) {
   document.querySelector("#dialog-title").textContent = title;
   body.replaceChildren();
@@ -141,7 +168,14 @@ function home() {
 }
 function star(view) {
   document.title = `${view.name} · HVS Catalog`;
-  main.replaceChildren(link("All stars", "#/"), el("h1", view.name));
+  const headingNode = el("h1", view.name);
+  if (view.gaia && !view.gaia_line) {
+    const row = el("div", undefined, "title-row");
+    row.append(headingNode, copyButton(view.gaia, "Copy ID", "Copy Gaia DR3 ID"));
+    main.replaceChildren(link("All stars", "#/"), row);
+  } else {
+    main.replaceChildren(link("All stars", "#/"), headingNode);
+  }
   if (view.aliases.length) {
     const aliases = el("p", `also reported as ${view.aliases.join(" · ")}`, "identity aliases");
     if (view.more_aliases.length) {
@@ -157,12 +191,29 @@ function star(view) {
     }
     main.append(aliases);
   }
-  if (view.gaia_line) main.append(el("p", view.gaia_line, "identity num gaia"));
-  if (view.coordinates) main.append(el("p", view.coordinates.text, "identity num"));
-  const links = el("div", undefined, "links");
-  if (view.simbad_url) { const span = el("span"); span.append(link("SIMBAD", view.simbad_url)); if (view.simbad_position) span.append(document.createTextNode(" · matched by position")); links.append(span); }
-  if (view.gaia_url) links.append(link("Gaia DR3", view.gaia_url));
-  main.append(links);
+  if (view.gaia_line) {
+    const gaiaRow = el("p", view.gaia_line, "identity num gaia");
+    gaiaRow.append(copyButton(view.gaia, "Copy", "Copy Gaia DR3 ID"));
+    main.append(gaiaRow);
+  }
+  if (view.coordinates) {
+    const coordRow = el("p", view.coordinates.text, "identity num");
+    coordRow.append(copyButton(view.coordinates.copy, "Copy", "Copy coordinates"));
+    main.append(coordRow);
+  }
+  if (view.simbad) {
+    const summary = el("div", undefined, "simbad-summary");
+    const meta = el("p");
+    meta.append(el("span", view.simbad.label, "simbad-label"));
+    if (view.simbad.summary) meta.append(document.createTextNode(`: ${view.simbad.summary}`));
+    summary.append(meta);
+    if (view.simbad.photometry_text) {
+      const phot = el("p", undefined, "num");
+      phot.append(el("span", "Photometry (mag): ", "simbad-label"), document.createTextNode(view.simbad.photometry_text));
+      summary.append(phot);
+    }
+    main.append(summary);
+  }
   if (view.position_note) main.append(el("p", "Some papers were linked by position only.", "notice"));
   const latest = el("section"); latest.append(el("h2", "Latest values"));
   const latestTable = el("table"); latestTable.setAttribute("aria-label", "Latest measurements"); const latestBody = el("tbody");
