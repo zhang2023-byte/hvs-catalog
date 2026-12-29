@@ -4,11 +4,13 @@ A catalog of published measurements of hypervelocity star candidates, extracted 
 literature with the quoted text and PDF page behind every value.
 
 This repository holds the catalog, the review inputs it is built from, the extraction and
-build software, and the generator for the static website. The website lets you search the
-catalog, read each star's values by paper and open the source page; its About page explains
-what the data are and how to read them. Visit the
-[website](https://zhang2023-byte.github.io/hvs-catalog/); see
-[Maintenance](docs/maintenance.md#website) to build it locally.
+build software, and the generator for the static website. The website lets you search and
+filter the catalog by name, Gaia DR3 ID, archived SIMBAD object type and spectral class,
+inspect each star's archived SIMBAD summary, survey finding chart and measurements by paper,
+and open the source PDF page; its About page explains what the data are and how to read
+them. Visit the [website](https://zhang2023-byte.github.io/hvs-catalog/); see
+[Maintenance](docs/maintenance.md#website) to build it locally (including optional finding
+charts archived on GitHub Releases).
 
 The current data version is `2026-12-01`. Of the 415 papers reviewed, 161 contribute
 records for 841 objects. Exact counts are in [manifest.json](catalog/manifest.json). Known problems are the open

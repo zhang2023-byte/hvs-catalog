@@ -135,7 +135,15 @@ the `tests/test_site_*.py` tests.
   table, star pages and CSV share one computation.
 - Pages identify stars by `display_name` and deterministic `slug` (no sequential catalog
   numbers, position codes, hashes, warnings lists, full SIMBAD tables or internal fields).
-- Not included unless approved: paper pages, column pickers, role filters, pagination,
+  When matched in SIMBAD, star pages show a compact archived summary (identifier, object
+  type, spectral type and magnitudes), and the homepage derives unified object-type and
+  spectral-class filters plus `Type`/`SpT` columns from the same frozen snapshot (with raw
+  SIMBAD codes on hover). Star pages with coordinates can also include offline 2′ × 2′
+  survey finding charts (Pan-STARRS DR1 in the north, SkyMapper DR4 in the south, DSS2
+  color fallback), fetched via `hvs-catalog site fetch-cutouts` from CDS HiPS2FITS and
+  passed to `site build --cutouts`. Binary cutout archives stay out of Git and are hosted on
+  GitHub Releases with SHA-256 verification.
+- Not included unless approved: column pickers, role filters, pagination,
   statistics cards, a hero image, logos, extra download formats, identity registries and
   "first candidate" labels.
 - Visual style: system fonts, light background, one accent color, tabular right-aligned
@@ -151,6 +159,8 @@ the `tests/test_site_*.py` tests.
 uv run hvs-catalog catalog verify catalog
 uv run hvs-catalog site build --catalog catalog --output NEW_DIRECTORY \
   --repository https://github.com/zhang2023-byte/hvs-catalog
+# Optional: include an offline finding-chart archive built with `site fetch-cutouts`
+#   --cutouts /path/to/cutouts-archive
 uv run python -m http.server 8765 --bind 127.0.0.1 --directory NEW_DIRECTORY
 ```
 
@@ -158,8 +168,9 @@ The output directory must not exist; the generator never overwrites. `--reposito
 the issue links.
 
 The [deploy workflow](../.github/workflows/deploy-pages.yml) runs only by manual
-`workflow_dispatch`. It installs the locked runtime, verifies the catalog, builds the site
-and deploys it with the official Pages actions. The generated site is never committed, so
+`workflow_dispatch`. It installs the locked runtime, verifies the catalog, downloads and
+SHA-256-verifies the pinned finding-chart tarball from GitHub Releases, builds the site
+with `--cutouts`, and deploys it with the official Pages actions. The generated site is never committed, so
 the workflow builds whatever is pushed: push first, then run it. It does not enable Pages;
 before the first deployment the maintainer makes the repository public and selects GitHub
 Actions under Settings → Pages. The [CI workflow](../.github/workflows/ci.yml) runs lint,

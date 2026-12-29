@@ -15,7 +15,16 @@ from urllib.parse import urlsplit
 from hvs_catalog.catalog import verify_catalog
 
 from ._about import SEARCH_PERIOD, SEARCH_TERMS, about_view
-from ._views import HOME_KEYS, NUMERIC_FIELDS, QUANTITIES, rank_home_values, star_view
+from ._views import (
+    HOME_KEYS,
+    NUMERIC_FIELDS,
+    OBJECT_TYPE_ORDER,
+    QUANTITIES,
+    SPECTRAL_CLASS_ORDER,
+    filter_options,
+    rank_home_values,
+    star_view,
+)
 
 _CUTOUT_EXPORTS = frozenset(
     {
@@ -188,6 +197,10 @@ def build_site(
             for key, label, unit, _ in QUANTITIES
             if key in HOME_KEYS
         ],
+        "object_types": filter_options(rows, "object_type", OBJECT_TYPE_ORDER),
+        "spectral_classes": filter_options(
+            rows, "spectral_class", SPECTRAL_CLASS_ORDER
+        ),
         "rows": rows,
         "repository": repository,
     }

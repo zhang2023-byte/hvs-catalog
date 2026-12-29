@@ -103,12 +103,22 @@ def about_view(index, search_terms, search_period, simbad_date):
                         "than a shared identifier; “matched by position” means the same "
                         "for SIMBAD. When matched, star pages show a compact archived "
                         "SIMBAD summary (identifier, object type, spectral type, and "
-                        "magnitudes) from the frozen snapshot."
+                        "magnitudes) from the frozen snapshot. When the site is built "
+                        "with the archived survey cutouts, star pages with coordinates "
+                        "also show a 2′ × 2′ finding chart (Pan-STARRS DR1 i/r/g in "
+                        "the north, SkyMapper DR4 i/r/g in the south, DSS2 color "
+                        "fallback; N up, E left, 30″ scale bar) archived offline from "
+                        "CDS HiPS2FITS."
                     ),
                     (
-                        "In the table, Papers counts all papers linked to an object and "
-                        "First is the earliest year among them. All years come from "
-                        "arXiv identifiers, not journal publication dates."
+                        "In the homepage table, Type and SpT come from the same "
+                        "archived SIMBAD snapshot: Type maps raw SIMBAD codes to "
+                        "unified categories (hover a cell for the raw code), SpT shows "
+                        "the archived spectral type, and the dropdowns filter by "
+                        "unified object type and broad spectral class. Papers counts "
+                        "all papers linked to an object and First is the earliest year "
+                        "among them. All years come from arXiv identifiers, not "
+                        "journal publication dates."
                     ),
                 ],
             },

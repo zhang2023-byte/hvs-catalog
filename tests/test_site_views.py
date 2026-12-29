@@ -287,6 +287,72 @@ def test_archived_simbad_summary_formats_type_spectral_and_photometry(tmp_path):
     assert view_20["simbad"]["main_id"] == ""
     assert view_20["simbad"]["summary"] == "Type *"
     assert view_20["simbad"]["photometry_text"] == ""
+    index = json.loads((output / "index.json").read_bytes())
+    assert index["object_types"] == ["High-velocity", "Star"]
+    assert index["spectral_classes"] == ["B", "Unclassified"]
+    rows_by_slug = {row["slug"]: row for row in index["rows"]}
+    assert rows_by_slug["hd-10"]["object_type"] == "High-velocity"
+    assert rows_by_slug["hd-10"]["object_type_code"] == "HV*"
+    assert rows_by_slug["hd-10"]["spectral_type"] == "B3-6Ve"
+    assert rows_by_slug["hd-10"]["spectral_class"] == "B"
+    assert rows_by_slug["hd-20"]["object_type"] == "Star"
+    assert rows_by_slug["hd-20"]["object_type_code"] == "*"
+    assert rows_by_slug["hd-20"]["spectral_type"] == ""
+    assert rows_by_slug["hd-20"]["spectral_class"] == ""
+
+
+def test_unified_object_type_and_spectral_class_mapping():
+    from hvs_catalog.site._views import (
+        OBJECT_TYPE_ORDER,
+        SPECTRAL_CLASS_ORDER,
+        filter_options,
+        object_type_group,
+        spectral_class,
+    )
+
+    assert object_type_group("HV*") == "High-velocity"
+    assert object_type_group("HS?") == "Hot subdwarf"
+    assert object_type_group("WD*") == "White dwarf"
+    assert object_type_group("RR*") == "RR Lyrae"
+    assert object_type_group("Pe*") == "Chemically peculiar"
+    assert object_type_group("PM*") == "High proper motion"
+    assert object_type_group("LP?") == "Variable"
+    assert object_type_group("SB*") == "Binary"
+    assert object_type_group("RG*") == "Giant / HB"
+    assert object_type_group("*") == "Star"
+    assert object_type_group("BS*") == "Other"
+    assert object_type_group("") == ""
+
+    assert spectral_class("B3-6Ve") == "B"
+    assert spectral_class("A5II-IIIkA0mA0") == "A"
+    assert spectral_class("F5") == "F"
+    assert spectral_class("G8IV") == "G"
+    assert spectral_class("K5II") == "K"
+    assert spectral_class("M0.0III") == "M"
+    assert spectral_class("sdB+K3V") == "Subdwarf (sd)"
+    assert spectral_class("sdOHe") == "Subdwarf (sd)"
+    assert spectral_class("D6") == "White dwarf (D)"
+    assert spectral_class("DAB:") == "White dwarf (D)"
+    assert spectral_class("CEMP-s") == "Carbon / CEMP"
+    assert spectral_class("C-H3.5") == "Carbon / CEMP"
+    assert spectral_class("?") == "Other"
+    assert spectral_class("") == ""
+
+    rows = [
+        {"object_type": "White dwarf", "spectral_class": "White dwarf (D)"},
+        {"object_type": "High-velocity", "spectral_class": "B"},
+        {"object_type": "", "spectral_class": ""},
+    ]
+    assert filter_options(rows, "object_type", OBJECT_TYPE_ORDER) == [
+        "High-velocity",
+        "White dwarf",
+        "Unclassified",
+    ]
+    assert filter_options(rows, "spectral_class", SPECTRAL_CLASS_ORDER) == [
+        "B",
+        "White dwarf (D)",
+        "Unclassified",
+    ]
 
 
 def test_compact_latex_and_absolute_values_survive_html_cleanup(tmp_path):

@@ -14,6 +14,83 @@ from hvs_catalog.science import normalize_catalog_identifier
 BAND_ORDER = ("U", "u", "B", "g", "V", "G", "r", "R", "i", "I", "z", "J", "H", "K")
 BAND_ORDER_INDEX = {band: i for i, band in enumerate(BAND_ORDER)}
 
+UNCLASSIFIED = "Unclassified"
+OBJECT_TYPE_ORDER = (
+    "High-velocity",
+    "Star",
+    "Chemically peculiar",
+    "RR Lyrae",
+    "High proper motion",
+    "Hot subdwarf",
+    "Variable",
+    "Binary",
+    "Giant / HB",
+    "White dwarf",
+    "Other",
+)
+_OBJECT_TYPE_MAP = {
+    "HV*": "High-velocity",
+    "HV?": "High-velocity",
+    "*": "Star",
+    "MS*": "Star",
+    "blu": "Star",
+    "Pe*": "Chemically peculiar",
+    "Pe?": "Chemically peculiar",
+    "C*": "Chemically peculiar",
+    "C*?": "Chemically peculiar",
+    "S*": "Chemically peculiar",
+    "S*?": "Chemically peculiar",
+    "RR*": "RR Lyrae",
+    "RR?": "RR Lyrae",
+    "PM*": "High proper motion",
+    "PM?": "High proper motion",
+    "HS*": "Hot subdwarf",
+    "HS?": "Hot subdwarf",
+    "LP*": "Variable",
+    "LP?": "Variable",
+    "Mi*": "Variable",
+    "Mi?": "Variable",
+    "V*": "Variable",
+    "V*?": "Variable",
+    "dS*": "Variable",
+    "dS?": "Variable",
+    "Ce*": "Variable",
+    "Pu*": "Variable",
+    "SB*": "Binary",
+    "SB?": "Binary",
+    "EB*": "Binary",
+    "EB?": "Binary",
+    "RS*": "Binary",
+    "RS?": "Binary",
+    "**": "Binary",
+    "BY*": "Binary",
+    "El*": "Binary",
+    "CV*": "Binary",
+    "RG*": "Giant / HB",
+    "RG?": "Giant / HB",
+    "HB*": "Giant / HB",
+    "HB?": "Giant / HB",
+    "AB*": "Giant / HB",
+    "AB?": "Giant / HB",
+    "SG*": "Giant / HB",
+    "pA*": "Giant / HB",
+    "WD*": "White dwarf",
+    "WD?": "White dwarf",
+}
+SPECTRAL_CLASS_ORDER = (
+    "O",
+    "B",
+    "A",
+    "F",
+    "G",
+    "K",
+    "M",
+    "Subdwarf (sd)",
+    "White dwarf (D)",
+    "Carbon / CEMP",
+    "Other",
+)
+
 # Order, public label, standard unit, and machine-readable CSV column stem.
 QUANTITIES = (
     ("galactic_rest_frame_velocity", "v_GRF", "km/s", "v_grf_km_s"),
@@ -461,6 +538,42 @@ def simbad_summary(star, provenance):
     }
 
 
+def object_type_group(code):
+    """Map a raw SIMBAD object_type code to a unified display group."""
+    cleaned = (code or "").strip()
+    if not cleaned:
+        return ""
+    return _OBJECT_TYPE_MAP.get(cleaned, "Other")
+
+
+def spectral_class(raw):
+    """Map a raw SIMBAD spectral type string to a standard broad class."""
+    cleaned = (raw or "").strip()
+    if not cleaned:
+        return ""
+    if re.match(r"^sd", cleaned, re.IGNORECASE):
+        return "Subdwarf (sd)"
+    if re.match(r"^D(?:[ABCOQZ0-9]|$)", cleaned):
+        return "White dwarf (D)"
+    if re.match(r"^(?:CEMP|C[- ]|CH|CN|C[0-9]|C$)", cleaned):
+        return "Carbon / CEMP"
+    match = re.match(r"^([OBAFGKM])", cleaned)
+    if match:
+        return match[1]
+    return "Other"
+
+
+def filter_options(rows, field, order):
+    """Return present filter options in canonical order, with Unclassified last."""
+    present = {row[field] for row in rows if row.get(field)}
+    ordered = [item for item in order if item in present]
+    extras = sorted(present - set(order))
+    options = [*ordered, *extras]
+    if any(not row.get(field) for row in rows):
+        options.append(UNCLASSIFIED)
+    return options
+
+
 def linked_by_position(star, provenance):
     nodes = {
         f"{source}#{record}"
@@ -568,6 +681,9 @@ def star_view(star, provenance, repository, *, cutout=None):
     gaia = gaia_id(star, names)
     header_names, more_names = header_aliases(visible_aliases(names, gaia))
     coords = coordinates(star, defaults)
+    simbad = simbad_summary(star, provenance)
+    raw_otype = simbad["object_type"] if simbad else ""
+    raw_spt = simbad["spectral_type"] if simbad else ""
     view = {
         "name": star["display_name"],
         "slug": slug,
@@ -585,7 +701,7 @@ def star_view(star, provenance, repository, *, cutout=None):
         else "",
         "coordinates": coords,
         "position_note": linked_by_position(star, provenance),
-        "simbad": simbad_summary(star, provenance),
+        "simbad": simbad,
         "cutout": cutout_view(slug, cutout),
         "latest": latest,
         "columns": columns,
@@ -631,6 +747,10 @@ def star_view(star, provenance, repository, *, cutout=None):
         "name": star["display_name"],
         "slug": slug,
         "search": " ".join(search_key(name) for name in search_names),
+        "object_type": object_type_group(raw_otype),
+        "object_type_code": raw_otype,
+        "spectral_type": raw_spt,
+        "spectral_class": spectral_class(raw_spt),
         "papers": len(star["sources"]),
         "first": min(arxiv_order(s)[0] for s in star["sources"]),
         "values": home_values,

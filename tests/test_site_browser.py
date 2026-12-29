@@ -306,6 +306,51 @@ def test_browser_archived_simbad_and_gaia_named_copy(tmp_path, viewport):
                 else (external.append(route.request.url), route.abort())
             ),
         )
+        page.goto(base + "/site/")
+        rows = page.locator(".catalog tbody tr")
+        expect(rows).to_have_count(2)
+        expect(page.locator(".catalog thead th button")).to_have_text(
+            [
+                "Name",
+                "v_GRF ↓",
+                "d",
+                "RV",
+                "P_unbound",
+                "P_bound",
+                "Type",
+                "SpT",
+                "Papers",
+                "First",
+            ]
+        )
+        names = rows.locator(".catalog-name")
+        type_select = page.get_by_label("Object type", exact=True)
+        spt_select = page.get_by_label("Spectral class", exact=True)
+        expect(type_select).to_be_visible()
+        expect(spt_select).to_be_visible()
+        hd10_row = rows.filter(has_text="HD 10")
+        expect(hd10_row).to_contain_text("High-velocity")
+        expect(hd10_row).to_contain_text("B9V")
+        expect(hd10_row.locator("td", has_text="High-velocity")).to_have_attribute(
+            "title", "SIMBAD: HV*"
+        )
+        type_select.select_option("High-velocity")
+        expect(names).to_have_text(["HD 10"])
+        type_select.select_option("Unclassified")
+        expect(names).to_have_text(["Gaia DR3 999888777666555444"])
+        type_select.select_option("")
+        expect(rows).to_have_count(2)
+        spt_select.select_option("B")
+        expect(names).to_have_text(["HD 10"])
+        spt_select.select_option("Unclassified")
+        expect(names).to_have_text(["Gaia DR3 999888777666555444"])
+        spt_select.select_option("")
+        page.get_by_role("button", name="Type", exact=True).click()
+        expect(names).to_have_text(["HD 10", "Gaia DR3 999888777666555444"])
+        page.get_by_role("button", name="Type ↑", exact=True).click()
+        expect(names).to_have_text(["HD 10", "Gaia DR3 999888777666555444"])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
         page.goto(base + "/site/#/star/hd-10")
         expect(page.get_by_role("heading", name="HD 10", exact=True)).to_be_visible()
         summary = page.locator(".simbad-summary")
